@@ -126,7 +126,7 @@
         <span class="lesson__num">05</span><span><span class="lesson__title">Turbojet: From Whittle to the Engine Stations</span><span class="lesson__meta">30 min · Origins · engine stations · shaft-work balance</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
       </a>
       <a class="lesson" href="../lessons/06-components/index.html" data-id="06-components"><span class="lesson__num">06</span><span><span class="lesson__title">Inside the Core: Compressor to Exhaust</span><span class="lesson__meta">25 min · compressors · combustors · turbines · nozzles</span></span><span class="lesson__arrow" aria-hidden="true">→</span></a>
-      <div class="lesson lesson--planned" aria-disabled="true"><span class="lesson__num">07</span><span><span class="lesson__title">Turbofan &amp; Bypass Ratio</span><span class="lesson__meta">Planned · core plus bypass stream</span></span><span class="lesson__arrow" aria-hidden="true">·</span></div>
+      <a class="lesson" href="../lessons/07-turbofan/index.html" data-id="07-turbofan"><span class="lesson__num">07</span><span><span class="lesson__title">Turbofan: Two Streams, One Engine</span><span class="lesson__meta">25 min · bypass ratio · separate-stream thrust · propulsive efficiency</span></span><span class="lesson__arrow" aria-hidden="true">→</span></a>
       <div class="lesson lesson--planned" aria-disabled="true"><span class="lesson__num">08</span><span><span class="lesson__title">Turboprop &amp; Turboshaft</span><span class="lesson__meta">Planned · propeller-turbine architecture</span></span><span class="lesson__arrow" aria-hidden="true">·</span></div>
       <a class="lesson" href="../lessons/09-ramjet/index.html" data-id="09-ramjet">
         <span class="lesson__num">09</span><span><span class="lesson__title">Ramjet: Flight-Powered Compression</span><span class="lesson__meta">Later topic · ram pressure · diffuser losses · nozzle thrust</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
@@ -211,7 +211,7 @@
         <li>Uncited outside facts are now labelled as such: Lesson 05 “NASA station convention”, Lesson 04 Joule/Brayton naming and starter practice, Lesson 00's “120 kN” turbofan figure.</li>
       </ul></div>
       <div class="sev"><h3>Deliberately left unchanged, and why</h3><ul>
-        <li><b>Review-time deferral:</b> lessons 06–08 were outside the original audit scope. Lesson 06 has since been published at the owner's request using Rolls-Royce Chapters 3–6; 07–08 remain planned. The sequence and separately sourced scramjet-extension rule are unchanged.</li>
+        <li><b>Review-time deferral:</b> lessons 06–08 were outside the original audit scope. Lessons 06 and 07 have since been published at the owner's request using Rolls-Royce Chapters 3–6; lesson 08 remains planned. The sequence and separately sourced scramjet-extension rule are unchanged.</li>
         <li><b>Anderson stays chapter-level.</b> The scan's text layer is unreliable, so no Anderson quote or page-level claim was added or verified.</li>
         <li><b>Constant-cp turbine model kept</b> (cp = 1005 for hot gas). It is a stated simplification; Lesson 01 now flags that the hot-gas exercise gives 878.7 K versus 813.7 K.</li>
         <li><b>“N problems” header counts and lesson minute estimates disagree</b> with the content (e.g. Lesson 00 says 1 problem; it has 5). Needs an owner decision on the intended counts.</li>
@@ -225,7 +225,7 @@
 </main>
 
 <script>
-const LESSONS = ['00-thrust-equation','01-energy-laws','02-ideal-gas','03-compressible-flow','04-brayton-cycle','05-turbojet','06-components','09-ramjet'];
+const LESSONS = ['00-thrust-equation','01-energy-laws','02-ideal-gas','03-compressible-flow','04-brayton-cycle','05-turbojet','06-components','07-turbofan','09-ramjet'];
 const TITLES = {
   '00-thrust-equation':'00 · Thrust from Momentum',
   '01-energy-laws':'01 · Where the Energy Goes',
@@ -234,6 +234,7 @@ const TITLES = {
   '04-brayton-cycle':'04 · The Brayton Cycle',
   '05-turbojet':'05 · Turbojet: From Whittle to the Engine Stations',
   '06-components':'06 · Inside the Core: Compressor to Exhaust',
+  '07-turbofan':'07 · Turbofan: Two Streams, One Engine',
   '09-ramjet':'09 · Ramjet: Flight-Powered Compression'
 };
 function readAll(){
