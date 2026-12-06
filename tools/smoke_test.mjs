@@ -427,6 +427,7 @@ for (const p of pages) {
     const cite = fs.readFileSync(path.join(ROOT, 'tools/cite.js'), 'utf8');
     if (off.rollsroyce.offset === 10 && off.anderson.offset === 19 && /rollsroyce:[^}]*offset: 10/.test(cite) && /anderson:[^}]*offset: 19/.test(cite) && /rollsroyce:[^}]*offset: 10/.test(reader) && /anderson:[^}]*offset: 19/.test(reader)) pass('offsets agree across offsets.json, cite.js and reader.html (+10 / +19)'); else fail('page offsets disagree between offsets.json, cite.js and reader.html');
     if (!/https?:\/\/(cdnjs|unpkg|cdn)/.test(reader) && fs.existsSync(path.join(ROOT, 'app/vendor/pdfjs/pdf.min.js'))) pass('reader has no CDN dependency (pdf.js is vendored)'); else fail('reader still references a CDN or vendored pdf.js is missing');
+    if (['id="zoomIn"','id="zoomOut"','id="fitPage"','pointerdown','pointerup','fitScale(page)','MAX_SCALE'].every(s => reader.includes(s))) pass('ebook reader exposes zoom, fit-page and horizontal swipe navigation'); else fail('ebook reader is missing zoom, fit-page or swipe navigation');
     const shell = [...sw.matchAll(/'((?:\.\.?\/)[^']*)'/g)].map(m => m[1]).filter(u => /\.(html|js|css|json|svg|webmanifest|md)$/.test(u));
     const gone = shell.filter(u => !fs.existsSync(path.join(ROOT, 'app', u)));
     if (!gone.length) pass('service-worker precache lists ' + shell.length + ' files and every one exists'); else fail('precache lists missing files: ' + gone.join(', '));

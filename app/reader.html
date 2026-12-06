@@ -13,14 +13,16 @@
   .top{position:sticky;top:0;background:#0b1220f0;backdrop-filter:blur(8px);border-bottom:1px solid #22345c;padding:10px 12px;z-index:10}
   .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   #pageNav{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
+  #zoomNav{display:flex;gap:6px;align-items:center}
+  #zoomLevel{min-width:48px;text-align:center;font-size:13px;color:var(--muted)}
   select,input,button{font:inherit;border-radius:10px;border:1px solid #2a3f6b;background:var(--card);color:var(--text);padding:10px 12px;min-height:44px}
   button{background:var(--accent);color:#04202e;font-weight:800;border:none;cursor:pointer}
   button.secondary{background:var(--card);color:var(--text);border:1px solid #2a3f6b}
   input[type=number]{width:84px}
   input[type=checkbox]{min-height:auto;width:18px;height:18px}
   .lib{color:var(--accent);font-weight:800;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
-  #viewer{display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 10px 40px}
-  canvas{max-width:100%;height:auto;background:#fff;border-radius:8px;box-shadow:0 8px 30px #0008}
+  #viewer{display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 10px 40px;overflow-x:auto;overscroll-behavior-x:contain}
+  #viewer canvas{flex:none;height:auto;background:#fff;border-radius:8px;box-shadow:0 8px 30px #0008;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
   .missing{max-width:560px;margin:30px auto;background:var(--card);border:1px dashed #2a3f6b;border-radius:14px;padding:20px}
   .missing a{color:var(--accent)}
   .toc{max-width:640px;margin:0 auto;padding:0 16px 30px}
@@ -34,7 +36,7 @@
 </style>
 </head>
 <body>
-<div class="top">
+<div class="top" id="top">
   <div class="row">
     <a class="lib" href="index.html">← Library</a>
     <label for="bookSel" class="sr" style="position:absolute;left:-999px">Book</label>
@@ -53,6 +55,12 @@
     <label style="font-size:13px;color:var(--muted)"><input type="checkbox" id="bookPage"> Enter printed (book) page numbers</label>
     <span id="status" role="status" aria-live="polite">Loading…</span>
   </div>
+  <div class="row" id="zoomNav" style="margin-top:8px" aria-label="Reader zoom controls">
+    <button class="secondary" id="zoomOut" aria-label="Zoom out" title="Zoom out">−</button>
+    <span id="zoomLevel" aria-live="polite">Fit</span>
+    <button class="secondary" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+    <button class="secondary" id="fitPage" title="Fit the whole page in the screen">Fit page</button>
+  </div>
 </div>
 <div id="citeBox"></div>
 <div class="note" id="note"></div>
@@ -68,6 +76,8 @@ const BOOKS = {
   anderson:   { file: 'books/anderson.pdf',   title: 'Aircraft Performance and Design', offset: 19, toc: [] }
 };
 let pdf = null, curBook = 'rollsroyce', curPage = 1, totalPages = 0;
+let currentScale = 1, autoFit = true, renderToken = 0;
+const MIN_SCALE = 0.35, MAX_SCALE = 4;
 const $ = id => document.getElementById(id);
 
 async function loadMeta(){
@@ -96,7 +106,9 @@ function showMissing(bookId){
   $('status').textContent = 'PDF not available';
 }
 async function loadBook(bookId){
+  ++renderToken;
   curBook = bookId; $('bookSel').value = bookId; pdf = null;
+  autoFit = true; currentScale = 1; updateZoomLabel();
   $('status').textContent = 'Loading ' + BOOKS[bookId].title + ' …';
   $('viewer').innerHTML = '';
   $('note').textContent = bookId === 'anderson'
@@ -108,19 +120,40 @@ async function loadBook(bookId){
     await renderPage(curPage);
   }catch(e){ showMissing(bookId); }
 }
+function fitScale(page){
+  const base = page.getViewport({scale: 1});
+  const viewerWidth = Math.max(240, $('viewer').clientWidth - 20);
+  const topHeight = $('top').offsetHeight;
+  const availableHeight = Math.max(260, window.innerHeight - topHeight - 42);
+  return Math.min(viewerWidth / base.width, availableHeight / base.height, 2.5);
+}
+function updateZoomLabel(){
+  $('zoomLevel').textContent = autoFit ? 'Fit' : Math.round(currentScale * 100) + '%';
+}
 async function renderPage(n){
   if(!pdf) return;
   n = Math.max(1, Math.min(totalPages, n)); curPage = n;
+  const token = ++renderToken;
   const off = BOOKS[curBook].offset, printed = n - off;
   $('pageIn').value = $('bookPage').checked ? printed : n;
   history.replaceState(null, '', location.pathname + location.search + '#' + curBook + '/' + n);
-  const page = await pdf.getPage(n), vp = page.getViewport({scale: 1.6});
-  const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+  const page = await pdf.getPage(n);
+  if(token !== renderToken) return;
+  if(autoFit) currentScale = fitScale(page);
+  currentScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, currentScale));
+  const vp = page.getViewport({scale: currentScale});
+  const outputScale = Math.min(window.devicePixelRatio || 1, 2);
+  const c = document.createElement('canvas');
+  c.width = Math.floor(vp.width * outputScale); c.height = Math.floor(vp.height * outputScale);
+  c.style.width = Math.floor(vp.width) + 'px'; c.style.height = Math.floor(vp.height) + 'px';
   c.setAttribute('role', 'img');
   c.setAttribute('aria-label', BOOKS[curBook].title + ', PDF page ' + n + (printed >= 1 ? ', printed page ' + printed : ', front matter'));
-  await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
+  await page.render({canvasContext: c.getContext('2d'), viewport: vp, transform: outputScale === 1 ? null : [outputScale, 0, 0, outputScale, 0, 0]}).promise;
+  if(token !== renderToken) return;
   $('viewer').replaceChildren(c);
+  $('viewer').scrollLeft = Math.max(0, (c.offsetWidth - $('viewer').clientWidth) / 2);
   $('status').textContent = 'PDF page ' + n + ' of ' + totalPages + (printed >= 1 ? ' · printed page ' + printed : ' · front matter');
+  updateZoomLabel();
   window.scrollTo({top: 0});
 }
 function renderTOC(bookId){
@@ -154,6 +187,37 @@ $('next').addEventListener('click', () => renderPage(curPage + 1));
 $('go').addEventListener('click', () => { const v = +$('pageIn').value; renderPage($('bookPage').checked ? v + BOOKS[curBook].offset : v); });
 $('pageIn').addEventListener('keydown', e => { if(e.key === 'Enter') $('go').click(); });
 $('bookPage').addEventListener('change', () => renderPage(curPage));
+async function adjustZoom(factor){
+  if(!pdf) return;
+  if(autoFit) currentScale = fitScale(await pdf.getPage(curPage));
+  autoFit = false;
+  currentScale = Math.max(MIN_SCALE, Math.min(MAX_SCALE, currentScale * factor));
+  renderPage(curPage);
+}
+$('zoomIn').addEventListener('click', () => adjustZoom(1.2));
+$('zoomOut').addEventListener('click', () => adjustZoom(1 / 1.2));
+$('fitPage').addEventListener('click', () => { autoFit = true; renderPage(curPage); });
+let swipeStart = null;
+$('viewer').addEventListener('pointerdown', e => {
+  if(e.pointerType === 'touch' && e.target.tagName === 'CANVAS') swipeStart = {x: e.clientX, y: e.clientY};
+});
+$('viewer').addEventListener('pointerup', e => {
+  if(!swipeStart) return;
+  const dx = e.clientX - swipeStart.x, dy = e.clientY - swipeStart.y;
+  swipeStart = null;
+  if(Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.25) renderPage(curPage + (dx < 0 ? 1 : -1));
+});
+$('viewer').addEventListener('pointercancel', () => { swipeStart = null; });
+let resizeTimer;
+window.addEventListener('resize', () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(() => { if(pdf && autoFit) renderPage(curPage); }, 160);
+});
+window.addEventListener('keydown', e => {
+  if(e.target.matches('input,select,textarea,button')) return;
+  if(e.key === 'ArrowLeft') renderPage(curPage - 1);
+  if(e.key === 'ArrowRight') renderPage(curPage + 1);
+});
 window.addEventListener('hashchange', () => { const had = parseHash(); if(had){ if(pdf && $('bookSel').value === curBook) renderPage(curPage); else loadBook(curBook); } });
 
 (async function boot(){
