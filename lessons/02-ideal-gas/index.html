@@ -3,148 +3,181 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
-<title>L02 · Moving the Air — Aircraft Propulsion</title>
+<meta name="theme-color" content="#f7f4ed">
+<title>Moving the Air — Aircraft Propulsion</title>
+<link rel="stylesheet" href="../../tools/tech.css">
 <link rel="stylesheet" href="../../tools/cite.css">
-<style>
-  :root{--bg:#0b1220;--card:#131c30;--card2:#0e1830;--text:#e8eefc;--muted:#9fb0d0;--accent:#4cc9f0;--ok:#06d6a0;--warn:#ffd166;--bad:#ef476f;--line:#22345c}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:90px}
-  .wrap{max-width:680px;margin:0 auto;padding:18px 16px}
-  a{color:var(--accent)}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);letter-spacing:.06em}
-  .tag{color:var(--accent);font-weight:800}
-  h1{font-size:26px;line-height:1.2;margin:10px 0 6px}
-  h2{font-size:19px;margin:30px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
-  h3{font-size:15px;margin:18px 0 6px;color:var(--accent)}
-  p{margin:8px 0}
-  .lead{color:var(--muted);font-size:15px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
-  .card.key{border-left:4px solid var(--accent)}
-  .card.warn{border-left:4px solid var(--warn)}
-  .eq{background:var(--card2);border-radius:10px;padding:12px 14px;margin:12px 0;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;color:#d7e6ff;overflow-x:auto}
-  .eq em{color:var(--accent);font-style:normal}
-  .why{color:var(--muted);font-size:13px}
-  input,button,select{font:inherit;border-radius:10px;border:1px solid #2a3f6b;background:var(--card);color:var(--text);padding:11px 12px;min-height:44px}
-  button{background:var(--accent);color:#04202e;font-weight:800;border:none;cursor:pointer}
-  button.ghost{background:var(--card);color:var(--text);border:1px solid #2a3f6b}
-  input[type=range]{-webkit-appearance:none;appearance:none;height:34px;background:transparent;border:none;padding:0;width:100%}
-  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#2a3f6b}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);margin-top:-9px;box-shadow:0 0 0 4px #4cc9f033}
-  .kv{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #1b2a48;font-size:14px}
-  .kv:last-child{border:none}
-  .kv span:first-child{color:var(--muted)}
-  .kv b{font-variant-numeric:tabular-nums}
-  .row{display:flex;gap:10px;flex-wrap:wrap}
-  .row>*{flex:1;min-width:120px}
-  .steps .step{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;opacity:0;transform:translateY(6px);transition:.25s}
-  .steps .step.on{opacity:1;transform:none}
-  .step .lbl{font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:800;text-transform:uppercase}
-  .step .body{margin-top:4px;font-size:14px}
-  .step .num{font-family:ui-monospace,monospace;color:#d7e6ff}
-  .quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
-  .opt{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--text);font-weight:600;margin:7px 0;padding:12px 13px;border-radius:10px}
-  .opt.right{border-color:var(--ok);background:#06d6a01a}
-  .opt.wrong{border-color:var(--bad);background:#ef476f1a}
-  .fb{font-size:13px;color:var(--muted);margin-top:6px;min-height:18px}
-  .flip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;min-height:60px;margin:10px 0}
-  .flip .q{font-weight:700}
-  .flip .a{display:none;margin-top:8px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
-  .flip.open .a{display:block}
-  .nav{position:fixed;left:0;right:0;bottom:0;background:#0b1220f2;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
-  .navin{max-width:680px;margin:0 auto;display:flex;gap:10px;align-items:center}
-  .prog{flex:1;height:7px;background:#1b2a48;border-radius:4px;overflow:hidden}
-  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
-  .navbutton{white-space:nowrap;padding:12px 16px;border-radius:10px;text-decoration:none}
-  canvas{width:100%;height:auto;border-radius:12px;background:#0a1526;border:1px solid var(--line);display:block}
-  .ok{color:var(--ok);font-weight:800}.no{color:var(--bad);font-weight:800}
-  details{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
-  summary{cursor:pointer;font-weight:700;font-size:14px}
-  .big{font-size:22px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
-</style>
 </head>
 <body data-lesson="02-ideal-gas">
-<div class="wrap">
+<div class="page">
 
-  <div class="top"><a href="../../app/index.html" style="color:var(--accent);text-decoration:none;font-weight:800;font-size:12px">‹ Library</a> <span><span class="tag">MODULE A</span> · LESSON 02</span><span>~9 min</span></div>
-  <h1>Moving the Air</h1>
-  <p class="lead">An engine is a mass-flow machine. Every newton of thrust is bought with kilograms per second of air. This lesson is about the two equations that convert duct geometry, speed and density into mass flow — and why the fan decides the story.</p>
+  <header class="masthead">
+    <span class="masthead__kicker"><b>Module A</b> · Foundations</span>
+    <span class="masthead__n">Lesson 02 · ~9 min · 1 problem</span>
+  </header>
 
-  <div class="card key">
-    <h3 style="margin-top:0">Recall first</h3>
-    <p class="why">From Lesson 00: what are the two ways to make the same thrust?</p>
-    <button class="ghost" id="recallBtn">Reveal</button>
-    <p class="why" id="recallText" style="display:none;margin-bottom:0"><b style="color:#06d6a0">Move a large mass slowly, or a small mass fast</b> — Rolls-Royce ¶9, Lesson 00. Modern engines overwhelmingly choose the first.</p>
+  <h1>Every newton is bought<br>with kilograms per second</h1>
+  <p class="deck">An engine is a mass-flow machine. Two equations — continuity and the ideal gas law — convert duct geometry, speed and altitude into the numbers that size a real engine.</p>
+
+  <div class="note">
+    <span class="note__lab">Prerequisites</span>
+    From Lesson 00: <b>F = ṁ(V<sub>j</sub> − V<sub>0</sub>)</b>. Thrust is linear in mass flow, so mass flow is the quantity worth being able to calculate. That is the whole lesson.
   </div>
 
-  <h2>1. Mass flow = density × area × velocity</h2>
-  <p>Any duct — intake, compressor, nozzle — carries the same quantity along its length (steady flow, ignoring bleed and fuel):</p>
-  <div class="eq"><em>ṁ</em> = ρ · A · V</div>
-  <p class="why">kg/s = (kg/m³) × m² × (m/s). This one line explains almost every geometric decision in an engine: if the air gets denser (compressor) the duct must narrow; if it gets faster (nozzle) the duct must narrow too, but for the opposite reason.</p>
+  <h2><span class="sec">01</span>Continuity: the one equation that sizes everything</h2>
 
-  <h2>2. The engine's three different "air speeds"</h2>
-  <p>Air is a compressible gas, so "how fast" is meaningless without saying relative to what. Rolls-Royce keeps the distinction clear: the air enters with forward speed, is slowed in the intake, and is accelerated again out of the nozzle.</p>
+  <p>Every duct in the engine — intake, compressor, combustor, turbine, nozzle — carries the same mass of air per second along its length, because mass does not accumulate inside a steady machine:</p>
+
+  <div class="eq">
+    <em>ṁ</em> = ρ A V
+    <span class="gloss">kg/s = (kg/m³) × m² × (m/s)</span>
+  </div>
+
+  <p>Three variables, one constraint. Fix the mass flow — and the mass flow is set by how much thrust you want — and you are left with a trade between area, density and velocity that runs through the entire design of the engine:</p>
+
+  <ul>
+    <li>In the <b>compressor</b>, density rises as pressure rises. To keep the axial velocity roughly constant, the annulus must <b>narrow</b> toward the rear. Look at any cutaway: the compressor is a cone, not a cylinder.</li>
+    <li>In the <b>nozzle</b>, velocity rises. At fixed density the duct must <b>narrow</b> too — but for the opposite reason, and only until the throat.</li>
+    <li>At <b>altitude</b>, density falls. At fixed area and speed the mass flow must fall, and thrust falls with it.</li>
+  </ul>
+
+  <p>That third bullet is the one that catches people out in performance work, and it is worth having the numbers in your head.</p>
+
+  <h2><span class="sec">02</span>Density, and where it comes from</h2>
+
+  <p>Duct design works in density, but instruments and handbooks give pressure and temperature. The bridge is the ideal gas law, and it is exact enough for everything in this course:</p>
+
+  <div class="eq">
+    ρ = p / (R T)
+    <span class="gloss">p in pascals · T in kelvin · R = 287 J/(kg·K) for air</span>
+  </div>
+
+  <p>The units catch people out constantly: <b>p must be in pascals</b>, not bar or kPa, and <b>T must be in kelvin</b>, not Celsius. A pressure typed as 1.0 instead of 100000 gives a density a hundred thousand times too small and a fan diameter that dwarfs a building.</p>
+
+  <p>Two conditions worth memorising, because they anchor everything else:</p>
+
+  <table class="tbl">
+    <tr><th>Condition</th><th>p</th><th>T</th><th>ρ</th></tr>
+    <tr><td>Sea level, ISA</td><td>101 325 Pa</td><td>288 K</td><td>1.225 kg/m³</td></tr>
+    <tr><td>Cruise, 11 km</td><td>22 632 Pa</td><td>216.7 K</td><td>0.364 kg/m³</td></tr>
+  </table>
+
+  <p>Cruise density is about <b>30%</b> of sea-level density. Since ṁ = ρAV and the fan is a fixed piece of metal, an engine at cruise passes roughly a third of the air it passes on the runway. That single fact drives a great deal of engine and aircraft design, and it is the punchline of this lesson's worked problem.</p>
+
   <div class="citation" data-cite="rr2-12-nozzle-thrust"></div>
-  <p>That sentence carries the whole chain: <b>air enters with V₀ → engine adds momentum → air leaves with Vⱼ</b>. Mass flow is what turns that velocity difference into a force. The fan is the component that moves most of the mass:</p>
+
+  <p>That sentence carries the whole chain of reasoning: air enters with the aircraft's forward velocity, the engine adds momentum to it, and it leaves at the jet velocity. Mass flow is what turns a velocity difference into a force. And the component that moves most of that mass is the fan:</p>
+
   <div class="citation" data-cite="rr3-22-bypass-mass"></div>
 
-  <h2>3. Lab — one engine, two designs</h2>
-  <p>Both engines make the <b>same thrust</b> (120 kN). One moves a small mass very fast (pure turbojet), one moves a large mass slowly (high-bypass fan). Slide the bypass ratio and watch what happens to jet velocity and propulsive efficiency.</p>
+  <h2><span class="sec">03</span>The interactive: what bypass ratio really buys</h2>
 
-  <div class="card">
-    <label class="why">Bypass ratio B = <b id="bLabel">5</b> &nbsp; · thrust fixed at 120 kN, flight speed 250 m/s</label>
-    <input type="range" id="bpr" min="0" max="12" value="5" step="0.5">
-    <div class="kv"><span>Core mass flow (fixed)</span><b>50 kg/s</b></div>
-    <div class="kv"><span>Bypass mass flow</span><b id="bypassFlow">—</b></div>
-    <div class="kv"><span>Jet velocity needed</span><b id="vjNeed">—</b></div>
-    <div class="kv"><span>Propulsive efficiency</span><b id="etaP">—</b></div>
-    <div class="kv"><span>Engine diameter (rough)</span><b id="diam">—</b></div>
-    <p class="why" id="bNote" style="margin:8px 0 0"></p>
+  <p>Fix the thrust at <b>120 kN</b> and the flight speed at <b>250 m/s</b>. Now vary the bypass ratio. As bypass ratio rises, the engine must move more air more gently — and the numbers that matter all move together.</p>
+
+  <div class="inst">
+    <div class="inst__head"><span>Interactive · bypass trade</span><span>F = 120 kN, V₀ = 250 m/s</span></div>
+    <div class="inst__body">
+      <div class="slider">
+        <div class="slider__lab"><span>BYPASS RATIO B</span><b id="bLabel">5.0</b></div>
+        <input type="range" id="bpr" min="0" max="12" value="5" step="0.5">
+      </div>
+      <table class="readout">
+        <tr><td>Total mass flow</td><td id="mTot">—</td></tr>
+        <tr><td>Bypass mass flow</td><td id="mByp">—</td></tr>
+        <tr><td>Jet velocity required</td><td id="vjNeed">—</td></tr>
+        <tr><td>Propulsive efficiency η<sub>p</sub></td><td id="etaP">—</td></tr>
+        <tr><td>Fan diameter (at 180 m/s axial)</td><td id="diam">—</td></tr>
+        <tr><td>Jet energy per unit thrust power</td><td id="waste">—</td></tr>
+      </table>
+      <div id="bNote" class="note" style="margin:14px 0 0"></div>
+    </div>
   </div>
 
-  <h2>4. Worked problem — size a fan</h2>
-  <p>A high-bypass engine must pass <b>300 kg/s</b> of air through its fan. At the fan face the air is at <b>1.0 bar, 288 K</b>, moving at <b>180 m/s</b> (axial). What fan diameter is required?</p>
-  <p class="why">R = 287 J/(kg·K). Given → formula → substitute → compute → sanity check, same rhythm as Lesson 01.</p>
+  <p>The trade is almost embarrassingly clean. Every doubling of bypass ratio cuts the required jet velocity and raises propulsive efficiency — and every step also grows the fan, which means weight, nacelle drag, and ground clearance problems. That is why the trend toward higher bypass ratio is real but asymptotic: <b>0.5 → 1.5 → 5 → 9 → 11</b> over seventy years, each step bought with a genuinely harder mechanical problem. Rolls-Royce's own figure of about six times core flow was written when that was ambitious.</p>
+
+  <div class="citation" data-cite="rr2-18-bypass-ratio"></div>
+
+  <h2><span class="sec">04</span>Worked problem: size a fan</h2>
+
+  <p>A high-bypass engine must pass <b>300 kg/s</b> of air through its fan. At the fan face the air is at <b>1.0 bar, 288 K</b>, moving axially at <b>180 m/s</b>. <b>What fan diameter is required?</b></p>
+
+  <p>R = 287 J/(kg·K). Same rhythm as before: density, then area, then diameter.</p>
 
   <div class="steps" id="worked">
-    <div class="step" data-step="1"><div class="lbl">Step 1 · Given</div><div class="body">ṁ = 300 kg/s · p = 1.0 bar = 100,000 Pa · T = 288 K · V = 180 m/s · R = 287 J/kg·K</div></div>
-    <div class="step" data-step="2"><div class="lbl">Step 2 · Formula</div><div class="body">ρ = p/(RT) &nbsp;→&nbsp; A = ṁ/(ρV) &nbsp;→&nbsp; D = √(4A/π)</div></div>
-    <div class="step" data-step="3"><div class="lbl">Step 3 · Density</div><div class="body"><span class="num">ρ = 100,000 / (287 × 288) = <span class="check" data-expr="100000/(287*288)">1.21</span> kg/m³</span></div></div>
-    <div class="step" data-step="4"><div class="lbl">Step 4 · Area</div><div class="body"><span class="num">A = 300 / (1.21 × 180) = <span class="check" data-expr="300/((100000/(287*288))*180)">1.377</span> m²</span></div></div>
-    <div class="step" data-step="5"><div class="lbl">Step 5 · Diameter</div><div class="body"><span class="num">D = √(4 × 1.377/π) = <span class="check" data-expr="(4*(300/((100000/(287*288))*180))/3.141592653589793)**0.5">1.32</span> m</span></div></div>
-    <div class="step" data-step="6"><div class="lbl">Step 6 · Sanity check</div><div class="body">1.32 m is ~52 inches — right in the GE90/Trent 800 class (110 in / 2.8 m for 90k+ lbf engines at higher flow). If you got 13 m you divided where you should have multiplied. <b>Always check against a real engine you know.</b></div></div>
+    <div class="step on">
+      <div class="step__lab">Step 1 · Given</div>
+      <div class="step__body">ṁ = 300 kg/s · p = 1.0 bar = 100 000 Pa · T = 288 K · V = 180 m/s · R = 287 J/(kg·K)</div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 2 · The route</div>
+      <div class="step__body">Density from the gas law, area from continuity, diameter from the circle area.
+        <span class="calc">ρ = p/(RT)
+A = ṁ/(ρV)
+D = √(4A/π)</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 3 · Density</div>
+      <div class="step__body">
+        <span class="calc">ρ = 100 000 / (287 × 288) = <span class="check" data-expr="100000/(287*288)">1.21</span> kg/m³</span>
+        Slightly below the ISA sea-level value of 1.225, because 1.0 bar is slightly below 101 325 Pa. Worth noticing — it is a free check that your arithmetic is in the right place.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 4 · Area</div>
+      <div class="step__body">
+        <span class="calc">A = 300 / (1.21 × 180) = <span class="check" data-expr="300/((100000/(287*288))*180)">1.378</span> m²</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 5 · Diameter</div>
+      <div class="step__body">
+        <span class="calc">D = √(4 × 1.378 / π) = <span class="check" data-expr="(4*(300/((100000/(287*288))*180))/3.141592653589793)**0.5">1.32</span> m</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 6 · Sanity check</div>
+      <div class="step__body">1.32 m is about <b>52 inches</b> — the CFM56 / V2500 class, which is exactly where a 300 kg/s engine sits. If you got 13 m you multiplied where you should have divided. If you got 0.013 m you forgot to convert bar to pascals. The sanity check against a real engine you can picture is the single most valuable habit in this course.</div>
+    </div>
   </div>
-  <button id="revealBtn">Reveal next step</button>
+  <button class="btn btn--ghost" data-reveal="worked">Reveal next step</button>
 
-  <h2>5. Your turn</h2>
-  <p>The same engine cruises at <b>11,000 m</b>, where p = 0.226 bar and T = 216 K. The fan still wants <b>300 kg/s</b> at an axial velocity of <b>180 m/s</b>. <b>What mass flow would the same 1.32 m fan pass?</b></p>
-  <p class="why">Hint: area is fixed, velocity is fixed — only density changed. Compute ṁ = ρAV.</p>
-  <div class="row">
+  <h3>Your turn: the same fan at altitude</h3>
+
+  <p>The same engine cruises at <b>11 000 m</b>, where p = 0.226 bar and T = 216 K. The fan still spins at the same speed, so the axial velocity is still <b>180 m/s</b>, and the area is obviously unchanged. <b>What mass flow does the same fan pass at cruise?</b> (kg/s, nearest whole number.)</p>
+
+  <div class="ask">
     <input type="number" id="ans" placeholder="ṁ in kg/s" inputmode="decimal">
-    <button id="checkBtn">Check</button>
+    <button class="btn" id="checkBtn">Check</button>
   </div>
   <div id="ansFb" class="fb"></div>
-  <details>
-    <summary>Show the solution</summary>
-    <p class="why">ρ = 22,600/(287 × 216) = 0.3646 kg/m³<br>
-    ṁ = 0.3646 × 1.377 × 180 = <b>90.3 kg/s</b></p>
-    <p class="why">That is the whole reason a jet engine loses thrust with altitude: same hardware, one-third of the air. It's also why engines are flat-rated below a "corner" altitude and then thrust falls off — Anderson Ch.5 (static performance) covers the aircraft side of this.</p>
+
+  <details class="fc" style="margin-top:1.4rem">
+    <summary>Show the full solution</summary>
+    <div class="a">
+      <span class="calc" style="display:block;font-family:var(--mono);font-size:.86rem;line-height:1.9">
+ρ = 22 600 / (287 × 216) = 0.3646 kg/m³
+ṁ = 0.3646 × 1.378 × 180 = <b>90.4 kg/s</b>
+      </span>
+      <p style="margin-top:.6rem">One third of the sea-level mass flow, from identical hardware. This is <i>the</i> reason an engine loses thrust with altitude, and it is why engines are flat-rated below a "corner" altitude and then fall off above it: below the corner the engine is limited by turbine temperature, above it by the air it can physically swallow. Anderson Ch.5 covers the aircraft side of the same problem.</p>
+    </div>
   </details>
 
-  <h2>6. Check yourself</h2>
+  <h2><span class="sec">05</span>Check yourself</h2>
+
   <div class="quiz" data-quiz="1"
        data-prompt="Air enters a duct at 100 m/s and leaves at 150 m/s. What must the cross-section do?">
     <div class="quiz__opts">
       <div class="quiz__opt" data-correct="true"
         data-figure="ductNum" data-figure-args="{&quot;v1&quot;:100,&quot;v2&quot;:150}"
         data-why-short="Correct — it narrows."
-        data-why="For subsonic flow, dA/A = (M² − 1)·dV/V. With M < 1 the bracket is negative, so a positive dV (accelerating from 100 to 150 m/s) requires a negative dA — the duct must narrow. This is the familiar nozzle shape. Rolls-Royce ¶2-13 describes the convergent duct as the means of accelerating the gas. Sanity check with continuity: ρAV is constant, and accelerating subsonic flow loses density more slowly than it gains velocity, so A must fall.">
+        data-why="For subsonic flow, dA/A = (M² − 1)·dV/V. With M < 1 the bracket is negative, so a positive dV (accelerating from 100 to 150 m/s) requires a negative dA — the duct must narrow. This is the familiar nozzle shape. Rolls-Royce ¶2-13 states the converse for diffusion: where velocity must be converted to pressure the passages are divergent. Sanity check with continuity: ρAV is constant, and accelerating subsonic flow loses density more slowly than it gains velocity, so A must fall.">
         narrow
       </div>
       <div class="quiz__opt"
         data-figure="ductNum" data-figure-args="{&quot;v1&quot;:100,&quot;v2&quot;:150,&quot;narrow&quot;:false}"
         data-why-short="No — that is the supersonic rule."
-        data-why="A widening duct accelerates <i>supersonic</i> flow. At 100–150 m/s the flow is around M = 0.3–0.45, firmly subsonic. Applying the supersonic rule here would build a diffuser where a nozzle was needed, and the air would slow down instead of speeding up. This is the single most common sign error in compressible flow — always check M before choosing the geometry.">
+        data-why="A widening duct accelerates <i>supersonic</i> flow. At 100–150 m/s the flow is around M = 0.3–0.44, firmly subsonic. Applying the supersonic rule here would build a diffuser where a nozzle was needed, and the air would slow down instead of speeding up. This is the single most common sign error in compressible flow — always check M before choosing the geometry.">
         widen
       </div>
       <div class="quiz__opt"
@@ -156,6 +189,7 @@
     <div class="quiz__why" hidden></div>
     <div class="quiz__fig" hidden></div>
   </div>
+
   <div class="quiz" data-quiz="2"
        data-prompt="Bypass ratio is defined as:">
     <div class="quiz__opts">
@@ -178,6 +212,7 @@
     <div class="quiz__why" hidden></div>
     <div class="quiz__fig" hidden></div>
   </div>
+
   <div class="quiz" data-quiz="3"
        data-prompt="At 11 km the same fan passes far less air. Why?">
     <div class="quiz__opts">
@@ -190,12 +225,12 @@
       <div class="quiz__opt" data-correct="true"
         data-figure="lapseBars" data-figure-args="{}"
         data-why-short="Correct — density falls with altitude."
-        data-why="ṁ = ρAV. A and V are set by the fan and the flight condition, but ρ at 11 km is about 0.36 kg/m³ against 1.225 at sea level — a factor of 3.4. This is why thrust falls with altitude far faster than either pressure or temperature, and why an engine rated at 120 kN at sea level delivers perhaps 25–30 kN at cruise.">
+        data-why="ṁ = ρAV. A and V are set by the fan and the flight condition, but ρ at 11 km is about 0.364 kg/m³ against 1.225 at sea level — a factor of 3.4. This is why thrust falls with altitude far faster than either pressure or temperature, and why an engine rated at 120 kN at sea level delivers perhaps 25–30 kN at cruise.">
         air density is lower
       </div>
       <div class="quiz__opt"
         data-why-short="No — the air is colder, not hotter."
-        data-why="At 11 km the ISA temperature is about 217 K, some 70 K <i>colder</i> than at sea level. Colder air is actually denser per unit pressure, so temperature is working weakly <i>against</i> the density loss, not causing it. The dominant effect is the pressure fall from 101.3 kPa to 22.7 kPa, which the ideal gas law turns directly into a density fall.">
+        data-why="At 11 km the ISA temperature is about 217 K, some 70 K <i>colder</i> than at sea level. Colder air is actually denser per unit pressure, so temperature is working weakly <i>against</i> the density loss, not causing it. The dominant effect is the pressure fall from 101.3 kPa to 22.6 kPa, which the ideal gas law turns directly into a density fall.">
         the air is hotter
       </div>
     </div>
@@ -203,143 +238,159 @@
     <div class="quiz__fig" hidden></div>
   </div>
 
-  <h2>7. Flashcards</h2>
-  <div class="flip"><div class="q">Continuity equation for a duct?</div><div class="a">ṁ = ρAV. Steady flow through a duct carries the same mass flow everywhere.</div></div>
-  <div class="flip"><div class="q">Density from pressure and temperature?</div><div class="a">ρ = p/(RT), with p in Pa, T in kelvin, R = 287 J/kg·K for air.</div></div>
-  <div class="flip"><div class="q">Why do compressors narrow at the rear?</div><div class="a">Air density rises as pressure rises; to keep axial velocity roughly constant, area must fall: A = ṁ/(ρV).</div></div>
-  <div class="flip"><div class="q">Why does thrust fall with altitude?</div><div class="a">ṁ = ρAV falls as density drops. Combustor limiters (T₃ max, fan speed) and flat-rating soften but don't remove this.</div></div>
-  <div class="flip"><div class="q">Bypass ratio of a modern civil fan?</div><div class="a">About 5–12; Rolls-Royce ¶22 gives "six times the core flow" as typical.</div></div>
+  <p style="text-align:right"><span data-quiz-score hidden></span></p>
 
-  <h2>Sources for this lesson</h2>
+  <h2><span class="sec">06</span>Cards to keep</h2>
+
+  <details class="fc"><summary>Continuity for a duct</summary><div class="a">ṁ = ρAV. In steady flow the same mass passes every station.</div></details>
+  <details class="fc"><summary>Density from pressure and temperature</summary><div class="a">ρ = p/(RT), p in Pa, T in kelvin, R = 287 J/(kg·K) for air.</div></details>
+  <details class="fc"><summary>Why compressors narrow toward the rear</summary><div class="a">Density rises as pressure rises, so keeping A = ṁ/(ρV) and V roughly constant forces the annulus area down.</div></details>
+  <details class="fc"><summary>Why thrust falls with altitude</summary><div class="a">ṁ = ρAV falls as density drops. At 11 km density is ~30% of sea level, so the same fan passes about a third of the air. Flat-rating softens this but cannot remove it.</div></details>
+  <details class="fc"><summary>Typical bypass ratio</summary><div class="a">Modern civil engines sit around 9–12. Rolls-Royce ¶3-22 gives "typically six times the core flow" for the generation it describes.</div></details>
+  <details class="fc"><summary>The cost of high bypass ratio</summary><div class="a">A larger fan: weight, nacelle drag, and ground clearance. The propulsive-efficiency gain is real, but it is bought mechanically, not thermodynamically.</div></details>
+
+  <h2><span class="sec">07</span>Sources</h2>
+  <p class="deck">Verbatim, machine-checked against the extracted text, with printed page numbers.</p>
   <div class="citation" data-cite="rr2-12-nozzle-thrust"></div>
   <div class="citation" data-cite="rr3-22-bypass-mass"></div>
   <div class="citation" data-cite="rr2-18-bypass-ratio"></div>
   <div class="citation" data-cite="rr3-22-flow-per-area"></div>
   <div class="citation" data-cite="rr2-13-divergent"></div>
 
-</div>
+  <footer class="footnav">
+    <div class="footnav__prog"><i id="progBar"></i></div>
+    <a href="../../app/index.html">Library</a>
+    <a href="../01-energy-laws/index.html">← 01</a>
+    <a href="../03-compressible-flow/index.html">03 →</a>
+  </footer>
 
-<div class="nav"><div class="navin">
-  <div class="prog"><i id="progBar"></i></div>
-  <a class="navbutton ghost" href="../01-energy-laws/index.html">← 01</a>
-  <a class="navbutton ghost" href="../03-compressible-flow/index.html">03 →</a>
-</div></div>
+</div>
 
 <script type="application/json" id="citeData">
 {
   "rr2-12-nozzle-thrust": {
-    "book": "rollsroyce",
-    "ch": 2,
-    "para": 12,
-    "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 12, "page": 12,
     "quote": "At the propelling nozzle a high exit velocity is required, for it is the change in the momentum of the air that provides the thrust on the aircraft.",
     "why": "Thrust = momentum change; the nozzle is where momentum is finally added."
   },
   "rr3-22-bypass-mass": {
-    "book": "rollsroyce",
-    "ch": 3,
-    "para": 22,
-    "page": 25,
+    "book": "rollsroyce", "ch": 3, "para": 22, "page": 25,
     "quote": "The mass flow passed by the fan is typically six times that required by the core",
     "why": "High-bypass fans move ~6x the core flow - mass flow is the design driver."
   },
   "rr2-18-bypass-ratio": {
-    "book": "rollsroyce",
-    "ch": 2,
-    "para": 18,
-    "page": 17,
+    "book": "rollsroyce", "ch": 2, "para": 18, "page": 17,
     "quote": "An important design feature of the by-pass engine is the by-pass ratio; that is, the ratio of cool air by-passed through the duct to the flow of air passed through the high pressure system.",
-    "why": "Formal definition of bypass ratio (BPR)."
+    "why": "The formal definition of bypass ratio."
   },
   "rr3-22-flow-per-area": {
-    "book": "rollsroyce",
-    "ch": 3,
-    "para": 22,
-    "page": 25,
+    "book": "rollsroyce", "ch": 3, "para": 22, "page": 25,
     "quote": "achieves the cycle requirement of high flow per unit of frontal area, high efficiency and high pressure ratio in a single rotating blade row",
-    "why": "Fan design goal: pack mass flow into the smallest frontal area you can."
+    "why": "Flow per unit frontal area is the quantity that sizes the fan - it is why a high-bypass engine is large."
   },
   "rr2-13-divergent": {
-    "book": "rollsroyce",
-    "ch": 2,
-    "para": 13,
-    "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 13, "page": 12,
     "quote": "Where a conversion from velocity (kinetic) energy to pressure is required, the passages are divergent in shape.",
-    "why": "Intakes and diffusers slow the air and raise its pressure - area widens."
+    "why": "Diffusion: the opposite of a nozzle, and why intakes widen."
   }
 }
 </script>
 <script src="../../tools/cite.js"></script>
-<script>
-// recall
-document.getElementById('recallBtn').addEventListener('click',()=>{
-  document.getElementById('recallText').style.display='block';
-  document.getElementById('recallBtn').style.display='none';
-});
-
-// lab: constant thrust, vary BPR
-const THRUST = 120000, V0 = 250, CORE = 50;
-const bpr = document.getElementById('bpr');
-function updateB(){
-  const B = parseFloat(bpr.value);
-  document.getElementById('bLabel').textContent = B.toFixed(1);
-  const mdot = CORE * (1 + B);
-  const vj = V0 + THRUST / mdot;
-  const ep = 2/(1 + vj/V0);
-  document.getElementById('bypassFlow').textContent = (CORE*B).toFixed(0) + ' kg/s';
-  document.getElementById('vjNeed').textContent = vj.toFixed(0) + ' m/s';
-  document.getElementById('etaP').textContent = (ep*100).toFixed(1) + ' %';
-  // rough fan diameter from continuity, sea level rho
-  const rho = 1.21;
-  const area = (mdot*0.7)/(rho*180);
-  const d = Math.sqrt(4*area/Math.PI);
-  document.getElementById('diam').textContent = d.toFixed(2) + ' m';
-  document.getElementById('bNote').textContent =
-    B < 0.5 ? 'Pure turbojet territory. Small, light, but the fast jet wastes most of its kinetic energy.'
-    : B < 2 ? 'Low-bypass military turbofan. Good for high-speed flight; afterburners live here.'
-    : B < 5 ? 'Classic civil turbofan. The sweet spot for subsonic airliners.'
-    : 'High-bypass territory: quiet, efficient, big. You pay in diameter and drag.';
-}
-
-bpr.addEventListener('input', updateB);
-updateB();
-
-// worked steps
-const steps = [...document.querySelectorAll('#worked .step')];
-let shown = 0;
-const btn = document.getElementById('revealBtn');
-btn.addEventListener('click', ()=>{
-  if(shown >= steps.length) return;
-  steps[shown].classList.add('on'); shown++;
-  btn.textContent = shown>=steps.length ? 'All steps shown ✓' : 'Reveal next step ('+shown+'/'+steps.length+')';
-  btn.disabled = shown>=steps.length;
-});
-
-// your turn
-document.getElementById('checkBtn').addEventListener('click', ()=>{
-  const v = parseFloat(document.getElementById('ans').value);
-  const fb = document.getElementById('ansFb');
-  if(isNaN(v)){ fb.innerHTML='Enter a number.'; return; }
-  const rho = 22600/(287*216);
-  const target = rho * (4*(300/((100000/(287*288))*180))/Math.PI) * 0 + rho*1.377*180; // area from step 4
-  const ok = Math.abs(v-target)/target < 0.02;
-  fb.innerHTML = ok ? '<span class="ok">✓ Correct.</span> ~90 kg/s — one-third of sea-level flow for the same hardware.'
-                    : '<span class="no">Not quite.</span> Compute ρ = p/(RT) first, then ṁ = ρAV with A = 1.377 m².';
-  if(ok && window.PropCite) window.PropCite.record('quiz','your-turn',true);
-});
-
-// quiz
-
-// flashcards + progress
-document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('open')));
-function updateProgress(){
-  const h = document.documentElement;
-  const pct = Math.min(100,(h.scrollTop/(h.scrollHeight-h.clientHeight))*100);
-  document.getElementById('progBar').style.width = pct+'%';
-}
-document.addEventListener('scroll', updateProgress, {passive:true}); updateProgress();
-</script>
 <script src="../../tools/quiz.js"></script>
 <script src="../../tools/quizfigs.js"></script>
+<script>
+// ---- step reveal ----
+document.querySelectorAll('[data-reveal]').forEach(btn => {
+  const host = document.getElementById(btn.dataset.reveal);
+  btn.addEventListener('click', () => {
+    const steps = [...host.querySelectorAll('.step')];
+    const next = steps.find(s => !s.classList.contains('on'));
+    if (next) next.classList.add('on');
+    const done = steps.every(s => s.classList.contains('on'));
+    btn.textContent = done ? 'All steps shown' : 'Reveal next step';
+    btn.disabled = done;
+    if (done && window.PropCite) window.PropCite.record('sections', 'worked');
+  });
+});
+
+// ---- lab: bypass trade ----
+const M_CORE = 50, THRUST = 120000, V0 = 250, AXIAL = 180, RHO = 1.21;
+
+function updateLab() {
+  const B = parseFloat(document.getElementById('bpr').value);
+  document.getElementById('bLabel').textContent = B.toFixed(1);
+
+  const mTot = M_CORE * (1 + B);
+  const mByp = M_CORE * B;
+  const vj = THRUST / mTot + V0;
+  const ep = 2 / (1 + vj / V0);
+  const A = mTot / (RHO * AXIAL);
+  const D = Math.sqrt(4 * A / Math.PI);
+
+  // residual jet kinetic energy per unit of useful thrust power
+  const wasteRatio = (0.5 * mTot * Math.pow(vj - V0, 2)) / (THRUST * V0);
+
+  document.getElementById('mTot').textContent = mTot.toFixed(0) + ' kg/s';
+  document.getElementById('mByp').textContent = mByp.toFixed(0) + ' kg/s';
+  document.getElementById('vjNeed').textContent = vj.toFixed(0) + ' m/s';
+  document.getElementById('etaP').textContent = (ep * 100).toFixed(1) + ' %';
+  document.getElementById('diam').textContent = D.toFixed(2) + ' m';
+  document.getElementById('waste').textContent = wasteRatio.toFixed(2) + ' ×';
+
+  let lab, msg;
+  if (B < 0.5) {
+    lab = 'Pure turbojet';
+    msg = 'No bypass at all: 50 kg/s accelerated to ' + vj.toFixed(0) + ' m/s. Propulsive efficiency of ' + (ep * 100).toFixed(0) + '% means most of the fuel energy is leaving as jet kinetic energy. This is why the pure turbojet lasted about a decade in civil service.';
+  } else if (B < 4) {
+    lab = 'Low bypass';
+    msg = 'The military-turbofan regime. Modest propulsive efficiency, but a compact, high-specific-thrust engine that is small and light — which matters far more for a fighter than fuel burn does.';
+  } else if (B < 9) {
+    lab = 'High bypass';
+    msg = 'Civil transport territory. The jet is now only ' + vj.toFixed(0) + ' m/s, so most of the energy goes into useful thrust power. The fan is ' + D.toFixed(2) + ' m in diameter — that size is the price, and it is a real one: weight, nacelle drag, and ground clearance.';
+  } else {
+    lab = 'Ultra-high bypass';
+    msg = 'Efficiency is excellent, but returns are flattening: every extra unit of B now buys about a percentage point. Meanwhile the fan is ' + D.toFixed(2) + ' m across and getting heavier faster than it is getting better. This is why the civil trend has slowed rather than continued upward forever.';
+  }
+  document.getElementById('bNote').innerHTML = '<span class="note__lab">' + lab + '</span>' + msg;
+
+  if (window.PropCite) window.PropCite.record('events', 'lab-02');
+}
+
+document.getElementById('bpr').addEventListener('input', updateLab);
+updateLab();
+
+// ---- your turn ----
+document.getElementById('checkBtn').addEventListener('click', () => {
+  const v = parseFloat(document.getElementById('ans').value);
+  const fb = document.getElementById('ansFb');
+  if (isNaN(v)) { fb.className = 'fb is-no'; fb.innerHTML = 'Enter a number.'; return; }
+
+  const rho2 = 22600 / (287 * 216);
+  const target = rho2 * 1.378 * 180;
+
+  if (Math.abs(v - target) / target < 0.03) {
+    fb.className = 'fb is-ok';
+    fb.innerHTML = '<span class="ok">Correct — about 90 kg/s.</span> (' + target.toFixed(1) + ' kg/s exact.) One third of the sea-level flow, from identical hardware, purely because density fell. Thrust falls in proportion, which is why the same engine delivers roughly 25–30 kN at cruise instead of 120 kN on the runway.';
+    if (window.PropCite) window.PropCite.record('quiz', 'your-turn', true);
+  } else if (v > 280) {
+    fb.className = 'fb is-no';
+    fb.innerHTML = '<span class="no">Too high.</span> That is close to the sea-level value. Density at 11 km is about 0.36 kg/m³ against 1.21 at sea level — you need to recompute ρ at the cruise condition before applying ṁ = ρAV.';
+  } else if (v < 25) {
+    fb.className = 'fb is-no';
+    fb.innerHTML = '<span class="no">Too low.</span> Check whether you converted 0.226 bar to pascals. If you used 0.226 instead of 22 600, your density is five orders of magnitude too small.';
+  } else {
+    fb.className = 'fb is-no';
+    fb.innerHTML = '<span class="no">Not quite.</span> ρ = p/(RT) at the cruise condition, then ṁ = ρAV with the same A = 1.378 m² and V = 180 m/s. Work it in two lines.';
+  }
+});
+
+// ---- scroll progress ----
+function prog() {
+  const h = document.documentElement;
+  const bar = document.getElementById('progBar');
+  if (bar) bar.style.width = Math.min(100, (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100) + '%';
+}
+document.addEventListener('scroll', prog, { passive: true }); prog();
+</script>
 </body>
 </html>

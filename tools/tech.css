@@ -55,6 +55,7 @@ body{
 /* ---------- structure ---------- */
 .page{ max-width:var(--measure); margin:0 auto; padding:0 20px 6rem; }
 .page--wide{ max-width:52rem; }
+html{ overflow-x:hidden; }
 
 /* ---------- masthead ---------- */
 .masthead{
@@ -286,10 +287,10 @@ input[type=range]:focus-visible::-webkit-slider-thumb{ box-shadow:0 0 0 4px colo
   border-left:2px solid var(--rule);
   padding:.1rem 0 .1rem 1rem;
   margin:0 0 .1rem;
-  opacity:0; max-height:0; overflow:hidden;
-  transition:opacity .3s ease, max-height .35s ease, margin .3s ease;
+  opacity:.28;
+  transition:opacity .3s ease, margin .3s ease;
 }
-.step.on{ opacity:1; max-height:40rem; margin-bottom:1rem; }
+.step.on{ opacity:1; margin-bottom:1rem; }
 .step__lab{
   font-family:var(--mono); font-size:.64rem; letter-spacing:.11em; text-transform:uppercase;
   color:var(--accent); font-weight:600;
@@ -438,3 +439,40 @@ details.fc .a{ font-size:.9rem; color:var(--ink-2); padding:.5rem 0 0 1.4rem; }
   font-family:var(--mono); font-size:.7rem; letter-spacing:.08em;
   color:var(--ink-3); text-transform:uppercase;
 }
+
+/* ---------- marginalia adopted by the retrofitted lessons ---------- */
+.recall{
+  border:1px solid var(--rule); border-left:2px solid var(--accent);
+  background:var(--paper-2); padding:.8rem .95rem; margin:1.4rem 0;
+}
+.recall .recall__q{ font-size:.92rem; margin:.2rem 0 .6rem; }
+.recall .recall__a{ display:none; font-size:.9rem; color:var(--ink-2); margin:.55rem 0 0; }
+.recall.revealed .recall__a{ display:block; }
+.recall .recall__a b{ color:var(--ok); }
+
+/* answer box: numeral input + inline verdict */
+.fb{ margin-top:.5rem; font-size:.87rem; line-height:1.5; }
+.fb:empty{ display:none; }
+.fb.is-ok{ border-left:2px solid var(--ok); padding-left:.7rem; }
+.fb.is-no{ border-left:2px solid var(--accent); padding-left:.7rem; }
+.fb .ok{ color:var(--ok); font-weight:650; }
+.fb .no{ color:var(--accent); font-weight:650; }
+
+/* a compact data strip, for numbers that belong inline rather than in a table */
+.strip{ display:flex; flex-wrap:wrap; gap:.4rem .55rem; margin:1.1rem 0; }
+.strip span{
+  font-family:var(--mono); font-size:.68rem; letter-spacing:.06em;
+  border:1px solid var(--rule); padding:.28rem .5rem; color:var(--ink-2);
+  background:var(--paper-2);
+}
+
+/* dense reference table used by lesson 03 */
+table.tbl{ width:100%; border-collapse:collapse; font-size:.84rem; margin:1.2rem 0; }
+table.tbl th{
+  text-align:left; font-family:var(--mono); font-size:.63rem; letter-spacing:.09em;
+  text-transform:uppercase; color:var(--ink-3); font-weight:600;
+  border-bottom:1px solid var(--rule); padding:.35rem .5rem .35rem 0;
+}
+table.tbl td{ padding:.42rem .5rem .42rem 0; border-bottom:1px solid var(--rule-soft); vertical-align:baseline; }
+table.tbl td:last-child{ font-family:var(--mono); font-size:.8rem; }
+table.tbl tr:last-child td{ border-bottom:none; }

@@ -3,128 +3,164 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#f7f4ed">
 <title>Thrust from Momentum — Aircraft Propulsion</title>
-<style>
-  :root{ --bg:#0b1220; --card:#131c30; --card2:#1a2742; --text:#e8eefc; --muted:#9fb0d0; --accent:#4cc9f0; --accent2:#f72585; --ok:#06d6a0; --warn:#ffd166; --radius:16px; }
-  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
-  body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Arial,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; padding-bottom:40px}
-  .wrap{max-width:640px; margin:0 auto; padding:16px}
-  header.hero{background:linear-gradient(135deg,#0b1220,#1a2742); border:1px solid #24365e; border-radius:var(--radius); padding:20px; margin-bottom:14px}
-  .kicker{font-size:12px; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); font-weight:700}
-  h1{font-size:26px; line-height:1.2; margin:8px 0 6px}
-  .sub{color:var(--muted); font-size:15px}
-  .meta{display:flex; gap:8px; flex-wrap:wrap; margin-top:12px}
-  .pill{background:var(--card2); border:1px solid #2a3f6b; padding:6px 10px; border-radius:999px; font-size:13px}
-  .card{background:var(--card); border:1px solid #22345c; border-radius:var(--radius); padding:18px; margin-bottom:14px}
-  .card h2{margin:0 0 8px; font-size:19px}
-  .card h3{margin:14px 0 6px; font-size:15px; color:var(--accent)}
-  p{margin:8px 0}
-  .eq{background:#0e1830; border:1px dashed #2a3f6b; border-radius:12px; padding:14px; text-align:center; font-size:19px; margin:12px 0; overflow-x:auto}
-  .eq small{display:block; font-size:13px; color:var(--muted); margin-top:6px}
-  .recall{background:#1a2742; border-left:4px solid var(--warn); padding:12px 14px; border-radius:10px; margin:10px 0}
-  .recall button{margin-top:8px}
-  button{font:inherit; cursor:pointer; border:none; border-radius:10px; padding:11px 16px; font-weight:700; background:var(--accent); color:#04202e; min-height:44px}
-  button.secondary{background:var(--card2); color:var(--text); border:1px solid #2a3f6b}
-  button:active{transform:scale(.98)}
-  .slider-row{margin:14px 0}
-  .slider-row label{display:flex; justify-content:space-between; font-size:14px; margin-bottom:6px}
-  .slider-row label b{color:var(--accent)}
-  input[type=range]{width:100%; height:32px; accent-color:var(--accent)}
-  .readout{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px}
-  .stat{background:#0e1830; border-radius:12px; padding:12px; text-align:center}
-  .stat .v{font-size:22px; font-weight:800; color:var(--accent)}
-  .stat .l{font-size:12px; color:var(--muted); text-transform:uppercase; letter-spacing:.06em}
-  canvas{width:100%; height:180px; background:#0e1830; border-radius:12px; display:block; margin-top:10px}
-  .quiz-q{margin:14px 0}
-  .opt{display:block; width:100%; text-align:left; margin:8px 0; background:var(--card2); color:var(--text); border:1px solid #2a3f6b; font-weight:500}
-  .opt.correct{background:#0a3d2e; border-color:var(--ok); color:#c8ffe9}
-  .opt.wrong{background:#3d0a1e; border-color:var(--accent2); color:#ffd6e7}
-  .feedback{font-size:14px; padding:10px 12px; border-radius:10px; margin-top:8px; display:none}
-  .feedback.show{display:block}
-  .feedback.ok{background:#0a3d2e} .feedback.no{background:#3d0a1e}
-  .flash{background:var(--card2); border:1px solid #2a3f6b; border-radius:12px; padding:20px; text-align:center; min-height:110px; cursor:pointer; user-select:none}
-  .flash .back{display:none; margin-top:10px; color:var(--accent)}
-  .flash.flipped .back{display:block}
-  .flash.flipped .front{display:none}
-  .progress{height:8px; background:#22345c; border-radius:99px; overflow:hidden; margin:12px 0}
-  .progress i{display:block; height:100%; width:0%; background:linear-gradient(90deg,var(--accent),var(--ok)); transition:width .4s}
-  footer{color:var(--muted); font-size:13px; text-align:center; padding:10px}
-  .done-banner{display:none; background:linear-gradient(135deg,#0a3d2e,#0e1830); border:1px solid var(--ok); border-radius:var(--radius); padding:16px; text-align:center; margin-bottom:14px}
-  .done-banner.show{display:block}
-  @media (max-width:480px){ h1{font-size:23px} .readout{grid-template-columns:1fr 1fr} }
-</style>
-  <link rel="stylesheet" href="../../tools/cite.css">
+<link rel="stylesheet" href="../../tools/tech.css">
+<link rel="stylesheet" href="../../tools/cite.css">
 </head>
 <body data-lesson="00-thrust-equation">
-<div class="wrap">
-  <header class="hero">
-    <a href="../../app/index.html" style="color:var(--accent);text-decoration:none;font-weight:800;font-size:12px">‹ Library</a>
-    <div class="kicker">Module A · Foundations · Lesson 00</div>
-    <h1>Thrust from Momentum:<br>Why Throwing Air Backwards Pushes You Forwards</h1>
-    <div class="sub">The one equation behind every jet, fan and propeller. ~8 minutes. Touch everything.</div>
-    <div class="meta"><span class="pill">⏱ 8 min</span><span class="pill">📱 Phone-first</span><span class="pill">📚 Rolls-Royce Ch.1</span></div>
-    <div class="progress"><i id="bar"></i></div>
-    <div style="font-size:13px;color:var(--muted)" id="progressText">0 of 5 steps complete</div>
+<div class="page">
+
+  <header class="masthead">
+    <span class="masthead__kicker"><b>Module A</b> · Foundations</span>
+    <span class="masthead__n">Lesson 00 · ~8 min · 1 problem</span>
   </header>
 
-  <div class="done-banner" id="doneBanner">🎉 Lesson complete! Your flashcards are saved. Next: <b>Energy, Work &amp; Heat</b></div>
+  <h1>Thrust is just<br>momentum, thrown backwards</h1>
+  <p class="deck">One equation carries every jet, fan and propeller ever built. If you can read it, you can already reason about why engines look the way they do.</p>
 
-  <!-- STEP 1: HOOK + RECALL -->
-  <section class="card" id="step1">
-    <h2>1 · Hook &amp; Recall</h2>
-    <p>A 737 engine at takeoff pushes with about <b>120 kN</b> — the weight of ~12 cars. It does this by accelerating air backwards. No air thrown back, no push forward. That's Newton's 3rd law doing all the work.</p>
-    <div class="recall">
-      <b>🧠 60-second recall — tap to reveal:</b>
-      <p style="margin:6px 0">What does a jet engine actually push against to move forwards?</p>
-      <div id="recallAns" style="display:none;color:var(--accent)">👉 The exhaust air. The engine accelerates air backwards; the air pushes the engine forwards (equal &amp; opposite). Thrust is momentum change, not "pushing on the ground."</div>
-      <button class="secondary" onclick="document.getElementById('recallAns').style.display='block'; complete(1)">Reveal answer</button>
-    </div>
-  </section>
+  <div class="note">
+    <span class="note__lab">Where this sits</span>
+    This is the first lesson: no prerequisites beyond Newton's third law and the idea that force equals rate of change of momentum. Everything in Modules B–D is a variation on what is on this page.
+  </div>
 
-  <!-- STEP 2: TEACH -->
-  <section class="card" id="step2">
-    <h2>2 · The Equation</h2>
-    <p>For a steady jet, thrust is the <b>momentum flux out minus momentum flux in</b>, plus a pressure term if the exit pressure differs from ambient:</p>
-    <div class="eq">
-      <b>F = ṁ<sub>e</sub>·V<sub>e</sub> − ṁ<sub>0</sub>·V<sub>0</sub> + (p<sub>e</sub> − p<sub>0</sub>)·A<sub>e</sub></b>
-      <small>ṁ = mass flow (kg/s) · V = velocity (m/s) · p = pressure · A = area · F = thrust (N)</small>
-    </div>
-    <p>For a <b>static engine</b> (V<sub>0</sub>=0, perfectly expanded p<sub>e</sub>=p<sub>0</sub>): <b>F = ṁ·V<sub>e</sub></b>. That's it. More mass, faster exhaust → more thrust.</p>
-    <h3>Worked example (try to predict first)</h3>
-    <p>ṁ = 300 kg/s, V<sub>e</sub> = 400 m/s → F = 300 × 400 = <b>120,000 N = 120 kN</b>. A real 737-class engine. ✓</p>
-    <button class="secondary" onclick="complete(2)">Got it — let's play ↓</button>
-  </section>
+  <h2><span class="sec">01</span>Where the push comes from</h2>
 
-  <!-- STEP 3: INTERACTIVE LAB -->
-  <section class="card" id="step3">
-    <h2>3 · Play Lab — Drag the sliders</h2>
-    <p>Change the engine. Watch thrust, exhaust speed and the airflow respond live.</p>
-    <canvas id="flow" width="600" height="180"></canvas>
-    <div class="slider-row">
-      <label>Mass flow ṁ <b id="mdotV">300 kg/s</b></label>
-      <input type="range" id="mdot" min="50" max="600" value="300" step="10">
-    </div>
-    <div class="slider-row">
-      <label>Exhaust velocity V<sub>e</sub> <b id="veV">400 m/s</b></label>
-      <input type="range" id="ve" min="100" max="800" value="400" step="10">
-    </div>
-    <div class="slider-row">
-      <label>Flight speed V<sub>0</sub> <b id="v0V">0 m/s</b></label>
-      <input type="range" id="v0" min="0" max="300" value="0" step="5">
-    </div>
-    <div class="readout">
-      <div class="stat"><div class="v" id="thrust">120.0 kN</div><div class="l">Net thrust F</div></div>
-      <div class="stat"><div class="v" id="specific">400 m/s</div><div class="l">Specific thrust F/ṁ</div></div>
-    </div>
-    <p style="font-size:14px;color:var(--muted)" id="insight">💡 At rest, thrust = ṁ·V<sub>e</sub>. Now add flight speed — why does net thrust fall even though V<sub>e</sub> is unchanged?</p>
-    <button onclick="complete(3)">Done playing ✓</button>
-  </section>
+  <p>A large turbofan at takeoff produces roughly <b>120 kN</b> — about the weight of twelve cars. It produces that force without touching the ground, without a propeller in any obvious sense, and without anything to push against except air it has itself accelerated.</p>
 
-  <!-- STEP 4: QUIZ -->
-  <section class="card" id="step4">
-    <h2>4 · Check Yourself</h2>
-    <div class="quiz" data-quiz="1"
+  <p>The accounting is Newton's third law, and Rolls-Royce opens the book with it:</p>
+
+  <div class="citation" data-cite="rr1-6-newton"></div>
+
+  <p>Nothing exotic is happening. The engine takes a large mass of air that is nearly stationary and throws it rearwards at several hundred metres per second. The air, being accelerated, pushes back on the engine with an equal and opposite force. That reaction <i>is</i> thrust. Push more air, or accelerate it faster, and the push grows — and the book says so in almost exactly those words:</p>
+
+  <div class="citation" data-cite="rr1-9-proportional"></div>
+
+  <div class="recall" id="recall1">
+    <span class="note__lab">Before you read on</span>
+    <p class="recall__q">A common intuition is that a jet "pushes against the air behind it", the way a swimmer pushes against water. Is that right?</p>
+    <button class="btn btn--ghost" data-reveal-recall="recall1">Show the answer</button>
+    <p class="recall__a"><b>No — and the difference matters.</b> The engine does not push against a stationary medium; it accelerates a mass that it carries with it, and the reaction comes from that acceleration. This is why a rocket works in vacuum while a swimmer does not. Thrust is a momentum flux, not a pressure on a surface. It also explains why thrust is largest at low flight speed, where the engine is accelerating air from nearly rest.</p>
+  </div>
+
+  <h2><span class="sec">02</span>The equation, read term by term</h2>
+
+  <p>For steady flow, thrust is the momentum leaving minus the momentum entering, plus a pressure term for the case where the exhaust pressure differs from ambient:</p>
+
+  <div class="eq">
+    F = ṁ<sub>e</sub>V<sub>e</sub> − ṁ<sub>0</sub>V<sub>0</sub> + (p<sub>e</sub> − p<sub>0</sub>)A<sub>e</sub>
+    <span class="gloss">ṁ kg/s · V m/s · p Pa · A m² → F in newtons</span>
+  </div>
+
+  <p>Each term has a physical job, and it is worth being able to name them:</p>
+
+  <ul>
+    <li><b>ṁ<sub>e</sub>V<sub>e</sub></b> — momentum per second leaving the nozzle. This is the productive term.</li>
+    <li><b>ṁ<sub>0</sub>V<sub>0</sub></b> — momentum per second arriving with the aircraft. At the same mass flow this term grows with flight speed, which is why net thrust falls as you fly faster even though the exhaust has not changed.</li>
+    <li><b>(p<sub>e</sub> − p<sub>0</sub>)A<sub>e</sub></b> — a genuine force whenever the nozzle exit pressure differs from ambient. Zero for a perfectly expanded nozzle, and often a few percent of thrust otherwise.</li>
+  </ul>
+
+  <p>For a <b>static</b> engine on a test bed, V<sub>0</sub> = 0, and with a perfectly expanded nozzle the whole thing collapses to <b>F = ṁV<sub>e</sub></b>. Two numbers. That is the entire thrust equation under test-bed conditions, and it is enough to design a first estimate.</p>
+
+  <h3>Worked example</h3>
+  <p>An engine passes <b>300 kg/s</b> and exhausts it at <b>400 m/s</b>. Static thrust?</p>
+
+  <div class="steps" id="worked1">
+    <div class="step on">
+      <div class="step__lab">Step 1 · Identify the regime</div>
+      <div class="step__body">The engine is static, so V<sub>0</sub> = 0 and the inlet momentum term vanishes. Assume the nozzle is perfectly expanded, so p<sub>e</sub> = p<sub>0</sub> and the pressure term vanishes too. Only one term survives.</div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 2 · Apply it</div>
+      <div class="step__body">F = ṁV<sub>e</sub>
+        <span class="calc">F = 300 × 400 = <span class="check" data-expr="300*400/1000">120.0</span> kN</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 3 · Sanity check against a real engine</div>
+      <div class="step__body">120 kN is the takeoff thrust of a CFM56-class engine. The parameters were not invented — they are roughly the real ones. Getting an answer in the right band for a real machine is the check that separates a calculation from a guess.</div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 4 · Now change one thing</div>
+      <div class="step__body">Halve the mass flow to 150 kg/s and double the exhaust velocity to 800 m/s. Thrust is
+        <span class="calc">F = 150 × 800 = <span class="check" data-expr="150*800/1000">120.0</span> kN</span>
+        Identical thrust from a completely different engine. That equivalence, and its hidden cost, is the rest of this lesson.</div>
+    </div>
+  </div>
+  <button class="btn btn--ghost" data-reveal="worked1">Reveal next step</button>
+
+  <h2><span class="sec">03</span>Same thrust, different bill</h2>
+
+  <p>The two engines above are not equally good, and finding out why is the single most useful piece of reasoning in the module. The kinetic energy the engine deposits in the jet is <b>½ṁV<sub>e</sub>²</b>:</p>
+
+  <div class="eq">
+    Engine A: ½ × 300 × 400² &nbsp;=&nbsp; <em>24.0</em> MW &nbsp;&nbsp;·&nbsp;&nbsp; Engine B: ½ × 150 × 800² &nbsp;=&nbsp; <em>48.0</em> MW
+    <span class="gloss">same 120 kN of thrust, twice the energy thrown away</span>
+  </div>
+
+  <p>Only part of that energy does useful work. The aircraft is moving, so the thrust is doing useful work at rate <b>F·V₀</b>; the rest is shed into the jet. The ratio of useful to total is the <b>propulsive efficiency</b>:</p>
+
+  <div class="eq">
+    η<sub>p</sub> = 2 / (1 + V<sub>j</sub>/V<sub>0</sub>)
+    <span class="gloss">→ 1 when V<sub>j</sub> approaches V<sub>0</sub>; small when the jet is far faster than the aircraft</span>
+  </div>
+
+  <p>Which is exactly the conclusion Rolls-Royce draws, and the reason the bypass ratio exists at all:</p>
+
+  <div class="citation" data-cite="rr1-9-prop-eff"></div>
+
+  <p>So the design instinct is: <b>move as much air as possible, as slowly as possible</b>, subject to the engine still being small enough to hang under a wing. That tension — efficiency wants a large slow jet, weight and drag want a compact engine — is the theme of Modules B and D.</p>
+
+  <div class="citation" data-cite="rr1-9-mass-dv"></div>
+
+  <h2><span class="sec">04</span>The interactive</h2>
+
+  <figure class="fig--bleed">
+    <div class="fig__frame">
+      <canvas id="flow" style="width:100%;height:auto;display:block"></canvas>
+    </div>
+    <figcaption><span class="fignum">Fig. 0.1</span><span>Air enters at flight speed and leaves at jet speed. The particle density shows mass flow, the spacing shows velocity — the two things that trade against each other at fixed thrust.</span></figcaption>
+    <div class="fig__src">Drawn live from F = ṁ(V<sub>e</sub> − V<sub>0</sub>)</div>
+  </figure>
+
+  <div class="inst">
+    <div class="inst__head"><span>Interactive · thrust balance</span><span>computed live</span></div>
+    <div class="inst__body">
+      <div class="slider">
+        <div class="slider__lab"><span>MASS FLOW ṁ</span><b id="mdotV">300 kg/s</b></div>
+        <input type="range" id="mdot" min="50" max="600" value="300" step="10">
+      </div>
+      <div class="slider">
+        <div class="slider__lab"><span>EXHAUST VELOCITY V<sub>e</sub></span><b id="veV">400 m/s</b></div>
+        <input type="range" id="ve" min="100" max="900" value="400" step="10">
+      </div>
+      <div class="slider">
+        <div class="slider__lab"><span>FLIGHT SPEED V<sub>0</sub></span><b id="v0V">0 m/s</b></div>
+        <input type="range" id="v0" min="0" max="300" value="0" step="5">
+      </div>
+      <table class="readout">
+        <tr><td>Net thrust F</td><td id="thrust">120.0 kN</td></tr>
+        <tr><td>Specific thrust F/ṁ</td><td id="specific">400 m/s</td></tr>
+        <tr><td>Propulsive efficiency η<sub>p</sub></td><td id="etaP">—</td></tr>
+        <tr><td>Jet kinetic power ½ṁV<sub>e</sub>²</td><td id="kepow">—</td></tr>
+      </table>
+      <div id="insight" class="note" style="margin:14px 0 0"></div>
+    </div>
+  </div>
+
+  <p>Three things to try, each of which makes a point that recurs for the rest of the course:</p>
+
+  <ol>
+    <li><b>Double ṁ, halve V<sub>e</sub>.</b> Thrust is unchanged. Watch the kinetic power roughly double. This is high-bypass in one drag.</li>
+    <li><b>Raise V₀ toward V<sub>e</sub>.</b> Net thrust collapses as the inlet momentum term catches up with the exhaust term. This is why a pure turbojet needs speed to be efficient.</li>
+    <li><b>Push V<sub>e</sub> far above V₀.</b> η<sub>p</sub> falls steeply. You are paying for a fast jet that the aircraft cannot use.</li>
+  </ol>
+
+  <h2><span class="sec">05</span>Check yourself</h2>
+
+  <p>Every option explains itself, right or wrong — a lucky guess should still teach you something.</p>
+
+  <div class="quiz" data-quiz="1"
        data-prompt="You double ṁ but halve V_e (roughly the same jet power). What happens to static thrust?">
     <div class="quiz__opts">
       <div class="quiz__opt" data-correct="true"
@@ -137,18 +173,19 @@
         data-figure="jetPlume" data-figure-args="{&quot;fast&quot;:true}"
         data-why-short="No — F = ṁV_e is unchanged."
         data-why="Doubling ṁ and halving V<sub>e</sub> gives F = (2ṁ)(V<sub>e</sub>/2) = ṁV<sub>e</sub>, exactly the original value. If thrust doubled while jet power stayed the same, you would be getting free momentum. What actually doubles is the wasted kinetic energy ½ṁV<sub>e</sub>², which is why the large-slow option is the efficient one despite identical thrust.">
-        doubles
+        it doubles
       </div>
       <div class="quiz__opt"
         data-why-short="No — the product is what matters."
         data-why="F = ṁV<sub>e</sub> is a product of the two quantities, so halving either one halves the thrust and doubling either one doubles it. Holding the product constant while changing the split gives the <i>same</i> thrust. This is the simplest possible check of whether you are thinking in momentum or in speed alone.">
-        halves
+        it halves
       </div>
     </div>
     <div class="quiz__why" hidden></div>
     <div class="quiz__fig" hidden></div>
   </div>
-    <div class="quiz" data-quiz="2"
+
+  <div class="quiz" data-quiz="2"
        data-prompt="Why does a high-bypass turbofan use less fuel than a turbojet for the same thrust?">
     <div class="quiz__opts">
       <div class="quiz__opt"
@@ -172,7 +209,8 @@
     <div class="quiz__why" hidden></div>
     <div class="quiz__fig" hidden></div>
   </div>
-    <div class="quiz" data-quiz="3"
+
+  <div class="quiz" data-quiz="3"
        data-prompt="The pressure term (p_e − p_0)·A_e matters when…">
     <div class="quiz__opts">
       <div class="quiz__opt"
@@ -194,162 +232,218 @@
     <div class="quiz__why" hidden></div>
     <div class="quiz__fig" hidden></div>
   </div>
-  </section>
 
-  <!-- STEP 5: FLASHCARDS -->
-  <section class="card" id="step5">
-    <h2>5 · Flashcards (tap to flip)</h2>
-    <p style="color:var(--muted);font-size:14px">These resurface in your Review queue at 1d / 3d / 7d / 30d.</p>
-    <div class="flash" onclick="this.classList.toggle('flipped')">
-      <div class="front"><b>Thrust equation?</b><br><small style="color:var(--muted)">Tap to flip →</small></div>
-      <div class="back">F = ṁ<sub>e</sub>V<sub>e</sub> − ṁ<sub>0</sub>V<sub>0</sub> + (p<sub>e</sub>−p<sub>0</sub>)A<sub>e</sub></div>
-    </div>
-    <div class="citation" data-cite="rr1-9-proportional"></div>
-    <div class="citation" data-cite="rr1-9-mass-dv"></div>
-    <div class="citation" data-cite="rr1-9-prop-eff"></div>
-    <div class="flash" style="margin-top:10px" onclick="this.classList.toggle('flipped')">
-      <div class="front"><b>Why does flight speed reduce net thrust?</b><br><small style="color:var(--muted)">Tap to flip →</small></div>
-      <div class="back">Because V<sub>0</sub> rises: net = ṁ(V<sub>e</sub>−V<sub>0</sub>). The engine must accelerate already-moving air by less.</div>
-    </div>
-    <div class="flash" style="margin-top:10px" onclick="this.classList.toggle('flipped')">
-      <div class="front"><b>Specific thrust?</b><br><small style="color:var(--muted)">Tap to flip →</small></div>
-      <div class="back">F/ṁ = V<sub>e</sub>−V<sub>0</sub> (+ pressure term). High specific thrust = fast, thin jet (turbojet). Low = fat, slow jet (turbofan).</div>
-    </div>
-    <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap">
-      <button onclick="complete(5)">Mark lesson complete ✓</button>
-      <button class="secondary" onclick="window.scrollTo({top:0,behavior:'smooth'})">↺ Review from top</button>
-    </div>
-  </section>
+  <p style="text-align:right"><span data-quiz-score hidden></span></p>
 
-  <h2 style="font-size:19px;margin:30px 0 8px;padding-top:8px;border-top:1px solid #22345c">Sources for this lesson</h2>
-  <p style="color:var(--muted);font-size:13px">Verbatim quote, machine-checked against the PDF text, with the printed page. Tap <b>Open page ↗</b> to read it in the book.</p>
+  <h2><span class="sec">06</span>Cards to keep</h2>
+
+  <details class="fc"><summary>The thrust equation</summary><div class="a">F = ṁ<sub>e</sub>V<sub>e</sub> − ṁ<sub>0</sub>V<sub>0</sub> + (p<sub>e</sub> − p<sub>0</sub>)A<sub>e</sub>. Static and perfectly expanded it reduces to F = ṁV<sub>e</sub>.</div></details>
+  <details class="fc"><summary>Why flight speed reduces net thrust</summary><div class="a">Net thrust is ṁ(V<sub>e</sub> − V<sub>0</sub>). As V<sub>0</sub> rises, the engine has less work left to do on air that is already moving.</div></details>
+  <details class="fc"><summary>Specific thrust</summary><div class="a">F/ṁ = V<sub>e</sub> − V<sub>0</sub> (plus any pressure term). High specific thrust means a fast, thin jet — a turbojet. Low means a fat, slow jet — a turbofan.</div></details>
+  <details class="fc"><summary>Propulsive efficiency and what it implies</summary><div class="a">η<sub>p</sub> = 2/(1 + V<sub>j</sub>/V<sub>0</sub>). It approaches 1 as V<sub>j</sub> → V<sub>0</sub>, so the efficient engine is the one whose jet is barely faster than the aircraft — which means a very large mass flow. Rolls-Royce ¶1-9.</div></details>
+  <details class="fc"><summary>Why a rocket works in vacuum and a swimmer does not</summary><div class="a">Thrust is reaction to accelerating a carried mass, not pressure against a surrounding medium. A rocket carries its own mass; a swimmer has nothing to carry.</div></details>
+
+  <h2><span class="sec">07</span>Sources</h2>
+  <p class="deck">Verbatim, machine-checked against the extracted text, with printed page numbers.</p>
   <div class="citation" data-cite="rr1-6-newton"></div>
   <div class="citation" data-cite="rr1-9-proportional"></div>
   <div class="citation" data-cite="rr1-9-mass-dv"></div>
   <div class="citation" data-cite="rr1-9-prop-eff"></div>
   <div class="citation" data-cite="rr1-16-450mph"></div>
 
-  <footer>
-    Rolls-Royce <i>The Jet Engine</i> (5th ed.) Ch.1 ¶6–16 · Anderson <i>Aircraft Performance and Design</i> Ch.3<br>
-    Lesson 00-thrust-equation · Works offline · Progress saved on this device
+  <footer class="footnav">
+    <div class="footnav__prog"><i id="progBar"></i></div>
+    <a href="../../app/index.html">Library</a>
+    <a href="../01-energy-laws/index.html">01 →</a>
   </footer>
+
 </div>
 
-<script>
-  // --- progress ---
-  const done = new Set(JSON.parse(localStorage.getItem('lesson-00')||'[]'));
-  function renderProgress(){
-    document.getElementById('bar').style.width = (done.size/5*100)+'%';
-    document.getElementById('progressText').textContent = done.size+' of 5 steps complete';
-    if(done.size>=5) document.getElementById('doneBanner').classList.add('show');
-    localStorage.setItem('lesson-00', JSON.stringify([...done]));
-  }
-  function complete(n){ done.add(n); renderProgress(); }
-  renderProgress();
-
-  // --- interactive lab ---
-  const mdot=document.getElementById('mdot'), ve=document.getElementById('ve'), v0=document.getElementById('v0');
-  const cvs=document.getElementById('flow'), ctx=cvs?cvs.getContext('2d'):null;
-  if(!ctx){ /* canvas unsupported: keep sliders working */ }
-  let particles=[];
-  function update(){
-    const m=+mdot.value, e=+ve.value, o=+v0.value;
-    document.getElementById('mdotV').textContent=m+' kg/s';
-    document.getElementById('veV').textContent=e+' m/s';
-    document.getElementById('v0V').textContent=o+' m/s';
-    const F=m*(e-o)/1000; // kN, ideal (fuel flow neglected)
-    document.getElementById('thrust').textContent=F.toFixed(1)+' kN';
-    document.getElementById('specific').textContent=(e-o)+' m/s';
-    const ins=document.getElementById('insight');
-    if(o===0) ins.textContent='💡 At rest, thrust = ṁ·Vₑ. Now add flight speed — why does net thrust fall even though Vₑ is unchanged?';
-    else if(e-o<100) ins.textContent='⚠️ Vₑ − V₀ is tiny! Almost no net thrust — the engine is barely accelerating the air. This is why ramjets need speed, and why high-bypass fans win at cruise.';
-    else if(m>400 && e<300) ins.textContent='🐘 Big fan territory: lots of air, slow exhaust. Efficient! This is a turbofan.';
-    else ins.textContent='💡 Net thrust = ṁ·(Vₑ − V₀). Try: double ṁ, halve Vₑ — thrust stays, but efficiency changes (see Q1).';
-  }
-  function draw(){
-    const W=cvs.width,H=cvs.height;
-    if(!ctx) return;
-    ctx.clearRect(0,0,W,H);
-    // engine block
-    ctx.fillStyle='#1a2742'; ctx.fillRect(W/2-70,H/2-34,140,68);
-    ctx.fillStyle='#4cc9f0'; ctx.font='bold 13px sans-serif'; ctx.textAlign='center';
-    ctx.fillText('ENGINE',W/2,H/2+4);
-    ctx.fillStyle='#9fb0d0'; ctx.font='11px sans-serif';
-    ctx.fillText('→ thrust',W/2,H/2+20);
-    const e=+ve.value, o=+v0.value, m=+mdot.value;
-    // particles: left = inlet (speed ~ V0), right = exhaust (speed ~ Ve)
-    const n=Math.min(60, 10+m/12);
-    if(particles.length<n) for(let i=0;i<n;i++) particles.push({x:Math.random()*W,y:H/2+(Math.random()-0.5)*56,side:Math.random()<0.5?0:1});
-    particles=particles.slice(0,n);
-    particles.forEach(p=>{
-      const speed = p.side===0 ? (20+o*0.35) : (30+e*0.35);
-      p.x += p.side===0 ? speed*0.06 : speed*0.06;
-      if(p.x>W-10){p.x=10; p.side=0; p.y=H/2+(Math.random()-0.5)*56;}
-      if(p.x>W/2-70 && p.x<W/2+70) return; // inside engine
-      ctx.fillStyle = p.side===0 ? '#9fb0d0' : '#f72585';
-      ctx.beginPath(); ctx.arc(p.x,p.y,3,0,7); ctx.fill();
-    });
-    ctx.fillStyle='#9fb0d0'; ctx.font='11px sans-serif'; ctx.textAlign='left';
-    ctx.fillText('inlet V₀='+o+' m/s',10,16);
-    ctx.textAlign='right'; ctx.fillText('exhaust Vₑ='+e+' m/s',W-10,16);
-    requestAnimationFrame(draw);
-  }
-  [mdot,ve,v0].forEach(el=>el.addEventListener('input',update));
-  update(); draw();
-
-</script>
 <script type="application/json" id="citeData">
 {
   "rr1-6-newton": {
-    "book": "rollsroyce",
-    "ch": 1,
-    "para": 6,
-    "page": 2,
+    "book": "rollsroyce", "ch": 1, "para": 6, "page": 2,
     "quote": "Jet propulsion is a practical application of Sir Isaac Newton's third law of motion which states that, 'for every force acting on a body there is an opposite and equal reaction'.",
     "why": "Newton's third law is the basis of all thrust."
   },
   "rr1-9-proportional": {
-    "book": "rollsroyce",
-    "ch": 1,
-    "para": 9,
-    "page": 3,
+    "book": "rollsroyce", "ch": 1, "para": 9, "page": 3,
     "quote": "the resultant reaction or thrust exerted on the engine is proportional to the mass or weight of air expelled by the engine and to the velocity change imparted to it",
     "why": "The proportionality behind F = m_dot (Vj - V0)."
   },
   "rr1-9-mass-dv": {
-    "book": "rollsroyce",
-    "ch": 1,
-    "para": 9,
-    "page": 3,
+    "book": "rollsroyce", "ch": 1, "para": 9, "page": 3,
     "quote": "the same thrust can be provided either by giving a large mass of air a little extra velocity or a small mass of air a large extra velocity",
-    "why": "Two ways to make the same thrust - which is the bypass-ratio design choice."
+    "why": "Two ways to make the same thrust - the bypass-ratio design choice."
   },
   "rr1-9-prop-eff": {
-    "book": "rollsroyce",
-    "ch": 1,
-    "para": 9,
-    "page": 3,
+    "book": "rollsroyce", "ch": 1, "para": 9, "page": 3,
     "quote": "by lowering the jet velocity relative to the atmosphere a higher propulsive efficiency is obtained",
     "why": "Why big, slow fans beat small, fast jets."
   },
   "rr1-16-450mph": {
-    "book": "rollsroyce",
-    "ch": 1,
-    "para": 16,
-    "page": 7,
+    "book": "rollsroyce", "ch": 1, "para": 16, "page": 7,
     "quote": "At aircraft speeds below approximately 450 miles per hour, the pure jet engine is less efficient than a propeller-type engine, since its propulsive efficiency depends largely on its forward speed",
     "why": "Propulsive efficiency depends on flight speed - the turboprop niche."
   }
 }
 </script>
 <script src="../../tools/cite.js"></script>
-<div class="nav" style="position:sticky;bottom:0;background:#0b1220f2;border-top:1px solid #22345c;padding:10px 14px calc(10px + env(safe-area-inset-bottom));margin-top:24px">
-  <div style="max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:center">
-    <a href="../../app/index.html" style="flex:1;color:#9fb0d0;text-decoration:none;font-size:14px">← Library</a>
-    <a href="../01-energy-laws/index.html" style="background:#4cc9f0;color:#04202e;font-weight:800;border-radius:10px;padding:12px 16px;text-decoration:none">Next: 01 Energy →</a>
-  </div>
-</div>
 <script src="../../tools/quiz.js"></script>
 <script src="../../tools/quizfigs.js"></script>
+<script>
+// ---- recall reveals ----
+document.querySelectorAll('[data-reveal-recall]').forEach(b => {
+  b.addEventListener('click', () => {
+    const box = document.getElementById(b.dataset.revealRecall);
+    box.classList.add('revealed');
+    b.disabled = true;
+    b.textContent = 'Revealed';
+  });
+});
+
+// ---- step reveal ----
+document.querySelectorAll('[data-reveal]').forEach(btn => {
+  const host = document.getElementById(btn.dataset.reveal);
+  btn.addEventListener('click', () => {
+    const steps = [...host.querySelectorAll('.step')];
+    const next = steps.find(s => !s.classList.contains('on'));
+    if (next) next.classList.add('on');
+    const done = steps.every(s => s.classList.contains('on'));
+    btn.textContent = done ? 'All steps shown' : 'Reveal next step';
+    btn.disabled = done;
+    if (done && window.PropCite) window.PropCite.record('sections', 'worked');
+  });
+});
+
+// ---- lab ----
+const mdot = document.getElementById('mdot'),
+      ve   = document.getElementById('ve'),
+      v0   = document.getElementById('v0');
+const cvs = document.getElementById('flow');
+const ctx = cvs ? cvs.getContext('2d') : null;
+
+let particles = [];
+
+function update() {
+  const m = +mdot.value, e = +ve.value, o = +v0.value;
+  document.getElementById('mdotV').textContent = m + ' kg/s';
+  document.getElementById('veV').textContent = e + ' m/s';
+  document.getElementById('v0V').textContent = o + ' m/s';
+
+  const F = m * (e - o) / 1000;
+  document.getElementById('thrust').textContent = F.toFixed(1) + ' kN';
+  document.getElementById('specific').textContent = (e - o) + ' m/s';
+
+  const eta = o <= 0 ? null : 2 / (1 + e / o);
+  document.getElementById('etaP').textContent =
+    eta === null ? 'n/a at rest' : (Math.min(eta * 100, 100)).toFixed(1) + ' %';
+
+  document.getElementById('kepow').textContent = (0.5 * m * e * e / 1e6).toFixed(1) + ' MW';
+
+  const ins = document.getElementById('insight');
+  if (o === 0) {
+    ins.innerHTML = '<span class="note__lab">At rest</span>Thrust is simply ṁV<sub>e</sub>. Propulsive efficiency is undefined at rest, because the aircraft is not moving and no useful work is being done — yet. Add flight speed and watch net thrust fall.';
+  } else if (e - o < 100) {
+    ins.innerHTML = '<span class="note__lab">Very low specific thrust</span>V<sub>e</sub> − V<sub>0</sub> is tiny, so thrust almost vanishes. This is the regime where a ramjet needs forward speed, and where a high-bypass fan at cruise gets its efficiency — almost no excess jet velocity, so very little wasted kinetic energy.';
+  } else if (m > 380 && e < 320) {
+    ins.innerHTML = '<span class="note__lab">Big slow fan</span>Large mass flow, modest exhaust velocity. This is a modern turbofan: excellent propulsive efficiency, at the cost of a large diameter. Note that ½ṁV<sub>e</sub>² is modest compared with the fast-jet case at the same thrust.';
+  } else {
+    ins.innerHTML = '<span class="note__lab">Fast thin jet</span>Thrust is bought with velocity rather than mass. Try doubling ṁ and halving V<sub>e</sub> — thrust holds, and the jet kinetic power halves. That single manoeuvre is the turbofan.';
+  }
+}
+
+function draw() {
+  if (!ctx || !cvs || !document.documentElement || !cvs.isConnected) return;
+  const dpr = window.devicePixelRatio || 1;
+  const W = cvs.clientWidth || 560, H = Math.round(W * 0.34);
+  if (cvs.width !== Math.round(W * dpr)) { cvs.width = W * dpr; cvs.height = H * dpr; }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+
+  const css = getComputedStyle(document.documentElement);
+  const ink = css.getPropertyValue('--ink').trim() || '#16171a';
+  const ink3 = css.getPropertyValue('--ink-3').trim() || '#7c7d83';
+  const rule = css.getPropertyValue('--rule').trim() || '#d6cfc0';
+  const accent = css.getPropertyValue('--accent').trim() || '#a63d1f';
+  const cool = css.getPropertyValue('--cool').trim() || '#1f5f6b';
+  const paper2 = css.getPropertyValue('--paper-2').trim() || '#efeade';
+
+  const e = +ve.value, o = +v0.value, m = +mdot.value;
+  const mid = H / 2, exL = W * 0.36, exR = W * 0.60;
+
+  // centre line
+  ctx.strokeStyle = rule; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(0, mid); ctx.lineTo(W, mid); ctx.stroke();
+
+  // engine nacelle
+  ctx.fillStyle = paper2; ctx.strokeStyle = ink; ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.moveTo(exL, mid - 16);
+  ctx.lineTo(exR, mid - 12);
+  ctx.lineTo(exR, mid + 12);
+  ctx.lineTo(exL, mid + 16);
+  ctx.closePath(); ctx.fill(); ctx.stroke();
+
+  ctx.fillStyle = accent;
+  ctx.font = '600 9px ui-monospace, monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('ENGINE', (exL + exR) / 2, mid + 3);
+
+  // particles: inlet side moves at ~V0, exhaust side at ~Ve
+  const n = Math.min(70, 14 + Math.round(m / 9));
+  while (particles.length < n) {
+    particles.push({
+      x: Math.random() * W,
+      y: mid + (Math.random() - 0.5) * (H * 0.34),
+      out: Math.random() < 0.5
+    });
+  }
+  particles.length = n;
+
+  particles.forEach(p => {
+    const speed = p.out ? 40 + e * 0.30 : 20 + o * 0.30;
+    p.x += speed * 0.045;                          // flow runs left → right
+    if (p.x > W + 6) {
+      p.x = -6;
+      p.y = mid + (Math.random() - 0.5) * (H * 0.34);
+      p.out = false;
+    }
+    if (p.x > exL && p.x < exR) return;           // hidden inside the nacelle
+    if (p.x >= exR) p.out = true;
+
+    ctx.fillStyle = p.out ? accent : ink3;
+    ctx.globalAlpha = p.out ? 0.75 : 0.5;
+    ctx.beginPath(); ctx.arc(p.x, p.y, 1.7, 0, 6.2832); ctx.fill();
+    ctx.globalAlpha = 1;
+  });
+
+  // speed labels
+  ctx.font = '9px ui-monospace, monospace';
+  ctx.fillStyle = ink3; ctx.textAlign = 'left';
+  ctx.fillText('inlet  V₀ = ' + o + ' m/s', 8, 14);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = accent;
+  ctx.fillText('jet  Vₑ = ' + e + ' m/s', W - 8, 14);
+
+  // flow-rate annotation
+  ctx.textAlign = 'center'; ctx.fillStyle = cool;
+  ctx.fillText('ṁ = ' + m + ' kg/s', (exL + exR) / 2, H - 6);
+
+  requestAnimationFrame(draw);
+}
+
+[mdot, ve, v0].forEach(el => el.addEventListener('input', update));
+update();
+draw();
+
+// ---- scroll progress ----
+function prog() {
+  const h = document.documentElement;
+  const bar = document.getElementById('progBar');
+  if (bar) bar.style.width = Math.min(100, (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100) + '%';
+}
+document.addEventListener('scroll', prog, { passive: true }); prog();
+</script>
 </body>
 </html>

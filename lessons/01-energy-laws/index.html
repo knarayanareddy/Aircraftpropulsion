@@ -3,195 +3,199 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
-<title>L01 · Energy Laws — Aircraft Propulsion</title>
+<meta name="theme-color" content="#f7f4ed">
+<title>Where the Energy Goes — Aircraft Propulsion</title>
+<link rel="stylesheet" href="../../tools/tech.css">
 <link rel="stylesheet" href="../../tools/cite.css">
-<style>
-  :root{--bg:#0b1220;--card:#131c30;--card2:#0e1830;--text:#e8eefc;--muted:#9fb0d0;--accent:#4cc9f0;--ok:#06d6a0;--warn:#ffd166;--bad:#ef476f;--line:#22345c}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55;padding-bottom:90px}
-  .wrap{max-width:680px;margin:0 auto;padding:18px 16px}
-  a{color:var(--accent)}
-  .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;color:var(--muted);letter-spacing:.06em}
-  .tag{color:var(--accent);font-weight:800}
-  h1{font-size:26px;line-height:1.2;margin:10px 0 6px}
-  h2{font-size:19px;margin:30px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
-  h3{font-size:15px;margin:18px 0 6px;color:var(--accent)}
-  p{margin:8px 0}
-  .lead{color:var(--muted);font-size:15px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:12px 0}
-  .card.key{border-left:4px solid var(--accent)}
-  .card.warn{border-left:4px solid var(--warn)}
-  .eq{background:var(--card2);border-radius:10px;padding:12px 14px;margin:12px 0;text-align:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;color:#d7e6ff;overflow-x:auto}
-  .eq em{color:var(--accent);font-style:normal}
-  .why{color:var(--muted);font-size:13px}
-  .bars{display:flex;height:26px;border-radius:8px;overflow:hidden;margin:10px 0 6px;background:#0a1526}
-  .bars div{transition:width .25s}
-  .b1{background:var(--ok)}.b2{background:var(--warn)}.b3{background:var(--bad)}
-  input,button,select{font:inherit;border-radius:10px;border:1px solid #2a3f6b;background:var(--card);color:var(--text);padding:11px 12px;min-height:44px}
-  button{background:var(--accent);color:#04202e;font-weight:800;border:none;cursor:pointer}
-  button.ghost{background:var(--card);color:var(--text);border:1px solid #2a3f6b}
-  button:disabled{opacity:.45;cursor:default}
-  input[type=range]{-webkit-appearance:none;appearance:none;height:34px;background:transparent;border:none;padding:0;width:100%}
-  input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:#2a3f6b}
-  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--accent);margin-top:-9px;box-shadow:0 0 0 4px #4cc9f033}
-  .kv{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid #1b2a48;font-size:14px}
-  .kv:last-child{border:none}
-  .kv span:first-child{color:var(--muted)}
-  .kv b{font-variant-numeric:tabular-nums}
-  .row{display:flex;gap:10px;flex-wrap:wrap}
-  .row>*{flex:1;min-width:120px}
-  .steps{counter-reset:s}
-  .step{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:10px 0;opacity:0;transform:translateY(6px);transition:.25s}
-  .step.on{opacity:1;transform:none}
-  .step .lbl{font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:800;text-transform:uppercase}
-  .step .body{margin-top:4px;font-size:14px}
-  .step .num{font-family:ui-monospace,monospace;color:#d7e6ff}
-  .quiz{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
-  .opt{display:block;width:100%;text-align:left;background:var(--card2);border:1px solid var(--line);color:var(--text);font-weight:600;margin:7px 0;padding:12px 13px;border-radius:10px}
-  .opt.right{border-color:var(--ok);background:#06d6a01a}
-  .opt.wrong{border-color:var(--bad);background:#ef476f1a}
-  .fb{font-size:13px;color:var(--muted);margin-top:6px;min-height:18px}
-  .cards{display:grid;gap:10px}
-  .flip{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;min-height:64px}
-  .flip .q{font-weight:700}
-  .flip .a{display:none;margin-top:8px;color:var(--muted);border-top:1px dashed var(--line);padding-top:8px}
-  .flip.open .a{display:block}
-  .nav{position:fixed;left:0;right:0;bottom:0;background:#0b1220f2;backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom))}
-  .navin{max-width:680px;margin:0 auto;display:flex;gap:10px;align-items:center}
-  .prog{flex:1;height:7px;background:#1b2a48;border-radius:4px;overflow:hidden}
-  .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--ok));transition:width .3s}
-  .navbutton{white-space:nowrap;padding:12px 16px}
-  canvas{width:100%;height:auto;border-radius:12px;background:#0a1526;border:1px solid var(--line);display:block}
-  .badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;padding:3px 8px;border-radius:999px;background:#4cc9f022;color:var(--accent);border:1px solid #4cc9f044}
-  .ok{color:var(--ok);font-weight:800}.no{color:var(--bad);font-weight:800}
-  details{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0}
-  summary{cursor:pointer;font-weight:700;font-size:14px}
-</style>
 </head>
 <body data-lesson="01-energy-laws">
-<div class="wrap">
+<div class="page">
 
-  <div class="top">
-    <a href="../../app/index.html" style="color:var(--accent);text-decoration:none;font-weight:800;font-size:12px">‹ Library</a> <span><span class="tag">MODULE A</span> · LESSON 01</span>
-    <span>~9 min</span>
+  <header class="masthead">
+    <span class="masthead__kicker"><b>Module A</b> · Foundations</span>
+    <span class="masthead__n">Lesson 01 · ~9 min · 1 problem</span>
+  </header>
+
+  <h1>Thrust is momentum.<br>Somebody has to pay for it.</h1>
+  <p class="deck">A jet engine is an energy accountant. Fuel goes in, a hot fast jet comes out, and every joule can be followed from the combustor to the exhaust. This lesson is the ledger.</p>
+
+  <div class="note">
+    <span class="note__lab">Prerequisites</span>
+    From Lesson 00: <b>F = ṁ(V<sub>j</sub> − V<sub>0</sub>)</b>, and the idea that a large slow jet is more efficient than a small fast one at the same thrust. Everything below explains <i>why</i> that second statement is true.
   </div>
-  <h1>Where the Energy Goes</h1>
-  <p class="lead">Thrust is momentum. But thrust has to be <i>paid for</i> in energy — burned fuel, spinning metal, and a jet of hot gas. This lesson gives you the energy ledger of a jet engine.</p>
 
-  <div class="card key">
-    <h3 style="margin-top:0">Recall first (30 seconds)</h3>
-    <p class="why">Lesson 00 gave you <b>F = ṁ (V<sub>j</sub> − V<sub>0</sub>)</b>. Answer out loud: if you double the mass flow at the same jet velocity, what happens to thrust? <span id="recallA" class="why">— tap to reveal</span></p>
-    <button class="ghost" onclick="document.getElementById('recallA').innerHTML='<b style=color:#06d6a0>It doubles.</b> Thrust is linear in mass flow — which is why big fans win.'">Reveal</button>
-  </div>
+  <h2><span class="sec">01</span>Every joule is accounted for</h2>
 
-  <h2>1. Every joule is accounted for</h2>
-  <p>The compressor takes work <i>in</i>, the combustor adds heat, the turbine takes work <i>out</i>, and the nozzle converts what's left into a fast jet. Rolls-Royce states the bookkeeping plainly:</p>
+  <p>Four things happen to the air, in order. The compressor takes work <b>in</b>. The combustor adds heat. The turbine takes work <b>out</b> — some of it driving the compressor, the rest driving a fan or a propeller or leaving as jet energy. The nozzle converts what is left into velocity. Rolls-Royce states the bookkeeping in a single sentence:</p>
 
   <div class="citation" data-cite="rr2-7-heat-work"></div>
 
-  <p>That single sentence is the whole engine in one line: <b>heat change ↔ work</b>. For a gas moving steadily through a component, the energy per kilogram is the <b>enthalpy</b> <span class="eq" style="display:inline;padding:2px 6px">h = c<sub>p</sub>T</span>, so work and heat both show up as temperature changes:</p>
+  <p>That sentence is the whole engine. The reason it is so compact is that for a gas flowing steadily through a component, the energy carried per kilogram is the <b>enthalpy</b>:</p>
 
-  <div class="eq">W = <em>ṁ</em> · c<sub>p</sub> · ΔT</div>
-  <p class="why">Work (W) in watts, mass flow ṁ in kg/s, c<sub>p</sub> ≈ 1005 J/(kg·K) for cold air. This one formula does 80% of gas-turbine arithmetic — compressor work, turbine work, and (with fuel energy) combustor heat.</p>
+  <div class="eq">
+    h = c<sub>p</sub>T
+    <span class="gloss">energy per kg, for an ideal gas with constant specific heat</span>
+  </div>
 
-  <h2>2. The three moves of the cycle</h2>
-  <p>Rolls-Royce describes the cycle as three distinct changes of state:</p>
+  <p>So both heat and work show up as temperature changes, and the energy balance for any component becomes an arithmetic problem on temperatures:</p>
+
+  <div class="eq">
+    W = <em>ṁ</em> c<sub>p</sub> ΔT
+    <span class="gloss">W in watts · ṁ kg/s · c<sub>p</sub> ≈ 1005 J/(kg·K) for cold air, 1150 for hot gas</span>
+  </div>
+
+  <p>This one formula does most of the arithmetic in the entire course. Compressor work, turbine work, combustor heat: all of them are ṁc<sub>p</sub>ΔT with different signs and different ΔT. If you take one thing from this lesson, take this.</p>
+
+  <h2><span class="sec">02</span>The three moves</h2>
+
+  <p>Rolls-Royce describes the cycle as three changes of state, and it is worth reading its own words for two of them:</p>
 
   <div class="citation" data-cite="rr2-8-combustion-const-p"></div>
   <div class="citation" data-cite="rr2-8-expansion"></div>
 
-  <div class="card">
-    <div class="kv"><span>Compression</span><b>work in → pressure ↑, temperature ↑</b></div>
-    <div class="kv"><span>Combustion</span><b>heat in → temperature ↑ at ≈ constant pressure</b></div>
-    <div class="kv"><span>Expansion</span><b>work out → pressure ↓, temperature ↓</b></div>
-  </div>
-  <p class="why">"Almost constant pressure" in the combustor is what makes the gas-turbine cycle a <b>Brayton</b> cycle rather than an Otto (constant-volume) cycle. Hold that thought for Lesson 04.</p>
+  <table class="tbl">
+    <tr><th>Process</th><th>What happens</th><th>Energy</th></tr>
+    <tr><td>Compression</td><td>pressure ↑, temperature ↑, volume ↓</td><td style="font-family:var(--sans);font-size:.84rem">work in</td></tr>
+    <tr><td>Combustion</td><td>temperature ↑ at almost constant pressure</td><td style="font-family:var(--sans);font-size:.84rem">heat in</td></tr>
+    <tr><td>Expansion</td><td>pressure ↓, temperature ↓, volume ↑</td><td style="font-family:var(--sans);font-size:.84rem">work out</td></tr>
+  </table>
 
-  <h2>3. Perfect vs real: the efficiency tax</h2>
-  <p>An ideal compression or expansion has no friction, no heat leak, no turbulence. Rolls-Royce calls that <i>adiabatic</i>:</p>
+  <p>That "almost constant pressure" in the middle row is doing a lot of work, and it is easy to read past. It is the reason a gas turbine runs a <b>Brayton</b> cycle rather than an <b>Otto</b> cycle, and it is worth understanding before Lesson 04 builds on it. The combustor is an open duct: gas expands freely as it is heated, so the pressure does not rise — it stays near constant while the volume grows.</p>
+
+  <div class="note">
+    <span class="note__lab">Hold this for Lesson 04</span>
+    Constant-pressure heat addition is what gives the gas turbine its beautifully simple efficiency formula, η = 1 − PR<sup>−(γ−1)/γ</sup>. A piston engine, adding heat at constant <i>volume</i>, gets a different and more complicated expression. Same thermodynamics, different constraint, different cycle.
+  </div>
+
+  <h2><span class="sec">03</span>Perfect against real: the efficiency tax</h2>
+
+  <p>An ideal compression has no friction, no heat leak and no turbulence. Rolls-Royce gives the ideal process a name:</p>
 
   <div class="citation" data-cite="rr2-11-adiabatic"></div>
-  <p>Perfection is not available. The honest number to design against is:</p>
+
+  <p>Perfection is not on offer. The honest number to design against is stated plainly in the same paragraph, and it is the number we will use in every worked problem in the course:</p>
+
   <div class="citation" data-cite="rr2-11-90pc"></div>
 
-  <div class="card warn">
-    <b>Why this matters for every problem you'll solve.</b> An ideal compressor needs ΔT<sub>ideal</sub>. A real one needs more, because you must also heat the air by friction:
-    <div class="eq" style="margin-bottom:4px">ΔT<sub>real</sub> = ΔT<sub>ideal</sub> / <em>η<sub>c</sub></em></div>
-    <span class="why">η<sub>c</sub> = 0.9 means 11% more work than the ideal calculation — and that extra work is pure loss, dumped into the air as heat.</span>
+  <p>An ideal compressor raises the temperature from T₁ to T₂<sub>,ideal</sub>. A real one raises it further, because the friction you cannot avoid also heats the air — and that heat costs you work:</p>
+
+  <div class="eq">
+    ΔT<sub>real</sub> = ΔT<sub>ideal</sub> / <em>η<sub>c</sub></em>
+    <span class="gloss">η<sub>c</sub> = 0.90 means 11% more temperature rise, and 11% more shaft power, than the ideal calculation</span>
   </div>
 
-  <h2>4. Lab — follow the energy</h2>
-  <p>Slide the jet velocity up and watch what happens to the fuel energy you paid for. Thrust power is <b>F·V<sub>0</sub></b>; the rest leaves as kinetic energy in the jet.</p>
+  <p>The extra work is not lost to the universe in some mysterious way — it goes into the air as heat, which is why a real compressor exit is hotter than an ideal one at the same pressure ratio. It is genuinely wasted from the engine's point of view, because it has to be paid for in turbine work without contributing to pressure.</p>
 
-  <div class="card">
-    <label class="why">Jet velocity V<sub>j</sub> — <b id="vjLabel">450</b> m/s &nbsp; (flight speed V<sub>0</sub> = 250 m/s)</label>
-    <input type="range" id="vj" min="260" max="900" value="450" step="10">
-    <canvas id="lab" width="640" height="230"></canvas>
-    <div class="bars"><div class="b1" id="barThrust" style="width:50%"></div><div class="b3" id="barWaste" style="width:50%"></div></div>
-    <div class="row" style="font-size:12px;color:var(--muted)">
-      <span><span class="b1" style="display:inline-block;width:9px;height:9px;border-radius:2px"></span> Thrust power</span>
-      <span><span class="b3" style="display:inline-block;width:9px;height:9px;border-radius:2px"></span> Wasted in the jet</span>
+  <h3>And in the turbine, backwards</h3>
+
+  <p>The turbine has the same tax with the opposite sign. It extracts <i>less</i> work than ideal, so the real temperature drop is smaller and the real exit is <i>hotter</i> than ideal:</p>
+
+  <div class="eq">
+    ΔT<sub>real</sub> = <em>η<sub>t</sub></em> ΔT<sub>ideal</sub>
+    <span class="gloss">ideal in the numerator for a compressor; real in the numerator for a turbine — a classic exam trap</span>
+  </div>
+
+  <p>Keep the direction straight with one physical fact: <b>a compressor always costs more work than ideal, a turbine always delivers less</b>. If a calculation ever gives you the opposite, you have inverted a fraction.</p>
+
+  <h2><span class="sec">04</span>The interactive: follow the energy</h2>
+
+  <p>Take an engine at 250 m/s flight speed and slide the jet velocity. Thrust power delivered to the aircraft is <b>F·V₀</b>; whatever else you put into the jet leaves as kinetic energy that the aircraft never gets to use.</p>
+
+  <div class="inst">
+    <div class="inst__head"><span>Interactive · propulsive efficiency</span><span>V₀ = 250 m/s fixed</span></div>
+    <div class="inst__body">
+      <div class="slider">
+        <div class="slider__lab"><span>JET VELOCITY V<sub>j</sub></span><b id="vjLabel">450 m/s</b></div>
+        <input type="range" id="vj" min="260" max="900" value="450" step="10">
+      </div>
+      <table class="readout">
+        <tr><td>Specific thrust F/ṁ</td><td id="fPerKg">—</td></tr>
+        <tr><td>Propulsive efficiency η<sub>p</sub></td><td id="etaP">—</td></tr>
+        <tr><td>Useful (thrust) power</td><td id="pUse">—</td></tr>
+        <tr><td>Lost in the jet</td><td id="pWaste">—</td></tr>
+        <tr><td>Share of jet energy wasted</td><td id="pWastePct">—</td></tr>
+      </table>
+      <div id="labNote" class="note" style="margin:14px 0 0"></div>
     </div>
-    <div class="kv" style="margin-top:8px"><span>Propulsive efficiency η<sub>p</sub> = 2 / (1 + V<sub>j</sub>/V<sub>0</sub>)</span><b id="etaP">—</b></div>
-    <div class="kv"><span>Thrust per kg/s of air</span><b id="fPerKg">—</b></div>
-    <p class="why" id="labNote" style="margin-bottom:0"></p>
   </div>
 
-  <h2>5. Worked problem — compressor work</h2>
-  <p>A compressor ingests <b>10 kg/s</b> of air at <b>288 K</b> and delivers a pressure ratio of <b>12</b>. Compressor efficiency is <b>0.90</b>. How much shaft power does it need?</p>
-  <p class="why">Take γ = 1.4, c<sub>p</sub> = 1005 J/(kg·K). Work the steps before tapping each button — that is the whole point.</p>
+  <p>Notice the shape of it: efficiency climbs monotonically as V<sub>j</sub> approaches V₀, and there is no interior optimum. That is a genuinely useful thing to know, because it means the design question is never "what jet velocity is best?" — it is always "how large a fan can I afford, to get the jet velocity as low as possible?" The answer is set by weight, diameter and drag, not by thermodynamics.</p>
+
+  <h2><span class="sec">05</span>Worked problem: compressor power</h2>
+
+  <p>A compressor ingests <b>10 kg/s</b> of air at <b>288 K</b> and delivers a pressure ratio of <b>12</b>. Its adiabatic efficiency is <b>0.90</b>. <b>How much shaft power does it need?</b></p>
+
+  <p>Take γ = 1.4 and c<sub>p</sub> = 1005 J/(kg·K). Work each step before revealing it — reading a worked solution teaches far less than attempting one.</p>
 
   <div class="steps" id="worked">
-    <div class="step" data-step="1">
-      <div class="lbl">Step 1 · Given</div>
-      <div class="body">ṁ = 10 kg/s · T₁ = 288 K · PR = 12 · η<sub>c</sub> = 0.90 · γ = 1.4 · c<sub>p</sub> = 1005 J/kg·K</div>
+    <div class="step on">
+      <div class="step__lab">Step 1 · Given</div>
+      <div class="step__body">ṁ = 10 kg/s · T₁ = 288 K · PR = 12 · η<sub>c</sub> = 0.90 · γ = 1.4 · c<sub>p</sub> = 1005 J/(kg·K)</div>
     </div>
-    <div class="step" data-step="2">
-      <div class="lbl">Step 2 · Formula</div>
-      <div class="body">Isentropic compression: T₂<sub>ideal</sub> = T₁ · PR<sup>(γ−1)/γ</sup><br>
-      Real work: ΔT = (T₂<sub>ideal</sub> − T₁)/η<sub>c</sub> &nbsp;then&nbsp; W = ṁ c<sub>p</sub> ΔT</div>
+    <div class="step">
+      <div class="step__lab">Step 2 · The route</div>
+      <div class="step__body">Isentropic compression gives the ideal exit temperature. The efficiency converts that to the real temperature rise. Then W = ṁc<sub>p</sub>ΔT.
+        <span class="calc">T₂,ideal = T₁ · PR<sup>(γ−1)/γ</sup>
+ΔT<sub>real</sub> = (T₂,ideal − T₁)/η<sub>c</sub>
+W = ṁ c<sub>p</sub> ΔT<sub>real</sub></span>
+      </div>
     </div>
-    <div class="step" data-step="3">
-      <div class="lbl">Step 3 · Substitute</div>
-      <div class="body"><span class="num">(γ−1)/γ = 0.4/1.4 = 0.2857</span><br>
-      <span class="num">T₂,ideal = 288 × 12<sup>0.2857</sup> = <span class="check" data-expr="288*12**(0.4/1.4)">585.8</span> K</span></div>
+    <div class="step">
+      <div class="step__lab">Step 3 · Ideal exit temperature</div>
+      <div class="step__body">(γ−1)/γ = 0.4/1.4 = 0.2857
+        <span class="calc">T₂,ideal = 288 × 12<sup>0.2857</sup> = <span class="check" data-expr="288*12**(0.4/1.4)">585.8</span> K</span>
+      </div>
     </div>
-    <div class="step" data-step="4">
-      <div class="lbl">Step 4 · Real temperature rise</div>
-      <div class="body"><span class="num">ΔT<sub>ideal</sub> = 585.8 − 288 = 297.8 K</span><br>
-      <span class="num">ΔT<sub>real</sub> = 297.8 / 0.90 = <span class="check" data-expr="(288*12**(0.4/1.4)-288)/0.9">330.9</span> K</span><br>
-      <span class="num">T₂ = 288 + 330.9 = <span class="check" data-expr="288+(288*12**(0.4/1.4)-288)/0.9">618.9</span> K</span></div>
+    <div class="step">
+      <div class="step__lab">Step 4 · Real temperature rise</div>
+      <div class="step__body">
+        <span class="calc">ΔT<sub>ideal</sub> = 585.8 − 288 = 297.8 K
+ΔT<sub>real</sub> = 297.8 / 0.90 = <span class="check" data-expr="(288*12**(0.4/1.4)-288)/0.9">330.9</span> K
+T₂ = 288 + 330.9 = <span class="check" data-expr="288+(288*12**(0.4/1.4)-288)/0.9">618.9</span> K</span>
+      </div>
     </div>
-    <div class="step" data-step="5">
-      <div class="lbl">Step 5 · Compute power</div>
-      <div class="body"><span class="num">W = 10 × 1005 × 330.9 = <span class="check" data-expr="10*1005*((288*12**(0.4/1.4)-288)/0.9)/1e6">3.33</span> MW</span></div>
+    <div class="step">
+      <div class="step__lab">Step 5 · Power</div>
+      <div class="step__body">
+        <span class="calc">W = 10 × 1005 × 330.9 = <span class="check" data-expr="10*1005*((288*12**(0.4/1.4)-288)/0.9)/1e6">3.33</span> MW</span>
+      </div>
     </div>
-    <div class="step" data-step="6">
-      <div class="lbl">Step 6 · Sanity check</div>
-      <div class="body">3.3 MW is about 4,400 shp — believable for a mid-size turbofan core. If you'd forgotten η<sub>c</sub> you'd have got 2.99 MW, a 10% error that would under-size the turbine. <b>Always ask: is this number plausible for a real engine?</b></div>
+    <div class="step">
+      <div class="step__lab">Step 6 · Sanity check</div>
+      <div class="step__body">3.33 MW is about 4,465 shaft horsepower — entirely believable for the core of a mid-size turbofan. Two errors to watch for. Had you forgotten η<sub>c</sub> you would have got 2.99 MW, a 10% undersize that would leave the turbine short of power. Had you multiplied by 0.90 instead of dividing, you would have got 2.69 MW — the classic inversion. <b>Always ask whether the answer is plausible for a real machine.</b></div>
     </div>
   </div>
-  <button id="revealBtn">Reveal next step</button>
+  <button class="btn btn--ghost" data-reveal="worked">Reveal next step</button>
 
-  <h2>6. Your turn</h2>
-  <p>Same engine, now the turbine. Gas enters at <b>T₃ = 1500 K</b>, expands through a pressure ratio of <b>12</b>, turbine efficiency <b>0.90</b>, and drives <b>10 kg/s</b>. Hot-gas properties: γ = 1.33, c<sub>p</sub> = 1150 J/(kg·K).</p>
-  <p><b>What is the turbine exit temperature T₄?</b></p>
-  <div class="row">
+  <h3>Your turn: the turbine side</h3>
+
+  <p>Same engine, now the turbine. Gas enters at <b>T₃ = 1500 K</b>, expands through a pressure ratio of <b>12</b>, and the turbine adiabatic efficiency is <b>0.90</b>. Hot-gas properties: γ = 1.33, c<sub>p</sub> = 1150 J/(kg·K).</p>
+
+  <p><b>What is the turbine exit temperature T₄?</b> (In kelvin, to the nearest kelvin.)</p>
+
+  <div class="ask">
     <input type="number" id="ans" placeholder="T₄ in K" inputmode="decimal">
-    <button id="checkBtn">Check</button>
+    <button class="btn" id="checkBtn">Check</button>
   </div>
   <div id="ansFb" class="fb"></div>
 
-  <details>
-    <summary>Show the solution</summary>
-    <p class="why">T₄,ideal = 1500 / 12<sup>(0.33/1.33)</sup> = 1500/1.8525 = <b>809.6 K</b><br>
-    ΔT<sub>ideal</sub> = 690.4 K → ΔT<sub>real</sub> = 0.90 × 690.4 = <b>621.3 K</b><br>
-    T₄ = 1500 − 621.3 = <b>878.7 K</b></p>
-    <p class="why">Note the direction: in a turbine the real exit temperature is <i>higher</i> than ideal, because friction reheats the gas instead of doing useful work. Same tax, opposite sign.</p>
+  <details class="fc" style="margin-top:1.4rem">
+    <summary>Show the full solution</summary>
+    <div class="a">
+      <span class="calc" style="display:block;font-family:var(--mono);font-size:.86rem;line-height:1.9">
+T₄,ideal = 1500 / 12<sup>(0.33/1.33)</sup> = 1500 / 1.8525 = <b>809.7 K</b>
+ΔT<sub>ideal</sub> = 1500 − 809.7 = 690.3 K
+ΔT<sub>real</sub> = 0.90 × 690.3 = <b>621.3 K</b>
+T₄ = 1500 − 621.3 = <b>878.7 K</b>
+      </span>
+      <p style="margin-top:.6rem">Note the direction: the real exit is <i>hotter</i> than ideal (809.7 K), because friction reheats the gas instead of doing useful work. Same tax as the compressor, opposite sign. If you got 809.7 you used the isentropic relation and forgot the efficiency; if you got 733 you divided by η<sub>t</sub> where you should have multiplied.</p>
+    </div>
   </details>
 
-  <h2>7. Check yourself</h2>
+  <h2><span class="sec">06</span>Check yourself</h2>
+
+  <p>Each option explains itself, right or wrong.</p>
+
   <div class="quiz" data-quiz="1"
        data-prompt="A compressor has isentropic exit temperature 586 K, real exit 620 K, inlet 288 K. What is η_c?">
     <div class="quiz__opts">
@@ -216,6 +220,7 @@
     <div class="quiz__why" hidden></div>
     <div class="quiz__fig" hidden></div>
   </div>
+
   <div class="quiz" data-quiz="2"
        data-prompt="In a gas turbine, combustion is modelled as:">
     <div class="quiz__opts">
@@ -240,6 +245,7 @@
     <div class="quiz__why" hidden></div>
     <div class="quiz__fig" hidden></div>
   </div>
+
   <div class="quiz" data-quiz="3"
        data-prompt="You raise the pressure ratio at fixed T₃. What happens to compressor work?">
     <div class="quiz__opts">
@@ -265,179 +271,147 @@
     <div class="quiz__fig" hidden></div>
   </div>
 
-  <h2>8. Flashcards</h2>
-  <div class="cards">
-    <div class="flip"><div class="q">Enthalpy of a gas?</div><div class="a">h = c<sub>p</sub>T — the energy per kg carried by the flow. Work and heat appear as ΔT.</div></div>
-    <div class="flip"><div class="q">Isentropic relation for compression?</div><div class="a">T₂/T₁ = (p₂/p₁)<sup>(γ−1)/γ</sup></div></div>
-    <div class="flip"><div class="q">Compressor efficiency definition?</div><div class="a">η<sub>c</sub> = ΔT<sub>ideal</sub> / ΔT<sub>real</sub> — always ≤ 1.</div></div>
-    <div class="flip"><div class="q">Turbine efficiency definition?</div><div class="a">η<sub>t</sub> = ΔT<sub>real</sub> / ΔT<sub>ideal</sub> — the real drop is smaller than ideal.</div></div>
-    <div class="flip"><div class="q">Why is combustion at constant pressure?</div><div class="a">The combustor is an open duct at near-constant pressure; gas expands freely as it heats. That defines the Brayton cycle.</div></div>
-  </div>
+  <p style="text-align:right"><span data-quiz-score hidden></span></p>
 
-  <h2>Sources for this lesson</h2>
-  <p class="why">Each card below is a verbatim quote from the book, machine-checked against the extracted PDF text, with the printed page number. Tap <b>Open page ↗</b> to see it in the book.</p>
+  <h2><span class="sec">07</span>Cards to keep</h2>
+
+  <details class="fc"><summary>Enthalpy of a gas</summary><div class="a">h = c<sub>p</sub>T — the energy per kilogram carried by the flow. Heat and work both appear as changes in T.</div></details>
+  <details class="fc"><summary>Work from a temperature change</summary><div class="a">W = ṁc<sub>p</sub>ΔT. Does most of the arithmetic in the whole course.</div></details>
+  <details class="fc"><summary>Isentropic relation for compression</summary><div class="a">T₂/T₁ = (p₂/p₁)<sup>(γ−1)/γ</sup>, with (γ−1)/γ = 0.2857 for air.</div></details>
+  <details class="fc"><summary>Compressor efficiency</summary><div class="a">η<sub>c</sub> = ΔT<sub>ideal</sub>/ΔT<sub>real</sub>, always ≤ 1. You always pay more work than ideal.</div></details>
+  <details class="fc"><summary>Turbine efficiency</summary><div class="a">η<sub>t</sub> = ΔT<sub>real</sub>/ΔT<sub>ideal</sub>. The real drop is <i>smaller</i> than ideal, so you get less work. Opposite bookkeeping to the compressor.</div></details>
+  <details class="fc"><summary>Why combustion is at constant pressure</summary><div class="a">The combustor is an open duct; the gas expands freely as it is heated, so pressure stays near constant while volume grows. That defines the Brayton cycle. Rolls-Royce ¶2-8.</div></details>
+
+  <h2><span class="sec">08</span>Sources</h2>
+  <p class="deck">Verbatim, machine-checked against the extracted text, with printed page numbers.</p>
   <div class="citation" data-cite="rr2-7-heat-work"></div>
   <div class="citation" data-cite="rr2-8-combustion-const-p"></div>
   <div class="citation" data-cite="rr2-8-expansion"></div>
   <div class="citation" data-cite="rr2-11-adiabatic"></div>
   <div class="citation" data-cite="rr2-11-90pc"></div>
 
-</div>
+  <footer class="footnav">
+    <div class="footnav__prog"><i id="progBar"></i></div>
+    <a href="../../app/index.html">Library</a>
+    <a href="../00-thrust-equation/index.html">← 00</a>
+    <a href="../02-ideal-gas/index.html">02 →</a>
+  </footer>
 
-<div class="nav">
-  <div class="navin">
-    <div class="prog"><i id="progBar"></i></div>
-    <a class="navbutton ghost" href="../00-thrust-equation/index.html" style="border-radius:10px;padding:12px 14px;text-decoration:none">← 00</a>
-    <a class="navbutton ghost" href="../02-ideal-gas/index.html" style="border-radius:10px;padding:12px 14px;text-decoration:none">02 →</a>
-  </div>
 </div>
 
 <script type="application/json" id="citeData">
 {
   "rr2-7-heat-work": {
-    "book": "rollsroyce",
-    "ch": 2,
-    "para": 7,
-    "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 7, "page": 12,
     "quote": "whether energy is added by combustion or by compression, or is extracted by the turbine, the heat change is directly proportional to the work added or taken from the gas",
     "why": "The energy ledger: heat in, work out, and the two are proportional."
   },
   "rr2-8-combustion-const-p": {
-    "book": "rollsroyce",
-    "ch": 2,
-    "para": 8,
-    "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 8, "page": 12,
     "quote": "During combustion, when fuel is added to the air and burnt to increase the temperature, there is a corresponding increase in volume whilst the pressure remains almost constant",
     "why": "Why a gas turbine runs a Brayton (constant-pressure) cycle."
   },
   "rr2-8-expansion": {
-    "book": "rollsroyce",
-    "ch": 2,
-    "para": 8,
-    "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 8, "page": 12,
     "quote": "During expansion, when work is taken from the gas stream by the turbine assembly, there is a decrease in temperature and pressure with a corresponding increase in volume",
     "why": "The turbine step: work out, temperature and pressure down."
   },
   "rr2-11-adiabatic": {
-    "book": "rollsroyce",
-    "ch": 2,
-    "para": 11,
-    "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 11, "page": 12,
     "quote": "When the air is compressed or expanded at 100 per cent efficiency, the process is said to be adiabatic.",
     "why": "The ideal reference process used in every cycle calculation."
   },
   "rr2-11-90pc": {
-    "book": "rollsroyce",
-    "ch": 2,
-    "para": 11,
-    "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 11, "page": 12,
     "quote": "90 per cent is a good adiabatic efficiency for the compressor and turbine",
     "why": "The efficiency figure used throughout this course's worked problems."
   }
 }
 </script>
 <script src="../../tools/cite.js"></script>
-<script>
-// ---------- lab ----------
-const V0 = 250, eta = document.getElementById('etaP');
-function drawLab(vj){
-  const c = document.getElementById('lab'), ctx = c.getContext('2d');
-  const W = c.width, H = c.height;
-  ctx.clearRect(0,0,W,H);
-  // ground line
-  ctx.strokeStyle='#22345c'; ctx.lineWidth=2;
-  ctx.beginPath(); ctx.moveTo(0,H-40); ctx.lineTo(W,H-40); ctx.stroke();
-  // engine body
-  const ex=110, ey=H-120, ew=150, eh=54;
-  ctx.fillStyle='#1b2a48'; ctx.strokeStyle='#4cc9f0';
-  roundRect(ctx, ex, ey, ew, eh, 12); ctx.fill(); ctx.stroke();
-  ctx.fillStyle='#4cc9f0'; ctx.font='bold 12px sans-serif'; ctx.textAlign='center';
-  ctx.fillText('ENGINE', ex+ew/2, ey+eh/2+4);
-  // aircraft speed arrow (left)
-  const arrowW = 30 + V0/12;
-  ctx.strokeStyle='#06d6a0'; ctx.fillStyle='#06d6a0'; ctx.lineWidth=3;
-  ctx.beginPath(); ctx.moveTo(20,H-93); ctx.lineTo(20+arrowW,H-93); ctx.stroke();
-  arrow(ctx, 20+arrowW, H-93, 0);
-  ctx.font='12px sans-serif'; ctx.fillText('V₀ = 250 m/s', 20+arrowW/2, H-103);
-  // jet plume
-  const len = 60 + (vj-260)/5;
-  const grad = ctx.createLinearGradient(ex+ew, ey+eh/2, ex+ew+len, ey+eh/2);
-  grad.addColorStop(0, vj>650?'#ef476f':'#ffd166');
-  grad.addColorStop(1, '#4cc9f000');
-  ctx.fillStyle = grad;
-  ctx.beginPath();
-  ctx.moveTo(ex+ew, ey+8);
-  ctx.quadraticCurveTo(ex+ew+len*0.6, ey+eh/2, ex+ew+len, ey+eh/2);
-  ctx.quadraticCurveTo(ex+ew+len*0.6, ey+eh-8, ex+ew, ey+eh-16);
-  ctx.closePath(); ctx.fill();
-  ctx.fillStyle='#cdd9f2'; ctx.font='12px sans-serif';
-  ctx.fillText('Vj = '+vj+' m/s', Math.min(ex+ew+len/2, W-60), ey-8);
-  // particle speed hint
-  ctx.fillStyle='#9fb0d0'; ctx.font='11px sans-serif'; ctx.textAlign='left';
-  ctx.fillText('longer plume = faster jet = more wasted kinetic energy', 14, 22);
-}
-function roundRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
-function arrow(ctx,x,y,rot){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-10,-5);ctx.lineTo(-10,5);ctx.closePath();ctx.fill();ctx.restore();}
-
-function updateLab(){
-  const vj = +document.getElementById('vj').value;
-  document.getElementById('vjLabel').textContent = vj;
-  const ep = 2/(1+vj/V0);
-  eta.textContent = (ep*100).toFixed(1)+'%';
-  document.getElementById('fPerKg').textContent = (vj-V0).toFixed(0)+' N per kg/s';
-  document.getElementById('barThrust').style.width = (ep*100)+'%';
-  document.getElementById('barWaste').style.width = (100-ep*100)+'%';
-  const note = ep>0.78 ? 'Efficient in propulsion terms — but a 900 m/s jet needs a lot of turbine work. Real engines balance this against engine size.' :
-               ep>0.6  ? 'Moderate. This is roughly a low-bypass military turbofan.' :
-                         'Poor propulsive efficiency — most fuel energy leaves as jet kinetic energy. This is why modern civil engines use big fans and low jet speeds.';
-  document.getElementById('labNote').textContent = note;
-  drawLab(vj);
-  if(window.PropCite) window.PropCite.record('events','lab-01');
-}
-document.getElementById('vj').addEventListener('input', updateLab);
-updateLab();
-
-// ---------- worked steps ----------
-const steps = [...document.querySelectorAll('#worked .step')];
-let shown = 0;
-function revealStep(){
-  if(shown >= steps.length) return;
-  steps[shown].classList.add('on');
-  shown++;
-  document.getElementById('revealBtn').textContent = shown>=steps.length ? 'All steps shown ✓' : 'Reveal next step ('+shown+'/'+steps.length+')';
-  document.getElementById('revealBtn').disabled = shown>=steps.length;
-  const done = shown>=steps.length;
-  if(done && window.PropCite) window.PropCite.record('sections','worked');
-}
-document.getElementById('revealBtn').addEventListener('click', revealStep);
-
-// ---------- your turn ----------
-document.getElementById('checkBtn').addEventListener('click', ()=>{
-  const v = parseFloat(document.getElementById('ans').value);
-  const fb = document.getElementById('ansFb');
-  if(isNaN(v)){ fb.innerHTML='Enter a number.'; return; }
-  const target = 1500 - 0.90*(1500 - 1500/Math.pow(12,0.33/1.33));
-  const within = Math.abs(v-target)/target < 0.02;
-  fb.innerHTML = within
-    ? '<span class="ok">✓ Correct.</span> 878.7 K. The real exit is hotter than ideal (809.6 K) — friction puts heat back into the gas.'
-    : '<span class="no">Not quite.</span> Check the direction: does the real turbine drop the temperature more or less than ideal? Re-read step 4 of the worked problem.';
-  if(within && window.PropCite) window.PropCite.record('quiz','your-turn',true);
-});
-
-
-// ---------- flashcards ----------
-document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('open')));
-
-// ---------- progress ----------
-function updateProgress(){
-  const h = document.documentElement;
-  const pct = Math.min(100, (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100);
-  document.getElementById('progBar').style.width = pct + '%';
-}
-document.addEventListener('scroll', updateProgress, {passive:true});
-updateProgress();
-</script>
 <script src="../../tools/quiz.js"></script>
 <script src="../../tools/quizfigs.js"></script>
+<script>
+// ---- step reveal ----
+document.querySelectorAll('[data-reveal]').forEach(btn => {
+  const host = document.getElementById(btn.dataset.reveal);
+  btn.addEventListener('click', () => {
+    const steps = [...host.querySelectorAll('.step')];
+    const next = steps.find(s => !s.classList.contains('on'));
+    if (next) next.classList.add('on');
+    const done = steps.every(s => s.classList.contains('on'));
+    btn.textContent = done ? 'All steps shown' : 'Reveal next step';
+    btn.disabled = done;
+    if (done && window.PropCite) window.PropCite.record('sections', 'worked');
+  });
+});
+
+// ---- lab: propulsive efficiency ----
+const V0 = 250;
+const vjEl = document.getElementById('vj');
+
+function updateLab() {
+  const vj = +vjEl.value;
+  document.getElementById('vjLabel').textContent = vj + ' m/s';
+
+  const ep = 2 / (1 + vj / V0);
+  document.getElementById('etaP').textContent = (ep * 100).toFixed(1) + ' %';
+  document.getElementById('fPerKg').textContent = (vj - V0) + ' N per kg/s';
+
+  // per kg/s of air: useful power = F*V0, jet power = ½Vj² relative to the aircraft
+  const useful = (vj - V0) * V0 / 1000;          // kW per kg/s
+  const total = 0.5 * vj * vj / 1000;            // kW per kg/s (ground frame)
+  const waste = Math.max(total - useful, 0);
+  document.getElementById('pUse').textContent = useful.toFixed(1) + ' kW/(kg/s)';
+  document.getElementById('pWaste').textContent = waste.toFixed(1) + ' kW/(kg/s)';
+  document.getElementById('pWastePct').textContent = (100 * waste / total).toFixed(1) + ' %';
+
+  const note = document.getElementById('labNote');
+  const msg = ep > 0.78
+    ? ['High propulsive efficiency', 'The jet is only slightly faster than the aircraft, so most of the energy goes into useful thrust power. But note the <i>specific thrust</i> is now small: this engine is big for the thrust it makes, because it is moving a great deal of air only a little.']
+    : ep > 0.6
+      ? ['Moderate', 'Roughly the regime of a low-bypass military turbofan. Acceptable at high flight speed, wasteful at low speed.']
+      : ['Poor propulsive efficiency', 'Most of the fuel energy is leaving as jet kinetic energy the aircraft cannot use. This is exactly the problem the high-bypass fan was invented to solve — and it is why pure turbojets disappeared from civil aviation.'];
+  note.innerHTML = '<span class="note__lab">' + msg[0] + '</span>' + msg[1];
+
+  if (window.PropCite) window.PropCite.record('events', 'lab-01');
+}
+
+vjEl.addEventListener('input', updateLab);
+updateLab();
+
+// ---- your turn: turbine exit ----
+document.getElementById('checkBtn').addEventListener('click', () => {
+  const v = parseFloat(document.getElementById('ans').value);
+  const fb = document.getElementById('ansFb');
+  if (isNaN(v)) { fb.className = 'fb is-no'; fb.innerHTML = 'Enter a number.'; return; }
+
+  const target = 1500 - 0.90 * (1500 - 1500 / Math.pow(12, 0.33 / 1.33));
+  const within = Math.abs(v - target) / target < 0.02;
+
+  if (within) {
+    fb.className = 'fb is-ok';
+    fb.innerHTML = '<span class="ok">Correct — 878.7 K.</span> The real exit is <i>hotter</i> than the ideal 809.7 K, because friction puts heat back into the gas rather than removing it as work. Same tax as the compressor, opposite sign.';
+    if (window.PropCite) window.PropCite.record('quiz', 'your-turn', true);
+  } else if (Math.abs(v - 809.7) / 809.7 < 0.02) {
+    fb.className = 'fb is-no';
+    fb.innerHTML = '<span class="no">That is the ideal exit.</span> You used the isentropic relation and stopped there. The turbine only achieves 90% of the ideal temperature drop — multiply the drop by η<sub>t</sub> before subtracting.';
+  } else if (Math.abs(v - 733) / 733 < 0.02) {
+    fb.className = 'fb is-no';
+    fb.innerHTML = '<span class="no">That is the inverted answer.</span> You divided the ideal drop by 0.90 instead of multiplying, giving a drop of 767 K and an exit of 733 K. That would mean the real turbine extracts <i>more</i> work than an ideal one, which cannot happen. A real turbine gets less, so its drop is smaller and its exit is hotter.';
+  } else {
+    fb.className = 'fb is-no';
+    fb.innerHTML = '<span class="no">Not quite.</span> Check the direction first: should the real exit be hotter or colder than the ideal 809.6 K? Then re-read step 4 of the worked problem for the pattern.';
+  }
+});
+
+// ---- scroll progress ----
+function prog() {
+  const h = document.documentElement;
+  const bar = document.getElementById('progBar');
+  if (bar) bar.style.width = Math.min(100, (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100) + '%';
+}
+document.addEventListener('scroll', prog, { passive: true }); prog();
+</script>
 </body>
 </html>
