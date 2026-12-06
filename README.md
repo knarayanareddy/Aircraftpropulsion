@@ -12,7 +12,7 @@ Python verifier proves the quote and the numbers match before anything ships.
 
 | Piece | Path | What it does |
 |---|---|---|
-| Library / home | `app/index.html` | Module A lessons, reading progress, review queue, install-to-home-screen |
+| Library / home | `app/index.html` | Published lessons, reading progress, review queue, install-to-home-screen |
 | **Full-books reader** | `app/books/reader.html` | pdf.js viewer for the complete Rolls-Royce + Anderson PDFs, hash-routed (`#book/page`), chapter jump list |
 | Citation layer | `tools/cite.js`, `tools/cite.css` | Renders verified quote cards; **Open page ↗** deep-links to the exact PDF page and shows the quote above it |
 | Module A lessons | `lessons/00…03` | Interactive lessons: recall, sliders/canvas, step-by-step worked problems, quizzes, flashcards |
@@ -25,10 +25,10 @@ Python verifier proves the quote and the numbers match before anything ships.
 ## Quick start
 
 ```bash
-# 1. Put the two PDFs where the reader expects them (they are gitignored)
-#    Google Drive -> "Aircraft propulsion" -> download
-#    -> save as app/books/rollsroyce.pdf and app/books/anderson.pdf
-#    or: python3 tools/download_books.py     (pip install gdown)
+# 1. Rolls-Royce The Jet Engine is bundled at app/books/rollsroyce.pdf
+#    under written redistribution permission confirmed by the project owner.
+#    Anderson remains local-only: save it as app/books/anderson.pdf if licensed.
+#    For private Drive access: python3 tools/download_books.py (pip install gdown).
 
 # 2. Serve it
 python3 -m http.server 8080
@@ -71,7 +71,7 @@ lesson is wrong. See `docs/VERIFICATION.md`.
 ## Roadmap
 
 - **Module A — Foundations: complete** (00 thrust, 01 energy, 02 mass flow, 03 compressible flow)
-- Module B — air-breathing engines (Brayton, ramjet, turbojet, turbofan, turboprop, components)
+- Module B — air-breathing engines (04 Brayton → 05 turbojet → 06 core components → 07 turbofan → 08 turboprop/turboshaft → 09 ramjet; scramjet remains a separately sourced extension)
 - Module C — intakes & shocks, nozzles, propellers
 - Module D — performance & sizing (Anderson Ch.5–7)
 - Module E — electric / hybrid / distributed propulsion

@@ -271,7 +271,7 @@
     ],
     "citation_link_format": "app/books/reader.html?q=<verbatim quote>#<book>/<pdf_page>",
     "page_rule": "lessons cite printed (book) page; reader adds pdf_offset",
-    "pdf_policy": "PDFs are gitignored; user drops them into app/books/ or runs tools/download_books.py"
+    "pdf_policy": "Rolls-Royce The Jet Engine PDF is bundled under written redistribution permission confirmed by the project owner; Anderson remains local-only and gitignored absent separate permission."
   },
   "tooling": {
     "verify": "python3 tools/verify_lessons.py   # citations + recomputed numbers",

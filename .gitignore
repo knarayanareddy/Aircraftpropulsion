@@ -1,4 +1,4 @@
-# Books: copyrighted PDFs, 44 MB total. Keep them local / host them privately.
+# PDFs stay ignored by default; Rolls-Royce is force-tracked under written redistribution permission.
 app/books/*.pdf
 sources/*.pdf
 sources/**/*.pdf
