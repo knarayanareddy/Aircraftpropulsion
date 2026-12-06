@@ -1,0 +1,54 @@
+{
+  "id": "04-brayton-cycle",
+  "title": "The cycle everything else is built on",
+  "module": "B",
+  "order": 4,
+  "minutes": 14,
+  "prereqs": ["01-energy-laws", "03-compressible-flow"],
+  "sources": ["rollsroyce"],
+  "source_scope": "Rolls-Royce Ch.2 ¶7–8, ¶11 (energy ledger, constant-pressure combustion, adiabatic reference, component efficiency)",
+  "concepts": [
+    "Brayton cycle: two isentropic legs, two constant-pressure legs",
+    "Constant-pressure heat addition distinguishes Brayton from Otto",
+    "Ideal thermal efficiency = 1 - PR^-((gamma-1)/gamma), independent of T3",
+    "Pressure ratio is the efficiency lever; T3 is the power lever",
+    "Back-work ratio and the two optima (efficiency vs specific work)",
+    "Real component efficiencies cut efficiency by ~10 points at PR=12"
+  ],
+  "figures": [
+    { "id": "4.0", "type": "inline-svg", "subject": "four-process schematic" },
+    { "id": "4.1", "type": "derived-svg", "generator": "tools/make_figures.py::fig_brayton", "subject": "T-s diagram, PR=12, T3=1500K" }
+  ],
+  "interactive": [
+    { "id": "ts-lab", "file": "tools/cycle.js", "controls": ["PR 2-40", "T3 900-1900 K", "eta_c 0.70-1.00"], "note": "draws the cycle and reports the same numbers as the worked problem; warns when net work <= 0" }
+  ],
+  "citations": [
+    { "id": "rr2-7-heat-work", "pages": [12], "anchors": ["ch2/para7"] },
+    { "id": "rr2-8-combustion-const-p", "pages": [12], "anchors": ["ch2/para8"] },
+    { "id": "rr2-8-expansion", "pages": [12], "anchors": ["ch2/para8"] },
+    { "id": "rr2-11-adiabatic", "pages": [12], "anchors": ["ch2/para11"] },
+    { "id": "rr2-11-90pc", "pages": [12], "anchors": ["ch2/para11"] }
+  ],
+  "worked_problems": [
+    {
+      "id": "brayton-core",
+      "given": { "PR": 12, "T1_K": 288, "T3_K": 1500, "eta_c": 0.90, "eta_t": 0.90, "gamma": 1.4, "cp_J_kgK": 1005 },
+      "answer": { "T2_K": 618.9, "T4_K": 813.7, "wc_kJ_kg": 332.5, "wt_kJ_kg": 689.7, "net_kJ_kg": 357.2, "qin_kJ_kg": 885.5, "eta_th_pct": 40.3, "ideal_eta_pct": 50.8, "BWR_pct": 48 },
+      "verified_by": "tools/verify_lessons.py (9 numeric checks) + independent Python recompute"
+    },
+    {
+      "id": "better-compressor",
+      "given": { "eta_c": 0.95 },
+      "answer": { "T2_K": 601.4, "eta_th_pct": 41.5 },
+      "verified_by": "js tolerance check (1.5%)"
+    }
+  ],
+  "srs_cards": [
+    "Ideal Brayton efficiency = 1 - PR^-((gamma-1)/gamma)",
+    "Combustion is constant-pressure (open duct)",
+    "Back-work ratio = w_c / w_t; ~50-60% in modern engines",
+    "Efficiency optimum at high PR; specific-work optimum lower",
+    "Isentropic T ratio = PR^((gamma-1)/gamma)"
+  ],
+  "status": "published"
+}

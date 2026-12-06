@@ -18,3 +18,10 @@ dist/
 .DS_Store
 Thumbs.db
 *.swp
+
+# python cache
+tools/__pycache__/
+__pycache__/
+
+# figure proof artefacts (regenerate with tools/make_figures.py)
+docs/figures/raw/

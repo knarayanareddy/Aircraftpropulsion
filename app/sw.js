@@ -1,6 +1,6 @@
 /* Precache the shell + lessons so the app opens offline.
    Bump CACHE when lessons change. PDFs are cached on demand by the reader. */
-const CACHE = 'propulsion-v2';
+const CACHE = 'propulsion-v3';
 const SHELL = [
   './',
   './index.html',
@@ -13,7 +13,10 @@ const SHELL = [
   '../lessons/00-thrust-equation/index.html',
   '../lessons/01-energy-laws/index.html',
   '../lessons/02-ideal-gas/index.html',
-  '../lessons/03-compressible-flow/index.html'
+  '../lessons/03-compressible-flow/index.html',
+  '../lessons/04-brayton-cycle/index.html',
+  '../tools/tech.css',
+  '../tools/cycle.js'
 ];
 
 self.addEventListener('install', e => {

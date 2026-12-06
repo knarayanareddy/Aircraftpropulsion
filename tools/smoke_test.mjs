@@ -14,7 +14,8 @@ const pages = [
   { file: 'lessons/00-thrust-equation/index.html', name: 'lesson 00' },
   { file: 'lessons/01-energy-laws/index.html', name: 'lesson 01' },
   { file: 'lessons/02-ideal-gas/index.html', name: 'lesson 02' },
-  { file: 'lessons/03-compressible-flow/index.html', name: 'lesson 03' }
+  { file: 'lessons/03-compressible-flow/index.html', name: 'lesson 03' },
+  { file: 'lessons/04-brayton-cycle/index.html', name: 'lesson 04' }
 ];
 
 let failures = 0;
@@ -89,10 +90,11 @@ for (const p of pages) {
   // worked steps
   const reveal = doc.getElementById('revealBtn');
   if (reveal) {
+    const before = doc.querySelectorAll('.step.on').length;
     reveal.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    const on = doc.querySelectorAll('.step.on').length;
-    if (on !== 1) fail('reveal button did not reveal exactly one step (got ' + on + ')');
-    else pass('step-through worked problem works');
+    const after = doc.querySelectorAll('.step.on').length;
+    if (after !== before + 1) fail('reveal advanced ' + (after - before) + ' steps (expected 1)');
+    else pass('step-through worked problem works (' + after + ' visible)');
   }
 
   // sliders
