@@ -1,0 +1,61 @@
+/* Precache the shell + lessons so the app opens offline.
+   Bump CACHE when lessons change. PDFs are cached on demand by the reader. */
+const CACHE = 'propulsion-v2';
+const SHELL = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './icon.svg',
+  './reader.html',
+  './books/books.json',
+  '../tools/cite.js',
+  '../tools/cite.css',
+  '../lessons/00-thrust-equation/index.html',
+  '../lessons/01-energy-laws/index.html',
+  '../lessons/02-ideal-gas/index.html',
+  '../lessons/03-compressible-flow/index.html'
+];
+
+self.addEventListener('install', e => {
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => Promise.allSettled(SHELL.map(u => c.add(u))))
+      .then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', e => {
+  e.waitUntil(
+    caches.keys()
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', e => {
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+
+  // PDFs: cache-first, then network, then let the reader show its fallback card.
+  if (url.pathname.endsWith('.pdf')) {
+    e.respondWith(
+      caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+        return res;
+      }).catch(() => new Response('', { status: 504 })))
+    );
+    return;
+  }
+
+  // Everything else: network-first with cache fallback (keeps lessons fresh, still offline-capable).
+  e.respondWith(
+    fetch(e.request)
+      .then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put(e.request, copy));
+        return res;
+      })
+      .catch(() => caches.match(e.request).then(hit => hit || caches.match('./index.html')))
+  );
+});

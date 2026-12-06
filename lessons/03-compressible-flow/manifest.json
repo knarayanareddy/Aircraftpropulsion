@@ -1,0 +1,49 @@
+{
+  "id": "03-compressible-flow",
+  "title": "When Air Fights Back",
+  "module": "A",
+  "order": 3,
+  "minutes": 10,
+  "prereqs": ["02-ideal-gas"],
+  "sources": ["rollsroyce"],
+  "source_scope": "Rolls-Royce Ch.2 ¶13 (convergent vs convergent-divergent nozzles, supersonic flow); Ch.3 ¶22 (transonic fan tip speed, Mach 1.5 tip flow); Ch.1 ¶14 (typical turbojet exit velocity)",
+  "concepts": [
+    "Speed of sound a = sqrt(gamma R T); Mach number M = V/a",
+    "Total temperature T0 = T(1 + (gamma-1)/2 M^2) and why work input raises T0",
+    "Isentropic relations T2/T1 = (p2/p1)^((gamma-1)/gamma), density relation",
+    "Converging nozzle chokes at M = 1; critical pressure ratio 0.528 / 1.893",
+    "Choked mass flow depends only on p0, T0 and throat area",
+    "Supersonic expansion requires a convergent-divergent nozzle",
+    "Transonic fan: 1,500 ft/s tip speed gives M_rel ~ 1.44 at 288 K"
+  ],
+  "citations": [
+    { "id": "rr3-22-tip-speed", "pages": [25], "anchors": ["ch3/para22"] },
+    { "id": "rr2-13-convergent", "pages": [12], "anchors": ["ch2/para13"] },
+    { "id": "rr2-13-cd", "pages": [12], "anchors": ["ch2/para13"] },
+    { "id": "rr1-14-2000fps", "pages": [4], "anchors": ["ch1/para14"] }
+  ],
+  "worked_problems": [
+    {
+      "id": "fan-tip-mach",
+      "given": { "V_tip_m_s": 457, "V_axial_m_s": 180, "T_K": 288, "gamma": 1.4, "R": 287 },
+      "answer": { "a_m_s": 340.17, "W_m_s": 491.17, "M_rel": 1.4439 },
+      "cross_check": "Rolls-Royce ¶22 states 'up to Mach 1.5 at the tip' -> within 4%",
+      "verified_by": "tools/verify_lessons.py"
+    },
+    {
+      "id": "nozzle-exit-temp",
+      "given": { "p0_bar": 4.0, "p_exit_bar": 2.2, "T0_K": 500 },
+      "answer": { "T_exit_K": 421.5, "pressure_ratio": 1.818, "choked": false },
+      "verified_by": "js tolerance check (2%)"
+    }
+  ],
+  "srs_cards": [
+    "a = sqrt(gamma R T)",
+    "T0 = T (1 + (gamma-1)/2 M^2)",
+    "T2/T1 = (p2/p1)^((gamma-1)/gamma)",
+    "Choking: p0/p_exit >= 1.893 for gamma = 1.4",
+    "Critical temperature T* = T0 * 2/(gamma+1)",
+    "Supersonic expansion needs a C-D nozzle"
+  ],
+  "status": "published"
+}

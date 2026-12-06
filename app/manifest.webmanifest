@@ -1,0 +1,14 @@
+{
+  "name": "Aircraft Propulsion — Phone Refresher",
+  "short_name": "Propulsion",
+  "description": "Self-paced interactive aircraft propulsion refresher, grounded in Rolls-Royce and Anderson with page-level citations.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
