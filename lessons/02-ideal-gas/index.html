@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>Moving the Air — Aircraft Propulsion</title>
-<link rel="stylesheet" href="../../tools/tech.css">
+<link rel="stylesheet" href="../../tools/tech.css?v=9">
 <link rel="stylesheet" href="../../tools/cite.css">
 </head>
 <body data-lesson="02-ideal-gas">
@@ -21,23 +21,25 @@
 
   <div class="note">
     <span class="note__lab">Prerequisites</span>
-    From Lesson 00: <b>F = ṁ(V<sub>j</sub> − V<sub>0</sub>)</b>. Thrust is linear in mass flow, so mass flow is the quantity worth being able to calculate. That is the whole lesson.
+    From Lesson 00: <b>F ≈ ṁ(V<sub>j</sub> − V<sub>0</sub>)</b> for a pressure-matched jet with fuel mass neglected. Continuity links this first-order thrust model to the area and density the engine can ingest.
   </div>
 
   <h2><span class="sec">01</span>Continuity: the one equation that sizes everything</h2>
 
-  <p>Every duct in the engine — intake, compressor, combustor, turbine, nozzle — carries the same mass of air per second along its length, because mass does not accumulate inside a steady machine:</p>
+  <p>For a steady streamtube with no side flow, mass conservation says the same mass crosses each plane per second. In a real core, fuel addition, bleed extraction and flow splits modify the stream being tracked; for first sizing, treat the air stream as conserved:</p>
 
   <div class="eq">
     <em>ṁ</em> = ρ A V
     <span class="gloss">kg/s = (kg/m³) × m² × (m/s)</span>
   </div>
 
-  <p>Three variables, one constraint. Fix the mass flow — and the mass flow is set by how much thrust you want — and you are left with a trade between area, density and velocity that runs through the entire design of the engine:</p>
+  <p>Three variables, one constraint. For a chosen thrust and assumed specific thrust, the required mass flow is estimated; continuity then links area, density and velocity:</p>
+  <p>The integral form is the more general statement. The familiar product assumes approximately uniform density and axial velocity on the plane; that assumption is useful for first sizing, not a substitute for integrating distorted fan-face flow.</p>
+  <div class="eq">ṁ = ∫<sub>A</sub> ρV<sub>n</sub>dA &nbsp;≈&nbsp; ρAV<sub>x</sub><span class="gloss">steady mass conservation; Vₙ is velocity normal to the plane</span></div>
 
   <ul>
-    <li>In the <b>compressor</b>, density rises as pressure rises. To keep the axial velocity roughly constant, the annulus must <b>narrow</b> toward the rear. Look at any cutaway: the compressor is a cone, not a cylinder.</li>
-    <li>In the <b>nozzle</b>, velocity rises. At fixed density the duct must <b>narrow</b> too — but for the opposite reason, and only until the throat.</li>
+    <li>Through a typical axial <b>compressor</b>, pressure and density rise overall. If axial speed is kept roughly constant, continuity requires the annulus area to contract overall; individual rows and actual annulus profiles are not a perfect cone.</li>
+    <li>In the <b>nozzle</b>, velocity rises. In a subsonic nozzle, acceleration requires convergence. If the flow becomes supersonic downstream of a throat, acceleration instead requires divergence (derived in Lesson 03).</li>
     <li>At <b>altitude</b>, density falls. At fixed area and speed the mass flow must fall, and thrust falls with it.</li>
   </ul>
 
@@ -45,7 +47,7 @@
 
   <h2><span class="sec">02</span>Density, and where it comes from</h2>
 
-  <p>Duct design works in density, but instruments and handbooks give pressure and temperature. The bridge is the ideal gas law, and it is exact enough for everything in this course:</p>
+  <p>Duct design works in density, but instruments and handbooks give pressure and temperature. The bridge is the perfect-gas relation, a useful first model for these calculations; high-temperature composition and variable specific heats require refinements:</p>
 
   <div class="eq">
     ρ = p / (R T)
@@ -54,15 +56,15 @@
 
   <p>The units catch people out constantly: <b>p must be in pascals</b>, not bar or kPa, and <b>T must be in kelvin</b>, not Celsius. A pressure typed as 1.0 instead of 100000 gives a density a hundred thousand times too small and a fan diameter that dwarfs a building.</p>
 
-  <p>Two conditions worth memorising, because they anchor everything else:</p>
+  <p>Two reference states used as exercise inputs (density is calculated from the listed pressure and temperature):</p>
 
   <table class="tbl">
     <tr><th>Condition</th><th>p</th><th>T</th><th>ρ</th></tr>
-    <tr><td>Sea level, ISA</td><td>101 325 Pa</td><td>288 K</td><td>1.225 kg/m³</td></tr>
-    <tr><td>Cruise, 11 km</td><td>22 632 Pa</td><td>216.7 K</td><td>0.364 kg/m³</td></tr>
+    <tr><td>Reference A</td><td>101 325 Pa</td><td>288 K</td><td>1.225 kg/m³</td></tr>
+    <tr><td>Reference B</td><td>22 632 Pa</td><td>216.65 K</td><td>0.364 kg/m³</td></tr>
   </table>
 
-  <p>Cruise density is about <b>30%</b> of sea-level density. Since ṁ = ρAV and the fan is a fixed piece of metal, an engine at cruise passes roughly a third of the air it passes on the runway. That single fact drives a great deal of engine and aircraft design, and it is the punchline of this lesson's worked problem.</p>
+  <p>For these two inputs, ρ<sub>B</sub>/ρ<sub>A</sub> = <b>0.297</b>. If a comparison holds the capture area and axial speed fixed, continuity predicts mass flow in the same ratio. This isolates the density effect; it is not, by itself, a prediction of a real engine's altitude thrust lapse.</p>
 
   <div class="citation" data-cite="rr2-12-nozzle-thrust"></div>
 
@@ -72,7 +74,7 @@
 
   <h2><span class="sec">03</span>The interactive: what bypass ratio really buys</h2>
 
-  <p>Fix the thrust at <b>120 kN</b> and the flight speed at <b>250 m/s</b>. Now vary the bypass ratio. As bypass ratio rises, the engine must move more air more gently — and the numbers that matter all move together.</p>
+  <p>For this deliberately simplified model, hold F = <b>120 kN</b>, V₀ = <b>250 m/s</b>, core flow = <b>50 kg/s</b>, inlet density = <b>1.21 kg/m³</b> and axial speed = <b>180 m/s</b>. Treat all air as a single uniform pressure-matched jet, neglect fuel mass and pressure thrust, and vary BPR. This is a momentum/continuity illustration, not an engine performance map.</p>
 
   <div class="inst">
     <div class="inst__head"><span>Interactive · bypass trade</span><span>F = 120 kN, V₀ = 250 m/s</span></div>
@@ -81,21 +83,23 @@
         <div class="slider__lab"><span>BYPASS RATIO B</span><b id="bLabel">5.0</b></div>
         <input type="range" id="bpr" min="0" max="12" value="5" step="0.5">
       </div>
+      <p class="note" style="margin:0 0 12px"><span class="note__lab">Model boundary</span>One uniform jet; ṁ<sub>total</sub> = ṁ<sub>core</sub>(1+BPR); pressure thrust, fuel addition, component work, drag and weight are omitted.</p>
       <table class="readout">
         <tr><td>Total mass flow</td><td id="mTot">—</td></tr>
         <tr><td>Bypass mass flow</td><td id="mByp">—</td></tr>
         <tr><td>Jet velocity required</td><td id="vjNeed">—</td></tr>
         <tr><td>Propulsive efficiency η<sub>p</sub></td><td id="etaP">—</td></tr>
         <tr><td>Fan diameter (at 180 m/s axial)</td><td id="diam">—</td></tr>
-        <tr><td>Jet energy per unit thrust power</td><td id="waste">—</td></tr>
+        <tr><td>Residual jet-energy / useful-power ratio</td><td id="waste">—</td></tr>
       </table>
       <div id="bNote" class="note" style="margin:14px 0 0"></div>
     </div>
   </div>
 
-  <p>The trade is almost embarrassingly clean. Every doubling of bypass ratio cuts the required jet velocity and raises propulsive efficiency — and every step also grows the fan, which means weight, nacelle drag, and ground clearance problems. That is why the trend toward higher bypass ratio is real but asymptotic: <b>0.5 → 1.5 → 5 → 9 → 11</b> over seventy years, each step bought with a genuinely harder mechanical problem. Rolls-Royce's own figure of about six times core flow was written when that was ambitious.</p>
+  <p>Within this model, increasing BPR raises total mass flow, so the required velocity increment and ideal residual jet energy fall while the ideal η<sub>p</sub> rises. The calculated diameter also grows because A = ṁ/(ρV<sub>x</sub>). These equations show the direction of the trade, not its aircraft-level optimum: weight, nacelle drag, installation and detailed fan aerodynamics are outside this model.</p>
 
   <div class="citation" data-cite="rr2-18-bypass-ratio"></div>
+  <div class="citation" data-cite="rr3-22-bypass-mass"></div>
 
   <h2><span class="sec">04</span>Worked problem: size a fan</h2>
 
@@ -137,14 +141,14 @@ D = √(4A/π)</span>
     </div>
     <div class="step">
       <div class="step__lab">Step 6 · Sanity check</div>
-      <div class="step__body">1.32 m is about <b>52 inches</b> — the CFM56 / V2500 class, which is exactly where a 300 kg/s engine sits. If you got 13 m you multiplied where you should have divided. If you got 0.013 m you forgot to convert bar to pascals. The sanity check against a real engine you can picture is the single most valuable habit in this course.</div>
+      <div class="step__body">The 1.32 m result is the diameter of the idealized circular capture plane under the stated uniform-flow assumptions, not a claimed measured fan diameter for a named engine. If you got 13 m you likely mishandled area units; if you got 0.013 m, check bar-to-pascal conversion.</div>
     </div>
   </div>
   <button class="btn btn--ghost" data-reveal="worked">Reveal next step</button>
 
-  <h3>Your turn: the same fan at altitude</h3>
+  <h3>Your turn: mass flow in the specified lower-density state</h3>
 
-  <p>The same engine cruises at <b>11 000 m</b>, where p = 0.226 bar and T = 216 K. The fan still spins at the same speed, so the axial velocity is still <b>180 m/s</b>, and the area is obviously unchanged. <b>What mass flow does the same fan pass at cruise?</b> (kg/s, nearest whole number.)</p>
+  <p>Use the stated second reference condition p = <b>22 632 Pa</b>, T = <b>216.65 K</b>, with capture area A = <b>1.378 m²</b> and axial velocity V = <b>180 m/s</b> held fixed. What mass flow follows from the ideal-gas law and continuity? (kg/s, nearest whole number.)</p>
 
   <div class="ask">
     <input type="number" id="ans" placeholder="ṁ in kg/s" inputmode="decimal">
@@ -156,12 +160,47 @@ D = √(4A/π)</span>
     <summary>Show the full solution</summary>
     <div class="a">
       <span class="calc" style="display:block;font-family:var(--mono);font-size:.86rem;line-height:1.9">
-ρ = 22 600 / (287 × 216) = 0.3646 kg/m³
-ṁ = 0.3646 × 1.378 × 180 = <b>90.4 kg/s</b>
+ρ = 22 632 / (287 × 216.65) = 0.3640 kg/m³
+ṁ = 0.36398 × 1.378 × 180 = <b>90.3 kg/s</b>
       </span>
-      <p style="margin-top:.6rem">One third of the sea-level mass flow, from identical hardware. This is <i>the</i> reason an engine loses thrust with altitude, and it is why engines are flat-rated below a "corner" altitude and then fall off above it: below the corner the engine is limited by turbine temperature, above it by the air it can physically swallow. Anderson Ch.5 covers the aircraft side of the same problem.</p>
+      <p style="margin-top:.6rem">With area and axial velocity held fixed, the result follows directly from the specified density. This is a continuity exercise, not a prediction of engine thrust or a control schedule.</p>
     </div>
   </details>
+
+  <h3>Worked problem 2 — split core and bypass flow</h3>
+  <p>A turbofan has core air flow 50 kg/s and bypass ratio BPR = 5. Find bypass flow, total air flow, and the fraction of total flow that bypasses the core.</p>
+  <div class="steps" id="worked2">
+    <div class="step on"><div class="step__lab">Step 1 · Apply the definition</div><div class="step__body">BPR = ṁ<sub>bypass</sub>/ṁ<sub>core</sub>, so ṁ<sub>bypass</sub> = BPR × ṁ<sub>core</sub>.</div></div>
+    <div class="step"><div class="step__lab">Step 2 · Bypass and total flow</div><div class="step__body"><span class="calc">ṁ<sub>bypass</sub> = 5×50 = <span class="check" data-expr="5*50">250</span> kg/s<br>ṁ<sub>total</sub> = 250+50 = <span class="check" data-expr="(5+1)*50">300</span> kg/s</span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · Bypass fraction</div><div class="step__body"><span class="calc">fraction = 250/300 = <span class="check" data-expr="250/300*100">83.3</span>%</span>A bypass ratio of five means five parts bypass stream for one part core stream; the fan handles both streams upstream, while only the core passes through the combustor and turbine.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked2">Reveal next step</button>
+
+  <h3>Worked problem 3 — altitude reduces mass flow at fixed area and speed</h3>
+  <p>For an illustrative fixed capture area A = 1.378 m² and axial speed 180 m/s, compare a reference state (ρ = 1.21 kg/m³) with a specified lower-density state (p = 22 632 Pa, T = 216.65 K). This holds area and speed fixed; it is not a full engine matching calculation.</p>
+  <div class="steps" id="worked3">
+    <div class="step on"><div class="step__lab">Step 1 · Sea-level condition</div><div class="step__body"><span class="calc">ṁ₀ = 1.21×1.378×180 = <span class="check" data-expr="1.21*1.378*180">300.1</span> kg/s</span></div></div>
+    <div class="step"><div class="step__lab">Step 2 · density in the specified second state</div><div class="step__body"><span class="calc">ρ = p/(RT) = 22 632/(287×216.65) = <span class="check" data-expr="22632/(287*216.65)">0.364</span> kg/m³</span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · Altitude mass flow</div><div class="step__body"><span class="calc">ṁ₁₁ = 0.36398×1.378×180 = <span class="check" data-expr="(22632/(287*216.65))*1.378*180">90.3</span> kg/s<br>ṁ₁₁/ṁ₀ = <span class="check" data-expr="(22632/(287*216.65))/1.21*100">30.1</span>%</span></div></div>
+    <div class="step"><div class="step__lab">Step 4 · State the limitation</div><div class="step__body">The ratio follows because A and V were deliberately fixed. A real engine's corrected speed, nozzle matching and control schedule change with altitude, so this is not a thrust-lapse prediction by itself.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked3">Reveal next step</button>
+
+  <h3>Worked problem 4 — area penalty when face velocity is reduced</h3>
+  <p>At sea-level density 1.21 kg/m³, pass 300 kg/s through a circular capture plane. Compare 180 m/s and 150 m/s axial velocities. What diameter does continuity require?</p>
+  <div class="steps" id="worked4">
+    <div class="step on"><div class="step__lab">Step 1 · Solve continuity for area</div><div class="step__body">A = ṁ/(ρV). For a circular plane, D = √(4A/π).</div></div>
+    <div class="step"><div class="step__lab">Step 2 · At 180 m/s</div><div class="step__body"><span class="calc">A = 300/(1.21×180) = <span class="check" data-expr="300/(1.21*180)">1.377</span> m²; &nbsp;D = <span class="check" data-expr="(4*(300/(1.21*180))/3.141592653589793)**.5">1.324</span> m</span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · At 150 m/s</div><div class="step__body"><span class="calc">A = 300/(1.21×150) = <span class="check" data-expr="300/(1.21*150)">1.653</span> m²; &nbsp;D = <span class="check" data-expr="(4*(300/(1.21*150))/3.141592653589793)**.5">1.451</span> m</span></div></div>
+    <div class="step"><div class="step__lab">Step 4 · Scale law</div><div class="step__body">At fixed ρ and ṁ, A ∝ 1/V and D ∝ 1/√V. A 16.7% lower face speed needs <span class="check" data-expr="((300/(1.21*150))/(300/(1.21*180))-1)*100">20.0</span>% more area and about <span class="check" data-expr="((4*(300/(1.21*150))/3.141592653589793)**.5/(4*(300/(1.21*180))/3.141592653589793)**.5-1)*100">9.5</span>% more diameter.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked4">Reveal next step</button>
+
+  <h3>Worked problem 5 — see the bypass-ratio momentum trade</h3>
+  <p>At V₀ = 250 m/s and a target of 120 kN, compare a core-only stream of 50 kg/s with a total fan stream of 300 kg/s. Under the momentum-only model, estimate jet speed and ideal propulsive efficiency for each.</p>
+  <div class="steps" id="worked5">
+    <div class="step on"><div class="step__lab">Step 1 · Rearrange thrust</div><div class="step__body">V<sub>j</sub> = V₀ + F/ṁ; this comparison ignores pressure thrust and mass added by fuel.</div></div>
+    <div class="step"><div class="step__lab">Step 2 · Core-only stream</div><div class="step__body"><span class="calc">V<sub>j</sub> = 250+120 000/50 = <span class="check" data-expr="250+120000/50">2650</span> m/s<br>η<sub>p</sub> = 2V₀/(V₀+V<sub>j</sub>) = <span class="check" data-expr="2*250/(250+(250+120000/50))*100">17.2</span>%</span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · Fan stream</div><div class="step__body"><span class="calc">V<sub>j</sub> = 250+120 000/300 = <span class="check" data-expr="250+120000/300">650</span> m/s<br>η<sub>p</sub> = <span class="check" data-expr="2*250/(250+(250+120000/300))*100">55.6</span>%</span></div></div>
+    <div class="step"><div class="step__lab">Step 4 · Interpret without overclaiming</div><div class="step__body">The larger stream needs a much smaller velocity increment for the same momentum thrust and has higher ideal propulsive efficiency. The model does not include fan power, component losses, nacelle drag or mass/diameter cost; those decide whether the real engine trade is worthwhile.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked5">Reveal next step</button>
 
   <h2><span class="sec">05</span>Check yourself</h2>
 
@@ -200,12 +239,12 @@ D = √(4A/π)</span>
       </div>
       <div class="quiz__opt" data-correct="true"
         data-why-short="Correct — it is a mass-flow ratio."
-        data-why="BPR = ṁ<sub>bypass</sub>/ṁ<sub>core</sub>. Rolls-Royce ¶2-18 defines it this way, and ¶3-22 notes that a given flow per unit area sets the frontal area for that mass flow — which is why high-bypass engines are physically large. BPR is the single number that best characterises a turbofan's cycle: it sets the exhaust velocity, and therefore the propulsive efficiency.">
+        data-why="BPR = ṁ<sub>bypass</sub>/ṁ<sub>core</sub>. Rolls-Royce ¶2-18 defines it this way, and ¶3-22 notes that a given flow per unit area sets the frontal area for that mass flow — which is why high-bypass engines are physically large. BPR is an important turbofan design parameter. In the simplified single-jet model used in the lab, increasing total flow at fixed thrust lowers the required velocity increment; real core and bypass streams have distinct states.">
         bypass mass flow / core mass flow
       </div>
       <div class="quiz__opt"
         data-why-short="No — pressures are nearly equal across the split."
-        data-why="The bypass and core streams leave the fan at essentially the <i>same</i> pressure; that is what makes the fan a single-stage device with one delivery pressure. The ratio of their pressures is therefore close to 1 and carries no information. Bypass ratio is about how the fan's mass flow is <i>divided</i>, not about pressure.">
+        data-why="Pressure ratios can describe individual components, but they are not the definition of bypass ratio. BPR is the ratio of bypass-stream mass flow to core-stream mass flow; downstream pressure states require a separate station-by-station analysis.">
         bypass pressure / core pressure
       </div>
     </div>
@@ -214,23 +253,23 @@ D = √(4A/π)</span>
   </div>
 
   <div class="quiz" data-quiz="3"
-       data-prompt="At 11 km the same fan passes far less air. Why?">
+       data-prompt="In the fixed-area, fixed-speed model, a lower-density inlet state has lower mass flow. Why?">
     <div class="quiz__opts">
       <div class="quiz__opt"
         data-figure="lapseBars" data-figure-args="{&quot;sea&quot;:true}"
-        data-why-short="No — the fan's mechanical speed is unchanged."
-        data-why="The fan turns at the same rpm for a given throttle setting; what changes is the <i>mass</i> of each cubic metre of air it sweeps. At 11 km the air is roughly a third as dense as at sea level, so the same swept volume delivers a third of the mass flow. Blaming the fan speed would send you looking for a mechanical fault that is not there.">
+        data-why-short="No — this model holds area and axial velocity fixed."
+        data-why="This exercise holds area and normal velocity fixed. A real engine may change corrected speed and operating point with ambient conditions; a density-only explanation is valid here because those other variables are held fixed by the model.">
         the fan spins slower
       </div>
       <div class="quiz__opt" data-correct="true"
         data-figure="lapseBars" data-figure-args="{}"
-        data-why-short="Correct — density falls with altitude."
-        data-why="ṁ = ρAV. A and V are set by the fan and the flight condition, but ρ at 11 km is about 0.364 kg/m³ against 1.225 at sea level — a factor of 3.4. This is why thrust falls with altitude far faster than either pressure or temperature, and why an engine rated at 120 kN at sea level delivers perhaps 25–30 kN at cruise.">
+        data-why-short="Correct — density changes mass flow when A and V are fixed."
+        data-why="For the stated states, ρ = p/(RT) gives 0.364 kg/m³ for B and 1.225 kg/m³ for A. With A and V fixed, ṁ = ρAV therefore falls to 29.7% of its reference value. This result is the mass-flow ratio only; translating it into engine thrust needs a matched engine model.">
         air density is lower
       </div>
       <div class="quiz__opt"
-        data-why-short="No — the air is colder, not hotter."
-        data-why="At 11 km the ISA temperature is about 217 K, some 70 K <i>colder</i> than at sea level. Colder air is actually denser per unit pressure, so temperature is working weakly <i>against</i> the density loss, not causing it. The dominant effect is the pressure fall from 101.3 kPa to 22.6 kPa, which the ideal gas law turns directly into a density fall.">
+        data-why-short="No — compare the combined p/T change, not temperature alone."
+        data-why="Temperature is part of density through ρ = p/(RT). For a controlled comparison at the same pressure, lower temperature would increase density; for these two reference states both pressure and temperature differ, so evaluate their combined ratio rather than attributing the change to temperature alone.">
         the air is hotter
       </div>
     </div>
@@ -245,8 +284,8 @@ D = √(4A/π)</span>
   <details class="fc"><summary>Continuity for a duct</summary><div class="a">ṁ = ρAV. In steady flow the same mass passes every station.</div></details>
   <details class="fc"><summary>Density from pressure and temperature</summary><div class="a">ρ = p/(RT), p in Pa, T in kelvin, R = 287 J/(kg·K) for air.</div></details>
   <details class="fc"><summary>Why compressors narrow toward the rear</summary><div class="a">Density rises as pressure rises, so keeping A = ṁ/(ρV) and V roughly constant forces the annulus area down.</div></details>
-  <details class="fc"><summary>Why thrust falls with altitude</summary><div class="a">ṁ = ρAV falls as density drops. At 11 km density is ~30% of sea level, so the same fan passes about a third of the air. Flat-rating softens this but cannot remove it.</div></details>
-  <details class="fc"><summary>Typical bypass ratio</summary><div class="a">Modern civil engines sit around 9–12. Rolls-Royce ¶3-22 gives "typically six times the core flow" for the generation it describes.</div></details>
+  <details class="fc"><summary>Density effect at fixed area and velocity</summary><div class="a">From ṁ = ρAV, holding A and V fixed makes the mass-flow ratio equal the density ratio. This is an isolated continuity result, not a full engine thrust-lapse model.</div></details>
+  <details class="fc"><summary>Bypass ratio</summary><div class="a">BPR = ṁ<sub>bypass</sub>/ṁ<sub>core</sub>. The cited Rolls-Royce text gives a typical fan mass flow six times core flow for its described design context; this is a source-specific example, not a universal modern range.</div></details>
   <details class="fc"><summary>The cost of high bypass ratio</summary><div class="a">A larger fan: weight, nacelle drag, and ground clearance. The propulsive-efficiency gain is real, but it is bought mechanically, not thermodynamically.</div></details>
 
   <h2><span class="sec">07</span>Sources</h2>
@@ -296,7 +335,7 @@ D = √(4A/π)</span>
 }
 </script>
 <script src="../../tools/cite.js"></script>
-<script src="../../tools/quiz.js"></script>
+<script src="../../tools/quiz.js?v=9"></script>
 <script src="../../tools/quizfigs.js"></script>
 <script>
 // ---- step reveal ----
@@ -339,17 +378,17 @@ function updateLab() {
 
   let lab, msg;
   if (B < 0.5) {
-    lab = 'Pure turbojet';
-    msg = 'No bypass at all: 50 kg/s accelerated to ' + vj.toFixed(0) + ' m/s. Propulsive efficiency of ' + (ep * 100).toFixed(0) + '% means most of the fuel energy is leaving as jet kinetic energy. This is why the pure turbojet lasted about a decade in civil service.';
+    lab = 'BPR = 0 case';
+    msg = 'In this model, 50 kg/s must reach ' + vj.toFixed(0) + ' m/s to make the specified thrust. The model reports ideal propulsive efficiency ' + (ep * 100).toFixed(1) + '%; it does not calculate fuel energy or represent a complete turbojet.';
   } else if (B < 4) {
-    lab = 'Low bypass';
-    msg = 'The military-turbofan regime. Modest propulsive efficiency, but a compact, high-specific-thrust engine that is small and light — which matters far more for a fighter than fuel burn does.';
+    lab = 'Lower-BPR case';
+    msg = 'The selected BPR gives a uniform-jet speed of ' + vj.toFixed(0) + ' m/s and ideal ηp = ' + (ep * 100).toFixed(1) + '%. This is the momentum-model result only, not a military-engine classification.';
   } else if (B < 9) {
-    lab = 'High bypass';
-    msg = 'Civil transport territory. The jet is now only ' + vj.toFixed(0) + ' m/s, so most of the energy goes into useful thrust power. The fan is ' + D.toFixed(2) + ' m in diameter — that size is the price, and it is a real one: weight, nacelle drag, and ground clearance.';
+    lab = 'Higher-BPR case';
+    msg = 'The selected mass flow gives Vj = ' + vj.toFixed(0) + ' m/s and ideal ηp = ' + (ep * 100).toFixed(1) + '%. The notional circular capture diameter is ' + D.toFixed(2) + ' m at the specified density and axial speed.';
   } else {
-    lab = 'Ultra-high bypass';
-    msg = 'Efficiency is excellent, but returns are flattening: every extra unit of B now buys about a percentage point. Meanwhile the fan is ' + D.toFixed(2) + ' m across and getting heavier faster than it is getting better. This is why the civil trend has slowed rather than continued upward forever.';
+    lab = 'Upper end of this slider';
+    msg = 'In this simplified model ηp = ' + (ep * 100).toFixed(1) + '% and the notional capture diameter is ' + D.toFixed(2) + ' m. This output alone cannot decide if a real aircraft should use this BPR; omitted mass, drag and installation costs matter.';
   }
   document.getElementById('bNote').innerHTML = '<span class="note__lab">' + lab + '</span>' + msg;
 
@@ -365,19 +404,19 @@ document.getElementById('checkBtn').addEventListener('click', () => {
   const fb = document.getElementById('ansFb');
   if (isNaN(v)) { fb.className = 'fb is-no'; fb.innerHTML = 'Enter a number.'; return; }
 
-  const rho2 = 22600 / (287 * 216);
+  const rho2 = 22632 / (287 * 216.65);
   const target = rho2 * 1.378 * 180;
 
   if (Math.abs(v - target) / target < 0.03) {
     fb.className = 'fb is-ok';
-    fb.innerHTML = '<span class="ok">Correct — about 90 kg/s.</span> (' + target.toFixed(1) + ' kg/s exact.) One third of the sea-level flow, from identical hardware, purely because density fell. Thrust falls in proportion, which is why the same engine delivers roughly 25–30 kN at cruise instead of 120 kN on the runway.';
+    fb.innerHTML = '<span class="ok">Correct — about 90 kg/s.</span> (' + target.toFixed(1) + ' kg/s from the unrounded inputs.) Because area and axial velocity were held fixed, mass flow changes in proportion to the specified density. This does not by itself predict a real engine thrust.';
     if (window.PropCite) window.PropCite.record('quiz', 'your-turn', true);
   } else if (v > 280) {
     fb.className = 'fb is-no';
-    fb.innerHTML = '<span class="no">Too high.</span> That is close to the sea-level value. Density at 11 km is about 0.36 kg/m³ against 1.21 at sea level — you need to recompute ρ at the cruise condition before applying ṁ = ρAV.';
+    fb.innerHTML = '<span class="no">Too high.</span> That is close to reference state A. Recompute ρ = p/(RT) using the specified state-B values, then apply ṁ = ρAV.';
   } else if (v < 25) {
     fb.className = 'fb is-no';
-    fb.innerHTML = '<span class="no">Too low.</span> Check whether you converted 0.226 bar to pascals. If you used 0.226 instead of 22 600, your density is five orders of magnitude too small.';
+    fb.innerHTML = '<span class="no">Too low.</span> Check whether you converted 0.226 bar to pascals. If you enter pressure in bar rather than pascals, the density is three orders of magnitude too small.';
   } else {
     fb.className = 'fb is-no';
     fb.innerHTML = '<span class="no">Not quite.</span> ρ = p/(RT) at the cruise condition, then ṁ = ρAV with the same A = 1.378 m² and V = 180 m/s. Work it in two lines.';

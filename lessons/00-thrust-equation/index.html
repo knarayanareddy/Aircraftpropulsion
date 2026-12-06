@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>Thrust from Momentum — Aircraft Propulsion</title>
-<link rel="stylesheet" href="../../tools/tech.css">
+<link rel="stylesheet" href="../../tools/tech.css?v=9">
 <link rel="stylesheet" href="../../tools/cite.css">
 </head>
 <body data-lesson="00-thrust-equation">
@@ -26,7 +26,7 @@
 
   <h2><span class="sec">01</span>Where the push comes from</h2>
 
-  <p>A large turbofan at takeoff produces roughly <b>120 kN</b> — about the weight of twelve cars. It produces that force without touching the ground, without a propeller in any obvious sense, and without anything to push against except air it has itself accelerated.</p>
+  <p>A large turbofan at takeoff can produce thrust on the order of <b>120 kN</b> — comparable to the static weight of about 12 tonnes. It produces that force without touching the ground, without a propeller in any obvious sense, and without anything to push against except air it has itself accelerated.</p>
 
   <p>The accounting is Newton's third law, and Rolls-Royce opens the book with it:</p>
 
@@ -57,10 +57,15 @@
   <ul>
     <li><b>ṁ<sub>e</sub>V<sub>e</sub></b> — momentum per second leaving the nozzle. This is the productive term.</li>
     <li><b>ṁ<sub>0</sub>V<sub>0</sub></b> — momentum per second arriving with the aircraft. At the same mass flow this term grows with flight speed, which is why net thrust falls as you fly faster even though the exhaust has not changed.</li>
-    <li><b>(p<sub>e</sub> − p<sub>0</sub>)A<sub>e</sub></b> — a genuine force whenever the nozzle exit pressure differs from ambient. Zero for a perfectly expanded nozzle, and often a few percent of thrust otherwise.</li>
+    <li><b>(p<sub>e</sub> − p<sub>0</sub>)A<sub>e</sub></b> — a genuine force whenever exit pressure differs from ambient. It is zero for a perfectly expanded nozzle; its fraction of total thrust depends on the exit state and area.</li>
   </ul>
 
   <p>For a <b>static</b> engine on a test bed, V<sub>0</sub> = 0, and with a perfectly expanded nozzle the whole thing collapses to <b>F = ṁV<sub>e</sub></b>. Two numbers. That is the entire thrust equation under test-bed conditions, and it is enough to design a first estimate.</p>
+
+  <h3>Where the equation comes from</h3>
+  <p>Take a control volume around the engine, with positive x pointing aft. Newton's second law for steady one-dimensional flow says the net external force on the fluid equals the outgoing momentum flux minus the incoming momentum flux. The engine feels the equal and opposite force. Atmospheric pressure cancels if the control surface is extended to a uniform ambient field; if we cut it at a nozzle exit where p<sub>e</sub> ≠ p<sub>0</sub>, the unbalanced pressure force must be retained:</p>
+  <div class="eq">F<sub>engine</sub> = ṁ<sub>e</sub>V<sub>e</sub> − ṁ<sub>0</sub>V<sub>0</sub> + (p<sub>e</sub>−p<sub>0</sub>)A<sub>e</sub><span class="gloss">steady, one-dimensional control volume; positive thrust forward</span></div>
+  <p>Neglecting fuel mass relative to air sets ṁ<sub>e</sub> ≈ ṁ<sub>0</sub> = ṁ and gives the familiar momentum-only form F ≈ ṁ(V<sub>e</sub>−V<sub>0</sub>). This approximation is useful, but it is not an identity: for accurate engine matching, fuel addition, bleed, cooling flows, nonuniform velocity and pressure thrust can matter.</p>
 
   <h3>Worked example</h3>
   <p>An engine passes <b>300 kg/s</b> and exhausts it at <b>400 m/s</b>. Static thrust?</p>
@@ -78,7 +83,7 @@
     </div>
     <div class="step">
       <div class="step__lab">Step 3 · Sanity check against a real engine</div>
-      <div class="step__body">120 kN is the takeoff thrust of a CFM56-class engine. The parameters were not invented — they are roughly the real ones. Getting an answer in the right band for a real machine is the check that separates a calculation from a guess.</div>
+      <div class="step__body">120 kN is a plausible thrust scale for a large civil engine, but these paired flow and velocity values are a teaching example, not a claimed measurement of a specific engine. Check the order of magnitude, not the identity of the hardware.</div>
     </div>
     <div class="step">
       <div class="step__lab">Step 4 · Now change one thing</div>
@@ -100,9 +105,10 @@
 
   <p>Only part of that energy does useful work. The aircraft is moving, so the thrust is doing useful work at rate <b>F·V₀</b>; the rest is shed into the jet. The ratio of useful to total is the <b>propulsive efficiency</b>:</p>
 
+  <p>For a pressure-matched jet with equal inlet and exit mass flow, the kinetic-energy increase in the stream is ½ṁ(V<sub>j</sub>²−V<sub>0</sub>²). Divide the aircraft's useful power F V<sub>0</sub> = ṁ(V<sub>j</sub>−V<sub>0</sub>)V<sub>0</sub> by that increase and factor the difference of squares:</p>
   <div class="eq">
-    η<sub>p</sub> = 2 / (1 + V<sub>j</sub>/V<sub>0</sub>)
-    <span class="gloss">→ 1 when V<sub>j</sub> approaches V<sub>0</sub>; small when the jet is far faster than the aircraft</span>
+    η<sub>p</sub> = [ṁ(V<sub>j</sub>−V<sub>0</sub>)V<sub>0</sub>] / [½ṁ(V<sub>j</sub>²−V<sub>0</sub>²)] = 2V<sub>0</sub>/(V<sub>j</sub>+V<sub>0</sub>)
+    <span class="gloss">ideal momentum model; ηₚ tends to 1 as Vⱼ approaches V₀, but the required mass flow grows</span>
   </div>
 
   <p>Which is exactly the conclusion Rolls-Royce draws, and the reason the bypass ratio exists at all:</p>
@@ -112,6 +118,42 @@
   <p>So the design instinct is: <b>move as much air as possible, as slowly as possible</b>, subject to the engine still being small enough to hang under a wing. That tension — efficiency wants a large slow jet, weight and drag want a compact engine — is the theme of Modules B and D.</p>
 
   <div class="citation" data-cite="rr1-9-mass-dv"></div>
+
+  <h3>Worked problem 2 — include fuel mass and pressure thrust</h3>
+  <p>Air enters at 300 kg/s and 200 m/s; 3 kg/s of fuel is added. Exhaust speed is 500 m/s. The exit is 2.0 kPa above ambient over 0.50 m². Use the one-dimensional control-volume equation.</p>
+  <div class="steps" id="worked2">
+    <div class="step on"><div class="step__lab">Step 1 · Keep the mass streams distinct</div><div class="step__body">ṁ<sub>e</sub> = 300 + 3 = 303 kg/s; ṁ<sub>0</sub> = 300 kg/s. The fuel adds mass to the outgoing momentum flux.</div></div>
+    <div class="step"><div class="step__lab">Step 2 · Momentum contribution</div><div class="step__body"><span class="calc">F<sub>mom</sub> = 303×500 − 300×200 = <span class="check" data-expr="(303*500-300*200)/1000">91.5</span> kN</span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · Pressure contribution</div><div class="step__body"><span class="calc">F<sub>p</sub> = (2 000 Pa)(0.50 m²) = <span class="check" data-expr="2000*.5/1000">1.0</span> kN</span></div></div>
+    <div class="step"><div class="step__lab">Step 4 · Sum and interpret</div><div class="step__body"><span class="calc">F = 91.5 + 1.0 = <span class="check" data-expr="(303*500-300*200+2000*.5)/1000">92.5</span> kN</span>Dropping fuel mass would underpredict momentum thrust by 0.75 kN here; dropping pressure thrust would miss another 1.0 kN. These are modest but not interchangeable corrections.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked2">Reveal next step</button>
+
+  <h3>Worked problem 3 — compare jet-energy cost at equal thrust</h3>
+  <p>At V<sub>0</sub> = 250 m/s, compare two pressure-matched ideal jets: A passes 300 kg/s at 650 m/s; B passes 600 kg/s at 450 m/s. Find thrust, useful thrust power F V<sub>0</sub>, jet kinetic-energy rise, and η<sub>p</sub>. Ignore fuel mass and pressure thrust.</p>
+  <div class="steps" id="worked3">
+    <div class="step on"><div class="step__lab">Step 1 · Momentum thrust</div><div class="step__body"><span class="calc">F<sub>A</sub> = 300(650−250) = <span class="check" data-expr="300*(650-250)/1000">120</span> kN; &nbsp;F<sub>B</sub> = 600(450−250) = <span class="check" data-expr="600*(450-250)/1000">120</span> kN</span></div></div>
+    <div class="step"><div class="step__lab">Step 2 · Useful power</div><div class="step__body"><span class="calc">P<sub>use</sub> = F V<sub>0</sub> = 120 000×250 = <span class="check" data-expr="120000*250/1e6">30.0</span> MW</span>Both aircraft receive the same useful power because both make the same thrust at the same flight speed.</div></div>
+    <div class="step"><div class="step__lab">Step 3 · Jet kinetic-energy rise</div><div class="step__body"><span class="calc">ΔĖ<sub>jet,A</sub> = ½(300)(650²−250²) = <span class="check" data-expr=".5*300*(650**2-250**2)/1e6">54.0</span> MW<br>ΔĖ<sub>jet,B</sub> = ½(600)(450²−250²) = <span class="check" data-expr=".5*600*(450**2-250**2)/1e6">42.0</span> MW</span></div></div>
+    <div class="step"><div class="step__lab">Step 4 · Efficiency and lesson</div><div class="step__body"><span class="calc">η<sub>p,A</sub> = 30/54 = <span class="check" data-expr="30/54*100">55.6</span>%; &nbsp;η<sub>p,B</sub> = 30/42 = <span class="check" data-expr="30/42*100">71.4</span>%</span>B's slower, larger stream leaves less excess kinetic energy. This ideal comparison excludes the extra nacelle drag, mass and installation cost of the larger engine.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked3">Reveal next step</button>
+
+  <h3>Worked problem 4 — size a momentum-only engine</h3>
+  <p>Required thrust is 120 kN at 250 m/s; choose a pressure-matched exhaust speed of 600 m/s. Find required mass flow and the rate of kinetic energy added to the air. Treat air mass flow as equal at inlet and exit.</p>
+  <div class="steps" id="worked4">
+    <div class="step on"><div class="step__lab">Step 1 · Rearrange the thrust equation</div><div class="step__body">F = ṁ(V<sub>j</sub>−V<sub>0</sub>), so ṁ = F/(V<sub>j</sub>−V<sub>0</sub>).</div></div>
+    <div class="step"><div class="step__lab">Step 2 · Mass flow</div><div class="step__body"><span class="calc">ṁ = 120 000/(600−250) = <span class="check" data-expr="120000/(600-250)">342.9</span> kg/s</span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · Kinetic-energy rise</div><div class="step__body"><span class="calc">ΔĖ<sub>jet</sub> = ½ṁ(V<sub>j</sub>²−V<sub>0</sub>²) = <span class="check" data-expr=".5*(120000/(600-250))*(600**2-250**2)/1e6">51.0</span> MW</span></div></div>
+    <div class="step"><div class="step__lab">Step 4 · Useful fraction</div><div class="step__body">P<sub>use</sub> = F V<sub>0</sub> = 30.0 MW, therefore η<sub>p</sub> = 30/51 = <b>58.8%</b>. This calculation estimates momentum and energy only; it is not a complete engine power or fuel-flow model.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked4">Reveal next step</button>
+
+  <h3>Worked problem 5 — when pressure thrust is not negligible</h3>
+  <p>A stream has ṁ = 80 kg/s, V<sub>e</sub> = 500 m/s, V<sub>0</sub> = 250 m/s. At the exit, p<sub>e</sub>−p<sub>0</sub> = 8 kPa across A<sub>e</sub> = 0.50 m². Compare momentum-only and total thrust.</p>
+  <div class="steps" id="worked5">
+    <div class="step on"><div class="step__lab">Step 1 · Momentum term</div><div class="step__body"><span class="calc">F<sub>mom</sub> = 80(500−250) = <span class="check" data-expr="80*(500-250)/1000">20.0</span> kN</span></div></div>
+    <div class="step"><div class="step__lab">Step 2 · Pressure term</div><div class="step__body"><span class="calc">F<sub>p</sub> = 8 000×0.50 = <span class="check" data-expr="8000*.5/1000">4.0</span> kN</span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · Total thrust</div><div class="step__body"><span class="calc">F = 20.0 + 4.0 = <span class="check" data-expr="(80*(500-250)+8000*.5)/1000">24.0</span> kN</span></div></div>
+    <div class="step"><div class="step__lab">Step 4 · Relative size of the correction</div><div class="step__body">Pressure thrust is 4/24 = <span class="check" data-expr="4/24*100">16.7</span>% of total thrust. Here, momentum-only thrust is not an acceptable final estimate. The nozzle is underexpanded because its exit static pressure exceeds ambient.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked5">Reveal next step</button>
 
   <h2><span class="sec">04</span>The interactive</h2>
 
@@ -142,7 +184,7 @@
         <tr><td>Net thrust F</td><td id="thrust">120.0 kN</td></tr>
         <tr><td>Specific thrust F/ṁ</td><td id="specific">400 m/s</td></tr>
         <tr><td>Propulsive efficiency η<sub>p</sub></td><td id="etaP">—</td></tr>
-        <tr><td>Jet kinetic power ½ṁV<sub>e</sub>²</td><td id="kepow">—</td></tr>
+        <tr><td>Exhaust kinetic-energy flux ½ṁV<sub>e</sub>²</td><td id="kepow">—</td></tr>
       </table>
       <div id="insight" class="note" style="margin:14px 0 0"></div>
     </div>
@@ -155,6 +197,89 @@
     <li><b>Raise V₀ toward V<sub>e</sub>.</b> Net thrust collapses as the inlet momentum term catches up with the exhaust term. This is why a pure turbojet needs speed to be efficient.</li>
     <li><b>Push V<sub>e</sub> far above V₀.</b> η<sub>p</sub> falls steeply. You are paying for a fast jet that the aircraft cannot use.</li>
   </ol>
+
+  <h3>A turbofan flow-path explorer</h3>
+  <p>The thrust equation describes the momentum balance around an engine; this schematic helps connect that balance to the two streams in a high-bypass turbofan. Choose a stream to trace, then select a component. The drawing is conceptual—not to scale—and does not predict an engine's thrust or efficiency.</p>
+  <div class="flow-explorer">
+    <div class="flow-explorer__toolbar" role="group" aria-label="Choose which turbofan stream to show">
+      <span>Show flow</span>
+      <button type="button" class="flow__mode is-active" data-flow-mode="both" aria-pressed="true">Both streams</button>
+      <button type="button" class="flow__mode" data-flow-mode="core" aria-pressed="false">Core only</button>
+      <button type="button" class="flow__mode" data-flow-mode="bypass" aria-pressed="false">Bypass only</button>
+    </div>
+    <div class="flow-explorer__art">
+      <svg id="turbofanSvg" viewBox="0 0 760 300" role="img" aria-labelledby="tfTitle tfDesc" data-flow-mode="both">
+        <title id="tfTitle">Simplified high-bypass turbofan flow path</title>
+        <desc id="tfDesc">Air enters from the left. The fan divides it into a bypass stream around the engine core and a core stream through the compressor, combustor and turbine. A turbine shaft drives the fan and compressor; both streams leave through nozzles.</desc>
+        <style>
+          #turbofanSvg .flow__nacelle{fill:none;stroke:#7c7d83;stroke-width:2}
+          #turbofanSvg .flow__duct{fill:none;stroke:#d6cfc0;stroke-width:2}
+          #turbofanSvg .flow__route{fill:none;stroke-width:3;stroke-dasharray:10 7}
+          #turbofanSvg .flow__route--core{stroke:#a63d1f} #turbofanSvg .flow__route--bypass{stroke:#1f5f6b}
+          #turbofanSvg .flow__route--lower{stroke-width:2;opacity:.65}
+          #turbofanSvg .flow__label{font:600 9px ui-monospace,monospace;letter-spacing:.04em}
+          #turbofanSvg .flow__label--bypass{fill:#1f5f6b} #turbofanSvg .flow__label--core{fill:#a63d1f}
+          #turbofanSvg .flow__hit{fill:rgba(31,95,107,.12);stroke:#1f5f6b;stroke-width:1.2;cursor:pointer}
+          #turbofanSvg .flow__hit--hot{fill:rgba(166,61,31,.15);stroke:#a63d1f}
+          #turbofanSvg .flow__blade{fill:none;stroke:#16171a;stroke-width:2.4;stroke-linecap:round}
+          #turbofanSvg .flow__flame{fill:#a63d1f;opacity:.68}
+          #turbofanSvg .flow__part-label{fill:#16171a;font:600 10px ui-monospace,monospace;letter-spacing:.04em}
+          #turbofanSvg .flow__shaft{fill:none;stroke:#7c7d83;stroke-width:1.5;stroke-dasharray:4 3}
+          #turbofanSvg .flow__shaft-label,#turbofanSvg .flow__inlet{fill:#4a4b50;font:9px ui-monospace,monospace}
+          #turbofanSvg .flow__part.is-selected .flow__hit{stroke:#a63d1f;stroke-width:3;fill:rgba(166,61,31,.2)}
+          #turbofanSvg[data-flow-mode="core"] .flow__route--bypass,#turbofanSvg[data-flow-mode="core"] .flow__label--bypass{opacity:.08}
+          #turbofanSvg[data-flow-mode="bypass"] .flow__route--core,#turbofanSvg[data-flow-mode="bypass"] .flow__label--core{opacity:.08}
+        </style>
+        <defs>
+          <marker id="flowArrowCore" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#a63d1f"/></marker>
+          <marker id="flowArrowBypass" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1f5f6b"/></marker>
+        </defs>
+        <path class="flow__nacelle" d="M24 130 Q95 130 145 112 Q175 100 211 100 H628 Q677 104 728 132 M24 230 Q95 230 145 248 Q175 260 211 260 H628 Q677 256 728 228"/>
+        <path class="flow__duct" d="M211 145 H620 Q670 147 711 165 M211 215 H620 Q670 213 711 195"/>
+        <path class="flow__route flow__route--bypass" d="M36 142 H180 Q198 142 213 128 H619 Q667 128 714 158" marker-end="url(#flowArrowBypass)"/>
+        <path class="flow__route flow__route--bypass flow__route--lower" d="M36 218 H180 Q198 218 213 232 H619 Q667 232 714 202" marker-end="url(#flowArrowBypass)"/>
+        <path class="flow__route flow__route--core" d="M36 180 H714" marker-end="url(#flowArrowCore)"/>
+        <text class="flow__label flow__label--bypass" x="460" y="117">BYPASS STREAM · NO COMBUSTION</text>
+        <text class="flow__label flow__label--core" x="425" y="174">CORE STREAM</text>
+        <g class="flow__part" data-flow-part="fan" tabindex="0" role="button" aria-label="Fan: divides and accelerates inlet flow">
+          <rect class="flow__hit" x="178" y="104" width="40" height="152" rx="4"/>
+          <line class="flow__blade" x1="184" y1="117" x2="213" y2="150"/><line class="flow__blade" x1="184" y1="145" x2="213" y2="164"/><line class="flow__blade" x1="184" y1="175" x2="213" y2="175"/><line class="flow__blade" x1="184" y1="205" x2="213" y2="188"/><line class="flow__blade" x1="184" y1="241" x2="213" y2="202"/>
+          <text class="flow__part-label" x="198" y="278" text-anchor="middle">FAN</text>
+        </g>
+        <g class="flow__part" data-flow-part="compressor" tabindex="0" role="button" aria-label="Core compressor: raises core pressure">
+          <rect class="flow__hit" x="267" y="145" width="124" height="70" rx="3"/>
+          <path class="flow__blade" d="M282 151l16 28-16 30 M305 151l16 28-16 30 M328 151l16 28-16 30 M351 151l16 28-16 30"/>
+          <text class="flow__part-label" x="329" y="237" text-anchor="middle">COMPRESSOR</text>
+        </g>
+        <g class="flow__part" data-flow-part="combustor" tabindex="0" role="button" aria-label="Combustor: adds fuel energy to core flow">
+          <rect class="flow__hit flow__hit--hot" x="402" y="151" width="83" height="58" rx="10"/>
+          <path class="flow__flame" d="M414 179q14-20 27 0t29 0q-14 23-29 0t-27 0z"/>
+          <text class="flow__part-label" x="443" y="237" text-anchor="middle">COMBUSTOR</text>
+        </g>
+        <g class="flow__part" data-flow-part="turbine" tabindex="0" role="button" aria-label="Turbine: extracts core-gas work to drive fan and compressor">
+          <rect class="flow__hit" x="501" y="145" width="91" height="70" rx="3"/>
+          <path class="flow__blade" d="M511 151l17 28-17 30 M538 151l17 28-17 30 M565 151l17 28-17 30"/>
+          <text class="flow__part-label" x="546" y="237" text-anchor="middle">TURBINE</text>
+        </g>
+        <g class="flow__part" data-flow-part="nozzle" tabindex="0" role="button" aria-label="Nozzles: accelerate core and bypass exhaust streams">
+          <path class="flow__hit" d="M620 145h35l62 20v30l-62 20h-35z"/>
+          <text class="flow__part-label" x="682" y="278" text-anchor="middle">NOZZLES</text>
+        </g>
+        <path class="flow__shaft" d="M294 194V276H558V194"/>
+        <text class="flow__shaft-label" x="425" y="291" text-anchor="middle">TURBINE SHAFT DRIVES COMPRESSOR + FAN</text>
+        <text class="flow__inlet" x="34" y="172">INLET AIR</text>
+      </svg>
+    </div>
+    <div class="flow-explorer__parts" role="group" aria-label="Select engine component">
+      <button class="flow__component is-selected" type="button" data-flow-part="fan" aria-pressed="true">Fan</button>
+      <button class="flow__component" type="button" data-flow-part="compressor" aria-pressed="false">Compressor</button>
+      <button class="flow__component" type="button" data-flow-part="combustor" aria-pressed="false">Combustor</button>
+      <button class="flow__component" type="button" data-flow-part="turbine" aria-pressed="false">Turbine</button>
+      <button class="flow__component" type="button" data-flow-part="nozzle" aria-pressed="false">Nozzles</button>
+    </div>
+    <p id="flowPartExplain" class="flow-explorer__explain" aria-live="polite">Fan · The fan adds momentum to a large airflow and divides it into core flow and bypass flow. In a high-bypass turbofan, most inlet air goes around the core.</p>
+    <p class="fig__src">Conceptual high-bypass turbofan schematic. Flow sizes, geometry, shaft arrangement, mixing and pressure matching are simplified; no component map or engine performance is represented.</p>
+  </div>
 
   <h2><span class="sec">05</span>Check yourself</h2>
 
@@ -197,7 +322,7 @@
       <div class="quiz__opt" data-correct="true"
         data-figure="jetPlume" data-figure-args="{&quot;fast&quot;:false}"
         data-why-short="Correct — large mass, low velocity, less wasted KE."
-        data-why="Propulsive efficiency η<sub>p</sub> = 2V₀/(V₀ + Vⱼ) rises as Vⱼ approaches V₀. A high-bypass fan achieves a given thrust with a large mass flow accelerated only slightly, so the exhaust carries away far less residual kinetic energy than a turbojet's fast jet. Rolls-Royce ¶1-9: ‘by lowering the jet velocity relative to the atmosphere a higher propulsive efficiency is obtained’. The price is a large fan, which is why the trend stops somewhere around 12:1.">
+        data-why="Propulsive efficiency η<sub>p</sub> = 2V₀/(V₀ + Vⱼ) rises as Vⱼ approaches V₀. A high-bypass fan achieves a given thrust with a large mass flow accelerated only slightly, so the exhaust carries away far less residual kinetic energy than a turbojet's fast jet. Rolls-Royce ¶1-9: ‘by lowering the jet velocity relative to the atmosphere a higher propulsive efficiency is obtained’. The price is a larger fan and installation penalties; the optimum bypass ratio depends on the complete engine and aircraft design.">
         it moves more air, slower — less wasted kinetic energy in the jet
       </div>
       <div class="quiz__opt"
@@ -289,7 +414,8 @@
 }
 </script>
 <script src="../../tools/cite.js"></script>
-<script src="../../tools/quiz.js"></script>
+<script src="../../tools/flowpath.js?v=9"></script>
+<script src="../../tools/quiz.js?v=9"></script>
 <script src="../../tools/quizfigs.js"></script>
 <script>
 // ---- recall reveals ----
@@ -335,21 +461,23 @@ function update() {
   document.getElementById('thrust').textContent = F.toFixed(1) + ' kN';
   document.getElementById('specific').textContent = (e - o) + ' m/s';
 
-  const eta = o <= 0 ? null : 2 / (1 + e / o);
+  const eta = (o <= 0 || e <= o) ? null : 2 / (1 + e / o);
   document.getElementById('etaP').textContent =
-    eta === null ? 'n/a at rest' : (Math.min(eta * 100, 100)).toFixed(1) + ' %';
+    eta === null ? (o <= 0 ? 'n/a at rest' : 'n/a: no positive thrust') : (Math.min(eta * 100, 100)).toFixed(1) + ' %';
 
   document.getElementById('kepow').textContent = (0.5 * m * e * e / 1e6).toFixed(1) + ' MW';
 
   const ins = document.getElementById('insight');
-  if (o === 0) {
-    ins.innerHTML = '<span class="note__lab">At rest</span>Thrust is simply ṁV<sub>e</sub>. Propulsive efficiency is undefined at rest, because the aircraft is not moving and no useful work is being done — yet. Add flight speed and watch net thrust fall.';
+  if (e <= o) {
+    ins.innerHTML = '<span class="note__lab">No positive thrust in this model</span>V<sub>e</sub> ≤ V<sub>0</sub> gives zero or negative momentum thrust. The propulsive-efficiency expression shown here is defined for a pressure-matched jet with V<sub>e</sub> &gt; V<sub>0</sub>.';
+  } else if (o === 0) {
+    ins.innerHTML = '<span class="note__lab">Static test condition</span>With V<sub>0</sub> = 0, momentum thrust is ṁV<sub>e</sub>. Propulsive efficiency is undefined because F V<sub>0</sub> = 0: the engine produces static thrust but the aircraft has no useful translational power in this idealized definition.';
   } else if (e - o < 100) {
-    ins.innerHTML = '<span class="note__lab">Very low specific thrust</span>V<sub>e</sub> − V<sub>0</sub> is tiny, so thrust almost vanishes. This is the regime where a ramjet needs forward speed, and where a high-bypass fan at cruise gets its efficiency — almost no excess jet velocity, so very little wasted kinetic energy.';
+    ins.innerHTML = '<span class="note__lab">Small velocity increment</span>V<sub>e</sub> − V<sub>0</sub> is small, so specific thrust is small. At fixed thrust this requires larger mass flow; the model does not include the associated engine weight or drag.';
   } else if (m > 380 && e < 320) {
-    ins.innerHTML = '<span class="note__lab">Big slow fan</span>Large mass flow, modest exhaust velocity. This is a modern turbofan: excellent propulsive efficiency, at the cost of a large diameter. Note that ½ṁV<sub>e</sub>² is modest compared with the fast-jet case at the same thrust.';
+    ins.innerHTML = '<span class="note__lab">Large, slower stream</span>The selected settings give large mass flow and a modest velocity increment. Compare the calculated η<sub>p</sub> and kinetic-energy rise; this is an ideal momentum result, not a complete engine comparison.';
   } else {
-    ins.innerHTML = '<span class="note__lab">Fast thin jet</span>Thrust is bought with velocity rather than mass. Try doubling ṁ and halving V<sub>e</sub> — thrust holds, and the jet kinetic power halves. That single manoeuvre is the turbofan.';
+    ins.innerHTML = '<span class="note__lab">Velocity-heavy thrust</span>This setting obtains momentum change from a larger velocity increment. At the same thrust, increasing mass flow while reducing V<sub>e</sub>−V<sub>0</sub> can reduce the residual jet kinetic energy, but engine size and installation cost are outside this panel.';
   }
 }
 

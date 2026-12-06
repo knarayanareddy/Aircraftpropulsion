@@ -40,16 +40,17 @@
   function whyPanel(quizEl, optEl, isRight) {
     const panel = quizEl.querySelector('.quiz__why');
     if (!panel) return;
-    const short = optEl.getAttribute(isRight ? 'data-why-short' : 'data-why-short')
-      || optEl.getAttribute('data-why-short') || '';
+    const short = optEl.getAttribute('data-why-short') || '';
     const long = optEl.getAttribute('data-why') || '';
     const verdict = isRight
       ? '<span class="qv qv--ok">Correct</span>'
       : '<span class="qv qv--no">Not quite</span>';
 
+    const selectedText = optEl.cloneNode(true);
+    selectedText.querySelectorAll('.quiz__opt-number').forEach(n => n.remove());
     panel.innerHTML =
       '<div class="quiz__why-head">' + verdict +
-        '<span class="quiz__why-choice">you chose: <b>' + optEl.textContent.trim() + '</b></span>' +
+        '<span class="quiz__why-choice">you chose: <b>' + selectedText.textContent.trim() + '</b></span>' +
       '</div>' +
       (short ? '<p class="quiz__why-short">' + short + '</p>' : '') +
       (long ? '<div class="quiz__why-long">' + long + '</div>' : '');
@@ -104,11 +105,30 @@
       q.appendChild(fig);
     }
 
-    opts.forEach(opt => {
+    opts.forEach((opt, index) => {
+      // Explicit option numbers improve scanning and make discussion/feedback easier.
+      // Keep the number out of the selected-answer text announced in the feedback panel.
+      if (!opt.querySelector('.quiz__opt-number')) {
+        const number = document.createElement('span');
+        number.className = 'quiz__opt-number';
+        number.textContent = String(index + 1) + '.';
+        opt.insertBefore(number, opt.firstChild);
+      }
+      opt.classList.add('has-number');
       const right = opt.hasAttribute('data-ok') || opt.getAttribute('data-correct') === 'true';
       const isButton = opt.tagName === 'BUTTON';
       if (isButton) opt.type = 'button';
+      else {
+        opt.setAttribute('role', 'button');
+        opt.tabIndex = 0;
+      }
 
+      opt.addEventListener('keydown', event => {
+        if (!isButton && (event.key === 'Enter' || event.key === ' ')) {
+          event.preventDefault();
+          opt.click();
+        }
+      });
       opt.addEventListener('click', () => {
         if (q.dataset.answered) return;
         q.dataset.answered = '1';
@@ -128,7 +148,7 @@
         q.insertBefore(badge, why);
 
         whyPanel(q, opt, right);
-        record(id, right, opt.textContent.trim().slice(0, 80));
+        record(id, right, selectedText.textContent.trim().slice(0, 80));
       });
     });
   }

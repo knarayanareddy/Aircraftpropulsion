@@ -21,48 +21,39 @@
 
   // ---- 1. T-s diagram: shape of the cycle at a given PR ------------------
   function tsCycle(args, svg) {
-    const PR = args.PR || 12, T1 = 288, T3 = args.T3 || 1500, G = 1.4, CP = 1005, R = 287, EC = 0.9;
-    const k = (G - 1) / G;
-    const T2 = T1 + (T1 * Math.pow(PR, k) - T1) / EC;
-    const T4 = T3 - EC * (T3 - T3 * Math.pow(PR, -k));
-    const s = (T, p) => CP * Math.log(T / T1) - R * Math.log(p);
-    const s2 = s(T2, PR), s3 = s2 + CP * Math.log(T3 / T2), s4 = s(T4, 1);
-
-    const smax = Math.max(s2, s3, s4, 1) * 1.06;
-    const tmin = 250, tmax = Math.max(1650, T3 * 1.09);
-    const X = v => 32 + (v / smax) * 272;
-    const Y = T => 130 - ((T - tmin) / (tmax - tmin)) * 100;
-
-    const area = pts(X, Y, [[0, T1], [s2, T2], [s3, T3], [s4, T4]]);
-    el(svg, 'polygon', {
-      points: area, stroke: 'none',
-      style: 'fill:rgba(166,61,31,0.13)'
+    const PR = args.PR || 12, T1 = 288, T3 = args.T3 || 1500, G = 1.4, EC = 0.9, ET = 0.9;
+    const k = (G - 1) / G, R = 287, CPs = G * R / (G - 1), n = 32;
+    const T2i = T1 * Math.pow(PR, k), T2 = T1 + (T2i-T1)/EC;
+    const T4i = T3 * Math.pow(PR,-k), T4 = T3 - ET*(T3-T4i);
+    const s = (T,p) => CPs*Math.log(T/T1)-R*Math.log(p);
+    const s2=s(T2,PR), s3=s(T3,PR), s4=s(T4,1);
+    const s2i=s(T2i,PR), s4i=s(T4i,1);
+    const smax=Math.max(s3,s4,1)*1.08, tmin=250, tmax=Math.max(1750,T3*1.08);
+    const X=v=>32+(v/smax)*272, Y=T=>130-((T-tmin)/(tmax-tmin))*100;
+    const line=(arr,col,dash=false)=>el(svg,'polyline',{points:pts(X,Y,arr),fill:'none',style:`stroke:${col};stroke-width:1.6;fill:none${dash?';stroke-dasharray:3 2':''}`});
+    const idealComp=Array.from({length:n+1},(_,i)=>[s2i,T1+(T2i-T1)*i/n]);
+    const idealHeat=Array.from({length:n+1},(_,i)=>{const T=T2i+(T3-T2i)*i/n;return[s(T,PR),T]});
+    const idealExp=Array.from({length:n+1},(_,i)=>[s4i,T3-(T3-T4i)*i/n]);
+    const idealReject=Array.from({length:n+1},(_,i)=>{const T=T4i-(T4i-T1)*i/n;return[s(T,1),T]});
+    const nc=Math.log(T2/T1)/Math.log(PR), nt=Math.log(T4/T3)/Math.log(1/PR);
+    const realComp=Array.from({length:n+1},(_,i)=>{const p=Math.pow(PR,i/n),T=T1*Math.pow(p,nc);return[s(T,p),T]});
+    const realHeat=Array.from({length:n+1},(_,i)=>{const T=T2+(T3-T2)*i/n;return[s(T,PR),T]});
+    const realExp=Array.from({length:n+1},(_,i)=>{const p=PR*Math.pow(1/PR,i/n),T=T3*Math.pow(p/PR,nt);return[s(T,p),T]});
+    const realReject=Array.from({length:n+1},(_,i)=>{const T=T4-(T4-T1)*i/n;return[s(T,1),T]});
+    const ideal=idealComp.concat(idealHeat.slice(1),idealExp.slice(1),idealReject.slice(1));
+    el(svg,'polygon',{points:pts(X,Y,ideal),stroke:'none',style:'fill:rgba(31,95,107,0.10)'});
+    el(svg,'line',{x1:30,y1:134,x2:310,y2:134,style:'stroke:#7c7d83;stroke-width:.8'});
+    el(svg,'line',{x1:30,y1:24,x2:30,y2:134,style:'stroke:#7c7d83;stroke-width:.8'});
+    text(svg,170,146,'entropy →',{'text-anchor':'middle',style:'fill:#7c7d83;font-size:7px'});
+    text(svg,12,80,'T',{'text-anchor':'middle',style:'fill:#7c7d83;font-size:8px'});
+    [idealComp,idealHeat,idealExp,idealReject].forEach(a=>line(a,'#b9b1a0',true));
+    [realComp,realHeat,realExp,realReject].forEach((a,i)=>line(a,i===1?'#a63d1f':'#1f5f6b'));
+    [[0,T1,'1'],[s2,T2,'2'],[s3,T3,'3'],[s4,T4,'4']].forEach(([a,b,l])=>{
+      el(svg,'circle',{cx:X(a),cy:Y(b),r:2.5,style:'fill:#efeade;stroke:#a63d1f;stroke-width:1'});
+      text(svg,X(a)+4,Y(b)-3,l,{style:'fill:#16171a;font-size:7px;font-weight:600'});
     });
-
-    el(svg, 'line', { x1: 30, y1: 134, x2: 310, y2: 134, style: 'stroke:#7c7d83;stroke-width:.8' });
-    el(svg, 'line', { x1: 30, y1: 24, x2: 30, y2: 134, style: 'stroke:#7c7d83;stroke-width:.8' });
-    text(svg, 170, 146, 'entropy →', { 'text-anchor': 'middle', style: 'fill:#7c7d83;font-size:7px' });
-    text(svg, 12, 80, 'T', { 'text-anchor': 'middle', style: 'fill:#7c7d83;font-size:8px' });
-
-    const seg = (a, b, col, dash) => el(svg, 'polyline', {
-      points: pts(X, Y, [a, b]), fill: 'none',
-      style: `stroke:${col};stroke-width:1.8;fill:none${dash ? ';stroke-dasharray:3 2' : ''}`
-    });
-    seg([0, T1], [s2, T2], '#1f5f6b');           // compression
-    seg([s2, T2], [s3, T3], '#a63d1f');          // heat in
-    seg([s3, T3], [s4, T4], '#1f5f6b');          // expansion
-    seg([s4, T4], [0, T1], '#b9b1a0', true);     // heat out
-
-    const lab = (a, b, t, dx, dy) => text(svg, X(a) + dx, Y(b) + dy, t,
-      { style: 'fill:#16171a;font-size:8px;font-weight:600' });
-    lab(0, T1, '1', -9, 2);
-    lab(s2, T2, '2', -9, 0);
-    lab(s3, T3, '3', -2, -6);
-    lab(s4, T4, '4', 4, 10);
-
-    text(svg, 170, 16, 'PR ' + PR.toFixed(1) + ' · T₃ ' + Math.round(T3) + ' K',
-      { 'text-anchor': 'middle', style: 'fill:#a63d1f;font-size:7.5px' });
-    text(svg, 170, 26, 'shaded area = net work', { 'text-anchor': 'middle', style: 'fill:#7c7d83;font-size:7px' });
+    text(svg,170,15,`PR ${PR.toFixed(1)} · T₃ ${Math.round(T3)} K`,{'text-anchor':'middle',style:'fill:#a63d1f;font-size:7.5px'});
+    text(svg,170,24,'real solid · ideal dashed · shade = ideal reversible cycle',{'text-anchor':'middle',style:'fill:#7c7d83;font-size:6.2px'});
   }
 
   // ---- 2. Area-velocity: which way must the duct go? ---------------------
@@ -207,20 +198,19 @@
         Math.round(cp * (T1 * Math.pow(pr, k) - T1) / 0.9 / 1000) + ' kJ/kg',
         { style: 'fill:#16171a;font-size:7px' });
     } else {
-      const Y = e => 122 - (e / 70) * 92;
-      el(svg, 'line', { x1: 36, y1: 124, x2: 306, y2: 124, style: 'stroke:#7c7d83;stroke-width:.8' });
-      el(svg, 'line', { x1: 36, y1: 22, x2: 36, y2: 124, style: 'stroke:#7c7d83;stroke-width:.8' });
-      const real = [], ideal = [];
-      for (let pr = 2; pr <= 40; pr += 1) {
-        real.push(`${X(pr).toFixed(1)},${Y((1 - Math.pow(pr, -k)) * 100 - 6).toFixed(1)}`);
-        ideal.push(`${X(pr).toFixed(1)},${Y((1 - Math.pow(pr, -k)) * 100).toFixed(1)}`);
-      }
-      el(svg, 'polyline', { points: ideal.join(' '), style: 'stroke:#b9b1a0;stroke-width:1.6;fill:none;stroke-dasharray:4 3' });
-      el(svg, 'polyline', { points: real.join(' '), style: 'stroke:#1f5f6b;stroke-width:1.9;fill:none' });
-      tx(svg, 46, 44, 'ideal 1 − PR^-0.286', { style: 'fill:#8a8474;font-size:6.5px' });
-      tx(svg, 46, 54, 'real (ηc = ηt = 0.9)', { style: 'fill:#1f5f6b;font-size:6.5px' });
-      tx(svg, 168, 16, 'efficiency rises with PR', { 'text-anchor': 'middle', style: 'fill:#16171a;font-size:7.5px;font-weight:600' });
-      tx(svg, 168, 140, 'pressure ratio →', { 'text-anchor': 'middle', style: 'fill:#7c7d83;font-size:7px' });
+      const T2i = Number(args.T2i || 586), T2 = Number(args.T2 || 620);
+      const idealRise = T2i - T1, realRise = T2 - T1;
+      const eta = idealRise / realRise;
+      const base=112, scale=66/realRise, bars=[idealRise,realRise], xs=[92,194];
+      el(svg,'line',{x1:52,y1:113,x2:270,y2:113,style:'stroke:#7c7d83;stroke-width:.8'});
+      bars.forEach((v,i)=>{
+        const h=v*scale,y=base-h,col=i?'#a63d1f':'#1f5f6b';
+        el(svg,'rect',{x:xs[i],y,width:44,height:h,style:`fill:${col}22;stroke:${col};stroke-width:1`});
+        tx(svg,xs[i]+22,y-4,`${v.toFixed(0)} K rise`,{'text-anchor':'middle',style:'fill:#16171a;font-size:7px'});
+        tx(svg,xs[i]+22,127,i?'real':'isentropic',{'text-anchor':'middle',style:'fill:#7c7d83;font-size:7px'});
+      });
+      tx(svg,160,16,`compressor efficiency ηc = ΔTideal/ΔTreal = ${eta.toFixed(3)}`,{'text-anchor':'middle',style:'fill:#16171a;font-size:7px'});
+      tx(svg,160,143,`T₁ ${T1} K · T₂i ${T2i} K · T₂ ${T2} K`,{'text-anchor':'middle',style:'fill:#7c7d83;font-size:6.5px'});
     }
   }
 
@@ -269,24 +259,160 @@
 
   // --- lesson 02 Q3: density with altitude ---
   function lapseBars(args, svg) {
-    const sx = !!args.sea;
-    const bars = sx ? [[52, 108, 1.0, '#a63d1f'], [128, 108, 0.36, '#1f5f6b']]
-                    : [[52, 108, 0.30, '#a63d1f'], [128, 108, 0.36, '#1f5f6b']];
-    tx(svg, 160, 18, 'air density ρ', { 'text-anchor': 'middle', style: 'fill:#16171a;font-size:8px;font-weight:600' });
-    el(svg, 'line', { x1: 40, y1: 112, x2: 220, y2: 112, style: 'stroke:#7c7d83;stroke-width:.8' });
-    bars.forEach(([x, base, h, col], i) => {
-      const hh = h * 84;
-      el(svg, 'rect', { x, y: base - hh, width: 44, height: hh, style: `fill:${col}22;stroke:${col};stroke-width:1.3` });
-      tx(svg, x + 22, base + 11, i === 0 ? 'sea level' : '11 km', { 'text-anchor': 'middle', style: 'fill:#7c7d83;font-size:6.5px' });
-      tx(svg, x + 22, base - hh - 4, h.toFixed(2) + ' kg/m³', { 'text-anchor': 'middle', style: `fill:${col};font-size:7px` });
+    const rho0 = 1.2256, rho1 = 22632 / (287 * 216.65);
+    const X = [62, 144], base=112, hmax=82;
+    const vals=[rho0,rho1];
+    tx(svg,160,18,'illustrative density inputs',{ 'text-anchor':'middle',style:'fill:#16171a;font-size:8px;font-weight:600'});
+    el(svg,'line',{x1:40,y1:112,x2:220,y2:112,style:'stroke:#7c7d83;stroke-width:.8'});
+    vals.forEach((rho,i)=>{
+      const hh=rho/rho0*hmax, col=i?'#1f5f6b':'#a63d1f';
+      el(svg,'rect',{x:X[i],y:base-hh,width:44,height:hh,style:`fill:${col}22;stroke:${col};stroke-width:1.3`});
+      tx(svg,X[i]+22,base+11,i?'state B':'state A',{'text-anchor':'middle',style:'fill:#7c7d83;font-size:6.5px'});
+      tx(svg,X[i]+22,base-hh-4,`${rho.toFixed(3)} kg/m³`,{'text-anchor':'middle',style:`fill:${col};font-size:7px`});
     });
-    tx(svg, 252, 52, sx ? 'same swept volume' : 'same swept volume,', { 'text-anchor': 'middle', style: 'fill:#16171a;font-size:6.5px' });
-    tx(svg, 252, 63, sx ? '→ same mass flow' : '→ 1/3 the mass flow', { 'text-anchor': 'middle', style: `fill:${sx ? '#3f6b3a' : '#a63d1f'};font-size:6.5px` });
-    tx(svg, 252, 84, sx ? '' : 'at the same rpm', { 'text-anchor': 'middle', style: 'fill:#7c7d83;font-size:6.5px' });
-    tx(svg, 160, 136, sx ? 'thrust unchanged' : 'ṁ = ρAV: mass flow collapses',
-      { 'text-anchor': 'middle', style: `fill:${sx ? '#3f6b3a' : '#a63d1f'};font-size:8px;font-weight:600` });
+    tx(svg,252,48,'same A and V',{ 'text-anchor':'middle',style:'fill:#16171a;font-size:6.7px'});
+    tx(svg,252,60,'ṁ ratio = ρB/ρA',{ 'text-anchor':'middle',style:'fill:#16171a;font-size:6.7px'});
+    tx(svg,252,74,`${(rho1/rho0).toFixed(2)} in this model`,{'text-anchor':'middle',style:'fill:#a63d1f;font-size:6.7px'});
+    tx(svg,160,136,'fixed-area, fixed-speed continuity comparison',{'text-anchor':'middle',style:'fill:#7c7d83;font-size:7px'});
   }
 
   const add = { compWork, heatPath, ductNum, lapseBars };
   window.QUIZ_FIGURES = Object.assign(window.QUIZ_FIGURES || {}, add);
+})();
+
+/* ---- model-based quantitative diagrams (units and parameters explicit) ---- */
+(function () {
+  const NS = 'http://www.w3.org/2000/svg';
+  function el(svg, tag, attrs) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    svg.appendChild(e); return e;
+  }
+  function tx(svg, x, y, s, attrs = {}) {
+    const n = el(svg, 'text', Object.assign({ x, y }, attrs));
+    n.textContent = s; return n;
+  }
+  const lineStyle = 'stroke:#7c7d83;stroke-width:.8;fill:none';
+  const path = (svg, points, style) => el(svg, 'polyline', { points: points.map(p=>`${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' '), style });
+
+  function workBalance(args, svg) {
+    const PR0 = Number(args.PR || 12), T3 = Number(args.T3 || 1500);
+    const ec = Number(args.ec || 0.9), et = Number(args.et || 0.9);
+    const g=1.4, k=(g-1)/g, cp=1005, T1=288;
+    const wc = pr => cp*T1*(Math.pow(pr,k)-1)/ec/1000;
+    const wt = pr => et*cp*T3*(1-Math.pow(pr,-k))/1000;
+    const net = pr => wt(pr)-wc(pr);
+    const X=pr=>34+(pr-1)/49*276, Y=w=>122-w/1000*88;
+    el(svg,'line',{x1:34,y1:124,x2:310,y2:124,style:lineStyle});
+    el(svg,'line',{x1:34,y1:24,x2:34,y2:124,style:lineStyle});
+    path(svg,Array.from({length:50},(_,i)=>{const x=1+i;return [X(x),Y(wc(x))]}),'stroke:#1f5f6b;stroke-width:1.7;fill:none');
+    path(svg,Array.from({length:50},(_,i)=>{const x=1+i;return [X(x),Y(wt(x))]}),'stroke:#a63d1f;stroke-width:1.7;fill:none');
+    tx(svg,10,74,'kJ/kg',{style:'fill:#7c7d83;font-size:6px'});
+    tx(svg,42,34,'compressor work  w_c',{style:'fill:#1f5f6b;font-size:7px'});
+    tx(svg,42,45,'turbine work  w_t',{style:'fill:#a63d1f;font-size:7px'});
+    tx(svg,171,143,'pressure ratio →',{ 'text-anchor':'middle',style:'fill:#7c7d83;font-size:7px'});
+    const yy=Y(Math.max(0,Math.min(900, (wc(PR0)+wt(PR0))/2)));
+    el(svg,'line',{x1:X(PR0),y1:24,x2:X(PR0),y2:124,style:'stroke:#16171a;stroke-width:.8;stroke-dasharray:2 2'});
+    el(svg,'circle',{cx:X(PR0),cy:Y(wc(PR0)),r:3.2,style:'fill:#1f5f6b'});
+    el(svg,'circle',{cx:X(PR0),cy:Y(wt(PR0)),r:3.2,style:'fill:#a63d1f'});
+    tx(svg, X(PR0)+5, yy, `PR ${PR0} · net ${net(PR0).toFixed(0)} kJ/kg`,{style:'fill:#16171a;font-size:6.5px'});
+    tx(svg,170,16,`T₃ ${T3} K · ηc ${ec.toFixed(2)} · ηt ${et.toFixed(2)}`,{'text-anchor':'middle',style:'fill:#16171a;font-size:7px'});
+  }
+
+  function lightUp(args, svg) {
+    const PR=Number(args.PR||12), T3=Number(args.T3||600), ec=Number(args.ec||.9), et=Number(args.et||.9);
+    const g=1.4,k=(g-1)/g,cp=1005,T1=288;
+    const wc=cp*T1*(Math.pow(PR,k)-1)/ec/1000;
+    const factor=et*cp*(1-Math.pow(PR,-k))/1000;
+    const Tcrit=wc/factor;
+    const wn=T=>factor*T-wc;
+    const X=T=>38+(T-500)/1100*270, Y=w=>106-(w+130)/100*74;
+    el(svg,'line',{x1:38,y1:108,x2:308,y2:108,style:lineStyle});
+    el(svg,'line',{x1:38,y1:25,x2:38,y2:108,style:lineStyle});
+    const pts=[]; for(let T=500;T<=1600;T+=10) pts.push([X(T),Y(wn(T))]);
+    path(svg,pts,'stroke:#1f5f6b;stroke-width:1.8;fill:none');
+    el(svg,'line',{x1:38,y1:Y(0),x2:308,y2:Y(0),style:'stroke:#a63d1f;stroke-width:1;stroke-dasharray:3 2'});
+    el(svg,'line',{x1:X(Tcrit),y1:25,x2:X(Tcrit),y2:108,style:'stroke:#a63d1f;stroke-width:1;stroke-dasharray:2 2'});
+    el(svg,'circle',{cx:X(T3),cy:Y(wn(T3)),r:4,style:`fill:${wn(T3)>=0?'#3f6b3a':'#a63d1f'}`});
+    tx(svg,172,17,`PR ${PR} · net work crosses zero at ${Tcrit.toFixed(0)} K`,{'text-anchor':'middle',style:'fill:#16171a;font-size:7px'});
+    tx(svg,173,143,`T₃ (K) · selected ${T3} K: ${wn(T3)>=0?'+':''}${wn(T3).toFixed(1)} kJ/kg`,{'text-anchor':'middle',style:'fill:#16171a;font-size:7px'});
+  }
+
+  function compressorEta(args, svg) {
+    const eta=Number(args.eta||.88), T1=Number(args.T1||288), PR=Number(args.PR||12), g=1.4;
+    const T2i=T1*Math.pow(PR,(g-1)/g), T2=T1+(T2i-T1)/eta;
+    const vals=[T2i-T1,T2-T1], max=Math.max(vals[1]*1.17,300);
+    const x=[92,194], base=113, scale=70/max;
+    el(svg,'line',{x1:52,y1:113,x2:270,y2:113,style:lineStyle});
+    vals.forEach((v,i)=>{
+      const y=base-v*scale;
+      el(svg,'rect',{x:x[i],y,width:45,height:v*scale,style:`fill:${i?'rgba(166,61,31,.25)':'rgba(31,95,107,.22)'};stroke:${i?'#a63d1f':'#1f5f6b'};stroke-width:1`});
+      tx(svg,x[i]+22,y-4,`${v.toFixed(0)} K`,{'text-anchor':'middle',style:'fill:#16171a;font-size:7px'});
+      tx(svg,x[i]+22,127,i?'real rise':'ideal rise',{'text-anchor':'middle',style:'fill:#7c7d83;font-size:7px'});
+    });
+    tx(svg,160,17,`compressor ηc = ${eta.toFixed(2)} · PR ${PR}`,{'text-anchor':'middle',style:'fill:#16171a;font-size:7px'});
+    tx(svg,160,144,`T₂i ${T2i.toFixed(1)} K · T₂ ${T2.toFixed(1)} K`,{'text-anchor':'middle',style:'fill:#16171a;font-size:7px'});
+  }
+
+  function realVsIdeal(args, svg) {
+    const PR0=Number(args.PR||30), T3=Number(args.T3||1500), eta=Number(args.eta||.9);
+    const g=1.4,k=(g-1)/g,cp=1005,T1=288;
+    const eff=pr=>{
+      const T2i=T1*Math.pow(pr,k), T2=T1+(T2i-T1)/eta;
+      const wt=eta*cp*T3*(1-Math.pow(pr,-k));
+      const wc=cp*(T2-T1);
+      return 100*(wt-wc)/(cp*(T3-T2));
+    };
+    const ideal=pr=>100*(1-Math.pow(pr,-k));
+    const X=pr=>34+(pr-4)/56*276, Y=e=>119-e/75*90;
+    el(svg,'line',{x1:34,y1:121,x2:310,y2:121,style:lineStyle});
+    el(svg,'line',{x1:34,y1:25,x2:34,y2:121,style:lineStyle});
+    path(svg,Array.from({length:57},(_,i)=>{const p=4+i;return[X(p),Y(ideal(p))]}),'stroke:#b9b1a0;stroke-width:1.5;stroke-dasharray:3 2;fill:none');
+    path(svg,Array.from({length:57},(_,i)=>{const p=4+i;return[X(p),Y(eff(p))]}),'stroke:#1f5f6b;stroke-width:1.8;fill:none');
+    el(svg,'line',{x1:X(PR0),y1:25,x2:X(PR0),y2:121,style:'stroke:#a63d1f;stroke-width:.9;stroke-dasharray:2 2'});
+    el(svg,'circle',{cx:X(PR0),cy:Y(eff(PR0)),r:3.5,style:'fill:#a63d1f'});
+    tx(svg,160,16,`T₃ ${T3} K · ηc = ηt = ${eta.toFixed(2)}`,{'text-anchor':'middle',style:'fill:#16171a;font-size:7px'});
+    tx(svg,160,140,`PR ${PR0}: ideal ${ideal(PR0).toFixed(1)}% · real ${eff(PR0).toFixed(1)}%`,{'text-anchor':'middle',style:'fill:#16171a;font-size:7px'});
+    tx(svg,166,146,'pressure ratio →',{'text-anchor':'middle',style:'fill:#7c7d83;font-size:6.5px'});
+  }
+
+  window.QUIZ_FIGURES = Object.assign(window.QUIZ_FIGURES || {}, {
+    workBalance, lightUp, compressorEta, realVsIdeal
+  });
+})();
+
+/* ---- lesson 03: the picked hypothesis against the thermodynamic relation ---- */
+(function () {
+  const NS='http://www.w3.org/2000/svg';
+  function el(svg,tag,a){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e;}
+  function tx(svg,x,y,s,a={}){const e=el(svg,'text',Object.assign({x,y},a));e.textContent=s;return e;}
+  function soundTemp(args,svg){
+    const model=args.model||'temperature', X=T=>42+(T-180)/180*240, Y=a=>118-(a-250)/130*82;
+    el(svg,'line',{x1:40,y1:121,x2:290,y2:121,style:'stroke:#7c7d83;stroke-width:.8'});
+    el(svg,'line',{x1:40,y1:25,x2:40,y2:121,style:'stroke:#7c7d83;stroke-width:.8'});
+    const pts=[];for(let T=180;T<=360;T+=3)pts.push(`${X(T).toFixed(1)},${Y(Math.sqrt(1.4*287*T)).toFixed(1)}`);
+    el(svg,'polyline',{points:pts.join(' '),style:'stroke:#1f5f6b;stroke-width:1.8;fill:none'});
+    const a=Math.sqrt(1.4*287*288), x=X(288), y=Y(a);
+    el(svg,'circle',{cx:x,cy:y,r:4,style:'fill:#a63d1f'});
+    tx(svg,x+5,y-5,`288 K → ${a.toFixed(1)} m/s`,{style:'fill:#16171a;font-size:6.5px'});
+    tx(svg,164,18,'a = √(γRT): actual relation',{ 'text-anchor':'middle',style:'fill:#1f5f6b;font-size:7.5px'});
+    let msg=model==='pressure'?'picked: pressure (but p cancels)':model==='mass'?'picked: mass flow (not a state property)':'picked: temperature';
+    tx(svg,164,141,msg,{'text-anchor':'middle',style:`fill:${model==='temperature'?'#3f6b3a':'#a63d1f'};font-size:7px`});
+    tx(svg,164,151,'T (K) →',{ 'text-anchor':'middle',style:'fill:#7c7d83;font-size:6px'});
+  }
+  function stagnation(args,svg){
+    const model=args.model||'1.2', candidate=model==='equal'?1:model==='double'?2:1.2;
+    const X=M=>42+M/2.5*240,Y=r=>118-(r-1)/1.5*82;
+    el(svg,'line',{x1:40,y1:121,x2:290,y2:121,style:'stroke:#7c7d83;stroke-width:.8'});
+    el(svg,'line',{x1:40,y1:25,x2:40,y2:121,style:'stroke:#7c7d83;stroke-width:.8'});
+    const pts=[];for(let i=0;i<=100;i++){const M=i*.025;pts.push(`${X(M).toFixed(1)},${Y(1+.2*M*M).toFixed(1)}`)}
+    el(svg,'polyline',{points:pts.join(' '),style:'stroke:#1f5f6b;stroke-width:1.8;fill:none'});
+    el(svg,'line',{x1:X(0),y1:Y(candidate),x2:X(2.5),y2:Y(candidate),style:'stroke:#a63d1f;stroke-width:1;stroke-dasharray:3 2'});
+    el(svg,'circle',{cx:X(1),cy:Y(1.2),r:4,style:'fill:#3f6b3a'});
+    tx(svg,X(1)+6,Y(1.2)-4,'M=1: 1.20',{style:'fill:#3f6b3a;font-size:6.5px'});
+    tx(svg,164,17,'T₀/T = 1 + 0.2M² (air)',{'text-anchor':'middle',style:'fill:#1f5f6b;font-size:7.3px'});
+    tx(svg,164,141,`picked claim: ratio ${candidate.toFixed(1)} · physical at M=1: 1.2`,{'text-anchor':'middle',style:`fill:${candidate===1.2?'#3f6b3a':'#a63d1f'};font-size:6.6px`});
+    tx(svg,164,151,'Mach number →',{'text-anchor':'middle',style:'fill:#7c7d83;font-size:6px'});
+  }
+  window.QUIZ_FIGURES=Object.assign(window.QUIZ_FIGURES||{},{soundTemp,stagnation});
 })();

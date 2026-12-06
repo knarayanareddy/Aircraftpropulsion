@@ -3,14 +3,16 @@
   "title": "Thrust from Momentum",
   "module": "A \u2014 Foundations",
   "order": 0,
-  "minutes": 8,
+  "minutes": 10,
   "prereqs": [],
   "source": "Rolls-Royce The Jet Engine (5th ed.) Ch.1; Anderson Ch.3",
   "concepts": [
     "thrust-equation",
     "momentum-theory",
     "specific-thrust",
-    "bypass-ratio"
+    "bypass-ratio",
+    "high-bypass-turbofan-flow-path",
+    "core-and-bypass-streams"
   ],
   "srs_cards": 3,
   "file": "index.html",

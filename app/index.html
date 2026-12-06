@@ -3,135 +3,146 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0b1220">
+<meta name="theme-color" content="#f7f4ed">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Aircraft Propulsion — Phone Refresher</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Aircraft Propulsion — Course Library</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="../tools/tech.css?v=9">
+<link rel="stylesheet" href="../tools/cite.css?v=9">
 <style>
-  :root{--bg:#0b1220;--card:#131c30;--card2:#0e1830;--text:#e8eefc;--muted:#9fb0d0;--accent:#4cc9f0;--ok:#06d6a0;--warn:#ffd166;--line:#22345c}
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;padding-bottom:30px}
-  .wrap{max-width:680px;margin:0 auto;padding:22px 16px}
-  h1{font-size:25px;line-height:1.2;margin:8px 0 4px}
-  h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:28px 0 10px}
-  .kicker{font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:800}
-  .sub{color:var(--muted);font-size:14px}
-  .lesson{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 15px;margin:10px 0;text-decoration:none;color:inherit;transition:.15s}
-  .lesson:active{transform:scale(.99);border-color:var(--accent)}
-  .num{width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:#4cc9f022;border:1px solid #4cc9f044;color:var(--accent);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px}
-  .lesson .body{flex:1;min-width:0}
-  .lesson .t{font-weight:700;font-size:15px}
-  .lesson .m{font-size:12px;color:var(--muted);margin-top:2px}
-  .chev{color:var(--accent);font-weight:800;font-size:18px}
-  .done{border-color:#06d6a055;background:#06d6a00d}
-  .done .num{background:#06d6a022;border-color:#06d6a055;color:var(--ok)}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
-  .card.link{display:flex;justify-content:space-between;align-items:center;text-decoration:none;color:inherit}
-  .stat{display:flex;gap:10px;margin:14px 0}
-  .stat div{flex:1;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-  .stat b{display:block;font-size:22px;color:var(--accent);font-variant-numeric:tabular-nums}
-  .stat span{font-size:11px;color:var(--muted);letter-spacing:.05em}
-  .note{background:var(--card2);border:1px dashed #2a3f6b;border-radius:12px;padding:13px 15px;color:var(--muted);font-size:13px;margin-top:14px}
-  .note b{color:var(--text)}
-  .pill{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.08em;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:1px}
-  .pill.new{background:#4cc9f022;color:var(--accent);border:1px solid #4cc9f044}
-  .pill.rev{background:#ffd16622;color:var(--warn);border:1px solid #ffd16644}
-  .row{display:flex;gap:10px;flex-wrap:wrap}
-  button{font:inherit;background:var(--accent);color:#04202e;font-weight:800;border:none;border-radius:10px;padding:12px 16px;min-height:44px;cursor:pointer}
-  button.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
-  .cite-review{font-size:13px;color:var(--muted)}
-  .cite-review b{color:var(--text)}
-  details summary{cursor:pointer;color:var(--muted);font-size:13px}
+  body{background:#f7f4ed;color:#16171a;color-scheme:light}
+  .library{--paper:#f7f4ed;--paper-2:#efeade;--ink:#16171a;--ink-2:#4a4b50;--ink-3:#7c7d83;--rule:#d6cfc0;--rule-soft:#e3ddcf;--accent:#a63d1f;--cool:#1f5f6b;--warn:#a3761a;--ok:#3f6b3a;max-width:68rem;margin:0 auto;padding:1.5rem clamp(1rem,4vw,3rem) 4rem}
+  .library__mast{display:flex;justify-content:space-between;align-items:center;gap:1rem;border-bottom:1px solid var(--rule);padding:.3rem 0 .8rem;margin-bottom:2.7rem}
+  .library__kicker,.library__version{font:600 .66rem var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink-3)}
+  .library__kicker b{color:var(--accent);font-weight:600}
+  .library__hero{max-width:54rem;margin-bottom:2.5rem}
+  .library__hero h1{font-size:clamp(2.6rem,7vw,5rem);max-width:10ch;margin-bottom:.8rem}
+  .library__hero p{font:italic clamp(1.05rem,2.5vw,1.35rem)/1.5 var(--serif);color:var(--ink-2);max-width:48rem}
+  .library__stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:1.6rem 0 0}
+  .library__stat{padding:.85rem .9rem .8rem 0;border-right:1px solid var(--rule);margin-right:.9rem}
+  .library__stat:last-child{border-right:0;margin-right:0}
+  .library__stat b{display:block;font:600 1.65rem var(--mono);font-variant-numeric:tabular-nums;color:var(--accent)}
+  .library__stat span{font:600 .62rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+  .library__section{margin:2.6rem 0}
+  .library__section h2{margin:0 0 .7rem;padding:0;border:0;font-size:1.65rem}
+  .library__section .library__section-note{font-size:.86rem;color:var(--ink-2);margin-bottom:1rem}
+  .lesson-list{border-top:1px solid var(--rule)}
+  .lesson{display:grid;grid-template-columns:3rem minmax(0,1fr) auto;gap:.9rem;align-items:center;padding:.95rem .2rem;border-bottom:1px solid var(--rule);color:var(--ink);text-decoration:none;transition:background .15s ease,padding .15s ease}
+  .lesson:hover,.lesson:focus-visible{background:var(--paper-2);padding-left:.65rem;padding-right:.65rem;border-bottom-color:var(--rule)}
+  .lesson:focus-visible,.library__button:focus-visible,.library__reader:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .lesson__num{font:600 .75rem var(--mono);color:var(--accent)}
+  .lesson__title,.lesson__meta{display:block}
+  .lesson__title{font:600 1rem var(--sans);margin:0}
+  .lesson__meta{font: .68rem var(--mono);color:var(--ink-3);margin-top:.18rem;letter-spacing:.015em}
+  .lesson__arrow{font:1.25rem var(--mono);color:var(--accent);padding:0 .5rem}
+  .lesson.done .lesson__num::after{content:" ✓";color:var(--ok)}
+  .lesson.done .lesson__title{color:var(--ok)}
+  .library__callout{border-left:2px solid var(--warn);padding:.45rem 0 .45rem .9rem;color:var(--ink-2);font-size:.86rem;margin:1.1rem 0}
+  .library__callout b{color:var(--ink)}
+  .library__reader{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
+  .library__reader-title,.library__reader-sub{display:block}.library__reader-title{font-weight:650}.library__reader-sub{font-size:.82rem;color:var(--ink-2);margin-top:.15rem}
+  .library__review{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.9rem 0}
+  .cite-review{font-size:.86rem;color:var(--ink-2);line-height:1.55}
+  .cite-review b{color:var(--ink)}
+  .cite-review a{color:var(--accent)}
+  .library__actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.8rem}
+  .library__button{font:600 .7rem var(--mono);letter-spacing:.04em;text-transform:uppercase;background:transparent;color:var(--ink);border:1px solid var(--rule);padding:.55rem .75rem;min-height:2.5rem;cursor:pointer}
+  .library__button:hover{border-color:var(--accent);color:var(--accent)}
+  .library__details{border-bottom:1px solid var(--rule);padding:.7rem 0}
+  .library__details summary{font:600 .84rem var(--sans);color:var(--ink);cursor:pointer}
+  .library__details p{font-size:.82rem;color:var(--ink-2);margin:.55rem 0 0}
+  .library__details code,.library__callout code{font:.8em var(--mono);background:var(--paper-2);padding:.08em .25em}
+  .library__footer{border-top:1px solid var(--rule);padding-top:.8rem;color:var(--ink-3);font: .63rem var(--mono);letter-spacing:.05em}
+  @media(max-width:520px){.library__mast{align-items:flex-start;flex-direction:column;margin-bottom:2rem}.library__stats{gap:0}.library__stat{padding:.7rem .45rem .65rem 0;margin-right:.45rem}.library__stat b{font-size:1.35rem}.lesson{grid-template-columns:2rem minmax(0,1fr) auto;gap:.55rem}.lesson__meta{font-size:.61rem}.library__section{margin:2.1rem 0}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="kicker">AIRCRAFT PROPULSION · PHONE REFRESHER</div>
-  <h1>Re-learn propulsion,<br>5 minutes at a time.</h1>
-  <p class="sub">Interactive lessons grounded in your own ebooks. Every claim links to the printed page. Works offline once loaded.</p>
+<main class="library">
+  <header class="library__mast">
+    <div class="library__kicker"><b>Aircraft propulsion</b> · engineering refresher</div>
+    <div class="library__version">Course library · 2026</div>
+  </header>
 
-  <div class="stat">
-    <div><b id="sDone">0</b><span>LESSONS DONE</span></div>
-    <div><b id="sTotal">4</b><span>IN MODULE A</span></div>
-    <div><b id="sCards">0</b><span>CARDS DUE</span></div>
-  </div>
-
-  <h2>Module A · Foundations</h2>
-  <a class="lesson" href="../lessons/00-thrust-equation/index.html" data-id="00-thrust-equation">
-    <div class="num">00</div>
-    <div class="body"><div class="t">Thrust from Momentum</div><div class="m">8 min · Rolls-Royce Ch.1 ¶6–9</div></div>
-    <div class="chev">›</div>
-  </a>
-  <a class="lesson" href="../lessons/01-energy-laws/index.html" data-id="01-energy-laws">
-    <div class="num">01</div>
-    <div class="body"><div class="t">Where the Energy Goes</div><div class="m">9 min · Rolls-Royce Ch.2 ¶7–11</div></div>
-    <div class="chev">›</div>
-  </a>
-  <a class="lesson" href="../lessons/02-ideal-gas/index.html" data-id="02-ideal-gas">
-    <div class="num">02</div>
-    <div class="body"><div class="t">Moving the Air</div><div class="m">9 min · Rolls-Royce Ch.2 ¶12–13, Ch.3 ¶22</div></div>
-    <div class="chev">›</div>
-  </a>
-  <a class="lesson" href="../lessons/03-compressible-flow/index.html" data-id="03-compressible-flow">
-    <div class="num">03</div>
-    <div class="body"><div class="t">When Air Fights Back</div><div class="m">10 min · Rolls-Royce Ch.2 ¶13, Ch.3 ¶22</div></div>
-    <div class="chev">›</div>
-  </a>
-
-  <h2>Module B · Air-breathing engines</h2>
-  <a class="lesson" href="../lessons/04-brayton-cycle/index.html" data-id="04-brayton-cycle">
-    <div class="num">04</div>
-    <div class="body"><div class="t">The cycle everything else is built on</div>
-      <div class="m">14 min · Rolls-Royce Ch.2 ¶7–11 · new design + live T–s lab</div></div>
-    <div class="chev">›</div>
-  </a>
-  <div class="note" style="margin-top:4px">
-    Lesson 04 is built on the <b>new design system</b>: paper ground, serif display, figures plotted from the
-    equations, and a live cycle diagram. See <a href="../docs/figure-proof.html" style="color:var(--accent)">the figure proof sheet</a>.
-  </div>
-
-  <h2>Read the books</h2>
-  <a class="card link" href="reader.html">
-    <div>
-      <div style="font-weight:700">Full-books reader 📖</div>
-      <div class="sub" style="font-size:13px">Rolls-Royce + Anderson · tap a citation in any lesson and land on the exact page</div>
+  <section class="library__hero" aria-labelledby="page-title">
+    <h1 id="page-title">Re-learn propulsion, one idea at a time.</h1>
+    <p>Short, interactive engineering lessons grounded in your ebooks. Follow the equations, explore the diagrams, and check every source against the printed page. Lessons work offline once loaded.</p>
+    <div class="library__stats" aria-label="Course progress">
+      <div class="library__stat"><b id="sDone">0</b><span>Lessons complete</span></div>
+      <div class="library__stat"><b id="sTotal">4</b><span>In Module A</span></div>
+      <div class="library__stat"><b id="sCards">0</b><span>Questions to revisit</span></div>
     </div>
-    <div class="chev">›</div>
-  </a>
-  <div class="note" id="bookNote">
-    <b>Reader setup:</b> put <code>rollsroyce.pdf</code> and <code>anderson.pdf</code> in <code>app/books/</code>. Until then, citations will show a download card with the page number so nothing is unverifiable.
-  </div>
+  </section>
 
-  <h2>Review queue</h2>
-  <div class="card">
-    <div class="cite-review" id="reviewBox">Loading…</div>
-    <div class="row" style="margin-top:12px">
-      <button class="ghost" id="refreshReview">Refresh</button>
-      <button class="ghost" id="clearReview" style="opacity:.7">Clear all progress</button>
+  <section class="library__section" aria-labelledby="module-a-title">
+    <h2 id="module-a-title">A · Foundations</h2>
+    <p class="library__section-note">Begin with momentum and energy, then build toward compressible flow.</p>
+    <nav class="lesson-list" aria-label="Module A lessons">
+      <a class="lesson" href="../lessons/00-thrust-equation/index.html" data-id="00-thrust-equation">
+        <span class="lesson__num">00</span><span><span class="lesson__title">Thrust from Momentum</span><span class="lesson__meta">10 min · Momentum balance · turbofan flow explorer</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="lesson" href="../lessons/01-energy-laws/index.html" data-id="01-energy-laws">
+        <span class="lesson__num">01</span><span><span class="lesson__title">Where the Energy Goes</span><span class="lesson__meta">9 min · First law · work and heat</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="lesson" href="../lessons/02-ideal-gas/index.html" data-id="02-ideal-gas">
+        <span class="lesson__num">02</span><span><span class="lesson__title">Moving the Air</span><span class="lesson__meta">9 min · Ideal-gas relations · engine flow</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
+      </a>
+      <a class="lesson" href="../lessons/03-compressible-flow/index.html" data-id="03-compressible-flow">
+        <span class="lesson__num">03</span><span><span class="lesson__title">When Air Fights Back</span><span class="lesson__meta">10 min · Compressible flow · choking and shocks</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </section>
+
+  <section class="library__section" aria-labelledby="module-b-title">
+    <h2 id="module-b-title">B · Air-breathing engines</h2>
+    <p class="library__section-note">Connect ideal thermodynamic cycles to real turbomachinery and engine architecture.</p>
+    <nav class="lesson-list" aria-label="Module B lessons">
+      <a class="lesson" href="../lessons/04-brayton-cycle/index.html" data-id="04-brayton-cycle">
+        <span class="lesson__num">04</span><span><span class="lesson__title">The cycle everything else is built on</span><span class="lesson__meta">35 min · Brayton cycle · linked T–s and p–v explorer</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
+    <p class="library__callout"><b>How to use the diagrams:</b> interact with the models to build intuition, then check the assumptions and equations. Schematics are explanatory—not component maps or engine performance predictions.</p>
+  </section>
+
+  <section class="library__section" aria-labelledby="reader-title">
+    <h2 id="reader-title">Course texts</h2>
+    <a class="library__reader" href="reader.html">
+      <span><span class="library__reader-title">Open the full-books reader</span><span class="library__reader-sub">Rolls-Royce + Anderson · citations link to printed pages</span></span>
+      <span class="lesson__arrow" aria-hidden="true">→</span>
+    </a>
+    <p class="library__callout" id="bookNote"><b>Reader setup:</b> put <code>rollsroyce.pdf</code> and <code>anderson.pdf</code> in <code>app/books/</code>. Until then, citations show a download card and page number.</p>
+  </section>
+
+  <section class="library__section" aria-labelledby="review-title">
+    <h2 id="review-title">Review queue</h2>
+    <div class="library__review">
+      <div class="cite-review" id="reviewBox" aria-live="polite">Loading review queue…</div>
+      <div class="library__actions">
+        <button type="button" class="library__button" id="refreshReview">Refresh queue</button>
+        <button type="button" class="library__button" id="clearReview">Clear device progress</button>
+      </div>
     </div>
-  </div>
+  </section>
 
-  <h2>How this works</h2>
-  <details>
-    <summary>Anti-hallucination: how citations are verified</summary>
-    <p class="sub" style="font-size:13px">Every quote in a lesson is stored in <code>sources/*.json</code> and machine-checked against text extracted from the actual PDF. Every worked-problem number is re-computed by <code>tools/verify_lessons.py</code> in Python and compared with what the lesson displays (0.5% tolerance). If a lesson and the book disagree, the build fails. Run it yourself: <code>python3 tools/verify_lessons.py -v</code></p>
-  </details>
-  <details>
-    <summary>Install on Android</summary>
-    <p class="sub" style="font-size:13px">Chrome → ⋮ menu → <b>Add to Home screen</b>. From your phone, PDFs have to be downloaded and placed in the app's books folder for the reader to work; lessons themselves work offline.</p>
-  </details>
-  <details>
-    <summary>What's coming</summary>
-    <p class="sub" style="font-size:13px">Module B: Brayton cycle, ramjet, turbojet, turbofan, turboprop, components. Module C: intakes & shocks, nozzles, propellers. Module D: performance & sizing (Anderson Ch.5–7). Full map in <code>curriculum.json</code>.</p>
-  </details>
-
-  <div class="note" style="margin-top:20px">
-    <b>Progress stays on this device.</b> No streak shaming, no notifications — just a review queue that waits for you.
-  </div>
-</div>
+  <section class="library__section" aria-labelledby="about-title">
+    <h2 id="about-title">About the course</h2>
+    <details class="library__details">
+      <summary>How are citations and calculations checked?</summary>
+      <p>Quoted sources are stored in <code>sources/*.json</code> and checked against extracted ebook text. Worked-example values are independently recomputed by <code>tools/verify_lessons.py</code>. Run <code>python3 tools/verify_lessons.py -v</code> to inspect the checks.</p>
+    </details>
+    <details class="library__details">
+      <summary>Install for offline study</summary>
+      <p>Use your browser’s “Add to Home Screen” option. Lessons are cached for offline access after they have loaded once. Book PDFs must be supplied in <code>app/books/</code> for the embedded reader.</p>
+    </details>
+    <details class="library__details">
+      <summary>What's next in the curriculum?</summary>
+      <p>Further modules cover gas-turbine components, intakes and shocks, nozzles, propellers, and aircraft performance. See <code>curriculum.json</code> for the course map.</p>
+    </details>
+  </section>
+  <footer class="library__footer">Progress stays on this device · no accounts, streaks, or notifications</footer>
+</main>
 
 <script>
 const LESSONS = ['00-thrust-equation','01-energy-laws','02-ideal-gas','03-compressible-flow','04-brayton-cycle'];
@@ -142,7 +153,6 @@ const TITLES = {
   '03-compressible-flow':'03 · When Air Fights Back',
   '04-brayton-cycle':'04 · The Brayton Cycle'
 };
-
 function readAll(){
   const out = {};
   LESSONS.forEach(id=>{
@@ -151,58 +161,45 @@ function readAll(){
   });
   return out;
 }
-
 function lessonComplete(p){
-  // a lesson counts as done if a quiz was answered AND the worked problem was opened
   const quizzes = Object.keys(p.quiz||{}).length;
   const worked = !!(p.sections&&p.sections.worked);
   return quizzes >= 2 && worked;
 }
-
 function refresh(){
   const all = readAll();
   let done = 0, due = 0;
   const reviewItems = [];
-
   LESSONS.forEach(id=>{
-    const p = all[id];
-    const el = document.querySelector('.lesson[data-id="'+id+'"]');
+    const p = all[id], el = document.querySelector('.lesson[data-id="'+id+'"]');
     const complete = lessonComplete(p);
     if(complete){ done++; if(el) el.classList.add('done'); }
-    const quiz = p.quiz||{};
-    const wrong = Object.entries(quiz).filter(([k,v])=>v===false);
-    if(wrong.length){ reviewItems.push({id, why: wrong.length+' missed question'+(wrong.length>1?'s':'')}); }
+    const wrong = Object.entries(p.quiz||{}).filter(([,v])=>v===false);
+    if(wrong.length) reviewItems.push({id, why: wrong.length+' missed question'+(wrong.length>1?'s':'')});
     due += wrong.length;
   });
-
   document.getElementById('sDone').textContent = done;
   document.getElementById('sCards').textContent = due;
-
   const box = document.getElementById('reviewBox');
   if(!reviewItems.length){
     box.innerHTML = done
-      ? '<b style="color:#06d6a0">Nothing to review.</b> You\'ve cleared Module A. When Module B opens, missed questions will collect here.'
-      : 'Answer the quizzes in the lessons keyed <b>NEW</b>. Anything you miss lands here — no schedules, no nagging.';
+      ? '<b>Nothing to review.</b> You have cleared the lessons you completed. Keep exploring when you are ready.'
+      : 'Missed quiz questions will appear here so you can revisit the relevant lesson.';
   } else {
     box.innerHTML = '<b>Worth another look:</b><br>' + reviewItems.map(r=>
-      '<div style="margin-top:8px">• <a href="../lessons/'+r.id+'/index.html" style="color:#4cc9f0">'+TITLES[r.id]+'</a> — '+r.why+'</div>'
+      '<div style="margin-top:8px">· <a href="../lessons/'+r.id+'/index.html">'+TITLES[r.id]+'</a> — '+r.why+'</div>'
     ).join('');
   }
 }
-
 document.getElementById('refreshReview').addEventListener('click', refresh);
 document.getElementById('clearReview').addEventListener('click', ()=>{
   if(!confirm('Clear all lesson progress on this device?')) return;
   LESSONS.forEach(id=>localStorage.removeItem('prop.progress.'+id));
   location.reload();
 });
-
 refresh();
 document.addEventListener('visibilitychange', ()=>{ if(!document.hidden) refresh(); });
-
-if('serviceWorker' in navigator){
-  navigator.serviceWorker.register('sw.js').catch(()=>{});
-}
+if('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

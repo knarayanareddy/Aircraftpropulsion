@@ -1,6 +1,6 @@
 /* Precache the shell + lessons so the app opens offline.
    Bump CACHE when lessons change. PDFs are cached on demand by the reader. */
-const CACHE = 'propulsion-v5';
+const CACHE = 'propulsion-v9';
 const SHELL = [
   './',
   './index.html',
@@ -17,6 +17,7 @@ const SHELL = [
   '../lessons/04-brayton-cycle/index.html',
   '../tools/tech.css',
   '../tools/cycle.js',
+  '../tools/flowpath.js',
   '../tools/quiz.js',
   '../tools/quizfigs.js',
   '../sources/index.json'
@@ -62,6 +63,6 @@ self.addEventListener('fetch', e => {
         caches.open(CACHE).then(c => c.put(e.request, copy));
         return res;
       })
-      .catch(() => caches.match(e.request).then(hit => hit || caches.match('./index.html')))
+      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html')))
   );
 });
