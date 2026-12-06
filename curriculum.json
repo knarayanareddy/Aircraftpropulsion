@@ -97,44 +97,56 @@
     },
     {
       "id": "B",
-      "title": "Air-breathing Engines",
+      "title": "Air-breathing engines",
       "weeks": "2-4",
       "lessons": [
         {
           "id": "04-brayton-cycle",
           "title": "The Brayton Cycle",
-          "minutes": 8,
-          "source": "Rolls-Royce Ch.2"
+          "minutes": 35,
+          "source": "Rolls-Royce Ch.2 ¶7–11",
+          "status": "published",
+          "citations": 9,
+          "has_worked_problem": true
         },
         {
-          "id": "05-ramjet",
-          "title": "Ramjet & Scramjet",
-          "minutes": 8,
-          "source": "Rolls-Royce Ch.3"
+          "id": "05-turbojet",
+          "title": "Turbojet: From Whittle to the Engine Stations",
+          "minutes": 30,
+          "source": "Rolls-Royce Ch.1 ¶2–3, ¶14–16; Ch.2 ¶7–13",
+          "status": "published",
+          "citations": 10,
+          "has_worked_problem": true
         },
         {
-          "id": "06-turbojet",
-          "title": "Turbojet: Station by Station",
-          "minutes": 10,
-          "source": "Rolls-Royce Ch.4"
+          "id": "06-components",
+          "title": "Inside the Core: Compressors, Combustors, Turbines & Exhaust",
+          "minutes": 25,
+          "source": "Rolls-Royce Ch.3–6; Gorla & Khan for deeper turbomachinery theory",
+          "status": "planned"
         },
         {
           "id": "07-turbofan",
           "title": "Turbofan & Bypass Ratio",
-          "minutes": 8,
-          "source": "Rolls-Royce Ch.5"
+          "minutes": 25,
+          "source": "Rolls-Royce Ch.2 ¶17–18; Ch.3 ¶22",
+          "status": "planned"
         },
         {
           "id": "08-turboprop",
           "title": "Turboprop & Turboshaft",
-          "minutes": 8,
-          "source": "Rolls-Royce Ch.6"
+          "minutes": 20,
+          "source": "Rolls-Royce Ch.1 ¶16–17; Ch.18 (V/STOL context); dedicated propeller-turbine reference needed for deeper design",
+          "status": "planned"
         },
         {
-          "id": "09-components",
-          "title": "Compressors, Turbines, Combustors, Nozzles",
-          "minutes": 10,
-          "source": "Gorla & Khan"
+          "id": "09-ramjet",
+          "title": "Ramjet: Flight-Powered Compression",
+          "minutes": 25,
+          "source": "Rolls-Royce Ch.1 ¶11, ¶18–19; Ch.2 ¶12–13; scramjet qualitative only pending a dedicated source",
+          "status": "published",
+          "citations": 7,
+          "has_worked_problem": true
         }
       ]
     },

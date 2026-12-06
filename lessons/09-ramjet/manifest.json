@@ -1,0 +1,148 @@
+{
+  "id": "09-ramjet",
+  "title": "Ramjet: Flight-Powered Compression",
+  "module": "B",
+  "order": 9,
+  "minutes": 25,
+  "prereqs": [
+    "00-thrust-equation",
+    "03-compressible-flow",
+    "04-brayton-cycle"
+  ],
+  "sources": [
+    "rollsroyce"
+  ],
+  "source_scope": "Rolls-Royce Ch.1 ¶11 (ramjet architecture and need for forward motion), ¶18–19 (turbo/ramjet mode combination and transition); Ch.2 ¶12–13 (nozzle thrust and area/velocity conversion). Scramjet is a qualitative boundary note only; the available indexed source set contains no dedicated scramjet design treatment.",
+  "concepts": [
+    "Ram compression: ideal inlet total-temperature and total-pressure ratios as functions of flight Mach",
+    "Distinguish total-temperature conservation from total-pressure loss across shocks and real diffusers",
+    "Conventional ramjet station sequence: freestream, diffuser exit, combustor exit, adapted nozzle exit",
+    "No compressor, turbine, or shaft work; flight speed supplies inlet compression",
+    "Simplified combustor fuel-air ratio from the steady-flow energy balance",
+    "Adapted-nozzle exit speed, specific thrust, pressure-thrust assumption, and zero-speed boundary",
+    "Sensitivity to inlet total-pressure recovery and turbine-free propulsion architecture",
+    "Turbo/ramjet as a distinct combined-cycle architecture; textbook mode switch between turbojet and ramjet operation",
+    "Scramjet distinction stated qualitatively; no quantitative scramjet model"
+  ],
+  "figures": [
+    {
+      "id": "9.0",
+      "type": "inline-svg",
+      "subject": "ramjet station sequence and energy conversion, schematic not to scale"
+    },
+    {
+      "id": "9.1",
+      "type": "interactive-canvas",
+      "generator": "tools/ramjet.js",
+      "subject": "specific thrust versus flight Mach with inlet recovery and burner-temperature controls"
+    }
+  ],
+  "interactive": [
+    {
+      "id": "ramjet-lab",
+      "file": "tools/ramjet.js",
+      "controls": [
+        "flight Mach 0.5–5",
+        "diffuser total-pressure recovery 0.60–1.00",
+        "combustor-exit total temperature 900–2200 K"
+      ],
+      "note": "ideal-gas, steady, adapted-nozzle model; flags states without positive heat input or nozzle pressure ratio"
+    }
+  ],
+  "citations": [
+    {
+      "id": "rr1-11-ramjet",
+      "pages": [
+        3
+      ],
+      "anchors": [
+        "ch1/para11"
+      ]
+    },
+    {
+      "id": "rr1-11-forward-motion",
+      "pages": [
+        3
+      ],
+      "anchors": [
+        "ch1/para11"
+      ]
+    },
+    {
+      "id": "rr2-12-nozzle-thrust",
+      "pages": [
+        12
+      ],
+      "anchors": [
+        "ch2/para12"
+      ]
+    },
+    {
+      "id": "rr2-13-divergent",
+      "pages": [
+        12
+      ],
+      "anchors": [
+        "ch2/para13"
+      ]
+    },
+    {
+      "id": "rr2-13-cd",
+      "pages": [
+        12
+      ],
+      "anchors": [
+        "ch2/para13"
+      ]
+    },
+    {
+      "id": "rr1-18-turbo-ramjet",
+      "pages": [
+        7
+      ],
+      "anchors": [
+        "ch1/para18"
+      ]
+    },
+    {
+      "id": "rr1-19-mode-switch",
+      "pages": [
+        7
+      ],
+      "anchors": [
+        "ch1/para19"
+      ]
+    }
+  ],
+  "worked_problems": [
+    {
+      "id": "ramjet-mach-2-5",
+      "given": {
+        "M0": 2.5,
+        "T0_K": 220,
+        "p0_Pa": 26500,
+        "sigma_d": 0.9,
+        "sigma_b": 0.95,
+        "Tt3_K": 1600
+      },
+      "answer": {
+        "Tt2_K": 495.0,
+        "pt3_Pa": 387124.6,
+        "Ve_m_s": 1312.0,
+        "f": 0.02711,
+        "specific_thrust_N_per_kg_s": 604.2
+      },
+      "verified_by": "tools/verify_lessons.py"
+    }
+  ],
+  "srs_cards": [
+    "Ramjet ideal Tt0/T0 = 1 + (gamma-1)M0^2/2",
+    "Ideal ram pressure ratio pt0/p0 = (1 + (gamma-1)M0^2/2)^(gamma/(gamma-1))",
+    "A real inlet preserves total temperature approximately but loses total pressure",
+    "Ramjet specific thrust = (1+f)Ve - V0 for a perfectly adapted nozzle",
+    "No forward speed means no captured airflow or ram compression in the ideal ramjet model",
+    "Turbo/ramjet combines turbojet and ramjet regimes; this is not the same model as a pure ramjet",
+    "Scramjet: combustion remains supersonic; this lesson does not quantify it"
+  ],
+  "status": "published"
+}

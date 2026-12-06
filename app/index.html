@@ -40,6 +40,8 @@
   .lesson__arrow{font:1.25rem var(--mono);color:var(--accent);padding:0 .5rem}
   .lesson.done .lesson__num::after{content:" ✓";color:var(--ok)}
   .lesson.done .lesson__title{color:var(--ok)}
+  .lesson--planned{opacity:.62;cursor:default}
+  .lesson--planned:hover{background:transparent;padding-left:.2rem;padding-right:.2rem}
   .library__callout{border-left:2px solid var(--warn);padding:.45rem 0 .45rem .9rem;color:var(--ink-2);font-size:.86rem;margin:1.1rem 0}
   .library__callout b{color:var(--ink)}
   .library__reader{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
@@ -102,6 +104,15 @@
       <a class="lesson" href="../lessons/04-brayton-cycle/index.html" data-id="04-brayton-cycle">
         <span class="lesson__num">04</span><span><span class="lesson__title">The cycle everything else is built on</span><span class="lesson__meta">35 min · Brayton cycle · linked T–s and p–v explorer</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
       </a>
+      <a class="lesson" href="../lessons/05-turbojet/index.html" data-id="05-turbojet">
+        <span class="lesson__num">05</span><span><span class="lesson__title">Turbojet: From Whittle to the Engine Stations</span><span class="lesson__meta">30 min · Origins · engine stations · shaft-work balance</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
+      </a>
+      <div class="lesson lesson--planned" aria-disabled="true"><span class="lesson__num">06</span><span><span class="lesson__title">Inside the Core: Compressors, Combustors, Turbines &amp; Exhaust</span><span class="lesson__meta">Planned · Rolls-Royce Chapters 3–6</span></span><span class="lesson__arrow" aria-hidden="true">·</span></div>
+      <div class="lesson lesson--planned" aria-disabled="true"><span class="lesson__num">07</span><span><span class="lesson__title">Turbofan &amp; Bypass Ratio</span><span class="lesson__meta">Planned · core plus bypass stream</span></span><span class="lesson__arrow" aria-hidden="true">·</span></div>
+      <div class="lesson lesson--planned" aria-disabled="true"><span class="lesson__num">08</span><span><span class="lesson__title">Turboprop &amp; Turboshaft</span><span class="lesson__meta">Planned · propeller-turbine architecture</span></span><span class="lesson__arrow" aria-hidden="true">·</span></div>
+      <a class="lesson" href="../lessons/09-ramjet/index.html" data-id="09-ramjet">
+        <span class="lesson__num">09</span><span><span class="lesson__title">Ramjet: Flight-Powered Compression</span><span class="lesson__meta">Later topic · ram pressure · diffuser losses · nozzle thrust</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
+      </a>
     </nav>
     <p class="library__callout"><b>How to use the diagrams:</b> interact with the models to build intuition, then check the assumptions and equations. Schematics are explanatory—not component maps or engine performance predictions.</p>
   </section>
@@ -145,13 +156,15 @@
 </main>
 
 <script>
-const LESSONS = ['00-thrust-equation','01-energy-laws','02-ideal-gas','03-compressible-flow','04-brayton-cycle'];
+const LESSONS = ['00-thrust-equation','01-energy-laws','02-ideal-gas','03-compressible-flow','04-brayton-cycle','05-turbojet','09-ramjet'];
 const TITLES = {
   '00-thrust-equation':'00 · Thrust from Momentum',
   '01-energy-laws':'01 · Where the Energy Goes',
   '02-ideal-gas':'02 · Moving the Air',
   '03-compressible-flow':'03 · When Air Fights Back',
-  '04-brayton-cycle':'04 · The Brayton Cycle'
+  '04-brayton-cycle':'04 · The Brayton Cycle',
+  '05-turbojet':'05 · Turbojet: From Whittle to the Engine Stations',
+  '09-ramjet':'09 · Ramjet: Flight-Powered Compression'
 };
 function readAll(){
   const out = {};

@@ -15,7 +15,9 @@ const pages = [
   { file: 'lessons/01-energy-laws/index.html', name: 'lesson 01' },
   { file: 'lessons/02-ideal-gas/index.html', name: 'lesson 02' },
   { file: 'lessons/03-compressible-flow/index.html', name: 'lesson 03' },
-  { file: 'lessons/04-brayton-cycle/index.html', name: 'lesson 04' }
+  { file: 'lessons/04-brayton-cycle/index.html', name: 'lesson 04' },
+  { file: 'lessons/05-turbojet/index.html', name: 'lesson 05' },
+  { file: 'lessons/09-ramjet/index.html', name: 'lesson 09' }
 ];
 
 let failures = 0;
@@ -199,6 +201,37 @@ for (const p of pages) {
     const invalidHeat = window.PropCycle.solve({ PR: 45, T3: 900, ec: 0.7, et: 0.9 });
     if (invalidHeat.qin <= 0 && invalidHeat.etaTh === null) pass('non-positive heat-input state is not reported as a thermal efficiency');
     else fail('non-positive heat-input state guard failed');
+  }
+
+  // Turbojet station model must match the verified static worked example and reject invalid states.
+  if (p.name === 'lesson 05' && window.PropTurbojet) {
+    const st = window.PropTurbojet.solve({ PRc: 8, T04: 1400, mAir: 25 });
+    const nearly = (a, b, tol = 0.2) => Math.abs(a - b) <= tol;
+    const valid = st.valid && nearly(st.T03, 560.032, 0.02) && nearly(st.p04 / 1000, 770.07, 0.02)
+      && nearly(st.f, 0.0204868, 0.00001) && nearly(st.T05, 1133.576, 0.02)
+      && nearly(st.p05 / 1000, 335.303, 0.02) && nearly(st.V8, 791.337, 0.03)
+      && nearly(st.specificThrust, 807.549, 0.03) && nearly(st.thrust / 1000, 20.189, 0.01);
+    if (valid) pass('turbojet station model matches the verified static worked example');
+    else fail('turbojet worked-state numeric check failed');
+    const noBurner = window.PropTurbojet.solve({ PRc: 16, T04: 600, mAir: 25 });
+    const badPressureRatio = window.PropTurbojet.solve({ PRc: 0.5, T04: 1100, mAir: 25 });
+    if (!noBurner.valid && noBurner.warning.includes('No positive burner') && !badPressureRatio.valid && badPressureRatio.warning.includes('pressure ratio')) pass('turbojet model guards invalid burner and compressor-ratio states');
+    else fail('turbojet invalid-state guard failed');
+  }
+
+  // Ramjet station model must preserve the ideal-gas relations and reject invalid states.
+  if (p.name === 'lesson 09' && window.PropRamjet) {
+    const st = window.PropRamjet.solve({ mach: 2.5, recovery: 0.9, Tt3: 1600 });
+    const nearly = (a, b, tol = 0.15) => Math.abs(a - b) <= tol;
+    const valid = nearly(st.Tt2, 495) && nearly(st.V0, 743.29) && nearly(st.Pt3, 387124.6, 1)
+      && nearly(st.V4, 1311.96, 0.2) && nearly(st.f, 0.02711, 0.0001)
+      && nearly(st.specificThrust, 604.24, 0.3);
+    if (valid) pass('ramjet station model matches the verified Mach 2.5 worked example');
+    else fail('ramjet worked-state numeric check failed');
+    const noHeat = window.PropRamjet.solve({ mach: 2.5, recovery: 0.9, Tt3: 400 });
+    const noPressure = window.PropRamjet.solve({ mach: 0.5, recovery: 0.6, Tt3: 1600 });
+    if (noHeat.f === null && noHeat.warning.includes('no positive burner heat') && noPressure.V4 === null && noPressure.warning.includes('pressure ratio')) pass('ramjet model guards no-heat and no-nozzle-pressure states');
+    else fail('ramjet invalid-state guard failed');
   }
 
   // sliders
