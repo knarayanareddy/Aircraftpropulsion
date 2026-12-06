@@ -36,5 +36,5 @@
       ]
     }
   ],
-  "note": "Place the two PDFs in this folder (app/books/). Page numbers in lessons are BOOK pagination. PDF page = book page + front-matter offset (Rolls-Royce ≈ +8, Anderson ≈ +15 — verify after ingest with tools/ingest_ebooks.py which reports the offset). The reader accepts both: #rollsroyce/45 means PDF page 45; use the offset toggle for book pages."
+  "note": "The Rolls-Royce PDF is bundled in this folder under written redistribution permission confirmed by the project owner. Anderson's PDF is not bundled; place it here for private/local reading only. Lesson citations use printed book pages; PDF page = book page + front-matter offset (Rolls-Royce ≈ +8, Anderson ≈ +15; tools/ingest_ebooks.py can verify). The reader accepts both: #rollsroyce/45 means PDF page 45; use the offset toggle for book pages."
 }
