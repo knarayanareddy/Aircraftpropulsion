@@ -1,4 +1,4 @@
-# PDFs stay ignored by default; Rolls-Royce is force-tracked under written redistribution permission.
+# PDFs stay ignored by default; Rolls-Royce and Anderson are force-tracked under written redistribution permission.
 app/books/*.pdf
 sources/*.pdf
 sources/**/*.pdf

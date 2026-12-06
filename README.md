@@ -25,9 +25,8 @@ Python verifier proves the quote and the numbers match before anything ships.
 ## Quick start
 
 ```bash
-# 1. Rolls-Royce The Jet Engine is bundled at app/books/rollsroyce.pdf
-#    under written redistribution permission confirmed by the project owner.
-#    Anderson remains local-only: save it as app/books/anderson.pdf if licensed.
+# 1. Rolls-Royce The Jet Engine and Anderson Aircraft Performance and Design
+#    are bundled under written redistribution permission confirmed by the project owner.
 #    For private Drive access: python3 tools/download_books.py (pip install gdown).
 
 # 2. Serve it
