@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>When Air Fights Back — Aircraft Propulsion</title>
+<link rel="stylesheet" href="../../tools/tech.css?v=9">
+<link rel="stylesheet" href="../../tools/cite.css">
+</head>
+<body data-lesson="03-compressible-flow">
+<div class="page">
+
+  <header class="masthead">
+    <span class="masthead__kicker"><b>Module A</b> · Foundations</span>
+    <span class="masthead__n">Lesson 03 · ~10 min · 1 problem</span>
+  </header>
+
+  <h1>Above Mach 1,<br>the duct rules invert</h1>
+  <p class="deck">At low Mach number, density changes caused by motion are often small enough to neglect. As Mach number approaches one, compressibility matters; across Mach 1, the area change required for acceleration reverses. This is central to transonic fans and supersonic intakes.</p>
+
+  <div class="note">
+    <span class="note__lab">Prerequisites</span>
+    From Lesson 02: continuity <b>ṁ = ρAV</b>. In incompressible flow, a shrinking area raises velocity in exact proportion. Hold that as the "normal" behaviour, because it stops being true above Mach 1, and that reversal is the surprise of this lesson.
+  </div>
+
+  <h2><span class="sec">01</span>The speed of sound is a temperature, not a pressure</h2>
+
+  <p>Sound is a small pressure disturbance. For a disturbance fast enough to be treated as reversible and adiabatic, a² = (∂p/∂ρ)<sub>s</sub>. Using the isentropic perfect-gas relation pρ<sup>−γ</sup> = constant gives:</p>
+
+  <div class="eq">
+    a² = (∂p/∂ρ)<sub>s</sub> = γp/ρ = γRT &nbsp;→&nbsp; a = √(γRT)
+    <span class="gloss">γ = 1.4 and R = 287 J/(kg·K) for air → a = 340.2 m/s at 288 K</span>
+  </div>
+
+  <p>Look at what is <b>absent</b>. There is no pressure term. This is not an oversight and it is not obvious: raising the pressure raises the density in exactly the same proportion, and the two effects cancel. It is why for the two example temperatures 288 K and 216.65 K, the computed sound speeds are 340.2 m/s and 295.0 m/s respectively; pressure itself does not enter the result.</p>
+
+  <p>Mach number is then just the flow measured against its own information speed:</p>
+
+  <div class="eq">
+    M = V / a
+    <span class="gloss">a key non-dimensional parameter in compressor and nozzle analysis</span>
+  </div>
+
+  <p>There is a consequence here that catches people out in performance work: at a fixed <i>true</i> airspeed, Mach number <b>rises</b> if local temperature falls, because a falls. At a fixed 250 m/s, those two example temperatures give M = 0.735 and M = 0.847 respectively.</p>
+
+  <h2><span class="sec">02</span>Total temperature: where the energy hides</h2>
+
+  <p>Bring a moving gas to rest adiabatically and all of its kinetic energy becomes enthalpy. That resting value is the <b>total</b> (or stagnation) temperature, and it is what a probe facing into the flow measures:</p>
+
+  <p>The steady-flow energy equation for adiabatic deceleration, with no shaft work and negligible elevation change, is h + V²/2 = constant. Set the final velocity to zero and use h = c<sub>p</sub>T:</p>
+  <div class="eq">
+    T₀ = T + V²/(2c<sub>p</sub>) &nbsp;&nbsp;⇔&nbsp;&nbsp; T₀/T = 1 + (<em>γ</em>−1)/2 · M²
+    <span class="gloss">at M = 1 in air the bracket is exactly 1.2 — a 20% temperature excess that a static probe never sees</span>
+  </div>
+
+  <p>Two thermometers in the same flow read different numbers, and both are correct. The static probe reads T. The pitot probe, facing into the flow, reads T₀. The difference is the kinetic energy per unit mass, expressed as a temperature.</p>
+
+  <div class="note">
+    <span class="note__lab">Why this makes compressors hard</span>
+    In an adiabatic compressor, shaft work raises total enthalpy and total temperature. Static pressure rise follows from the compression process; it is not a direct conversion of work into pressure alone. As the gas state changes through stages, density, blade speed and allowable diffusion all matter, which is why a real compressor is not one uniform row.
+  </div>
+
+  <h2><span class="sec">03</span>The isentropic toolkit</h2>
+
+  <p>For an ideal — loss-free, adiabatic — compression or expansion, pressure, temperature and density are locked together. Three relations do almost all the work:</p>
+
+  <table class="tbl">
+    <tr><th>Ratio</th><th>Relation</th><th>Where you use it</th></tr>
+    <tr><td>T₂/T₁</td><td>(p₂/p₁)<sup>0.2857</sup></td><td>compressor and turbine ΔT</td></tr>
+    <tr><td>ρ₂/ρ₁</td><td>(p₂/p₁)<sup>0.7143</sup></td><td>duct and nozzle areas</td></tr>
+    <tr><td>a₂/a₁</td><td>√(T₂/T₁)</td><td>Mach number at the outlet</td></tr>
+  </table>
+
+  <p>The exponents are just (γ−1)/γ = 0.2857 and 1/γ = 0.7143 for air, and they sum to 1, which is a useful check when you are working from memory.</p>
+
+  <h3>Which way does the duct go?</h3>
+
+  <p>Differentiating continuity gives the area–velocity relation, and it is the most useful single line in compressible flow:</p>
+
+  <div class="eq">
+    dA/A = (M² − 1) · dV/V
+    <span class="gloss">the sign of the bracket flips at M = 1, and with it the geometry</span>
+  </div>
+
+  <p>Read it as a table of decisions. Below M = 1, accelerating flow needs a <b>converging</b> duct. Above M = 1, accelerating flow needs a <b>diverging</b> duct. And at exactly M = 1, dA = 0 — the duct must be at its minimum area, the <b>throat</b>. This is why a supersonic nozzle has a convergent section, a throat, then a divergent section, and why a supersonic intake is a converging duct that slows the flow before a shock.</p>
+
+  <div class="citation" data-cite="rr2-13-convergent"></div>
+  <div class="citation" data-cite="rr2-13-cd"></div>
+
+  <h2><span class="sec">04</span>Choking: the hard limit</h2>
+
+  <p>Push a converging nozzle harder and harder. At the throat the velocity rises toward M = 1 and then <b>stops</b>. No further increase in upstream pressure will make the throat faster — the flow is <b>choked</b>. The mass flow then depends only on upstream total pressure, total temperature and throat area:</p>
+
+  <div class="eq">
+    ṁ<sub>choked</sub> = A* p₀ √(<em>γ</em>/(R T₀)) · (2/(<em>γ</em>+1))<sup>(γ+1)/(2(γ−1))</sup>
+    <span class="gloss">for air this collapses to ṁ ≈ 0.0404 · A* p₀ / √T₀ &nbsp;(SI units)</span>
+  </div>
+
+  <p>Choking can occur in turbine and exhaust passages when the available pressure ratio is large enough. Once a throat is choked, its ideal mass flow is insensitive to further reductions in downstream pressure; nozzle area therefore contributes to engine matching, alongside the compressor, turbine and control schedule.</p>
+
+  <p class="note"><span class="note__lab">Model limits</span>The following relations assume one-dimensional, calorically perfect, isentropic flow unless stated otherwise. Shocks, friction, heat transfer and variable specific heats alter detailed real-engine results.</p>
+
+  <h2><span class="sec">05</span>The interactive: fan tip Mach number</h2>
+
+  <p>Rolls-Royce ¶3-22 gives the high-bypass fan a tip speed of about <b>1,500 ft/s</b> and a supersonic inlet velocity of up to <b>Mach 1.5</b> at the tip. Check whether that is plausible. Air is at 288 K and the through-flow (axial) component is 180 m/s.</p>
+
+  <div class="inst">
+    <div class="inst__head"><span>Interactive · fan tip regime</span><span>T = 288 K, axial 180 m/s</span></div>
+    <div class="inst__body">
+      <div class="slider">
+        <div class="slider__lab"><span>FAN TIP SPEED</span><b id="vtLabel">457 m/s</b></div>
+        <input type="range" id="vt" min="100" max="700" value="457" step="5">
+      </div>
+      <table class="readout">
+        <tr><td>Tip speed</td><td id="ftps">—</td></tr>
+        <tr><td>Speed of sound a</td><td id="asnd">—</td></tr>
+        <tr><td>Tip Mach number (tip alone)</td><td id="machTip">—</td></tr>
+        <tr><td>Relative Mach number (with axial)</td><td id="machRel">—</td></tr>
+        <tr><td>Total / static temperature at tip</td><td id="tratio">—</td></tr>
+        <tr><td>Tip total temperature</td><td id="t0">—</td></tr>
+      </table>
+      <p class="gloss" style="margin:10px 0 0">The regime labels are illustrative bands for this slider, not universal design thresholds.</p>
+      <div id="mNote" class="note" style="margin:14px 0 0"></div>
+    </div>
+  </div>
+
+  <p>Note the difference between the two Mach columns. The tip <i>alone</i> at 457 m/s is already M = 1.34. Adding the axial component as a vector — W = √(V<sub>tip</sub>² + V<sub>axial</sub>²) — brings the <b>relative</b> Mach number to 1.44, which is the number the blade actually experiences. Shock waves stand on the blade at that condition, which is why transonic fan blades are thin, swept, and three-dimensional rather than the simple aerofoils of a textbook.</p>
+
+  <h2><span class="sec">06</span>Worked problem</h2>
+
+  <p>Verify the ¶22 claim properly. A fan tip runs at <b>457 m/s</b> relative to the blade, the axial velocity is <b>180 m/s</b>, air is at <b>288 K</b>. <b>What is the relative Mach number at the tip?</b></p>
+
+  <div class="steps" id="worked">
+    <div class="step on">
+      <div class="step__lab">Step 1 · Given</div>
+      <div class="step__body">V<sub>tip</sub> = 457 m/s · V<sub>axial</sub> = 180 m/s · T = 288 K · γ = 1.4 · R = 287 J/(kg·K)</div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 2 · The route</div>
+      <div class="step__body">The blade sees the vector sum of tip speed and axial velocity, not the tip speed alone.
+        <span class="calc">a = √(γRT)
+W = √(V<sub>tip</sub>² + V<sub>axial</sub>²)
+M<sub>rel</sub> = W / a</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 3 · Speed of sound</div>
+      <div class="step__body">
+        <span class="calc">a = √(1.4 × 287 × 288) = <span class="check" data-expr="(1.4*287*288)**0.5">340.2</span> m/s</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 4 · Relative velocity</div>
+      <div class="step__body">
+        <span class="calc">W = √(457² + 180²) = <span class="check" data-expr="(457**2+180**2)**0.5">491.2</span> m/s</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 5 · Relative Mach number</div>
+      <div class="step__body">
+        <span class="calc">M<sub>rel</sub> = 491.2 / 340.2 = <span class="check" data-expr="(457**2+180**2)**0.5/(1.4*287*288)**0.5">1.44</span></span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 6 · Sanity check</div>
+      <div class="step__body">M<sub>rel</sub> = 1.44 against Rolls-Royce's "up to Mach 1.5 at the tip" — agreement within 4%, which confirms the claim rather than contradicting it. Had you used the tip speed alone you would have got 1.34 and understated the problem. Had you forgotten the axial component entirely on a low-speed design you would have got a plausible-looking 0.9 and concluded the fan was subsonic, which is the error that makes transonic fan design surprising to newcomers.</div>
+    </div>
+  </div>
+  <button class="btn btn--ghost" data-reveal="worked">Reveal next step</button>
+
+  <h3>Your turn: a nozzle that may or may not choke</h3>
+
+  <p>Air at <b>p₀ = 4 bar, T₀ = 500 K</b> expands through a <b>converging nozzle</b> to an exit pressure of <b>2.2 bar</b>. <b>What is the exit static temperature?</b> (kelvin, one decimal place.)</p>
+
+  <p>Check the pressure ratio before you reach for the isentropic relation.</p>
+
+  <div class="ask">
+    <input type="number" id="ans" placeholder="T_exit in K" inputmode="decimal">
+    <button class="btn" id="checkBtn">Check</button>
+  </div>
+  <div id="ansFb" class="fb"></div>
+
+  <details class="fc" style="margin-top:1.4rem">
+    <summary>Show the full solution</summary>
+    <div class="a">
+      <span class="calc" style="display:block;font-family:var(--mono);font-size:.86rem;line-height:1.9">
+p₀/pₑₓ = 4 / 2.2 = <b>1.818</b>  ← critical ratio is 1.893
+1.818 &lt; 1.893, so the nozzle is <i>not</i> choked
+T/T₀ = (p/p₀)<sup>(γ−1)/γ</sup> = (2.2/4)<sup>0.2857</sup> = 0.55<sup>0.2857</sup> = 0.843
+T = 0.843 × 500 = <b>421.5 K</b>
+      </span>
+      <p style="margin-top:.6rem">It is close to the limit — 1.818 against 1.893, about 4% below it. Now lower the back pressure to 1.013 bar: for this converging nozzle, p₀/p<sub>b</sub> = 3.95 exceeds critical and the exit plane is the sonic throat. Its static temperature is T* = T₀ × 2/(γ+1) = 500 × 0.8333 = <b>416.7 K</b> while the nozzle remains choked. That frozen behaviour is the whole point of choking, and it is why a choked nozzle's mass flow stops responding to anything downstream of the throat.</p>
+    </div>
+  </details>
+
+  <h3>Worked problem 2 — same true airspeed, different Mach number</h3>
+  <p>A flow has speed 250 m/s. Compare M at T = 288 K and T = 216.65 K. Use γ = 1.4, R = 287 J/(kg·K).</p>
+  <div class="steps" id="worked2">
+    <div class="step on"><div class="step__lab">Step 1 · Sound speed at 288 K</div><div class="step__body"><span class="calc">a = √(1.4×287×288) = <span class="check" data-expr="(1.4*287*288)**.5">340.2</span> m/s</span></div></div>
+    <div class="step"><div class="step__lab">Step 2 · Sound speed at 216.65 K</div><div class="step__body"><span class="calc">a = √(1.4×287×216.65) = <span class="check" data-expr="(1.4*287*216.65)**.5">295.0</span> m/s</span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · Divide true speed by local sound speed</div><div class="step__body"><span class="calc">M<sub>288</sub> = 250/340.2 = <span class="check" data-expr="250/(1.4*287*288)**.5">0.735</span><br>M<sub>216.65</sub> = 250/295.0 = <span class="check" data-expr="250/(1.4*287*216.65)**.5">0.847</span></span></div></div>
+    <div class="step"><div class="step__lab">Step 4 · Interpret</div><div class="step__body">True airspeed is unchanged, but Mach rises because the local sound speed falls with temperature. Mach is not interchangeable with true airspeed; it measures speed relative to the gas's acoustic response.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked2">Reveal next step</button>
+
+  <h3>Worked problem 3 — stagnation temperature at M = 1.5</h3>
+  <p>At static T = 216.65 K and M = 1.5 in air, find T₀. Assume adiabatic deceleration of a calorically perfect gas with γ = 1.4.</p>
+  <div class="steps" id="worked3">
+    <div class="step on"><div class="step__lab">Step 1 · Use the Mach form</div><div class="step__body">T₀/T = 1 + 0.2M² for γ = 1.4.</div></div>
+    <div class="step"><div class="step__lab">Step 2 · Evaluate the ratio</div><div class="step__body"><span class="calc">T₀/T = 1+0.2(1.5²) = <span class="check" data-expr="1+.2*1.5**2">1.45</span></span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · Total temperature</div><div class="step__body"><span class="calc">T₀ = 216.65×1.45 = <span class="check" data-expr="216.65*(1+.2*1.5**2)">314.1</span> K</span>Static temperature and total temperature describe the same moving stream under different measurement conditions; the difference is its kinetic-energy contribution.</div></div>
+    <div class="step"><div class="step__lab">Step 4 · Model limit</div><div class="step__body">This assumes constant cₚ and no shock or heat transfer in the deceleration. A pitot probe in supersonic flow has a shock ahead of it; total pressure is then lost even though adiabatic total temperature is conserved.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked3">Reveal next step</button>
+
+  <h3>Worked problem 4 — area ratio on either side of Mach 1</h3>
+  <p>For isentropic, quasi-one-dimensional flow in a perfect gas, the area–Mach relation is A/A* = M⁻¹[2/(γ+1)(1+(γ−1)M²/2)]<sup>(γ+1)/(2(γ−1))</sup>. Evaluate it at M = 0.5 and M = 2 for air. A* is the sonic throat area.</p>
+  <div class="steps" id="worked4">
+    <div class="step on"><div class="step__lab">Step 1 · Substitute γ = 1.4</div><div class="step__body">The exponent becomes 3, and the bracket is (5/6)(1+0.2M²).</div></div>
+    <div class="step"><div class="step__lab">Step 2 · Subsonic branch, M = 0.5</div><div class="step__body"><span class="calc">A/A* = (1/0.5)[(5/6)(1+0.2×0.25)]³ = <span class="check" data-expr="(1/.5)*((2/2.4)*(1+.2*.5**2))**3">1.340</span></span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · Supersonic branch, M = 2</div><div class="step__body"><span class="calc">A/A* = (1/2)[(5/6)(1+0.2×4)]³ = <span class="check" data-expr="(1/2)*((2/2.4)*(1+.2*2**2))**3">1.688</span></span></div></div>
+    <div class="step"><div class="step__lab">Step 4 · What the two roots mean</div><div class="step__body">For a given A/A* above one, the relation generally has a subsonic and a supersonic solution. The throat is the minimum area where M = 1; geometry alone does not choose the branch, the upstream/downstream boundary conditions do.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked4">Reveal next step</button>
+
+  <h3>Worked problem 5 — choked mass flow</h3>
+  <p>A converging nozzle has throat area A* = 0.010 m², upstream total pressure p₀ = 300 kPa and total temperature T₀ = 500 K. If it is choked, estimate air mass flow using the perfect-gas critical-flow formula.</p>
+  <div class="steps" id="worked5">
+    <div class="step on"><div class="step__lab">Step 1 · State the assumptions</div><div class="step__body">Steady, one-dimensional, isentropic flow to a sonic throat; calorically perfect air with γ = 1.4 and R = 287 J/(kg·K).</div></div>
+    <div class="step"><div class="step__lab">Step 2 · Critical-flow coefficient</div><div class="step__body"><span class="calc">C = √(γ/R)[2/(γ+1)]<sup>(γ+1)/(2(γ−1))</sup> = <span class="check" data-expr="(1.4/287)**.5*(2/2.4)**3">0.0404</span></span>With SI units, ṁ = C A* p₀/√T₀.</div></div>
+    <div class="step"><div class="step__lab">Step 3 · Mass flow</div><div class="step__body"><span class="calc">ṁ = 0.04042×0.010×300 000/√500 = <span class="check" data-expr=".04042*.01*300000/(500**.5)">5.42</span> kg/s</span></div></div>
+    <div class="step"><div class="step__lab">Step 4 · What downstream pressure can still do</div><div class="step__body">Once choked, lowering back pressure further does not increase this ideal mass flow. It can change the external expansion and shock pattern; the throat flow is fixed by upstream total state and area in this model.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked5">Reveal next step</button>
+
+  <h2><span class="sec">07</span>Check yourself</h2>
+
+  <div class="quiz" data-quiz="1"
+       data-prompt="The speed of sound in air depends on:">
+    <div class="quiz__opts">
+      <div class="quiz__opt"
+        data-figure="soundTemp" data-figure-args="{&quot;model&quot;:&quot;pressure&quot;}"
+        data-why-short="No — pressure cancels out."
+        data-why="a = √(γRT). Pressure does not appear, and that is not an oversight: raising pressure raises density in exactly the same proportion, and the two effects cancel in the bulk modulus. This is why the computed sound speed in the colder state is lower; pressure itself does not enter the result.">
+        pressure
+      </div>
+      <div class="quiz__opt" data-correct="true"
+        data-figure="soundTemp" data-figure-args="{&quot;model&quot;:&quot;temperature&quot;}"
+        data-why-short="Correct — temperature alone (for a given gas)."
+        data-why="a = √(γRT), so a ∝ √T. At 288 K, a = 340.2 m/s; at 216.65 K, a = 295.0 m/s. This has a practical consequence that catches people out: a fixed true airspeed corresponds to a <i>higher</i> Mach number at altitude, so 250 m/s corresponds to M = 0.735 at 288 K and M = 0.847 at 216.65 K.">
+        temperature
+      </div>
+      <div class="quiz__opt"
+        data-figure="soundTemp" data-figure-args="{&quot;model&quot;:&quot;mass&quot;}"
+        data-why-short="No — mass flow is not a local property."
+        data-why="Mass flow is a property of the <i>flow through a device</i>, not of the gas at a point. The speed of sound is a local thermodynamic property, defined by how fast a small pressure disturbance propagates. A gas at rest in a tank has a speed of sound; it has no mass flow. These are different categories of quantity entirely.">
+        mass flow
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
+
+  <div class="quiz" data-quiz="2"
+       data-prompt="A duct converges and the flow is supersonic. What happens to the velocity?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — it decelerates. The sign flips above M = 1."
+        data-figure="ductShape" data-figure-args="{&quot;M&quot;:1.5,&quot;accelerate&quot;:false}"
+        data-why="dA/A = (M² − 1)·dV/V. Above M = 1 the bracket is positive, so a converging duct (dA &lt; 0) forces dV &lt; 0: the flow <b>slows down</b>. This is exactly how a supersonic intake works — a converging section decelerates and compresses the flow before the shock. Below M = 1 the same duct would accelerate it, which is why the same geometry does opposite things on either side of the throat.">
+        it decreases
+      </div>
+      <div class="quiz__opt"
+        data-figure="ductShape" data-figure-args="{&quot;M&quot;:1.5,&quot;accelerate&quot;:true}"
+        data-why-short="No — that is the subsonic behaviour."
+        data-why="Converging flow <i>accelerates</i> only below M = 1, where (M² − 1) is negative. Above M = 1 the bracket changes sign and the whole relation inverts: to speed supersonic flow up you must <b>widen</b> the duct, which is why a supersonic nozzle has a divergent second half. Carrying the subsonic rule across M = 1 is the classic error in this topic — the diagram on the left shows what accelerating supersonic flow actually needs.">
+        it increases
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — area changes always act on supersonic velocity."
+        data-why="The area-velocity coupling is <i>stronger</i> in supersonic flow, not weaker: the (M² − 1) prefactor grows with Mach number. At M = 2 it is three times larger than at M = √2. Velocity could only stay constant if the area stayed exactly constant, and the question states that it converges. There is no regime in which geometry stops mattering.">
+        it is unchanged
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
+
+  <div class="quiz" data-quiz="3"
+       data-prompt="At M = 1 in air, total temperature relates to static temperature how?">
+    <div class="quiz__opts">
+      <div class="quiz__opt"
+        data-figure="stagnation" data-figure-args="{&quot;model&quot;:&quot;equal&quot;}"
+        data-why-short="No — they differ by the dynamic term."
+        data-why="T₀ = T(1 + 0.2M²). At M = 1 the bracket is 1.2, so T₀ is 20% higher than T — they are equal only in the limit M → 0. This stagnation temperature rise is not a small correction at M = 1: it is 20%, which at 288 K is 58 K, enough to matter for both material limits and for the accuracy of any instrument that measures total temperature.">
+        equal to static temperature
+      </div>
+      <div class="quiz__opt" data-correct="true"
+        data-figure="stagnation" data-figure-args="{&quot;model&quot;:&quot;1.2&quot;}"
+        data-why-short="Correct — 20% higher."
+        data-why="T₀/T = 1 + (γ−1)/2·M² = 1 + 0.2M². At M = 1 this is exactly 1.2, so T₀ = 1.2T. The physical meaning: bringing the flow to rest converts its kinetic energy into enthalpy, and at M = 1 that kinetic energy is 20% of the static enthalpy. This is also why a pitot probe in supersonic flow reads total temperature, and why the reading must be corrected before it can be used as a static-temperature measurement.">
+        20% higher than static temperature
+      </div>
+      <div class="quiz__opt"
+        data-figure="stagnation" data-figure-args="{&quot;model&quot;:&quot;double&quot;}"
+        data-why-short="No — a factor of 2 needs a much higher Mach number."
+        data-why="T₀/T = 1 + 0.2M² = 2 requires M² = 5, i.e. M = 2.24 — well into the supersonic regime. At M = 1 you are only one-fifth of the way there in energy terms. The error is easy to make because ‘stagnation’ sounds like it should double everything, but the relation is quadratic in M and gentle at low Mach.">
+        twice static temperature
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
+
+  <p style="text-align:right"><span data-quiz-score hidden></span></p>
+
+  <h2><span class="sec">08</span>Cards to keep</h2>
+
+  <details class="fc"><summary>Speed of sound</summary><div class="a">a = √(γRT). For air: 340.2 m/s at 288 K and 295.0 m/s at 216.65 K. Independent of pressure.</div></details>
+  <details class="fc"><summary>Total temperature</summary><div class="a">T₀ = T + V²/(2c<sub>p</sub>) = T(1 + 0.2M²) for air. The energy the flow carries that a static probe cannot see.</div></details>
+  <details class="fc"><summary>Area–velocity relation</summary><div class="a">dA/A = (M² − 1)·dV/V. Subsonic acceleration needs a converging duct; supersonic acceleration needs a diverging one. Zero divergence at M = 1, the throat.</div></details>
+  <details class="fc"><summary>Choking</summary><div class="a">A converging nozzle cannot exceed M = 1 at its throat. Mass flow then depends only on p₀, T₀ and throat area: ṁ ≈ 0.0404 A* p₀/√T₀ for air.</div></details>
+  <details class="fc"><summary>Critical pressure ratio</summary><div class="a">For air, p₀/p* = ((γ+1)/2)<sup>γ/(γ−1)</sup> = 1.893. Above this the nozzle chokes and the exit temperature freezes at T* = 2T₀/(γ+1).</div></details>
+  <details class="fc"><summary>Why transonic fan blades are shaped the way they are</summary><div class="a">The relative Mach number at the tip of a modern fan reaches about 1.44, so shocks stand on the blade. Thin, swept, 3-D blades are the response.</div></details>
+
+  <h2><span class="sec">09</span>Sources</h2>
+  <p class="deck">Verbatim, machine-checked against the extracted text, with printed page numbers.</p>
+  <div class="citation" data-cite="rr2-13-convergent"></div>
+  <div class="citation" data-cite="rr2-13-divergent"></div>
+  <div class="citation" data-cite="rr2-13-cd"></div>
+  <div class="citation" data-cite="rr3-22-tip-speed"></div>
+
+  <footer class="footnav">
+    <div class="footnav__prog"><i id="progBar"></i></div>
+    <a href="../../app/index.html">Library</a>
+    <a href="../02-ideal-gas/index.html">← 02</a>
+    <a href="../04-brayton-cycle/index.html">04 →</a>
+  </footer>
+
+</div>
+
+<script type="application/json" id="citeData">
+{
+  "rr2-13-convergent": {
+    "book": "rollsroyce", "ch": 2, "para": 13, "page": 12,
+    "quote": "where it is required to convert the energy stored in the combustion gases to velocity energy, a convergent passage or nozzle (fig. 2-3) is used",
+    "why": "Converging = accelerating. The subsonic nozzle rule."
+  },
+  "rr2-13-divergent": {
+    "book": "rollsroyce", "ch": 2, "para": 13, "page": 12,
+    "quote": "Where a conversion from velocity (kinetic) energy to pressure is required, the passages are divergent in shape.",
+    "why": "Divergent = diffusing. The intake rule, and the supersonic nozzle rule."
+  },
+  "rr2-13-cd": {
+    "book": "rollsroyce", "ch": 2, "para": 13, "page": 12,
+    "quote": "a convergent-divergent nozzle or venturi (fig. 2-4) is used to obtain the maximum conversion of the energy in the combustion gases to kinetic energy",
+    "why": "The C-D nozzle: converge through the throat, then diverge to expand - the maximum kinetic energy conversion."
+  },
+  "rr3-22-tip-speed": {
+    "book": "rollsroyce", "ch": 3, "para": 22, "page": 25,
+    "quote": "utilizing very high tip speeds (1500 ft. per sec.) and airflow such that the by-pass section of the blades operate with a supersonic inlet air velocity of up to Mach 1.5 at the tip",
+    "why": "The transonic fan regime this lesson verifies numerically."
+  }
+}
+</script>
+<script src="../../tools/cite.js"></script>
+<script src="../../tools/quiz.js?v=9"></script>
+<script src="../../tools/quizfigs.js"></script>
+<script>
+// ---- step reveal ----
+document.querySelectorAll('[data-reveal]').forEach(btn => {
+  const host = document.getElementById(btn.dataset.reveal);
+  btn.addEventListener('click', () => {
+    const steps = [...host.querySelectorAll('.step')];
+    const next = steps.find(s => !s.classList.contains('on'));
+    if (next) next.classList.add('on');
+    const done = steps.every(s => s.classList.contains('on'));
+    btn.textContent = done ? 'All steps shown' : 'Reveal next step';
+    btn.disabled = done;
+    if (done && window.PropCite) window.PropCite.record('sections', 'worked');
+  });
+});
+
+// ---- lab: fan tip regime ----
+const G = 1.4, R = 287, T = 288, AXIAL = 180, A = Math.sqrt(G * R * T);
+
+function updateLab() {
+  const vt = +document.getElementById('vt').value;
+  document.getElementById('vtLabel').textContent = vt + ' m/s';
+
+  const W = Math.sqrt(vt * vt + AXIAL * AXIAL);
+  const mTip = vt / A;
+  const mRel = W / A;
+  const tr = 1 + 0.2 * mRel * mRel;
+
+  document.getElementById('ftps').textContent = (vt * 3.28084).toFixed(0) + ' ft/s';
+  document.getElementById('asnd').textContent = A.toFixed(1) + ' m/s';
+  document.getElementById('machTip').textContent = mTip.toFixed(2);
+  document.getElementById('machRel').textContent = mRel.toFixed(2);
+  document.getElementById('tratio').textContent = tr.toFixed(3);
+  document.getElementById('t0').textContent = (T * tr).toFixed(0) + ' K';
+
+  let lab, msg;
+  if (mRel < 0.8) {
+    lab = 'Subsonic fan';
+    msg = 'At the chosen relative speed the flow is subsonic in this idealized inlet triangle, so a supersonic shock is not implied. This panel does not estimate noise, efficiency or stage pressure ratio.';
+  } else if (mRel < 1.0) {
+    lab = 'Transonic onset';
+    msg = 'This is a transition band chosen for the interactive, not a universal physical boundary. Local blade-relative Mach number varies with span and operating condition; this scalar model cannot say exactly where shocks form.';
+  } else if (mRel < 1.6) {
+    lab = 'Transonic fan';
+    msg = 'Supersonic relative flow with shocks standing on the blade. This lies in the transonic regime illustrated by the cited Rolls-Royce fan example. Shock structure, loss and blade loading require a detailed blade-row analysis, which this scalar model does not provide. Rolls-Royce ¶3-22 puts the tip at up to Mach 1.5 — this panel is reproducing that regime.';
+  } else {
+    lab = 'High supersonic relative flow';
+    msg = 'This exceeds the Mach-1.5 upper value in the Rolls-Royce example cited above. Shock-related losses and blade-loading constraints become increasingly important; this simplified slider does not define a production limit.';
+  }
+  document.getElementById('mNote').innerHTML = '<span class="note__lab">' + lab + '</span>' + msg;
+
+  if (window.PropCite) window.PropCite.record('events', 'lab-03');
+}
+
+document.getElementById('vt').addEventListener('input', updateLab);
+updateLab();
+
+// ---- your turn ----
+document.getElementById('checkBtn').addEventListener('click', () => {
+  const v = parseFloat(document.getElementById('ans').value);
+  const fb = document.getElementById('ansFb');
+  if (isNaN(v)) { fb.className = 'fb is-no'; fb.innerHTML = 'Enter a number.'; return; }
+
+  const target = 500 * Math.pow(2.2 / 4, 0.4 / 1.4);
+
+  if (Math.abs(v - target) / target < 0.02) {
+    fb.className = 'fb is-ok';
+    fb.innerHTML = '<span class="ok">Correct — 421.5 K.</span> The pressure ratio is 1.818, just below the critical 1.893, so the nozzle is not choked and the isentropic relation is valid. Note how close it is: a slightly lower exit pressure and the answer would freeze at T* = 416.7 K instead.';
+    if (window.PropCite) window.PropCite.record('quiz', 'your-turn', true);
+  } else if (Math.abs(v - 416.7) / 416.7 < 0.015) {
+    fb.className = 'fb is-no';
+    fb.innerHTML = '<span class="no">That is the critical temperature T*.</span> 416.7 K is where the exit would sit if the nozzle were choked — but the pressure ratio here is 1.818, below 1.893, so it is not choked. Check the ratio before applying the choked value.';
+  } else if (Math.abs(v - 455) / 455 < 0.03) {
+    fb.className = 'fb is-no';
+    fb.innerHTML = '<span class="no">Close, but the wrong exponent.</span> You probably used (γ−1)/γ = 0.4 rather than 0.2857. For air the exponent is 0.4/1.4.';
+  } else {
+    fb.className = 'fb is-no';
+    fb.innerHTML = '<span class="no">Not quite.</span> First compute p₀/pₑₓ = 4/2.2 and compare it with the critical ratio 1.893 — the answer to <i>that</i> check decides which formula you may use.';
+  }
+});
+
+// ---- scroll progress ----
+function prog() {
+  const h = document.documentElement;
+  const bar = document.getElementById('progBar');
+  if (bar) bar.style.width = Math.min(100, (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100) + '%';
+}
+document.addEventListener('scroll', prog, { passive: true }); prog();
+</script>
+</body>
+</html>

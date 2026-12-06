@@ -1,0 +1,40 @@
+{
+  "books": [
+    {
+      "id": "rollsroyce",
+      "title": "The Jet Engine (5th ed.)",
+      "author": "Rolls-Royce Ltd",
+      "file": "rollsroyce.pdf",
+      "drive_id": "1WWAEKbKvYg1QYS7paONY94DVO7BPv302",
+      "size_mb": 21,
+      "priority": 1,
+      "toc": [
+        { "ch": 1, "title": "Basic mechanics", "page": 1 },
+        { "ch": 2, "title": "Working cycle and airflow", "page": 11 },
+        { "ch": 3, "title": "Compressors", "page": 19 },
+        { "ch": 4, "title": "Combustion chambers", "page": 35 },
+        { "ch": 5, "title": "Turbines", "page": 45 },
+        { "ch": 6, "title": "Exhaust system", "page": 59 },
+        { "ch": 21, "title": "Performance", "page": 215 }
+      ]
+    },
+    {
+      "id": "anderson",
+      "title": "Aircraft Performance and Design",
+      "author": "J. D. Anderson Jr.",
+      "file": "anderson.pdf",
+      "drive_id": "1P7Qu5-Uhf63cT51Jd8Vy4arNqJqv1hTH",
+      "size_mb": 23,
+      "priority": 1,
+      "toc": [
+        { "ch": 2, "title": "Aerodynamics overview", "page": null },
+        { "ch": 3, "title": "Propulsion overview", "page": null },
+        { "ch": 4, "title": "Equations of motion", "page": null },
+        { "ch": 5, "title": "Static performance", "page": 265 },
+        { "ch": 6, "title": "Accelerated flight", "page": 321 },
+        { "ch": 7, "title": "Philosophy of design", "page": 381 }
+      ]
+    }
+  ],
+  "note": "Place the two PDFs in this folder (app/books/). Page numbers in lessons are BOOK pagination. PDF page = book page + front-matter offset (Rolls-Royce ≈ +8, Anderson ≈ +15 — verify after ingest with tools/ingest_ebooks.py which reports the offset). The reader accepts both: #rollsroyce/45 means PDF page 45; use the offset toggle for book pages."
+}

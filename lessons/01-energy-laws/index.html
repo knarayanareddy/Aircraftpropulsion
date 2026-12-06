@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>Where the Energy Goes — Aircraft Propulsion</title>
+<link rel="stylesheet" href="../../tools/tech.css?v=9">
+<link rel="stylesheet" href="../../tools/cite.css">
+</head>
+<body data-lesson="01-energy-laws">
+<div class="page">
+
+  <header class="masthead">
+    <span class="masthead__kicker"><b>Module A</b> · Foundations</span>
+    <span class="masthead__n">Lesson 01 · ~9 min · 1 problem</span>
+  </header>
+
+  <h1>Thrust is momentum.<br>Somebody has to pay for it.</h1>
+  <p class="deck">A jet engine is an energy accountant. Fuel goes in, a hot fast jet comes out, and every joule can be followed from the combustor to the exhaust. This lesson is the ledger.</p>
+
+  <div class="note">
+    <span class="note__lab">Prerequisites</span>
+    From Lesson 00: <b>F = ṁ(V<sub>j</sub> − V<sub>0</sub>)</b>, and the idea that a large slow jet is more efficient than a small fast one at the same thrust. Everything below explains <i>why</i> that second statement is true.
+  </div>
+
+  <h2><span class="sec">01</span>Every joule is accounted for</h2>
+
+  <p>Four things happen to the air, in order. The compressor takes work <b>in</b>. The combustor adds heat. The turbine takes work <b>out</b> — some of it driving the compressor, the rest driving a fan or a propeller or leaving as jet energy. The nozzle converts what is left into velocity. Rolls-Royce states the bookkeeping in a single sentence:</p>
+
+  <div class="citation" data-cite="rr2-7-heat-work"></div>
+
+  <p>That sentence is the whole engine. The reason it is so compact is that for a gas flowing steadily through a component, the energy carried per kilogram is the <b>enthalpy</b>:</p>
+
+  <div class="eq">
+    h = c<sub>p</sub>T
+    <span class="gloss">energy per kg, for an ideal gas with constant specific heat</span>
+  </div>
+
+  <p>So both heat and work show up as temperature changes, and the energy balance for any component becomes an arithmetic problem on temperatures:</p>
+
+  <div class="eq">
+    q̇ − ẇ = ṁ[(h₂−h₁) + (V₂²−V₁²)/2 + g(z₂−z₁)]
+    <span class="gloss">steady-flow energy equation per unit time; heat into the fluid and work out of it are positive</span>
+  </div>
+  <p>For a compressor or turbine with small changes in kinetic and potential energy and negligible heat transfer, h₂−h₁ = c<sub>p</sub>(T₂−T₁) gives the shaft-work magnitude:</p>
+  <div class="eq">|Ẇ<sub>shaft</sub>| = ṁ c<sub>p</sub>|ΔT|<span class="gloss">constant cₚ ideal-gas model; temperature is a proxy for enthalpy</span></div>
+
+  <p>This one formula does most of the arithmetic in the entire course. Compressor work, turbine work, combustor heat: all of them are ṁc<sub>p</sub>ΔT with different signs and different ΔT. If you take one thing from this lesson, take this.</p>
+
+  <h2><span class="sec">02</span>The three moves</h2>
+
+  <p>Rolls-Royce describes the cycle as three changes of state, and it is worth reading its own words for two of them:</p>
+
+  <div class="citation" data-cite="rr2-8-combustion-const-p"></div>
+  <div class="citation" data-cite="rr2-8-expansion"></div>
+
+  <table class="tbl">
+    <tr><th>Process</th><th>What happens</th><th>Energy</th></tr>
+    <tr><td>Compression</td><td>pressure ↑, temperature ↑, volume ↓</td><td style="font-family:var(--sans);font-size:.84rem">work in</td></tr>
+    <tr><td>Combustion</td><td>temperature ↑ at almost constant pressure</td><td style="font-family:var(--sans);font-size:.84rem">heat in</td></tr>
+    <tr><td>Expansion</td><td>pressure ↓, temperature ↓, volume ↑</td><td style="font-family:var(--sans);font-size:.84rem">work out</td></tr>
+  </table>
+
+  <p>That "almost constant pressure" in the middle row is doing a lot of work, and it is easy to read past. It is the reason a gas turbine runs a <b>Brayton</b> cycle rather than an <b>Otto</b> cycle, and it is worth understanding before Lesson 04 builds on it. The combustor is an open duct: gas expands freely as it is heated, so the pressure does not rise — it stays near constant while the volume grows.</p>
+
+  <div class="note">
+    <span class="note__lab">Hold this for Lesson 04</span>
+    Constant-pressure heat addition is what gives the gas turbine its beautifully simple efficiency formula, η = 1 − PR<sup>−(γ−1)/γ</sup>. A piston engine, adding heat at constant <i>volume</i>, gets a different and more complicated expression. Same thermodynamics, different constraint, different cycle.
+  </div>
+
+  <h2><span class="sec">03</span>Perfect against real: the efficiency tax</h2>
+
+  <p>An ideal compression has no friction, no heat leak and no turbulence. Rolls-Royce gives the ideal process a name:</p>
+
+  <div class="citation" data-cite="rr2-11-adiabatic"></div>
+
+  <p>Perfection is not on offer. The honest number to design against is stated plainly in the same paragraph, and it is the number we will use in every worked problem in the course:</p>
+
+  <div class="citation" data-cite="rr2-11-90pc"></div>
+
+  <p>An ideal compressor raises the temperature from T₁ to T₂<sub>,ideal</sub>. A real one raises it further, because the friction you cannot avoid also heats the air — and that heat costs you work:</p>
+
+  <div class="eq">
+    ΔT<sub>real</sub> = ΔT<sub>ideal</sub> / <em>η<sub>c</sub></em>
+    <span class="gloss">η<sub>c</sub> = 0.90 means 11% more temperature rise, and 11% more shaft power, than the ideal calculation</span>
+  </div>
+
+  <p>The extra work is not lost to the universe in some mysterious way — it goes into the air as heat, which is why a real compressor exit is hotter than an ideal one at the same pressure ratio. It is genuinely wasted from the engine's point of view, because it has to be paid for in turbine work without contributing to pressure.</p>
+
+  <h3>And in the turbine, backwards</h3>
+
+  <p>The turbine has the same tax with the opposite sign. It extracts <i>less</i> work than ideal, so the real temperature drop is smaller and the real exit is <i>hotter</i> than ideal:</p>
+
+  <div class="eq">
+    ΔT<sub>real</sub> = <em>η<sub>t</sub></em> ΔT<sub>ideal</sub>
+    <span class="gloss">ideal in the numerator for a compressor; real in the numerator for a turbine — a classic exam trap</span>
+  </div>
+
+  <p>Keep the direction straight with one physical fact: <b>a compressor always costs more work than ideal, a turbine always delivers less</b>. If a calculation ever gives you the opposite, you have inverted a fraction.</p>
+
+  <h2><span class="sec">04</span>The interactive: follow the energy</h2>
+
+  <p>Take an engine at 250 m/s flight speed and slide the jet velocity. Thrust power delivered to the aircraft is <b>F·V₀</b>; whatever else you put into the jet leaves as kinetic energy that the aircraft never gets to use.</p>
+
+  <div class="inst">
+    <div class="inst__head"><span>Interactive · propulsive efficiency</span><span>V₀ = 250 m/s fixed</span></div>
+    <div class="inst__body">
+      <div class="slider">
+        <div class="slider__lab"><span>JET VELOCITY V<sub>j</sub></span><b id="vjLabel">450 m/s</b></div>
+        <input type="range" id="vj" min="260" max="900" value="450" step="10">
+      </div>
+      <table class="readout">
+        <tr><td>Specific thrust F/ṁ</td><td id="fPerKg">—</td></tr>
+        <tr><td>Propulsive efficiency η<sub>p</sub></td><td id="etaP">—</td></tr>
+        <tr><td>Useful thrust power per kg/s</td><td id="pUse">—</td></tr>
+        <tr><td>Residual jet kinetic power per kg/s</td><td id="pWaste">—</td></tr>
+        <tr><td>Residual share of kinetic-energy rise</td><td id="pWastePct">—</td></tr>
+      </table>
+      <div id="labNote" class="note" style="margin:14px 0 0"></div>
+    </div>
+  </div>
+
+  <p>Notice the shape of it: efficiency climbs monotonically as V<sub>j</sub> approaches V₀, and there is no interior optimum. That is a genuinely useful thing to know, because it means the design question is never "what jet velocity is best?" — it is always "how large a fan can I afford, to get the jet velocity as low as possible?" The answer is set by weight, diameter and drag, not by thermodynamics.</p>
+
+  <h2><span class="sec">05</span>Worked problem: compressor power</h2>
+
+  <p>A compressor ingests <b>10 kg/s</b> of air at <b>288 K</b> and delivers a pressure ratio of <b>12</b>. Its adiabatic efficiency is <b>0.90</b>. <b>How much shaft power does it need?</b></p>
+
+  <p>Take γ = 1.4 and c<sub>p</sub> = 1005 J/(kg·K). Work each step before revealing it — reading a worked solution teaches far less than attempting one.</p>
+
+  <div class="steps" id="worked">
+    <div class="step on">
+      <div class="step__lab">Step 1 · Given</div>
+      <div class="step__body">ṁ = 10 kg/s · T₁ = 288 K · PR = 12 · η<sub>c</sub> = 0.90 · γ = 1.4 · c<sub>p</sub> = 1005 J/(kg·K)</div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 2 · The route</div>
+      <div class="step__body">Isentropic compression gives the ideal exit temperature. The efficiency converts that to the real temperature rise. Then W = ṁc<sub>p</sub>ΔT.
+        <span class="calc">T₂,ideal = T₁ · PR<sup>(γ−1)/γ</sup>
+ΔT<sub>real</sub> = (T₂,ideal − T₁)/η<sub>c</sub>
+W = ṁ c<sub>p</sub> ΔT<sub>real</sub></span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 3 · Ideal exit temperature</div>
+      <div class="step__body">(γ−1)/γ = 0.4/1.4 = 0.2857
+        <span class="calc">T₂,ideal = 288 × 12<sup>0.2857</sup> = <span class="check" data-expr="288*12**(0.4/1.4)">585.8</span> K</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 4 · Real temperature rise</div>
+      <div class="step__body">
+        <span class="calc">ΔT<sub>ideal</sub> = 585.8 − 288 = 297.8 K
+ΔT<sub>real</sub> = 297.8 / 0.90 = <span class="check" data-expr="(288*12**(0.4/1.4)-288)/0.9">330.9</span> K
+T₂ = 288 + 330.9 = <span class="check" data-expr="288+(288*12**(0.4/1.4)-288)/0.9">618.9</span> K</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 5 · Power</div>
+      <div class="step__body">
+        <span class="calc">W = 10 × 1005 × 330.9 = <span class="check" data-expr="10*1005*((288*12**(0.4/1.4)-288)/0.9)/1e6">3.33</span> MW</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 6 · Sanity check</div>
+      <div class="step__body">3.33 MW is about 4,465 shaft horsepower — entirely believable for the core of a mid-size turbofan. Two errors to watch for. Had you forgotten η<sub>c</sub> you would have got 2.99 MW, a 10% undersize that would leave the turbine short of power. Had you multiplied by 0.90 instead of dividing, you would have got 2.69 MW — the classic inversion. <b>Always ask whether the answer is plausible for a real machine.</b></div>
+    </div>
+  </div>
+  <button class="btn btn--ghost" data-reveal="worked">Reveal next step</button>
+
+  <h3>Your turn: the turbine side</h3>
+
+  <p>Same engine, now the turbine. Gas enters at <b>T₃ = 1500 K</b>, expands through a pressure ratio of <b>12</b>, and the turbine adiabatic efficiency is <b>0.90</b>. Hot-gas properties: γ = 1.33, c<sub>p</sub> = 1150 J/(kg·K).</p>
+
+  <p><b>What is the turbine exit temperature T₄?</b> (In kelvin, to the nearest kelvin.)</p>
+
+  <div class="ask">
+    <input type="number" id="ans" placeholder="T₄ in K" inputmode="decimal">
+    <button class="btn" id="checkBtn">Check</button>
+  </div>
+  <div id="ansFb" class="fb"></div>
+
+  <details class="fc" style="margin-top:1.4rem">
+    <summary>Show the full solution</summary>
+    <div class="a">
+      <span class="calc" style="display:block;font-family:var(--mono);font-size:.86rem;line-height:1.9">
+T₄,ideal = 1500 / 12<sup>(0.33/1.33)</sup> = 1500 / 1.8525 = <b>809.7 K</b>
+ΔT<sub>ideal</sub> = 1500 − 809.7 = 690.3 K
+ΔT<sub>real</sub> = 0.90 × 690.3 = <b>621.3 K</b>
+T₄ = 1500 − 621.3 = <b>878.7 K</b>
+      </span>
+      <p style="margin-top:.6rem">Note the direction: the real exit is <i>hotter</i> than ideal (809.7 K), because friction reheats the gas instead of doing useful work. Same tax as the compressor, opposite sign. If you got 809.7 you used the isentropic relation and forgot the efficiency; if you got 733 you divided by η<sub>t</sub> where you should have multiplied.</p>
+    </div>
+  </details>
+
+  <h3>Worked problem 2 — infer compressor efficiency from measured states</h3>
+  <p>Air enters at 288 K. At a fixed pressure ratio, the isentropic exit is 586 K and the measured exit is 620 K. Find compressor efficiency and power for 10 kg/s.</p>
+  <div class="steps" id="worked2">
+    <div class="step on"><div class="step__lab">Step 1 · Use temperature rises, not absolute temperatures</div><div class="step__body">η<sub>c</sub> = (T₂ᵢ−T₁)/(T₂−T₁). Taking 586/620 would compare temperature levels and is not the definition.</div></div>
+    <div class="step"><div class="step__lab">Step 2 · Calculate efficiency</div><div class="step__body"><span class="calc">η<sub>c</sub> = (586−288)/(620−288) = <span class="check" data-expr="(586-288)/(620-288)">0.898</span></span>Rounded to three significant figures, the ratio is 0.898. The real rise is larger than ideal, as required for a compressor.</div></div>
+    <div class="step"><div class="step__lab">Step 3 · Convert the real temperature rise to power</div><div class="step__body"><span class="calc">Ẇ = 10×1005×(620−288) = <span class="check" data-expr="10*1005*(620-288)/1e6">3.34</span> MW</span></div></div>
+    <div class="step"><div class="step__lab">Step 4 · Diagnose the common ratio error</div><div class="step__body">η<sub>c</sub> &lt; 1 because the actual compressor requires more work than the isentropic reference. If your ratio exceeds 1, you almost certainly used ΔT<sub>real</sub>/ΔT<sub>ideal</sub>.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked2">Reveal next step</button>
+
+  <h3>Worked problem 3 — turbine efficiency from exit temperature</h3>
+  <p>For T₃ = 1500 K and pressure ratio 12, the isentropic exit is T₄ᵢ = 737.5 K. The actual exit is T₄ = 813.7 K. Find η<sub>t</sub>.</p>
+  <div class="steps" id="worked3">
+    <div class="step on"><div class="step__lab">Step 1 · Identify the turbine definition</div><div class="step__body">A real turbine extracts less work than the ideal one, so its actual temperature drop is smaller: η<sub>t</sub> = ΔT<sub>actual</sub>/ΔT<sub>ideal</sub>.</div></div>
+    <div class="step"><div class="step__lab">Step 2 · Actual and ideal drops</div><div class="step__body"><span class="calc">ΔT<sub>actual</sub> = 1500−813.7 = <span class="check" data-expr="1500-813.7">686.3</span> K<br>ΔT<sub>ideal</sub> = 1500−737.5 = <span class="check" data-expr="1500-737.5">762.5</span> K</span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · Efficiency</div><div class="step__body"><span class="calc">η<sub>t</sub> = 686.3/762.5 = <span class="check" data-expr="(1500-813.7)/(1500-737.5)">0.90</span></span>Because the actual exit is warmer than the isentropic exit, the actual enthalpy drop and shaft work are smaller.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked3">Reveal next step</button>
+
+  <h3>Worked problem 4 — split turbine output between compressor and fan</h3>
+  <p>Use the per-kilogram values from the compressor and turbine worked problem at PR = 12: w<sub>c</sub> = 332.5 kJ/kg and w<sub>t</sub> = 689.7 kJ/kg. For 20 kg/s core flow, find compressor power and the ideal remainder available to drive the fan and accessories.</p>
+  <div class="steps" id="worked4">
+    <div class="step on"><div class="step__lab">Step 1 · Compressor shaft power</div><div class="step__body"><span class="calc">Ẇ<sub>c</sub> = 20×332.5 = <span class="check" data-expr="20*332.5/1000">6.65</span> MW</span></div></div>
+    <div class="step"><div class="step__lab">Step 2 · Turbine power</div><div class="step__body"><span class="calc">Ẇ<sub>t</sub> = 20×689.7 = <span class="check" data-expr="20*689.7/1000">13.79</span> MW</span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · Residual shaft power</div><div class="step__body"><span class="calc">Ẇ<sub>residual</sub> = 13.79−6.65 = <span class="check" data-expr="20*(689.7-332.5)/1000">7.14</span> MW</span>The remaining turbine work is not automatically useful propulsive output: mechanical losses, accessory loads and the fan's own aerodynamic work still have to be accounted for.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked4">Reveal next step</button>
+
+  <h3>Worked problem 5 — close the energy balance</h3>
+  <p>At PR = 12, use T₁ = 288 K, T₂ = 618.9 K, T₃ = 1500 K and T₄ = 813.7 K, with c<sub>p</sub> = 1005 J/(kg·K). Check that heat input minus heat rejection equals net work.</p>
+  <div class="steps" id="worked5">
+    <div class="step on"><div class="step__lab">Step 1 · Heat added</div><div class="step__body"><span class="calc">q<sub>in</sub> = cₚ(T₃−T₂) = <span class="check" data-expr="1005*(1500-618.9)/1000">885.5</span> kJ/kg</span></div></div>
+    <div class="step"><div class="step__lab">Step 2 · Heat rejected</div><div class="step__body"><span class="calc">q<sub>out</sub> = cₚ(T₄−T₁) = <span class="check" data-expr="1005*(813.7-288)/1000">528.4</span> kJ/kg</span></div></div>
+    <div class="step"><div class="step__lab">Step 3 · Difference</div><div class="step__body"><span class="calc">q<sub>in</sub>−q<sub>out</sub> = <span class="check" data-expr="(1005*(1500-618.9)-1005*(813.7-288))/1000">357.1</span> kJ/kg</span></div></div>
+    <div class="step"><div class="step__lab">Step 4 · Compare with shaft work</div><div class="step__body">w<sub>t</sub>−w<sub>c</sub> = 689.7−332.5 = <span class="check" data-expr="689.7-332.5">357.2</span> kJ/kg. The 0.1 kJ/kg discrepancy is rounding in the displayed state temperatures and works. Using unrounded states closes exactly.</div></div>
+  </div><button class="btn btn--ghost" data-reveal="worked5">Reveal next step</button>
+
+  <h2><span class="sec">06</span>Check yourself</h2>
+
+  <p>Each option explains itself, right or wrong.</p>
+
+  <div class="quiz" data-quiz="1"
+       data-prompt="A compressor has isentropic exit temperature 586 K, real exit 620 K, inlet 288 K. What is η_c?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-figure="compWork" data-figure-args="{&quot;mode&quot;:&quot;eta&quot;,&quot;T1&quot;:288,&quot;T2i&quot;:586,&quot;T2&quot;:620}"
+        data-why-short="Correct — about 0.90."
+        data-why="η<sub>c</sub> = ΔT<sub>ideal</sub>/ΔT<sub>real</sub> = (586 − 288)/(620 − 288) = 298/332 = <b>0.898</b>. Note the two traps: using absolute temperatures as the ratio (586/620 = 0.945) is wrong because efficiency is about the <i>change</i>, not the level; and 0.78 is what you get if you divide the wrong way round or use the wrong denominator. The definition is always ideal rise over real rise for a compressor.">
+        0.90
+      </div>
+      <div class="quiz__opt"
+        data-figure="heatPath" data-figure-args="{&quot;cv&quot;:true}"
+        data-why-short="No — 1.00 would be the isentropic case."
+        data-why="An efficiency of 1.00 means the real exit equals the ideal exit, 586 K. But the real exit is 620 K — 34 K hotter than ideal. That extra 34 K is friction heating, purchased with extra compressor work, and it is exactly what an efficiency below 1.00 measures. Answering 1.00 means you have not yet connected ‘efficiency’ to ‘extra temperature rise’.">
+        1.00
+      </div>
+      <div class="quiz__opt"
+        data-figure="compWork" data-figure-args="{&quot;mode&quot;:&quot;eta&quot;,&quot;T1&quot;:288,&quot;T2i&quot;:586,&quot;T2&quot;:620}"
+        data-why-short="No — 1.11 is the reversed ratio, and efficiency cannot exceed one here."
+        data-why="1.11 is (620−288)/(586−288), the real temperature rise divided by the ideal rise. That reverses the compressor-efficiency definition and produces a value greater than one, even though the measured outlet is hotter than the isentropic outlet. For a compressor, ηc = ΔTideal/ΔTreal ≤ 1.">
+        1.11
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
+
+  <div class="quiz" data-quiz="2"
+       data-prompt="In a gas turbine, combustion is modelled as:">
+    <div class="quiz__opts">
+      <div class="quiz__opt"
+        data-figure="heatPath" data-figure-args="{&quot;cv&quot;:true}"
+        data-why-short="No — that is the Otto cycle."
+        data-why="Constant-volume heat addition is the Otto cycle, which describes a reciprocating piston engine where the charge is trapped in a fixed volume. A gas turbine combustor is an <i>open duct</i> — the gas expands freely as it is heated, so pressure stays nearly constant while volume grows. Rolls-Royce ¶2-8 says the pressure ‘remains almost constant’. This single choice is what makes the gas turbine a Brayton cycle rather than an Otto cycle.">
+        constant-volume heat addition
+      </div>
+      <div class="quiz__opt" data-correct="true"
+        data-figure="heatPath" data-figure-args="{}"
+        data-why-short="Correct — Brayton is constant-pressure."
+        data-why="Gas expanding freely in an open duct does work against nothing, so its pressure does not rise: it accelerates and expands. The combustor is essentially a constant-pressure heater. This is more than pedantry — it is why the Brayton efficiency formula has the simple form 1 − PR<sup>−(γ−1)/γ</sup>, while Otto's depends on compression <i>ratio</i> rather than pressure ratio.">
+        constant-pressure heat addition
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — that is the turbine."
+        data-why="Adiabatic work extraction is the turbine leg (3 → 4). The question is about the combustor, where no shaft work is extracted at all — the only energy transfer is heat. Distinguishing ‘where heat is added’ from ‘where work is removed’ is the basic bookkeeping of the cycle; mixing them up will misplace every term in the energy balance.">
+        adiabatic work extraction
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
+
+  <div class="quiz" data-quiz="3"
+       data-prompt="You raise the pressure ratio at fixed T₃. What happens to compressor work?">
+    <div class="quiz__opts">
+      <div class="quiz__opt"
+        data-figure="compWork" data-figure-args="{&quot;mode&quot;:&quot;work&quot;,&quot;PR&quot;:12}"
+        data-why-short="No — it rises."
+        data-why="Compressor work is w<sub>c</sub> = c<sub>p</sub>T₁(PR<sup>(γ−1)/γ</sup> − 1)/η<sub>c</sub>, which increases monotonically with PR. It cannot fall, because compressing to a higher pressure always takes at least as much work. If it fell, engines could gain efficiency for free by cranking pressure ratio forever — which is precisely what the specific-work optimum prevents.">
+        falls, so net output rises
+      </div>
+      <div class="quiz__opt" data-correct="true"
+        data-figure="compWork" data-figure-args="{&quot;mode&quot;:&quot;work&quot;,&quot;PR&quot;:12}"
+        data-why-short="Correct — compressor work rises with pressure ratio."
+        data-why="For fixed inlet state and compressor efficiency, w<sub>c</sub> = c<sub>p</sub>T₁(PR<sup>(γ−1)/γ</sup>−1)/η<sub>c</sub>. Its derivative with respect to PR is positive for PR &gt; 1, so a higher pressure ratio requires more compressor work per kilogram. This answer concerns the compressor alone; cycle efficiency and net specific work require the turbine, combustor and component-efficiency model too.">
+        rises
+      </div>
+      <div class="quiz__opt"
+        data-figure="compWork" data-figure-args="{&quot;mode&quot;:&quot;work&quot;,&quot;PR&quot;:12}"
+        data-why-short="No — nothing in the compressor is constant with PR."
+        data-why="w<sub>c</sub> depends explicitly on PR through T₂/T₁ = PR<sup>(γ−1)/γ</sup>. Only the <i>inlet conditions</i> are unchanged in this question. If compressor work were independent of pressure ratio, the back-work ratio would not climb with PR — and it does, which is the whole reason very high pressure ratios are hard (Lesson 04 §5).">
+        is unchanged
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
+
+  <p style="text-align:right"><span data-quiz-score hidden></span></p>
+
+  <h2><span class="sec">07</span>Cards to keep</h2>
+
+  <details class="fc"><summary>Enthalpy of a gas</summary><div class="a">h = c<sub>p</sub>T — the energy per kilogram carried by the flow. Heat and work both appear as changes in T.</div></details>
+  <details class="fc"><summary>Work from a temperature change</summary><div class="a">W = ṁc<sub>p</sub>ΔT. Does most of the arithmetic in the whole course.</div></details>
+  <details class="fc"><summary>Isentropic relation for compression</summary><div class="a">T₂/T₁ = (p₂/p₁)<sup>(γ−1)/γ</sup>, with (γ−1)/γ = 0.2857 for air.</div></details>
+  <details class="fc"><summary>Compressor efficiency</summary><div class="a">η<sub>c</sub> = ΔT<sub>ideal</sub>/ΔT<sub>real</sub>, always ≤ 1. You always pay more work than ideal.</div></details>
+  <details class="fc"><summary>Turbine efficiency</summary><div class="a">η<sub>t</sub> = ΔT<sub>real</sub>/ΔT<sub>ideal</sub>. The real drop is <i>smaller</i> than ideal, so you get less work. Opposite bookkeeping to the compressor.</div></details>
+  <details class="fc"><summary>Why combustion is at constant pressure</summary><div class="a">The combustor is an open duct; the gas expands freely as it is heated, so pressure stays near constant while volume grows. That defines the Brayton cycle. Rolls-Royce ¶2-8.</div></details>
+
+  <h2><span class="sec">08</span>Sources</h2>
+  <p class="deck">Verbatim, machine-checked against the extracted text, with printed page numbers.</p>
+  <div class="citation" data-cite="rr2-7-heat-work"></div>
+  <div class="citation" data-cite="rr2-8-combustion-const-p"></div>
+  <div class="citation" data-cite="rr2-8-expansion"></div>
+  <div class="citation" data-cite="rr2-11-adiabatic"></div>
+  <div class="citation" data-cite="rr2-11-90pc"></div>
+
+  <footer class="footnav">
+    <div class="footnav__prog"><i id="progBar"></i></div>
+    <a href="../../app/index.html">Library</a>
+    <a href="../00-thrust-equation/index.html">← 00</a>
+    <a href="../02-ideal-gas/index.html">02 →</a>
+  </footer>
+
+</div>
+
+<script type="application/json" id="citeData">
+{
+  "rr2-7-heat-work": {
+    "book": "rollsroyce", "ch": 2, "para": 7, "page": 12,
+    "quote": "whether energy is added by combustion or by compression, or is extracted by the turbine, the heat change is directly proportional to the work added or taken from the gas",
+    "why": "The energy ledger: heat in, work out, and the two are proportional."
+  },
+  "rr2-8-combustion-const-p": {
+    "book": "rollsroyce", "ch": 2, "para": 8, "page": 12,
+    "quote": "During combustion, when fuel is added to the air and burnt to increase the temperature, there is a corresponding increase in volume whilst the pressure remains almost constant",
+    "why": "Why a gas turbine runs a Brayton (constant-pressure) cycle."
+  },
+  "rr2-8-expansion": {
+    "book": "rollsroyce", "ch": 2, "para": 8, "page": 12,
+    "quote": "During expansion, when work is taken from the gas stream by the turbine assembly, there is a decrease in temperature and pressure with a corresponding increase in volume",
+    "why": "The turbine step: work out, temperature and pressure down."
+  },
+  "rr2-11-adiabatic": {
+    "book": "rollsroyce", "ch": 2, "para": 11, "page": 12,
+    "quote": "When the air is compressed or expanded at 100 per cent efficiency, the process is said to be adiabatic.",
+    "why": "The ideal reference process used in every cycle calculation."
+  },
+  "rr2-11-90pc": {
+    "book": "rollsroyce", "ch": 2, "para": 11, "page": 12,
+    "quote": "90 per cent is a good adiabatic efficiency for the compressor and turbine",
+    "why": "The efficiency figure used throughout this course's worked problems."
+  }
+}
+</script>
+<script src="../../tools/cite.js"></script>
+<script src="../../tools/quiz.js?v=9"></script>
+<script src="../../tools/quizfigs.js"></script>
+<script>
+// ---- step reveal ----
+document.querySelectorAll('[data-reveal]').forEach(btn => {
+  const host = document.getElementById(btn.dataset.reveal);
+  btn.addEventListener('click', () => {
+    const steps = [...host.querySelectorAll('.step')];
+    const next = steps.find(s => !s.classList.contains('on'));
+    if (next) next.classList.add('on');
+    const done = steps.every(s => s.classList.contains('on'));
+    btn.textContent = done ? 'All steps shown' : 'Reveal next step';
+    btn.disabled = done;
+    if (done && window.PropCite) window.PropCite.record('sections', 'worked');
+  });
+});
+
+// ---- lab: propulsive efficiency ----
+const V0 = 250;
+const vjEl = document.getElementById('vj');
+
+function updateLab() {
+  const vj = +vjEl.value;
+  document.getElementById('vjLabel').textContent = vj + ' m/s';
+
+  const ep = 2 / (1 + vj / V0);
+  document.getElementById('etaP').textContent = (ep * 100).toFixed(1) + ' %';
+  document.getElementById('fPerKg').textContent = (vj - V0) + ' N per kg/s';
+
+  // Per kg/s of air in the ground frame: kinetic-energy rise from inlet to exit.
+  // Its difference from useful thrust power is the residual jet kinetic energy.
+  const useful = (vj - V0) * V0 / 1000;                    // kW per kg/s
+  const total = 0.5 * (vj * vj - V0 * V0) / 1000;          // kW per kg/s
+  const waste = Math.max(total - useful, 0);
+  document.getElementById('pUse').textContent = useful.toFixed(1) + ' kW/(kg/s)';
+  document.getElementById('pWaste').textContent = waste.toFixed(1) + ' kW/(kg/s)';
+  document.getElementById('pWastePct').textContent = (100 * waste / total).toFixed(1) + ' %';
+
+  const note = document.getElementById('labNote');
+  const msg = ep > 0.78
+    ? ['High propulsive efficiency', 'In this ideal momentum model, the jet is only slightly faster than the aircraft, so a large share of the kinetic-energy rise appears as useful thrust power. Specific thrust is correspondingly small.']
+    : ep > 0.6
+      ? ['Intermediate in this model', 'The useful and residual kinetic-energy terms are both significant. The exact engine-level trade needs a mass-flow, component and installation model.']
+      : ['Low propulsive efficiency', 'A large fraction of the kinetic-energy rise remains in the jet rather than becoming useful thrust power. This calculation concerns propulsive efficiency only; it does not model fuel energy or thermal efficiency.'];
+  note.innerHTML = '<span class="note__lab">' + msg[0] + '</span>' + msg[1];
+
+  if (window.PropCite) window.PropCite.record('events', 'lab-01');
+}
+
+vjEl.addEventListener('input', updateLab);
+updateLab();
+
+// ---- your turn: turbine exit ----
+document.getElementById('checkBtn').addEventListener('click', () => {
+  const v = parseFloat(document.getElementById('ans').value);
+  const fb = document.getElementById('ansFb');
+  if (isNaN(v)) { fb.className = 'fb is-no'; fb.innerHTML = 'Enter a number.'; return; }
+
+  const target = 1500 - 0.90 * (1500 - 1500 / Math.pow(12, 0.33 / 1.33));
+  const within = Math.abs(v - target) / target < 0.02;
+
+  if (within) {
+    fb.className = 'fb is-ok';
+    fb.innerHTML = '<span class="ok">Correct — 878.7 K.</span> The real exit is <i>hotter</i> than the ideal 809.7 K, because friction puts heat back into the gas rather than removing it as work. Same tax as the compressor, opposite sign.';
+    if (window.PropCite) window.PropCite.record('quiz', 'your-turn', true);
+  } else if (Math.abs(v - 809.7) / 809.7 < 0.02) {
+    fb.className = 'fb is-no';
+    fb.innerHTML = '<span class="no">That is the ideal exit.</span> You used the isentropic relation and stopped there. The turbine only achieves 90% of the ideal temperature drop — multiply the drop by η<sub>t</sub> before subtracting.';
+  } else if (Math.abs(v - 733) / 733 < 0.02) {
+    fb.className = 'fb is-no';
+    fb.innerHTML = '<span class="no">That is the inverted answer.</span> You divided the ideal drop by 0.90 instead of multiplying, giving a drop of 767 K and an exit of 733 K. That would mean the real turbine extracts <i>more</i> work than an ideal one, which cannot happen. A real turbine gets less, so its drop is smaller and its exit is hotter.';
+  } else {
+    fb.className = 'fb is-no';
+    fb.innerHTML = '<span class="no">Not quite.</span> Check the direction first: should the real exit be hotter or colder than the ideal 809.6 K? Then re-read step 4 of the worked problem for the pattern.';
+  }
+});
+
+// ---- scroll progress ----
+function prog() {
+  const h = document.documentElement;
+  const bar = document.getElementById('progBar');
+  if (bar) bar.style.width = Math.min(100, (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100) + '%';
+}
+document.addEventListener('scroll', prog, { passive: true }); prog();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+{
+  "id": "04-brayton-cycle",
+  "title": "The cycle everything else is built on",
+  "module": "B",
+  "order": 4,
+  "minutes": 35,
+  "prereqs": ["01-energy-laws", "03-compressible-flow"],
+  "sources": ["rollsroyce"],
+  "source_scope": "Rolls-Royce Ch.2 ¶7–8, ¶11 (energy ledger, constant-pressure combustion, adiabatic reference, component efficiency)",
+  "concepts": [
+    "Open gas-turbine hardware versus the ideal closed Brayton-cycle model",
+    "Two isentropic reference processes and two constant-pressure processes, represented on p-v and T-s diagrams",
+    "p-v loop area as ideal net boundary work; distinguish model heat addition from literal external heating",
+    "Derive ideal thermal efficiency and state its constant-property assumptions",
+    "Derive the ideal maximum-specific-work condition and compare it with fixed-efficiency components",
+    "Compressor/turbine efficiencies, state-point work and heat balance, and back-work ratio",
+    "Compressor-efficiency sensitivity and the zero-net-work threshold; distinguish steady cycle balance from maps and transient starting"
+  ],
+  "figures": [
+    { "id": "4.0", "type": "derived-svg", "generator": "tools/make_figures.py::fig_brayton_pv", "subject": "open-flow gas-turbine hardware paired with ideal closed-cycle p-v diagram" },
+    { "id": "4.1", "type": "derived-svg", "generator": "tools/make_figures.py::fig_brayton", "subject": "T-s diagram, PR=12, T3=1500K" },
+    { "id": "4.2", "type": "derived-svg", "generator": "tools/make_figures.py::fig_work_optimum", "subject": "ideal and fixed-efficiency net specific work versus pressure ratio, worked problem 2" },
+    { "id": "4.3", "type": "derived-svg", "generator": "tools/make_figures.py::fig_compressor_sensitivity", "subject": "thermal-efficiency sensitivity to compressor efficiency, worked problem 3" }
+  ],
+  "interactive": [
+    { "id": "ts-lab", "file": "tools/cycle.js", "controls": ["PR 2-45", "T3 900-1900 K", "eta_c 0.70-1.00"], "note": "linked interactive T-s and p-v diagrams; one control set recomputes shared state points, selects/highlights processes in both plots, and warns when net work <= 0" }
+  ],
+  "citations": [
+    { "id": "rr2-7-heat-work", "pages": [12], "anchors": ["ch2/para7"] },
+    { "id": "rr2-8-combustion-const-p", "pages": [12], "anchors": ["ch2/para8"] },
+    { "id": "rr2-8-expansion", "pages": [12], "anchors": ["ch2/para8"] },
+    { "id": "rr2-11-adiabatic", "pages": [12], "anchors": ["ch2/para11"] },
+    { "id": "rr2-11-90pc", "pages": [12], "anchors": ["ch2/para11"] }
+  ],
+  "worked_problems": [
+    {
+      "id": "brayton-core",
+      "given": { "PR": 12, "T1_K": 288, "T3_K": 1500, "eta_c": 0.90, "eta_t": 0.90, "gamma": 1.4, "cp_J_kgK": 1005 },
+      "answer": { "T2_K": 618.9, "T4_K": 813.7, "wc_kJ_kg": 332.5, "wt_kJ_kg": 689.7, "net_kJ_kg": 357.2, "qin_kJ_kg": 885.5, "eta_th_pct": 40.3, "ideal_eta_pct": 50.8, "BWR_pct": 48 },
+      "verified_by": "tools/verify_lessons.py (9 numeric checks) + independent Python recompute"
+    },
+    {
+      "id": "better-compressor",
+      "given": { "eta_c": 0.95 },
+      "answer": { "T2_K": 601.4, "eta_th_pct": 41.5 },
+      "verified_by": "js tolerance check (1.5%)"
+    }
+  ],
+  "srs_cards": [
+    "Ideal Brayton efficiency = 1 - PR^-((gamma-1)/gamma)",
+    "The ideal cycle models combustor heat addition as constant-pressure; real combustors incur pressure loss",
+    "Back-work ratio = w_c / w_t; unity implies zero net cycle work",
+    "Ideal efficiency and specific-work optima differ; real-component assumptions shift the work maximum",
+    "Isentropic T ratio = PR^((gamma-1)/gamma)"
+  ],
+  "status": "published"
+}

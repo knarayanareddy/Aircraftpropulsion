@@ -1,0 +1,27 @@
+# Books: copyrighted PDFs, 44 MB total. Keep them local / host them privately.
+app/books/*.pdf
+sources/*.pdf
+sources/**/*.pdf
+
+# Python virtualenv used for PyMuPDF ingest
+.venv/
+
+# Node tooling for the smoke test (package.json is committed; lockfile is not)
+node_modules/
+package-lock.json
+
+# Build output / deploy metadata
+dist/
+.vercel/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# python cache
+tools/__pycache__/
+__pycache__/
+
+# figure proof artefacts (regenerate with tools/make_figures.py)
+docs/figures/raw/

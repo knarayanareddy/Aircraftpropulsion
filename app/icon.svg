@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Aircraft propulsion">
+  <rect width="512" height="512" rx="112" fill="#f7f4ed"/>
+  <g fill="none" stroke="#1f5f6b" stroke-width="22" stroke-linecap="round">
+    <circle cx="256" cy="256" r="128" stroke-opacity=".35"/>
+    <path d="M256 128v256M128 256h256" stroke-opacity=".18"/>
+  </g>
+  <path d="M256 96c46 42 74 98 74 160s-28 118-74 160c-46-42-74-98-74-160S210 138 256 96z" fill="#1f5f6b" fill-opacity=".12" stroke="#1f5f6b" stroke-width="14"/>
+  <path d="M196 240h120l-20 26h-80z" fill="#a63d1f"/>
+  <path d="M316 240l52 16-52 16z" fill="#a3761a"/>
+  <circle cx="256" cy="256" r="26" fill="#f7f4ed" stroke="#a63d1f" stroke-width="12"/>
+</svg>

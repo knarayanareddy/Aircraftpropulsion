@@ -1,0 +1,46 @@
+{
+  "id": "01-energy-laws",
+  "title": "Where the Energy Goes",
+  "module": "A",
+  "order": 1,
+  "minutes": 9,
+  "prereqs": ["00-thrust-equation"],
+  "sources": ["rollsroyce"],
+  "source_scope": "Rolls-Royce Ch.2 ¶7–11 (working cycle: heat/work, constant-pressure combustion, adiabatic efficiency)",
+  "concepts": [
+    "W = m_dot * cp * dT as the engine's energy ledger",
+    "Compression, combustion, expansion as the three state changes",
+    "Constant-pressure heat addition defines the Brayton cycle",
+    "Isentropic (adiabatic) ideal process as the reference",
+    "Compressor and turbine efficiency as a 'tax' on ideal work"
+  ],
+  "citations": [
+    { "id": "rr2-7-heat-work", "pages": [12], "anchors": ["ch2/para7"] },
+    { "id": "rr2-8-combustion-const-p", "pages": [12], "anchors": ["ch2/para8"] },
+    { "id": "rr2-8-expansion", "pages": [12], "anchors": ["ch2/para8"] },
+    { "id": "rr2-11-adiabatic", "pages": [12], "anchors": ["ch2/para11"] },
+    { "id": "rr2-11-90pc", "pages": [12], "anchors": ["ch2/para11"] }
+  ],
+  "worked_problems": [
+    {
+      "id": "compressor-work",
+      "given": { "mdot_kg_s": 10, "T1_K": 288, "PR": 12, "eta_c": 0.90, "gamma": 1.4, "cp_J_kgK": 1005 },
+      "answer": { "W_MW": 3.325, "T2_K": 618.86 },
+      "verified_by": "tools/verify_lessons.py (numeric checks in HTML)"
+    },
+    {
+      "id": "turbine-exit",
+      "given": { "mdot_kg_s": 10, "T3_K": 1500, "PR": 12, "eta_t": 0.90, "gamma": 1.33, "cp_J_kgK": 1150 },
+      "answer": { "T4_K": 878.7 },
+      "verified_by": "js tolerance check (2%)"
+    }
+  ],
+  "srs_cards": [
+    "Enthalpy h = cp T",
+    "Isentropic compression T2/T1 = PR^((gamma-1)/gamma)",
+    "Compressor efficiency eta_c = dT_ideal / dT_real",
+    "Turbine efficiency eta_t = dT_real / dT_ideal",
+    "Combustion is constant-pressure (Brayton)"
+  ],
+  "status": "published"
+}

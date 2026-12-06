@@ -1,0 +1,270 @@
+{
+  "course": "Aircraft Propulsion — Phone Refresher",
+  "sources": [
+    {
+      "id": "anderson",
+      "title": "Aircraft Performance and Design",
+      "author": "J. D. Anderson",
+      "drive_id": "1P7Qu5-Uhf63cT51Jd8Vy4arNqJqv1hTH",
+      "role": "backbone: performance, sizing"
+    },
+    {
+      "id": "rollsroyce",
+      "title": "The Jet Engine (5th ed.)",
+      "author": "Rolls-Royce Ltd",
+      "drive_id": "1WWAEKbKvYg1QYS7paONY94DVO7BPv302",
+      "role": "backbone: gas turbine cycles"
+    },
+    {
+      "id": "gorla",
+      "title": "Turbomachinery: Design and Theory",
+      "author": "R. S. Gorla & A. A. Khan",
+      "drive_id": "1iH1jaJy9q9N6kH4ZUCqFfldNeNrqgt4x",
+      "role": "compressors, turbines, velocity diagrams"
+    },
+    {
+      "id": "vos",
+      "title": "Introduction to Transonic Aerodynamics",
+      "author": "R. Vos & S. Farokhi",
+      "drive_id": "1Si2dzZMX1ONnZLnoDhLC_02NfPjUnBKf",
+      "role": "compressible flow, shocks, nozzles"
+    },
+    {
+      "id": "miller",
+      "title": "Propulsion Systems for Hybrid Vehicles",
+      "author": "J. Miller",
+      "drive_id": "19KTgLbBWmf-qAqx2a9UP_VdPNLcvaHm3",
+      "role": "hybrid architectures"
+    },
+    {
+      "id": "sun",
+      "title": "Design and Control of Automotive Propulsion Systems",
+      "author": "Z. Sun & G. Zhu",
+      "drive_id": "1EMoA5IofGks15aEB2N0LWAwd6mk50W-p",
+      "role": "control, modelling"
+    },
+    {
+      "id": "karakoc",
+      "title": "Green Approaches in Sustainable Aviation",
+      "author": "Karakoc et al.",
+      "drive_id": "1d8iK0S3vB1yX2FKUKtpwFlFol-7aqBqS",
+      "role": "sustainable aviation"
+    }
+  ],
+  "modules": [
+    {
+      "id": "A",
+      "title": "Foundations",
+      "weeks": 1,
+      "lessons": [
+        {
+          "id": "00-thrust-equation",
+          "title": "Thrust from Momentum",
+          "minutes": 8,
+          "source": "Rolls-Royce Ch.1 ¶6–16",
+          "status": "published",
+          "citations": 5,
+          "has_worked_problem": false
+        },
+        {
+          "id": "01-energy-laws",
+          "title": "Where the Energy Goes",
+          "minutes": 9,
+          "source": "Rolls-Royce Ch.2 ¶7–11",
+          "status": "published",
+          "citations": 5,
+          "has_worked_problem": true
+        },
+        {
+          "id": "02-ideal-gas",
+          "title": "Moving the Air",
+          "minutes": 9,
+          "source": "Rolls-Royce Ch.2 ¶12–13, Ch.3 ¶22",
+          "status": "published",
+          "citations": 5,
+          "has_worked_problem": true
+        },
+        {
+          "id": "03-compressible-flow",
+          "title": "When Air Fights Back",
+          "minutes": 10,
+          "source": "Rolls-Royce Ch.2 ¶13, Ch.3 ¶22",
+          "status": "published",
+          "citations": 4,
+          "has_worked_problem": true
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Air-breathing Engines",
+      "weeks": "2-4",
+      "lessons": [
+        {
+          "id": "04-brayton-cycle",
+          "title": "The Brayton Cycle",
+          "minutes": 8,
+          "source": "Rolls-Royce Ch.2"
+        },
+        {
+          "id": "05-ramjet",
+          "title": "Ramjet & Scramjet",
+          "minutes": 8,
+          "source": "Rolls-Royce Ch.3"
+        },
+        {
+          "id": "06-turbojet",
+          "title": "Turbojet: Station by Station",
+          "minutes": 10,
+          "source": "Rolls-Royce Ch.4"
+        },
+        {
+          "id": "07-turbofan",
+          "title": "Turbofan & Bypass Ratio",
+          "minutes": 8,
+          "source": "Rolls-Royce Ch.5"
+        },
+        {
+          "id": "08-turboprop",
+          "title": "Turboprop & Turboshaft",
+          "minutes": 8,
+          "source": "Rolls-Royce Ch.6"
+        },
+        {
+          "id": "09-components",
+          "title": "Compressors, Turbines, Combustors, Nozzles",
+          "minutes": 10,
+          "source": "Gorla & Khan"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Aerodynamics for Propulsion",
+      "weeks": 5,
+      "lessons": [
+        {
+          "id": "10-intakes-shocks",
+          "title": "Intakes & Shocks",
+          "minutes": 8,
+          "source": "Vos & Farokhi"
+        },
+        {
+          "id": "11-nozzles",
+          "title": "Nozzles: Convergent & Divergent",
+          "minutes": 8,
+          "source": "Vos & Farokhi"
+        },
+        {
+          "id": "12-propeller",
+          "title": "Propeller & Actuator Disk Theory",
+          "minutes": 8,
+          "source": "Anderson"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Performance & Sizing",
+      "weeks": 6,
+      "lessons": [
+        {
+          "id": "13-thrust-drag",
+          "title": "Thrust, Drag & Breguet Equations",
+          "minutes": 8,
+          "source": "Anderson"
+        },
+        {
+          "id": "14-mission-sizing",
+          "title": "Mission Analysis & Sizing Loop",
+          "minutes": 10,
+          "source": "Anderson"
+        },
+        {
+          "id": "15-efficiencies",
+          "title": "SFC, TSFC & Efficiencies",
+          "minutes": 8,
+          "source": "Rolls-Royce, Anderson"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Electric & Hybrid Future",
+      "weeks": 7,
+      "lessons": [
+        {
+          "id": "16-electric",
+          "title": "Electric Propulsion Fundamentals",
+          "minutes": 8,
+          "source": "Miller, Jahn"
+        },
+        {
+          "id": "17-hybrid-arch",
+          "title": "Hybrid Architectures",
+          "minutes": 8,
+          "source": "Miller + papers"
+        },
+        {
+          "id": "18-distributed",
+          "title": "Distributed Propulsion & Sustainability",
+          "minutes": 8,
+          "source": "Karakoc, NASA papers"
+        },
+        {
+          "id": "19-control",
+          "title": "Control & Energy Management",
+          "minutes": 8,
+          "source": "Sun & Zhu"
+        }
+      ]
+    },
+    {
+      "id": "F",
+      "title": "Integration & Capstone",
+      "weeks": 8,
+      "lessons": [
+        {
+          "id": "20-capstone-sizing",
+          "title": "Size a Turbofan for a Mission",
+          "minutes": 15,
+          "source": "Anderson + Rolls-Royce"
+        },
+        {
+          "id": "21-compare",
+          "title": "Turbofan vs Turboprop vs Hybrid-Electric",
+          "minutes": 8,
+          "source": "All sources"
+        }
+      ]
+    }
+  ],
+  "reader": {
+    "implementation": "pdf.js in app/books/reader.html (hash-routed: #book/pdfpage)",
+    "books": [
+      {
+        "id": "rollsroyce",
+        "file": "app/books/rollsroyce.pdf",
+        "pdf_offset": 8,
+        "pages": null,
+        "toc": "sources/rollsroyce.json"
+      },
+      {
+        "id": "anderson",
+        "file": "app/books/anderson.pdf",
+        "pdf_offset": 15,
+        "pages": null,
+        "toc": "sources/anderson.json"
+      }
+    ],
+    "citation_link_format": "app/books/reader.html?q=<verbatim quote>#<book>/<pdf_page>",
+    "page_rule": "lessons cite printed (book) page; reader adds pdf_offset",
+    "pdf_policy": "PDFs are gitignored; user drops them into app/books/ or runs tools/download_books.py"
+  },
+  "tooling": {
+    "verify": "python3 tools/verify_lessons.py   # citations + recomputed numbers",
+    "ingest": "python3 tools/ingest_ebooks.py    # page-anchored index + --verify + --find",
+    "smoke": "node tools/smoke_test.mjs          # executes real page JS in jsdom",
+    "deploy": "vercel.json at repo root -> / redirects to /app/index.html"
+  }
+}

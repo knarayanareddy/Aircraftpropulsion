@@ -1,0 +1,17 @@
+{
+  "book": "anderson",
+  "title": "Aircraft Performance and Design",
+  "author": "J. D. Anderson Jr.",
+  "drive_id": "1P7Qu5-Uhf63cT51Jd8Vy4arNqJqv1hTH",
+  "pdf_offset": 15,
+  "status": "chapter-level only",
+  "why_no_quotes": "This PDF is an image scan whose text layer extracts as letter-spaced glyphs ('A I R C R A F T') with no reliable page markers, so verbatim paragraph-level quotes cannot be machine-verified from the Drive text extraction. Chapter-level citations are used in lessons; page-level cites unlock when you run tools/ingest_ebooks.py locally on the PDF (PyMuPDF gives true per-page text).",
+  "chapters": [
+    { "ch": 2, "title": "Aerodynamics overview", "role": "lift, drag, drag polar", "page": null },
+    { "ch": 3, "title": "Propulsion overview", "role": "thrust, efficiency definitions", "page": null },
+    { "ch": 4, "title": "Equations of motion", "role": "forces in flight", "page": null },
+    { "ch": 5, "title": "Static performance", "role": "takeoff, landing, climb", "page": 265 },
+    { "ch": 6, "title": "Accelerated flight", "role": "range, endurance, Breguet", "page": 321 },
+    { "ch": 7, "title": "Philosophy of design", "role": "sizing, design case studies", "page": 381 }
+  ]
+}

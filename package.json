@@ -1,0 +1,17 @@
+{
+  "name": "aircraft-propulsion-refresher",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Phone-first PWA for re-learning aircraft propulsion, grounded in page-level ebook citations.",
+  "scripts": {
+    "serve": "python3 -m http.server 8080 --bind 0.0.0.0",
+    "verify": "python3 tools/verify_lessons.py",
+    "verify:verbose": "python3 tools/verify_lessons.py -v",
+    "smoke": "node tools/smoke_test.mjs",
+    "check": "npm run verify && npm run smoke"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "jsdom": "^25.0.1"
+  }
+}
