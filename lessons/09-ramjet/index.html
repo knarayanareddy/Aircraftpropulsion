@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>Ramjet: Flight-Powered Compression — Aircraft Propulsion</title>
+<link rel="stylesheet" href="../../tools/tech.css?v=9">
+<link rel="stylesheet" href="../../tools/cite.css">
+<style>
+.ramjet__canvas{display:block;width:100%;height:auto;aspect-ratio:1.75;background:var(--paper)}
+.ramjet__plot-note{font-size:.78rem;color:var(--ink-3);margin:.4rem 0 0}
+.ramjet__diagram{font:10px var(--mono)}
+.ramjet__diagram .shell{fill:none;stroke:var(--ink-3);stroke-width:2}
+.ramjet__diagram .duct{fill:var(--paper-2);stroke:var(--cool);stroke-width:1.5}
+.ramjet__diagram .burner{fill:color-mix(in srgb,var(--accent) 14%,var(--paper));stroke:var(--accent);stroke-width:1.5}
+.ramjet__diagram .flow{fill:none;stroke:var(--cool);stroke-width:2.2;stroke-dasharray:7 5}
+.ramjet__diagram .heat{stroke:var(--accent);stroke-width:1.7}
+.ramjet__diagram .label{fill:var(--ink);font-weight:600}
+.ramjet__diagram .minor{fill:var(--ink-3);font-size:8px}
+@media(prefers-reduced-motion:reduce){.ramjet__diagram *{scroll-behavior:auto}}
+</style>
+</head>
+<body data-lesson="09-ramjet">
+<div class="page">
+  <header class="masthead">
+    <span class="masthead__kicker"><b>Module B</b> · Air-breathing engines</span>
+    <span class="masthead__n">Lesson 09 · ~25 min · 1 worked problem</span>
+  </header>
+
+  <h1>Ramjet:<br>flight-powered compression</h1>
+  <p class="deck">A ramjet has no compressor, turbine, or shaft. Its forward motion supplies the inlet compression; fuel raises the gas energy, and the nozzle converts the remaining pressure and enthalpy into an exhaust jet.</p>
+
+  <div class="note">
+    <span class="note__lab">Prerequisites</span>
+    From Lesson 00: <b>F = ṁΔV + pressure thrust</b>. From Lesson 03: Mach number, stagnation properties, shocks, and nozzle expansion. From Lesson 04: component pressure losses and the distinction between an ideal reference and a real engine.
+  </div>
+
+  <h2><span class="sec">01</span>What replaces the compressor?</h2>
+  <p>In a turbojet, a rotating compressor raises the core pressure before the burner; the turbine later extracts shaft work to drive it. A ramjet removes both rotating machines. The vehicle's forward motion brings air into an inlet, where deceleration converts part of its directed kinetic energy into pressure. Fuel then raises the core's total temperature, and the exhaust nozzle supplies the final acceleration.</p>
+  <div class="citation" data-cite="rr1-11-ramjet"></div>
+  <figure class="fig--bleed">
+    <div class="fig__frame">
+      <svg class="ramjet__diagram" viewBox="0 0 720 250" role="img" aria-labelledby="rjTitle rjDesc">
+        <title id="rjTitle">Ramjet flow path and energy transformations</title>
+        <desc id="rjDesc">Freestream air enters a diffuser, slows and gains static pressure, receives fuel heat in the combustor, then expands and accelerates through a nozzle. There is no compressor, turbine or shaft.</desc>
+        <defs><marker id="rjFlowArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1f5f6b"/></marker><marker id="rjHeatArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#a63d1f"/></marker></defs>
+        <path class="shell" d="M24 70H115L250 98H442L535 78L690 45M24 180H115L250 152H442L535 172L690 205"/>
+        <path class="duct" d="M115 71L250 98V152L115 179Z"/><rect class="burner" x="250" y="98" width="192" height="54"/><path class="duct" d="M442 98L535 78L590 93V157L535 172L442 152Z"/>
+        <path class="flow" d="M30 125H683" marker-end="url(#rjFlowArrow)"/>
+        <path class="heat" d="M345 47V92" marker-end="url(#rjHeatArrow)"/><text class="label" x="345" y="35" text-anchor="middle">fuel · heat in</text>
+        <text class="label" x="178" y="119" text-anchor="middle">DIFFUSER</text><text class="minor" x="178" y="135" text-anchor="middle">slow flow · pressure rises</text>
+        <text class="label" x="346" y="121" text-anchor="middle">COMBUSTOR</text><text class="minor" x="346" y="137" text-anchor="middle">Tₜ rises · pₜ falls slightly</text>
+        <text class="label" x="505" y="119" text-anchor="middle">NOZZLE</text><text class="minor" x="505" y="135" text-anchor="middle">pressure → jet speed</text>
+        <text class="minor" x="25" y="224">freestream  V₀, M₀</text><text class="minor" x="690" y="224" text-anchor="end">exhaust  V₄</text>
+        <text class="label" x="357" y="239" text-anchor="middle">NO ROTATING CORE · NO SHAFT WORK · FLIGHT SPEED DRIVES THE COMPRESSION</text>
+      </svg>
+    </div>
+    <figcaption><span class="fignum">Fig. 9.0</span><span><b>The ramjet's energy path.</b> The inlet trades flow kinetic energy for pressure; combustion adds chemical energy; the nozzle converts gas enthalpy and pressure into exhaust kinetic energy. The drawing is a simplified open-flow schematic, not a blade-row or shock-train design.</span></figcaption>
+    <div class="fig__src">Architecture based on Rolls-Royce Ch.1 ¶11; station labels and flow arrows are schematic.</div>
+  </figure>
+
+  <p>That trades mechanical complexity for an operating constraint: without forward motion there is no captured stream to ram-compress. A ramjet cannot produce useful static thrust by itself.</p>
+  <div class="citation" data-cite="rr1-11-forward-motion"></div>
+
+  <h2><span class="sec">02</span>Ram compression: what Mach number buys</h2>
+  <p>Use station 0 for the undisturbed freestream and station 2 for the diffuser exit / combustor face. For a perfect gas brought adiabatically to rest without shaft work, the inlet total temperature is</p>
+  <div class="eq">T<sub>t2</sub> ≈ T<sub>t0</sub> = T<sub>0</sub> [1 + (γ−1)M<sub>0</sub>²/2]</div>
+  <p>For an ideal, isentropic inlet, the corresponding total-pressure ratio is</p>
+  <div class="eq">p<sub>t0</sub>/p<sub>0</sub> = [1 + (γ−1)M<sub>0</sub>²/2]<sup>γ/(γ−1)</sup></div>
+  <p>The power of flight is nonlinear: both ideal total temperature and pressure rise with Mach number. But this is an <b>ideal upper bound</b>. A real supersonic inlet uses compression waves and shocks to bring the flow toward burner conditions; shocks generate entropy and reduce total pressure. Represent that inlet loss with a recovery factor:</p>
+  <div class="eq">σ<sub>d</sub> = p<sub>t2</sub>/p<sub>t0</sub> &nbsp;≤&nbsp; 1</div>
+  <p>For an adiabatic diffuser with negligible shaft work, total temperature is approximately conserved across the inlet even when total pressure is lost. Do not confuse the two: shocks dissipate useful pressure potential, not total enthalpy. The conventional ramjet slows the combustor stream to subsonic speed; the inlet geometry and shock system must do that while retaining as much total pressure as possible.</p>
+  <div class="note"><span class="note__lab">Read this carefully</span>Static pressure may rise as flow slows, while <b>total pressure falls</b> across shocks. A static-pressure increase is not proof of an efficient inlet. Lesson 03's shock and nozzle relations explain the local flow; σ<sub>d</sub> summarizes their integrated loss in this compact model.</div>
+
+  <h2><span class="sec">03</span>Combustor and nozzle: no work split</h2>
+  <p>Let station 3 be the combustor exit / nozzle inlet. The burner raises total temperature while incurring its own total-pressure loss, represented by σ<sub>b</sub> = p<sub>t3</sub>/p<sub>t2</sub>. With fuel-air ratio f = ṁ<sub>f</sub>/ṁ<sub>a</sub>, constant c<sub>p</sub>, fuel heating value Q<sub>R</sub>, and an effective burner efficiency η<sub>b</sub>, a simplified steady-flow energy balance gives</p>
+  <div class="eq">f = c<sub>p</sub>(T<sub>t3</sub> − T<sub>t2</sub>) / (η<sub>b</sub>Q<sub>R</sub> − c<sub>p</sub>T<sub>t3</sub>)</div>
+  <p>This form retains the added fuel mass in the outlet stream. It neglects fuel sensible enthalpy, variable specific heats, dissociation, cooling flows, and incomplete mixing. If T<sub>t3</sub> ≤ T<sub>t2</sub>, the assumed burner is not adding heat; the model must not report a positive fuel-air ratio for that state.</p>
+
+  <p>For an ideally adapted nozzle, p<sub>4</sub> = p<sub>0</sub>. With an isentropic nozzle and constant γ,</p>
+  <div class="eq">T<sub>4</sub> = T<sub>t3</sub>(p<sub>0</sub>/p<sub>t3</sub>)<sup>(γ−1)/γ</sup><br>V<sub>4</sub> = √[2c<sub>p</sub>(T<sub>t3</sub> − T<sub>4</sub>)]</div>
+  <p>The nozzle converts the remaining pressure and enthalpy into a fast jet. Rolls-Royce emphasizes that the jet's momentum change supplies thrust:</p>
+  <div class="citation" data-cite="rr2-12-nozzle-thrust"></div>
+  <p>For a perfectly adapted exit, pressure thrust is zero and the specific thrust per unit air mass flow is</p>
+  <div class="eq">F/ṁ<sub>a</sub> = (1+f)V<sub>4</sub> − V<sub>0</sub></div>
+  <p>Off design, retain the pressure term: F/ṁ<sub>a</sub> = (1+f)V<sub>4</sub> − V<sub>0</sub> + (p<sub>4</sub>−p<sub>0</sub>)A<sub>4</sub>/ṁ<sub>a</sub>. For supersonic expansion, nozzle area must also satisfy the choking and area–Mach constraints studied earlier.</p>
+  <div class="citation" data-cite="rr2-13-divergent"></div>
+  <div class="citation" data-cite="rr2-13-cd"></div>
+
+  <h2><span class="sec">04</span>Worked example — an idealized Mach 2.5 ramjet</h2>
+  <p>Estimate the adapted-nozzle specific thrust for T<sub>0</sub> = 220 K, p<sub>0</sub> = 26.5 kPa, M<sub>0</sub> = 2.5, diffuser recovery σ<sub>d</sub> = 0.90, burner pressure recovery σ<sub>b</sub> = 0.95, and T<sub>t3</sub> = 1600 K. Use γ = 1.4, R = 287 J/(kg·K), c<sub>p</sub> = 1005 J/(kg·K), Q<sub>R</sub> = 43 MJ/kg and η<sub>b</sub> = 0.99.</p>
+  <figure>
+    <div class="fig__frame">
+      <svg viewBox="0 0 560 205" role="img" aria-label="Worked ramjet calculation: specific thrust from 0 to 800 newtons per kilogram per second, example at 604">
+        <line class="axis" x1="70" y1="164" x2="530" y2="164"/><line class="axis" x1="70" y1="28" x2="70" y2="164"/>
+        <line class="grid" x1="70" y1="130" x2="530" y2="130"/><line class="grid" x1="70" y1="96" x2="530" y2="96"/><line class="grid" x1="70" y1="62" x2="530" y2="62"/><line class="grid" x1="70" y1="28" x2="530" y2="28"/>
+        <text class="lbl-s" x="62" y="167" text-anchor="end">0</text><text class="lbl-s" x="62" y="133" text-anchor="end">200</text><text class="lbl-s" x="62" y="99" text-anchor="end">400</text><text class="lbl-s" x="62" y="65" text-anchor="end">600</text><text class="lbl-s" x="62" y="31" text-anchor="end">800</text>
+        <rect x="190" y="61.3" width="130" height="102.7" fill="#1f5f6b" fill-opacity=".18" stroke="#1f5f6b" stroke-width="1.4"/>
+        <line x1="70" y1="61.3" x2="530" y2="61.3" stroke="#a63d1f" stroke-width="1.2" stroke-dasharray="4 3"/>
+        <text class="num" x="255" y="52" text-anchor="middle">604 N/(kg/s)</text>
+        <text class="lbl" x="255" y="181" text-anchor="middle">specific thrust · f = 0.0271</text>
+        <text class="lbl" x="300" y="201" text-anchor="middle">adapted-nozzle model · example at Mach 2.5</text>
+        <text class="lbl" x="14" y="101" transform="rotate(-90 14 101)" text-anchor="middle">F / ṁa</text>
+      </svg>
+    </div>
+    <figcaption><span class="fignum">Fig. 9.1</span><span>Worked state: ideal-gas relations with stated inlet and burner pressure recoveries, constant c<sub>p</sub>, fixed ambient state, and an ideally adapted nozzle. It is a model result, not a measured engine rating.</span></figcaption>
+  </figure>
+  <div class="steps" id="worked1">
+    <div class="step on"><div class="step__lab">Step 1 · Freestream and diffuser exit</div><div class="step__body">a₀ = √(γRT₀) = <span class="check" data-expr="sqrt(1.4*287*220)">297.3</span> m/s, so V₀ = M₀a₀ = <span class="check" data-expr="2.5*sqrt(1.4*287*220)">743.3</span> m/s. T<sub>t2</sub> = 220[1 + 0.2(2.5²)] = <span class="check" data-expr="220*(1+0.2*2.5**2)">495.0</span> K.</div></div>
+    <div class="step"><div class="step__lab">Step 2 · Total pressure after real inlet and burner</div><div class="step__body">p<sub>t2</sub> = σ<sub>d</sub>p₀[1+0.2M₀²]<sup>3.5</sup> = <span class="check" data-expr="0.9*26500*(1+0.2*2.5**2)**3.5/1000">407.5</span> kPa. Then p<sub>t3</sub> = σ<sub>b</sub>p<sub>t2</sub> = <span class="check" data-expr="0.95*0.9*26500*(1+0.2*2.5**2)**3.5/1000">387.1</span> kPa.</div></div>
+    <div class="step"><div class="step__lab">Step 3 · Nozzle exit speed</div><div class="step__body">T₄ = 1600(26.5/387.1)<sup>0.2857</sup> = <span class="check" data-expr="1600*(26500/(0.95*0.9*26500*(1+0.2*2.5**2)**3.5))**(0.4/1.4)">743.7</span> K. V₄ = √[2(1005)(1600−743.7)] = <span class="check" data-expr="sqrt(2*1005*(1600-1600*(26500/(0.95*0.9*26500*(1+0.2*2.5**2)**3.5))**(0.4/1.4)))">1312.0</span> m/s.</div></div>
+    <div class="step"><div class="step__lab">Step 4 · Fuel ratio and net specific thrust</div><div class="step__body">f = 1005(1600−495)/(0.99×43×10⁶−1005×1600) = <span class="check" data-expr="1005*(1600-220*(1+0.2*2.5**2))/(0.99*43000000-1005*1600)">0.0271</span>. Thus F/ṁ<sub>a</sub> = (1+f)V₄−V₀ = <span class="check" data-expr="(1+1005*(1600-220*(1+0.2*2.5**2))/(0.99*43000000-1005*1600))*sqrt(2*1005*(1600-1600*(26500/(0.95*0.9*26500*(1+0.2*2.5**2)**3.5))**(0.4/1.4)))-2.5*sqrt(1.4*287*220)">604.2</span> N/(kg/s).</div></div>
+  </div>
+  <button class="btn btn--ghost" data-reveal="worked1">Reveal next step</button>
+  <p class="fig__src">Assumptions: calorically perfect air, fixed ambient values, σ<sub>d</sub> = 0.90, σ<sub>b</sub> = 0.95, η<sub>b</sub> = 0.99, no fuel sensible enthalpy or variable c<sub>p</sub>, steady flow, and pressure-matched nozzle. The example is deliberately transparent, not a detailed engine design point.</p>
+
+  <h2><span class="sec">05</span>Interactive — how flight Mach and inlet recovery change thrust</h2>
+  <p>Move one control at a time. The plot recomputes a simplified specific-thrust curve using the same station model as the worked example. Ambient temperature and pressure stay fixed at 220 K and 26.5 kPa; they do <b>not</b> follow a real atmospheric model.</p>
+  <div class="inst" id="ramjet-lab">
+    <div class="inst__head"><span>Interactive · ramjet station model</span><span>steady · ideal nozzle</span></div>
+    <div class="inst__body">
+      <canvas class="ramjet__canvas" id="ramjetCanvas" role="img" aria-label="Specific thrust versus flight Mach for the selected ramjet assumptions"></canvas>
+      <p class="ramjet__plot-note">The vertical marker is the current Mach number. The curve omits installation drag, spillage, variable ambient conditions, variable specific heats and detailed shock-train design.</p>
+      <div class="slider"><div class="slider__lab"><span>FLIGHT MACH M₀</span><b id="labMach">2.50</b></div><input type="range" id="inMach" min="0.5" max="5" step="0.05" value="2.5"></div>
+      <div class="slider"><div class="slider__lab"><span>DIFFUSER TOTAL-PRESSURE RECOVERY σ<sub>d</sub></span><b id="labRecovery">0.90</b></div><input type="range" id="inRecovery" min="0.60" max="1" step="0.01" value="0.9"></div>
+      <div class="slider"><div class="slider__lab"><span>COMBUSTOR EXIT TOTAL TEMPERATURE T<sub>t3</sub></span><b id="labBurner">1600 K</b></div><input type="range" id="inBurner" min="900" max="2200" step="10" value="1600"></div>
+      <table class="readout">
+        <tr><td>Freestream speed V₀</td><td id="rV0">—</td></tr>
+        <tr><td>Diffuser-exit total temperature T<sub>t2</sub></td><td id="rTt2">—</td></tr>
+        <tr><td>Nozzle-inlet total pressure p<sub>t3</sub></td><td id="rPt3">—</td></tr>
+        <tr><td>Fuel-air ratio f</td><td id="rFuel">—</td></tr>
+        <tr><td>Adapted exhaust speed V₄</td><td id="rV4">—</td></tr>
+        <tr><td>Specific thrust F/ṁ<sub>a</sub></td><td id="rSpecific">—</td></tr>
+      </table>
+      <div id="ramjetWarn" class="note" style="display:none;margin:12px 0 0"></div>
+    </div>
+  </div>
+  <p>Try lowering M₀ toward zero, then increase inlet recovery. Notice what the model does—and what it refuses to calculate. If there is no usable total-pressure ratio over ambient, there is no adapted-nozzle expansion; if T<sub>t3</sub> does not exceed T<sub>t2</sub>, the burner is not adding heat. Those are model-domain checks, not predictions of an actual engine's start or operability.</p>
+
+  <h2><span class="sec">06</span>Turbo/ramjet: switch operating modes at high Mach</h2>
+  <p>The Rolls-Royce book also describes a <b>turbo/ramjet</b>, a combined-cycle architecture rather than a synonym for either a pure turbojet or pure ramjet. In the textbook's example, the turbojet/afterburner configuration handles take-off and acceleration. At sufficiently high Mach, guide vanes divert intake flow around the compressor and into the afterburning duct, which then operates as the ramjet combustor. The purpose is to bridge lower-speed operation—where a ramjet cannot self-compress—to high-speed conditions where ram compression becomes effective. The cited Mach-3 transition is the source's illustrative architecture, not a universal design threshold or performance guarantee.</p>
+  <div class="citation" data-cite="rr1-18-turbo-ramjet"></div><div class="citation" data-cite="rr1-19-mode-switch"></div>
+  <div class="note"><span class="note__lab">Keep the models separate</span>The lesson's interactive is a <b>pure ramjet</b> station model. It does not simulate the turbojet spool, mode transition, variable intake, afterburner, or control schedule of a turbo/ramjet installation.</div>
+
+  <h2><span class="sec">07</span>Where the scramjet fits</h2>
+  <p>A <b>scramjet</b> is a supersonic-combustion ramjet: unlike the conventional ramjet model above, it does not slow the combustor stream to subsonic speed. It therefore belongs to the high-Mach extension of this topic, not to the equations or numerical envelope in the interactive. The currently indexed Rolls-Royce source describes ramjet architecture but does not provide a scramjet design treatment; a quantitative scramjet lesson needs a dedicated source for inlet compression, finite-rate combustion, thermal choking, and nozzle expansion.</p>
+  <div class="note"><span class="note__lab">Keep the models separate</span>The ramjet calculator is <b>not</b> a scramjet calculator. Do not extend its subsonic-combustor energy balance into a supersonic combustor without a separate flow/combustion model.</div>
+
+  <h2><span class="sec">08</span>Check yourself</h2>
+  <p>Use the model boundaries as part of your answer; a correct number outside its assumptions is not a correct engineering conclusion.</p>
+  <div class="quiz" data-quiz="rj1" data-prompt="Which mechanism supplies the ramjet's inlet compression in this model?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true" data-why-short="Correct — flight speed creates the ram pressure rise." data-why="The diffuser slows captured air, raising static pressure while the total temperature stays approximately fixed in an adiabatic inlet. Real shocks reduce total pressure. A ramjet has no compressor shaft.">Forward motion and inlet diffusion</div>
+      <div class="quiz__opt" data-why-short="No — it has no turbine-driven compressor." data-why="A ramjet is distinguished from a turbojet by the absence of a rotating compressor and turbine. Its inlet uses the vehicle's forward motion to compress the captured stream.">A turbine-driven compressor</div>
+      <div class="quiz__opt" data-why-short="No — combustion adds energy; it is not the inlet compression device." data-why="Heat addition raises total temperature, but the pressure level at the burner face was established upstream by ram compression and the inlet's total-pressure recovery.">Fuel pressure in the combustor</div>
+    </div><div class="quiz__why" hidden></div><div class="quiz__fig" hidden></div>
+  </div>
+  <div class="quiz" data-quiz="rj2" data-prompt="What should the adapted-nozzle ramjet model report if pₜ₃ ≤ p₀?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true" data-why-short="Correct — the assumed expansion to ambient is unavailable." data-why="The adapted-nozzle relation requires total pressure above ambient. This is a domain failure for this simplified state, not a computed zero-thrust engine map and not evidence about a real engine's starting system.">A domain warning; no adapted-nozzle exit speed</div>
+      <div class="quiz__opt" data-why-short="No — it would be an unsupported expansion." data-why="The isentropic nozzle formula cannot create a pressure ratio that the combustor and inlet did not supply. Clamping the pressure ratio or silently taking an absolute value would hide an invalid modeled state.">A positive jet speed from heat input alone</div>
+      <div class="quiz__opt" data-why-short="No — ramjets have no compressor-work term." data-why="The ramjet does not contain a compressor spool. A pressure-ratio boundary is about whether the assumed nozzle expansion is possible, not about compressor work equaling turbine work.">BWR = 100%</div>
+    </div><div class="quiz__why" hidden></div><div class="quiz__fig" hidden></div>
+  </div>
+  <div class="quiz" data-quiz="rj3" data-prompt="Which distinction separates the scramjet extension from the conventional ramjet model here?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true" data-why-short="Correct — scramjet denotes supersonic combustion." data-why="The key distinction is the combustor flow regime: the conventional ramjet model assumes inlet diffusion to subsonic combustion flow, while a scramjet retains supersonic flow through the combustor. This lesson intentionally does not calculate scramjet performance because the indexed source set lacks that detailed model.">Supersonic flow is retained through the combustor</div>
+      <div class="quiz__opt" data-why-short="No — both architectures are air-breathing ramjet-family engines." data-why="A scramjet does not carry oxidizer like a rocket. It still uses atmospheric air; its defining distinction here is the supersonic combustor flow regime.">It carries its own oxygen</div>
+      <div class="quiz__opt" data-why-short="No — the scramjet is still turbine-free." data-why="The name does not imply a turbine. Ramjets and scramjets are turbine-free duct engines; their inlet and combustor flow regimes differ.">It adds a turbine to drive the diffuser</div>
+    </div><div class="quiz__why" hidden></div><div class="quiz__fig" hidden></div>
+  </div>
+  <p style="text-align:right"><span data-quiz-score hidden></span></p>
+
+  <h2><span class="sec">09</span>Takeaways</h2>
+  <details class="fc"><summary>What powers the compression?</summary><div class="a">Flight speed. Ideal ram pressure and total temperature rise with M₀; actual shock/diffuser losses reduce total pressure.</div></details>
+  <details class="fc"><summary>Why no static thrust?</summary><div class="a">At zero flight speed this simple air-breathing inlet captures no freestream mass flow and has no ram compression; it has no compressor spool to provide one.</div></details>
+  <details class="fc"><summary>Specific thrust for an adapted nozzle</summary><div class="a">F/ṁ<sub>a</sub> = (1+f)V₄ − V₀. If the nozzle is not adapted, retain (p₄−p₀)A₄/ṁ<sub>a</sub>.</div></details>
+  <details class="fc"><summary>Ramjet versus scramjet</summary><div class="a">Conventional ramjet: diffuser slows the combustor stream below Mach 1. Scramjet: supersonic combustion. These require different inlet/combustor models.</div></details>
+
+  <h2><span class="sec">10</span>Sources</h2>
+  <p class="deck">The ramjet source statements are linked to the printed page; the scramjet distinction is explicitly treated as a qualitative extension, not a cited design model.</p>
+  <div class="citation" data-cite="rr1-11-ramjet"></div>
+  <div class="citation" data-cite="rr1-11-forward-motion"></div>
+  <div class="citation" data-cite="rr2-12-nozzle-thrust"></div>
+  <div class="citation" data-cite="rr2-13-divergent"></div>
+  <div class="citation" data-cite="rr2-13-cd"></div>
+
+  <footer class="footnav">
+    <div class="footnav__prog"><i id="progBar"></i></div>
+    <a href="../../app/index.html">Library</a>
+    <a href="../05-turbojet/index.html">← 05 · Turbojet</a>
+  </footer>
+</div>
+<script type="application/json" id="citeData">
+{
+  "rr1-18-turbo-ramjet":{"book":"rollsroyce","ch":1,"para":18,"page":7,"quote":"The turbo/ram jet engine (fig. 1-11) combines the turbo-jet engine (which is used for speeds up to Mach 3) with the ram jet engine, which has good performance at high Mach numbers.","why":"The book explicitly treats a turbo/ramjet as a combined architecture that bridges turbojet and ramjet operating regimes."},
+  "rr1-19-mode-switch":{"book":"rollsroyce","ch":1,"para":19,"page":7,"quote":"the turbo-jet is shut down and the intake air is diverted from the compressor, by guide vanes, and ducted straight into the afterburning jet pipe","why":"This describes the mode-switch concept; it is not modeled by the pure-ramjet calculator in this lesson."},
+  "rr1-11-ramjet": {"book":"rollsroyce","ch":1,"para":11,"page":3,"quote":"has no major rotating parts and consists of a duct with a divergent entry and a convergent or convergent-divergent exit.","why":"The ramjet has no compressor or turbine; pressure rise comes from the inlet and forward motion."},
+  "rr1-11-forward-motion": {"book":"rollsroyce","ch":1,"para":11,"page":3,"quote":"because it requires forward motion imparting to it before any thrust is produced.","why":"The source states the key no-static-thrust limitation of the simple ramjet."},
+  "rr2-12-nozzle-thrust": {"book":"rollsroyce","ch":2,"para":12,"page":12,"quote":"At the propelling nozzle a high exit velocity is required, for it is the change in the momentum of the air that provides the thrust on the aircraft.","why":"The nozzle supplies the exhaust momentum change that produces thrust."},
+  "rr2-13-divergent": {"book":"rollsroyce","ch":2,"para":13,"page":12,"quote":"Where a conversion from velocity (kinetic) energy to pressure is required, the passages are divergent in shape.","why":"A diffuser decelerates subsonic flow through a divergent passage; supersonic inlet systems additionally require shock/area analysis."},
+  "rr2-13-cd": {"book":"rollsroyce","ch":2,"para":13,"page":12,"quote":"a convergent-divergent nozzle or venturi (fig. 2-4) is used to obtain the maximum conversion of the energy in the combustion gases to kinetic energy","why":"Supersonic nozzle expansion needs a convergent-divergent passage under the stated conditions."}
+}
+</script>
+<script src="../../tools/cite.js"></script>
+<script src="../../tools/ramjet.js?v=10"></script>
+<script src="../../tools/quiz.js?v=9"></script>
+<script src="../../tools/quizfigs.js"></script>
+<script>
+document.querySelectorAll('[data-reveal]').forEach(btn=>{
+  const target=document.getElementById(btn.dataset.reveal);
+  btn.addEventListener('click',()=>{const steps=[...target.querySelectorAll('.step')];const next=steps.find(s=>!s.classList.contains('on'));if(next)next.classList.add('on');const done=steps.every(s=>s.classList.contains('on'));btn.textContent=done?'All steps shown':'Reveal next step';btn.disabled=done;});
+});
+function prog(){const h=document.documentElement,pct=Math.min(100,(h.scrollTop/(h.scrollHeight-h.clientHeight))*100),el=document.getElementById('progBar');if(el)el.style.width=pct+'%'}
+document.addEventListener('scroll',prog,{passive:true});prog();
+</script>
+</body>
+</html>

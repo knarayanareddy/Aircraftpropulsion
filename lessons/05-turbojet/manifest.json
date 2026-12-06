@@ -1,0 +1,161 @@
+{
+  "id": "05-turbojet",
+  "title": "Turbojet: From Whittle to the Engine Stations",
+  "module": "B",
+  "order": 5,
+  "minutes": 30,
+  "prereqs": [
+    "00-thrust-equation",
+    "03-compressible-flow",
+    "04-brayton-cycle"
+  ],
+  "sources": [
+    "rollsroyce"
+  ],
+  "source_scope": "Rolls-Royce Ch.1 ¶2–3, ¶14–16; Ch.2 ¶2–4, ¶7–13; supporting NASA Glenn references on turbojet architecture and the Brayton cycle",
+  "concepts": [
+    "Lorin's 1913 athodyd concept and Whittle's gas-turbine turbojet lineage",
+    "Turbojet flow path, component roles, and station numbering 0, 2, 3, 4, 5, 8",
+    "Ram compression in the inlet, compressor work, nearly constant-pressure combustion, turbine-compressor shaft balance, and nozzle momentum thrust",
+    "Real component efficiencies and pressure losses in a matched single-spool steady-state model",
+    "Static sea-level worked example using a consistent fuel, turbine, and nozzle energy balance",
+    "Turbojet operating envelope and the propulsive-efficiency trade that motivates turbofan and propeller-turbine architectures"
+  ],
+  "figures": [
+    {
+      "id": "5.0",
+      "type": "derived-svg",
+      "subject": "turbojet component flowpath with stations 0, 2, 3, 4, 5 and 8"
+    },
+    {
+      "id": "5.1",
+      "type": "derived-svg",
+      "subject": "station temperatures and compressor/turbine work balance for the worked static example"
+    }
+  ],
+  "interactive": [
+    {
+      "id": "turbojet-lab",
+      "file": "tools/turbojet.js",
+      "controls": [
+        "compressor pressure ratio 4-16",
+        "turbine entry temperature 1100-1600 K"
+      ],
+      "note": "steady single-spool station model; fixed static ambient, component efficiencies, burner pressure recovery and adapted nozzle; not an engine map or operability model"
+    }
+  ],
+  "citations": [
+    {
+      "id": "rr1-2-lorin-context",
+      "pages": [
+        1
+      ],
+      "anchors": [
+        "ch1/para2"
+      ]
+    },
+    {
+      "id": "rr1-3-whittle-history",
+      "pages": [
+        1
+      ],
+      "anchors": [
+        "ch1/para3"
+      ]
+    },
+    {
+      "id": "rr1-14-turbojet-cycle",
+      "pages": [
+        4
+      ],
+      "anchors": [
+        "ch1/para14"
+      ]
+    },
+    {
+      "id": "rr1-15-engine-components",
+      "pages": [
+        4
+      ],
+      "anchors": [
+        "ch1/para15"
+      ]
+    },
+    {
+      "id": "rr2-8-combustion-const-p",
+      "pages": [
+        12
+      ],
+      "anchors": [
+        "ch2/para8"
+      ]
+    },
+    {
+      "id": "rr2-8-expansion",
+      "pages": [
+        12
+      ],
+      "anchors": [
+        "ch2/para8"
+      ]
+    },
+    {
+      "id": "rr2-12-nozzle-thrust",
+      "pages": [
+        12
+      ],
+      "anchors": [
+        "ch2/para12"
+      ]
+    },
+    {
+      "id": "rr2-11-90pc",
+      "pages": [
+        12
+      ],
+      "anchors": [
+        "ch2/para11"
+      ]
+    }
+  ],
+  "worked_problems": [
+    {
+      "id": "static-turbojet",
+      "given": {
+        "T02_K": 288.15,
+        "p02_kPa": 101.325,
+        "PRc": 8,
+        "eta_c": 0.86,
+        "sigma_b": 0.95,
+        "T04_K": 1400,
+        "eta_t": 0.9,
+        "eta_n": 0.95,
+        "eta_b": 0.99,
+        "LHV_MJ_kg": 43,
+        "m_air_kg_s": 25,
+        "gamma": 1.4,
+        "cp_J_kgK": 1004
+      },
+      "answer": {
+        "T03_K": 560.0,
+        "p04_kPa": 770.1,
+        "f": 0.02049,
+        "T05_K": 1133.6,
+        "p05_kPa": 335.3,
+        "V8_m_s": 791.3,
+        "specific_thrust_N_kg_s": 807.5,
+        "static_thrust_kN": 20.19,
+        "fuel_flow_kg_s": 0.5122
+      },
+      "verified_by": "independent ideal-gas station calculation and tools/verify_lessons.py numeric checks"
+    }
+  ],
+  "srs_cards": [
+    "Turbojet core: inlet → compressor → combustor → turbine → nozzle",
+    "For a single spool, turbine work approximately balances compressor work plus mechanical/accessory loads",
+    "Combustion adds total enthalpy while real combustors incur total-pressure loss",
+    "Static gross thrust for a pressure-matched turbojet is approximately (1+f)ṁaVe; flight thrust also subtracts captured-air momentum",
+    "A pure turbojet's high exhaust velocity is useful at high flight speed but costly in propulsive efficiency at lower speed"
+  ],
+  "status": "published"
+}

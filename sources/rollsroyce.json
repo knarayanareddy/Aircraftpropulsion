@@ -204,6 +204,78 @@
       "page_span": "25",
       "quote": "utilizing very high tip speeds (1500 ft. per sec.) and airflow such that the by-pass section of the blades operate with a supersonic inlet air velocity of up to Mach 1.5 at the tip",
       "use": "Fan tip speed and transonic tip Mach number; compressible-flow check"
+    },
+    {
+      "id": "rr1-11-ramjet",
+      "ch": 1,
+      "para": 11,
+      "page": 3,
+      "page_span": "3",
+      "quote": "has no major rotating parts and consists of a duct with a divergent entry and a convergent or convergent-divergent exit.",
+      "use": "Ramjet architecture: no compressor or turbine; inlet and nozzle shape provide compression/expansion"
+    },
+    {
+      "id": "rr1-11-forward-motion",
+      "ch": 1,
+      "para": 11,
+      "page": 3,
+      "page_span": "3",
+      "quote": "because it requires forward motion imparting to it before any thrust is produced.",
+      "use": "Ramjet needs flight speed for captured airflow and ram compression; unlike a turbojet, it cannot produce static thrust"
+    },
+    {
+      "id": "rr1-3-whittle-history",
+      "ch": 1,
+      "para": 3,
+      "page": 1,
+      "page_span": "1",
+      "quote": "In 1930 Frank Whittle was granted his first patent for using a gas turbine to produce a propulsive jet, but it was eleven years before his engine completed its first flight.",
+      "use": "History of the gas-turbine turbojet lineage; distinguish it from earlier ducted-jet concepts."
+    },
+    {
+      "id": "rr1-14-turbojet-cycle",
+      "ch": 1,
+      "para": 14,
+      "page": 4,
+      "page_span": "4",
+      "quote": "The turbo-jet engine operates on the 'working cycle' as described in Part 2.",
+      "use": "The turbojet is the hardware embodiment of the working cycle."
+    },
+    {
+      "id": "rr1-15-engine-components",
+      "ch": 1,
+      "para": 15,
+      "page": 4,
+      "page_span": "4–5",
+      "quote": "it consists of only two main rotating parts, a compressor (Part 3) and a turbine (Part 5), and one or a number of combustion chambers (Part 4).",
+      "use": "Rolls-Royce identifies the core turbojet components and directs readers to Parts 3–5."
+    },
+    {
+      "id": "rr1-2-lorin-context",
+      "ch": 1,
+      "para": 2,
+      "page": 1,
+      "page_span": "1",
+      "quote": "but this was an athodyd (para. 11) and was at that period impossible to manufacture or use, since suitable heat resisting materials had not then been developed",
+      "use": "Rolls-Royce describes the early athodyd concept and why it was not practical with contemporary materials."
+    },
+    {
+      "id": "rr1-18-turbo-ramjet",
+      "ch": 1,
+      "para": 18,
+      "page": 7,
+      "page_span": "7",
+      "quote": "The turbo/ram jet engine (fig. 1-11) combines the turbo-jet engine (which is used for speeds up to Mach 3) with the ram jet engine, which has good performance at high Mach numbers.",
+      "use": "Combined turbojet/ramjet architecture for distinct operating regimes."
+    },
+    {
+      "id": "rr1-19-mode-switch",
+      "ch": 1,
+      "para": 19,
+      "page": 7,
+      "page_span": "7",
+      "quote": "the turbo-jet is shut down and the intake air is diverted from the compressor, by guide vanes, and ducted straight into the afterburning jet pipe",
+      "use": "Textbook description of the turbojet-to-ramjet transition mechanism."
     }
   ]
 }

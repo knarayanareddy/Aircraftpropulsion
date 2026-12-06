@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>Turbojet: From Whittle to the Engine Stations — Aircraft Propulsion</title>
+<link rel="stylesheet" href="../../tools/tech.css?v=10">
+<link rel="stylesheet" href="../../tools/cite.css">
+<style>
+.tj-svg{font:10px var(--mono)}.tj-svg .case{fill:none;stroke:var(--ink-3);stroke-width:2}.tj-svg .comp{fill:color-mix(in srgb,var(--cool) 13%,var(--paper));stroke:var(--cool);stroke-width:1.5}.tj-svg .burn{fill:color-mix(in srgb,var(--accent) 15%,var(--paper));stroke:var(--accent);stroke-width:1.5}.tj-svg .turb{fill:color-mix(in srgb,var(--accent) 9%,var(--paper));stroke:var(--accent);stroke-width:1.5}.tj-svg .flow{fill:none;stroke:var(--cool);stroke-width:2.4;stroke-dasharray:7 4}.tj-svg .shaft{stroke:var(--ink-3);stroke-width:3}.tj-svg .label{fill:var(--ink);font-weight:700}.tj-svg .minor{fill:var(--ink-3);font-size:8px}.tj-controls{display:grid;gap:12px}.tj-controls .slider{margin:0}.tj-states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.tj-state{border:1px solid var(--rule);border-radius:8px;padding:9px;background:var(--paper)}.tj-state b{display:block;font:600 .68rem var(--mono);color:var(--cool)}.tj-state span{font: .78rem var(--mono)}.historyline{border-left:2px solid var(--rule);padding-left:1rem;margin:1.1rem 0}.historyline p{margin:.5rem 0}.ref-list{font-size:.88rem}.ref-list li{margin:.5rem 0}.warnbox{color:var(--accent)}
+@media(max-width:560px){.tj-states{grid-template-columns:repeat(2,minmax(0,1fr))}.tj-svg{font-size:9px}}
+</style>
+</head>
+<body data-lesson="05-turbojet">
+<div class="page">
+  <header class="masthead"><span class="masthead__kicker"><b>Module B</b> · Air-breathing engines</span><span class="masthead__n">Lesson 05 · ~30 min · 1 worked problem</span></header>
+  <h1>Turbojet:<br>from Whittle to the engine stations</h1>
+  <p class="deck">The turbojet is the simplest gas-turbine architecture that can make thrust while stationary: a turbine drives a compressor, a combustor adds energy, and a nozzle turns the remaining gas energy into jet momentum. This lesson connects its early lineage to the Brayton cycle and to real engine stations.</p>
+  <div class="note"><span class="note__lab">Prerequisites</span>Lesson 00: momentum thrust. Lesson 03: compressible flow and nozzles. Lesson 04: Brayton-cycle energy and work balance. We now assemble that cycle into an engine.</div>
+
+  <h2><span class="sec">01</span>Origins: a jet idea becomes a practical engine</h2>
+  <p>Jet propulsion predates the gas turbine. Rolls-Royce traces an early ducted-jet concept to René Lorin's 1913 patent: the athodyd (the precursor idea behind the ramjet). It was not a practical aircraft engine in its era: suitable heat-resistant materials were unavailable, and the low aircraft speeds made pure jet propulsion inefficient. Frank Whittle's distinct step was a 1930 patent for using a gas turbine to produce a propulsive jet. Rolls-Royce describes Whittle's engine as the basis of the modern gas turbine and traces the lineage through the Welland, Derwent and Nene turbojets and the Dart turboprop.</p>
+  <div class="historyline"><p><b>1913 · Lorin:</b> a turbine-free ducted jet concept, ahead of its materials and operating environment.</p><p><b>1930 · Whittle:</b> gas turbine plus compressor for a practical powered jet; an engine family that could operate without relying only on flight-speed ram compression.</p><p><b>1940s · engine families diversify:</b> the book links the gas-turbine core to turbojet, turboprop and later bypass/fan arrangements. These are related architectures, not interchangeable names.</p></div>
+  <div class="citation" data-cite="rr1-2-lorin-context"></div>
+  <div class="citation" data-cite="rr1-3-whittle-history"></div>
+  <div class="citation" data-cite="rr1-14-turbojet-cycle"></div>
+  <p class="small">The historical sequence here is a short engineering lineage, not a claim that Whittle was the first person to imagine jet reaction. The book explicitly places earlier ducted-jet concepts before the gas-turbine turbojet.</p>
+
+  <h2><span class="sec">02</span>Read the machine as a flow path</h2>
+  <p>Follow the working fluid from the atmosphere, through the engine, and back to the atmosphere. The simplified single-spool layout below makes the feedback path visible: the turbine and compressor are connected by a shaft. In a real engine, the flow is continuous and stations denote measurement planes—not separate chambers.</p>
+  <figure class="fig--bleed"><div class="fig__frame">
+    <svg class="tj-svg" viewBox="0 0 760 285" role="img" aria-labelledby="tjTitle tjDesc">
+      <title id="tjTitle">Turbojet flowpath and station numbering</title><desc id="tjDesc">Air enters at station zero, slows in the intake to station two, is compressed to station three, heated in the combustor to station four, expanded through the turbine to station five and accelerated in the nozzle to station eight. A shaft links turbine and compressor.</desc>
+      <defs><marker id="tjArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1f5f6b"/></marker><marker id="tjDrive" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#666"/></marker></defs>
+      <path class="case" d="M20 94H102L136 104H540L574 94L725 70M20 190H102L136 180H540L574 190L725 214"/>
+      <path class="comp" d="M144 108L255 115V169L144 176Z"/><rect class="burn" x="278" y="114" width="126" height="56" rx="4"/><path class="turb" d="M426 114L520 121V163L426 170Z"/><path class="case" d="M542 112L578 101V179L542 168Z"/>
+      <path class="flow" d="M24 142H720" marker-end="url(#tjArrow)"/>
+      <line class="shaft" x1="160" y1="222" x2="508" y2="222" marker-end="url(#tjDrive)"/><line class="shaft" x1="200" y1="176" x2="200" y2="222"/><line class="shaft" x1="472" y1="170" x2="472" y2="222"/><text class="minor" x="335" y="241" text-anchor="middle">shaft power: turbine → compressor (single spool in this teaching model)</text>
+      <text class="label" x="94" y="127" text-anchor="middle">INTAKE</text><text class="minor" x="94" y="160" text-anchor="middle">diffuse</text>
+      <text class="label" x="200" y="137" text-anchor="middle">COMPRESSOR</text><text class="minor" x="200" y="153" text-anchor="middle">shaft work in</text>
+      <text class="label" x="341" y="138" text-anchor="middle">COMBUSTOR</text><text class="minor" x="341" y="154" text-anchor="middle">heat in · pₜ loss</text>
+      <text class="label" x="472" y="138" text-anchor="middle">TURBINE</text><text class="minor" x="472" y="154" text-anchor="middle">shaft work out</text>
+      <text class="label" x="631" y="138" text-anchor="middle">NOZZLE</text><text class="minor" x="631" y="154" text-anchor="middle">jet momentum</text>
+      <text class="minor" x="25" y="77">station 0 · freestream</text><text class="minor" x="132" y="202">2</text><text class="minor" x="266" y="202">3</text><text class="minor" x="409" y="202">4</text><text class="minor" x="532" y="202">5</text><text class="minor" x="715" y="232">8 · jet</text>
+      <text class="minor" x="355" y="270" text-anchor="middle">Schematic is functional, not to scale; multi-spool engines add concentric shafts and additional stations.</text>
+    </svg>
+  </div><figcaption><span class="fignum">Fig. 5.0</span><span><b>A turbojet is a coupled thermofluid machine.</b> The compressor takes shaft work; combustion adds enthalpy; the turbine extracts enough work to drive the compressor; the nozzle accelerates the residual flow. The colored boundaries identify functional components, not exact geometry.</span></figcaption><div class="fig__src">Station convention follows the common gas-turbine model used in the NASA cycle material; Rolls-Royce Ch.1 ¶14–15 identifies the turbine-driven compressor and the compressor/combustor/turbine core.</div></figure>
+  <div class="citation" data-cite="rr1-15-engine-components"></div>
+
+  <h3>Stations and what changes</h3>
+  <table class="readout"><thead><tr><th>Station</th><th>Location</th><th>Main process</th></tr></thead><tbody>
+    <tr><td>0</td><td>Undisturbed freestream</td><td>Flight state (or ambient state for the static example)</td></tr>
+    <tr><td>2</td><td>Compressor face</td><td>Inlet diffusion; ideally recovers total pressure, actually loses some</td></tr>
+    <tr><td>3</td><td>Compressor exit / burner inlet</td><td>Compressor work raises total pressure and total temperature</td></tr>
+    <tr><td>4</td><td>Burner exit / turbine inlet</td><td>Fuel raises total temperature; real burner loses total pressure</td></tr>
+    <tr><td>5</td><td>Turbine exit / nozzle inlet</td><td>Turbine extracts shaft work; total temperature and pressure fall</td></tr>
+    <tr><td>8</td><td>Nozzle exit</td><td>Remaining pressure/enthalpy becomes exhaust velocity and thrust</td></tr>
+  </tbody></table>
+  <p>Station labels vary across engine-specific diagrams, so state the convention whenever comparing data. This lesson uses 0–2–3–4–5–8 and treats the nozzle exit as 8.</p>
+
+  <h2><span class="sec">03</span>Cycle logic: the Brayton loop with a shaft</h2>
+  <p>The ideal cycle is a useful reference, but an engine is an open-flow machine. The compressor raises total pressure; the burner adds heat at approximately constant pressure (with a real pressure loss); the turbine expands the gas to extract shaft work; and the nozzle uses the remaining energy to create a high-speed exhaust. The turbine must power the compressor before there is any surplus for the jet.</p>
+  <div class="eq">Compressor: &nbsp; w<sub>c</sub> = c<sub>p</sub>(T<sub>t3</sub> − T<sub>t2</sub>)<br>Turbine: &nbsp; w<sub>t</sub> = (1+f)c<sub>p,g</sub>(T<sub>t4</sub> − T<sub>t5</sub>)<br>Single-spool balance: &nbsp; η<sub>m</sub>w<sub>t</sub> ≈ w<sub>c</sub> + w<sub>accessories</sub></div>
+  <p>Here f = ṁ<sub>f</sub>/ṁ<sub>a</sub>. The factor (1+f) matters because fuel joins the gas stream before the turbine. For this lesson's first-order model, we set c<sub>p,g</sub> = c<sub>p,a</sub>, η<sub>m</sub> = 1 and accessory load = 0; these are simplifications, not general truths. A real design also has cooling/bleed flows, variable properties, maps and mechanical losses.</p>
+  <div class="note"><span class="note__lab">Thermodynamic separation</span>Combustion adds <b>total enthalpy</b>; the burner does not ideally raise total pressure. The useful compressor pressure rise is not simply “used up” by the turbine: enough turbine expansion is reserved for shaft balance, and the remaining pressure ratio can be expanded through the nozzle.</div>
+  <div class="citation" data-cite="rr2-8-combustion-const-p"></div><div class="citation" data-cite="rr2-8-expansion"></div><div class="citation" data-cite="rr2-11-90pc"></div>
+
+  <h3>From station 5 to thrust</h3>
+  <p>For an ideally adapted nozzle, p<sub>8</sub> = p<sub>0</sub>. A convenient nozzle-efficiency relation is</p>
+  <div class="eq">T<sub>8s</sub> = T<sub>t5</sub>(p<sub>0</sub>/p<sub>t5</sub>)<sup>(γ−1)/γ</sup><br>V<sub>8</sub> = √[2η<sub>n</sub>c<sub>p</sub>(T<sub>t5</sub> − T<sub>8s</sub>)]</div>
+  <p>At flight speed V<sub>0</sub>, the one-dimensional gross thrust relation for the core stream is</p>
+  <div class="eq">F = (1+f)ṁ<sub>a</sub>V<sub>8</sub> − ṁ<sub>a</sub>V<sub>0</sub> + (p<sub>8</sub>−p<sub>0</sub>)A<sub>8</sub></div>
+  <p>For the pressure-matched <b>static</b> worked example, V<sub>0</sub> = 0 and p<sub>8</sub> = p<sub>0</sub>, so only the exhaust momentum term remains. Rolls-Royce makes the same core point: nozzle thrust is tied to the change in air momentum.</p>
+  <div class="citation" data-cite="rr2-12-nozzle-thrust"></div>
+
+  <h2><span class="sec">04</span>Worked example — a static single-spool turbojet</h2>
+  <p>Estimate the thrust and fuel flow for a notional sea-level static engine. Let T<sub>t2</sub> = 288.15 K, p<sub>t2</sub> = 101.325 kPa, compressor pressure ratio 8, η<sub>c</sub> = 0.86, burner pressure recovery σ<sub>b</sub> = 0.95, T<sub>t4</sub> = 1400 K, η<sub>t</sub> = 0.90, η<sub>n</sub> = 0.95, η<sub>b</sub> = 0.99, Q<sub>R</sub> = 43 MJ/kg, γ = 1.4, c<sub>p</sub> = 1004 J/(kg·K), and air flow 25 kg/s. Assume a pressure-matched nozzle. This example is for method, not a certified engine rating.</p>
+  <figure><div class="fig__frame"><svg viewBox="0 0 620 205" role="img" aria-labelledby="workTitle workDesc"><title id="workTitle">Worked turbojet results</title><desc id="workDesc">A station temperature plot marks compressor exit 560 kelvin, turbine entry 1400 kelvin, turbine exit 1134 kelvin and adapted nozzle exit equivalent temperature 822 kelvin. Specific thrust is about 808 newtons per kilogram per second.</desc>
+    <line class="axis" x1="62" y1="160" x2="594" y2="160"/><line class="axis" x1="62" y1="22" x2="62" y2="160"/><line class="grid" x1="62" y1="126" x2="594" y2="126"/><line class="grid" x1="62" y1="92" x2="594" y2="92"/><line class="grid" x1="62" y1="58" x2="594" y2="58"/><line class="grid" x1="62" y1="24" x2="594" y2="24"/>
+    <text class="lbl-s" x="55" y="163" text-anchor="end">0</text><text class="lbl-s" x="55" y="129" text-anchor="end">400</text><text class="lbl-s" x="55" y="95" text-anchor="end">800</text><text class="lbl-s" x="55" y="61" text-anchor="end">1200</text><text class="lbl-s" x="55" y="27" text-anchor="end">1600</text>
+    <polyline points="105,135.5 195,112.4 300,48.6 405,71.2 510,90.1" fill="none" stroke="#1f5f6b" stroke-width="2.4"/><g fill="#a63d1f"><circle cx="105" cy="135.5" r="4"/><circle cx="195" cy="112.4" r="4"/><circle cx="300" cy="48.6" r="4"/><circle cx="405" cy="71.2" r="4"/><circle cx="510" cy="90.1" r="4"/></g>
+    <text class="num" x="105" y="126" text-anchor="middle">288 K · 2</text><text class="num" x="195" y="103" text-anchor="middle">560 K · 3</text><text class="num" x="300" y="39" text-anchor="middle">1400 K · 4</text><text class="num" x="405" y="62" text-anchor="middle">1134 K · 5</text><text class="num" x="510" y="81" text-anchor="middle">822 K · 8*</text>
+    <text class="lbl" x="326" y="187" text-anchor="middle">station · *nozzle static temperature at pressure-matched exit</text><text class="lbl" x="14" y="93" transform="rotate(-90 14 93)" text-anchor="middle">temperature [K]</text>
+  </svg></div><figcaption><span class="fignum">Fig. 5.1</span><span>Station temperature trace for the stated model. The nozzle point is static exit temperature; the other values are stagnation temperatures. This distinction is essential—do not compare T<sub>8</sub> directly with upstream total temperatures as though they were the same property.</span></figcaption><div class="fig__src">Calculated from ideal-gas station equations at the stated compressor ratio, component efficiencies, burner recovery and pressure-matched nozzle. Not an engine map.</div></figure>
+  <div class="steps" id="worked1">
+    <div class="step on"><div class="step__lab">Step 1 · Compressor state</div><div class="step__body">T<sub>t3</sub> = T<sub>t2</sub>[1 + (PR<sub>c</sub><sup>(γ−1)/γ</sup> − 1)/η<sub>c</sub>] = <span class="check" data-expr="288.15*(1+(8**((1.4-1)/1.4)-1)/0.86)">560.0</span> K. p<sub>t3</sub> = 8p<sub>t2</sub> = 810.6 kPa.</div></div>
+    <div class="step"><div class="step__lab">Step 2 · Burner and fuel-air ratio</div><div class="step__body">p<sub>t4</sub> = σ<sub>b</sub>p<sub>t3</sub> = <span class="check" data-expr="0.95*8*101.325">770.1</span> kPa. f = c<sub>p</sub>(T<sub>t4</sub>−T<sub>t3</sub>)/(η<sub>b</sub>Q<sub>R</sub>−c<sub>p</sub>T<sub>t4</sub>) = <span class="check" data-expr="1004*(1400-288.15*(1+(8**((1.4-1)/1.4)-1)/0.86))/(0.99*43000000-1004*1400)">0.02049</span>.</div></div>
+    <div class="step"><div class="step__lab">Step 3 · Turbine power balance and exit pressure</div><div class="step__body">T<sub>t5</sub> = T<sub>t4</sub> − (T<sub>t3</sub>−T<sub>t2</sub>)/(1+f) = <span class="check" data-expr="1400-(288.15*(1+(8**((1.4-1)/1.4)-1)/0.86)-288.15)/(1+1004*(1400-288.15*(1+(8**((1.4-1)/1.4)-1)/0.86))/(0.99*43000000-1004*1400))">1133.6</span> K. Applying η<sub>t</sub> = 0.90 gives p<sub>t5</sub> ≈ <span class="check" data-expr="0.95*8*101.325*((1400-(1400-1133.57614650973)/0.90)/1400)**3.5">335.3</span> kPa.</div></div>
+    <div class="step"><div class="step__lab">Step 4 · Nozzle, thrust and fuel flow</div><div class="step__body">T<sub>8s</sub> = T<sub>t5</sub>(p<sub>0</sub>/p<sub>t5</sub>)<sup>(γ−1)/γ</sup>; V<sub>8</sub> = √[2η<sub>n</sub>c<sub>p</sub>(T<sub>t5</sub>−T<sub>8s</sub>)] = <span class="check" data-expr="sqrt(2*0.95*1004*(1133.57614650973-1133.57614650973*(101.325/335.302927070452)**((1.4-1)/1.4)))">791.3</span> m/s. Specific thrust = (1+f)V<sub>8</sub> = <span class="check" data-expr="(1+0.02048682452905936)*791.337323996374">807.5</span> N/(kg/s). Therefore F ≈ <span class="check" data-expr="25*807.549312896383/1000">20.19</span> kN and ṁ<sub>f</sub> = fṁ<sub>a</sub> ≈ <span class="check" data-expr="25*0.02048682452905936">0.512</span> kg/s.</div></div>
+  </div>
+  <button class="btn btn--ghost" data-reveal="worked1">Reveal next step</button>
+  <p class="fig__src">Assumptions: steady flow; no inlet loss for the static ambient case; ideal-gas constant properties; no bleed, cooling or accessory extraction; single spool and unit mechanical efficiency; fixed burner pressure recovery; pressure-matched nozzle; fuel sensible enthalpy neglected. Each relaxation changes the result.</p>
+
+  <h2><span class="sec">05</span>Interactive — close the turbine/compressor balance</h2>
+  <p>The controls recalculate the same station model. Change compressor pressure ratio or turbine entry temperature; then change air flow to scale thrust and fuel flow. Efficiencies, ambient state, burner recovery, fuel heating value and nozzle adaptation stay fixed. A warning means the selected state is outside this model's calculation domain; it is not an engine-operability verdict.</p>
+  <div class="inst" id="turbojet-lab"><div class="inst__head"><span>Interactive · single-spool turbojet</span><span>steady · static · adapted nozzle</span></div><div class="inst__body">
+    <div class="tj-controls">
+      <div class="slider"><div class="slider__lab"><span>COMPRESSOR PRESSURE RATIO PR<sub>c</sub></span><b id="tjPRlabel">8.0</b></div><input id="tjPR" type="range" min="4" max="16" step="0.1" value="8"></div>
+      <div class="slider"><div class="slider__lab"><span>TURBINE ENTRY TOTAL TEMPERATURE T<sub>t4</sub></span><b id="tjT4label">1400 K</b></div><input id="tjT4" type="range" min="1100" max="1600" step="10" value="1400"></div>
+      <div class="slider"><div class="slider__lab"><span>CORE AIR MASS FLOW ṁ<sub>a</sub></span><b id="tjMasslabel">25 kg/s</b></div><input id="tjMass" type="range" min="5" max="60" step="1" value="25"></div>
+    </div>
+    <div class="tj-states" aria-live="polite">
+      <div class="tj-state"><b>STATION 3 · Tt3</b><span id="tjT03">—</span></div><div class="tj-state"><b>STATION 4 · pt4</b><span id="tjP04">—</span></div><div class="tj-state"><b>FUEL–AIR RATIO f</b><span id="tjFuel">—</span></div><div class="tj-state"><b>STATION 5 · Tt5 / pt5</b><span><span id="tjT05">—</span> · <span id="tjP05">—</span></span></div><div class="tj-state"><b>STATION 8 · V8</b><span id="tjV8">—</span></div><div class="tj-state"><b>SPECIFIC THRUST</b><span id="tjFspec">—</span></div>
+    </div>
+    <table class="readout"><tbody><tr><td>Static thrust</td><td id="tjThrust">—</td></tr><tr><td>Fuel flow</td><td id="tjFuelFlow">—</td></tr><tr><td>Static TSFC</td><td id="tjTSFC">—</td></tr></tbody></table>
+    <div id="tjWarning" class="note warnbox" role="status" hidden></div>
+    <p class="fig__src">The model does not include inlet momentum at flight speed, pressure thrust when the nozzle is mismatched, engine maps, spool dynamics, surge/stall limits, variable cp/γ, cooling/bleed flows, or installation drag.</p>
+  </div></div>
+
+  <h2><span class="sec">06</span>Why later engines branch away from the pure turbojet</h2>
+  <p>The pure turbojet accelerates a comparatively small core stream to a high exhaust velocity. That can suit high-speed flight, but at lower aircraft speeds a propeller or a bypass stream can deliver thrust more efficiently by accelerating more air by a smaller amount. This follows directly from the momentum/propulsive-efficiency trade introduced in Lesson 00: for a given thrust, lower jet velocity relative to the aircraft generally means less kinetic energy left in the wake.</p>
+  <p>Rolls-Royce notes that the pure jet is less efficient than a propeller-type engine below approximately 450 mph, while propeller efficiency itself falls as blade-tip speeds become problematic. It also traces the Dart as a turboprop descendant and identifies bypass/fan configurations as later gas-turbine developments. These are broad textbook-era comparisons, not universal modern crossover speeds: actual choices depend on Mach number, altitude, mission, noise, installation and technology.</p>
+  <div class="citation" data-cite="rr1-16-450mph"></div><div class="citation" data-cite="rr1-16-350mph"></div>
+  <div class="note"><span class="note__lab">What comes next</span>Lesson 06 will deepen the hardware the turbojet just assembled—compressor, combustor, turbine and exhaust. Turbofan/bypass and turboprop/turboshaft then compare ways to deliver thrust or shaft power. Ramjet belongs later as a high-speed, turbine-free alternative; scramjet needs separate dedicated sources and modeling.</div>
+
+  <h2><span class="sec">07</span>Check yourself</h2>
+  <div class="quiz" data-quiz="tj1" data-prompt="In the single-spool turbojet model, what is the turbine's first essential job?"><div class="quiz__opts">
+    <div class="quiz__opt" data-correct="true" data-why-short="Correct — the turbine must drive the compressor." data-why="Combustion raises gas enthalpy; the turbine extracts enough work to power the compressor (and, in a real engine, other loads). Only after that shaft demand is met can the remaining pressure/enthalpy be expanded in the nozzle.">Supply shaft work to the compressor</div>
+    <div class="quiz__opt" data-why-short="No — the nozzle performs the final jet acceleration." data-why="The turbine extracts work from the gas to drive rotating machinery. The nozzle converts remaining gas energy into exhaust velocity and contributes momentum thrust.">Create all exhaust velocity directly</div>
+    <div class="quiz__opt" data-why-short="No — real combustion has a pressure loss." data-why="The burner adds heat and total enthalpy; it does not ideally raise total pressure. Real burners incur a total-pressure loss.">Raise total pressure through combustion</div>
+  </div><div class="quiz__why" hidden></div><div class="quiz__fig" hidden></div></div>
+  <div class="quiz" data-quiz="tj2" data-prompt="Why does the worked example multiply the turbine gas work by (1 + f)?"><div class="quiz__opts">
+    <div class="quiz__opt" data-correct="true" data-why-short="Correct — fuel mass joins the core gas before the turbine." data-why="With f = fuel mass flow / air mass flow, turbine mass flow is approximately (1+f) times the inlet-air flow. The simple balance therefore accounts for added fuel mass, even while it uses equal constant cp for air and combustion gas.">Fuel mass is added to the core stream upstream of the turbine</div>
+    <div class="quiz__opt" data-why-short="No — f is not a pressure-recovery factor." data-why="The burner pressure recovery is represented separately as sigma-b. Fuel-air ratio is a mass ratio and changes the turbine gas mass flow.">It accounts for the combustor pressure loss</div>
+    <div class="quiz__opt" data-why-short="No — pressure thrust is a separate nozzle-exit term." data-why="The factor 1+f scales exhaust mass flow; pressure thrust depends on exit/ambient pressure difference and nozzle area.">It corrects the exit pressure thrust</div>
+  </div><div class="quiz__why" hidden></div><div class="quiz__fig" hidden></div></div>
+  <div class="quiz" data-quiz="tj3" data-prompt="Which total-pressure change is expected across the real combustor in this model?"><div class="quiz__opts">
+    <div class="quiz__opt" data-correct="true" data-why-short="Correct — heat is added, but real pressure recovery is below one." data-why="The ideal Brayton heat-addition step is constant pressure. A real combustor has aerodynamic and mixing losses, represented here by sigma-b less than one; total temperature rises while total pressure falls modestly.">Total pressure falls modestly while total temperature rises</div>
+    <div class="quiz__opt" data-why-short="No — that reverses the modeled burner behavior." data-why="Fuel combustion adds total enthalpy; it does not provide a total-pressure rise in a conventional combustor.">Total pressure and total temperature both rise</div>
+    <div class="quiz__opt" data-why-short="No — constant pressure is an idealization, not exact real hardware behavior." data-why="The ideal Brayton cycle treats heat addition as constant pressure, but a real combustor incurs total-pressure loss.">Total pressure is exactly constant in real hardware</div>
+  </div><div class="quiz__why" hidden></div><div class="quiz__fig" hidden></div></div>
+
+  <h2><span class="sec">08</span>Takeaways</h2>
+  <details class="fc"><summary>What is the key mechanical loop?</summary><div class="a">The turbine extracts work from the hot gas and sends it through a shaft to the compressor; the nozzle uses the remaining gas energy for jet momentum.</div></details>
+  <details class="fc"><summary>Why does the compressor/turbine balance matter?</summary><div class="a">If turbine work is insufficient, the compressor cannot sustain the assumed flow and pressure ratio. If it is sufficient, the remaining total pressure can expand through the nozzle.</div></details>
+  <details class="fc"><summary>When is a pure turbojet attractive?</summary><div class="a">Its high exhaust velocity aligns better with high flight speed than with slower flight; turbofan and propeller-turbine architectures trade jet velocity for greater mass flow or shaft power.</div></details>
+
+  <h2><span class="sec">09</span>Sources and further reading</h2>
+  <p class="deck">Rolls-Royce ebook citations below are paragraph- and printed-page anchored. NASA Glenn references corroborate the component order, station-based Brayton-cycle interpretation and turbojet architecture. The RAF Museum collection item provides an independent historical check on the Welland lineage.</p>
+  <div class="citation" data-cite="rr1-3-whittle-history"></div><div class="citation" data-cite="rr1-14-turbojet-cycle"></div><div class="citation" data-cite="rr1-15-engine-components"></div><div class="citation" data-cite="rr2-8-combustion-const-p"></div><div class="citation" data-cite="rr2-8-expansion"></div><div class="citation" data-cite="rr2-12-nozzle-thrust"></div>
+  <ul class="ref-list"><li><a href="https://www.grc.nasa.gov/www/k-12/airplane/aturbj.html" target="_blank" rel="noopener">NASA Glenn Research Center, “Turbojet Engines”</a> — component order, shaft coupling and nozzle thrust.</li><li><a href="https://www.grc.nasa.gov/www/k-12/airplane/brayton.html" target="_blank" rel="noopener">NASA Glenn Research Center, “Turbine Engine Thermodynamic Cycle — Brayton Cycle”</a> — ideal cycle mapped to engine stations.</li><li><a href="https://collections.rafmuseum.org.uk/collection/object/object-36738/" target="_blank" rel="noopener">RAF Museum Collections, Power Jets W2B / Rolls-Royce Welland object record</a> — independent historical cross-check.</li></ul>
+  <footer class="footnav"><div class="footnav__prog"><i id="progBar"></i></div><a href="../../app/index.html">Library</a><a href="../04-brayton-cycle/index.html">← 04 · Brayton</a></footer>
+</div>
+<script type="application/json" id="citeData">
+{
+  "rr1-2-lorin-context":{"book":"rollsroyce","ch":1,"para":2,"page":1,"quote":"but this was an athodyd (para. 11) and was at that period impossible to manufacture or use, since suitable heat resisting materials had not then been developed","why":"Rolls-Royce frames Lorin's early ducted-jet idea as historically important but not yet practically buildable."},
+  "rr1-3-whittle-history":{"book":"rollsroyce","ch":1,"para":3,"page":1,"quote":"In 1930 Frank Whittle was granted his first patent for using a gas turbine to produce a propulsive jet, but it was eleven years before his engine completed its first flight.","why":"This anchors the gas-turbine turbojet lineage while leaving the earlier Lorin ducted-jet concept in its proper context."},
+  "rr1-14-turbojet-cycle":{"book":"rollsroyce","ch":1,"para":14,"page":4,"quote":"The turbo-jet engine operates on the 'working cycle' as described in Part 2.","why":"The engine architecture is the hardware embodiment of the working cycle developed in Lesson 04."},
+  "rr1-15-engine-components":{"book":"rollsroyce","ch":1,"para":15,"page":4,"quote":"it consists of only two main rotating parts, a compressor (Part 3) and a turbine (Part 5), and one or a number of combustion chambers (Part 4).","why":"Rolls-Royce explicitly identifies the compressor, turbine and combustion chambers as the gas-turbine core."},
+  "rr2-8-combustion-const-p":{"book":"rollsroyce","ch":2,"para":8,"page":12,"quote":"During combustion, when fuel is added to the air and burnt to increase the temperature, there is a corresponding increase in volume whilst the pressure remains almost constant","why":"The textbook's working-cycle description supports the ideal constant-pressure heat-addition approximation."},
+  "rr2-8-expansion":{"book":"rollsroyce","ch":2,"para":8,"page":12,"quote":"During expansion, when work is taken from the gas stream by the turbine assembly, there is a decrease in temperature and pressure with a corresponding increase in volume","why":"The turbine extracts energy as the gas expands; a share drives the compressor."},
+  "rr2-12-nozzle-thrust":{"book":"rollsroyce","ch":2,"para":12,"page":12,"quote":"At the propelling nozzle a high exit velocity is required, for it is the change in the momentum of the air that provides the thrust on the aircraft.","why":"This links the station model to the momentum thrust equation."},
+  "rr2-11-90pc":{"book":"rollsroyce","ch":2,"para":11,"page":12,"quote":"90 per cent is a good adiabatic efficiency for the compressor and turbine","why":"A book-grounded reference point for the component efficiencies used in the simplified worked model."},
+  "rr1-16-450mph":{"book":"rollsroyce","ch":1,"para":16,"page":7,"quote":"At aircraft speeds below approximately 450 miles per hour, the pure jet engine is less efficient than a propeller-type engine, since its propulsive efficiency depends largely on its forward speed","why":"A textbook-era comparison that motivates later propeller-turbine and bypass architectures; not a universal modern crossover speed."},
+  "rr1-16-350mph":{"book":"rollsroyce","ch":1,"para":16,"page":7,"quote":"The propeller efficiency does, however, decrease rapidly above 350 miles per hour due to the disturbance of the airflow caused by the high blade-tip speeds of the propeller","why":"The contrasting propeller tip-speed limitation motivates architecture tradeoffs."}
+}
+</script>
+<script src="../../tools/cite.js"></script><script src="../../tools/turbojet.js?v=1"></script><script src="../../tools/quiz.js?v=9"></script><script src="../../tools/quizfigs.js"></script>
+<script>
+document.querySelectorAll('[data-reveal]').forEach(btn=>{const target=document.getElementById(btn.dataset.reveal);btn.addEventListener('click',()=>{const steps=[...target.querySelectorAll('.step')],next=steps.find(s=>!s.classList.contains('on'));if(next)next.classList.add('on');const done=steps.every(s=>s.classList.contains('on'));btn.textContent=done?'All steps shown':'Reveal next step';btn.disabled=done;});});
+function prog(){const h=document.documentElement,pct=Math.min(100,(h.scrollTop/(h.scrollHeight-h.clientHeight))*100),el=document.getElementById('progBar');if(el)el.style.width=pct+'%'}document.addEventListener('scroll',prog,{passive:true});prog();
+</script>
+</body>
+</html>
