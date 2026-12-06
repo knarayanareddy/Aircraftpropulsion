@@ -1,6 +1,6 @@
 /* Precache the shell + lessons so the app opens offline.
    Bump CACHE when lessons change. PDFs are cached on demand by the reader. */
-const CACHE = 'propulsion-v12';
+const CACHE = 'propulsion-v14';
 const SHELL = [
   './',
   './index.html',
@@ -22,7 +22,9 @@ const SHELL = [
   '../lessons/03-compressible-flow/index.html',
   '../lessons/04-brayton-cycle/index.html',
   '../lessons/05-turbojet/index.html',
+  '../lessons/06-components/index.html',
   '../tools/turbojet.js',
+  '../tools/core.js',
   '../lessons/09-ramjet/index.html',
   '../tools/ramjet.js',
   '../tools/tech.css',

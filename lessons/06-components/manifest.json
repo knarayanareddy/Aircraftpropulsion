@@ -1,0 +1,77 @@
+{
+  "id": "06-components",
+  "title": "Inside the Core: Compressor to Exhaust",
+  "module": "B",
+  "order": 6,
+  "minutes": 25,
+  "prereqs": [
+    "04-brayton-cycle",
+    "05-turbojet"
+  ],
+  "sources": [
+    "rollsroyce"
+  ],
+  "source_scope": "Rolls-Royce, The Jet Engine, 5th ed., Ch.3 Compressors, Ch.4 Combustion chambers, Ch.5 Turbines and Ch.6 Exhaust system. Chapter starts verified in app/books/books.json; all quoted passages checked against the PDF text layer by tools/verify_sources_pdf.py.",
+  "concepts": [
+    "Centrifugal and axial compressor roles; axial rotor work, stator diffusion and staged pressure rise",
+    "Compressor efficiency, pressure ratio, total-temperature rise and specific work",
+    "Variable stators, incidence, stall risk and why this simplified lesson is not a compressor map",
+    "Combustor pressure-loss, flameholding, primary/dilution air and liner cooling",
+    "Fuel-air ratio from a steady-flow energy balance and its constant-property limitations",
+    "Turbine nozzle-guide-vane and rotor functions, shaft-work balance, multispool and free-power architectures",
+    "Hot-section thermal/stress constraints and the performance cost of cooling bleed",
+    "Exhaust diffusion, convergent-nozzle choking, pressure thrust and convergent-divergent expansion",
+    "Integrated compressor–combustor–turbine–nozzle state calculation and boundary assumptions"
+  ],
+  "figures": [
+    { "id": "6.1", "type": "inline-svg", "subject": "coupled gas-turbine core and shaft-work feedback" },
+    { "id": "6.2", "type": "inline-svg", "subject": "axial compressor rotor/stator stage" },
+    { "id": "6.3", "type": "inline-svg", "subject": "combustor recirculation, dilution and cooling-air paths" },
+    { "id": "6.4", "type": "inline-svg", "subject": "turbine nozzle-guide-vane and rotor work extraction" },
+    { "id": "6.5", "type": "inline-svg", "subject": "worked compressor–turbine shaft-work balance" }
+  ],
+  "interactive": [
+    {
+      "id": "core-balance",
+      "file": "tools/core.js",
+      "controls": [
+        "compressor pressure ratio 4–14",
+        "compressor isentropic efficiency 0.75–0.93",
+        "turbine-entry total temperature 1100–1700 K"
+      ],
+      "note": "fixed static inlet, constant cp/gamma, fixed burner/turbine parameters, zero mechanical/accessory/bleed losses, single spool matched to compressor work; not a component map or operability model"
+    }
+  ],
+  "citations": [
+    { "id": "rr3-19-rotor-stator", "pages": [25], "anchors": ["ch3/para19"] },
+    { "id": "rr3-20-stage-ratio", "pages": [25], "anchors": ["ch3/para20"] },
+    { "id": "rr3-21-variable-stators", "pages": [25], "anchors": ["ch3/para21"] },
+    { "id": "rr4-1-combustor-task", "pages": [35], "anchors": ["ch4/para1"] },
+    { "id": "rr4-7-flameholding", "pages": [36], "anchors": ["ch4/para7"] },
+    { "id": "rr4-9-dilution-cooling", "pages": [37], "anchors": ["ch4/para9"] },
+    { "id": "rr5-1-turbine-task", "pages": [45], "anchors": ["ch5/para1"] },
+    { "id": "rr5-14-vane-cooling", "pages": [52], "anchors": ["ch5/para14"] },
+    { "id": "rr5-23-turbine-match", "pages": [53], "anchors": ["ch5/para23"] },
+    { "id": "rr6-1-exhaust-task", "pages": [59], "anchors": ["ch6/para1"] },
+    { "id": "rr6-5-pressure-thrust", "pages": [61], "anchors": ["ch6/para5"] },
+    { "id": "rr6-6-cd-nozzle", "pages": [62], "anchors": ["ch6/para6"] }
+  ],
+  "worked_problems": [
+    {
+      "id": "single-spool-work-match",
+      "given": { "Tt2_K": 288.15, "pt2_kPa": 101.325, "PRc": 8, "eta_c": 0.86, "Tt4_K": 1400, "sigma_b": 0.95, "eta_b": 0.99, "eta_t": 0.90, "LHV_MJ_kg": 43, "gamma": 1.4, "cp_J_kgK": 1004, "air_flow_kg_s": 25 },
+      "answer": { "Tt3_K": 560.0, "compressor_work_kJ_kg": 273.0, "fuel_air_ratio": 0.02049, "Tt5_K": 1133.6, "pt5_kPa": 335.3, "pt5_over_ambient": 3.31, "critical_ratio_gamma_1_4": 1.893 },
+      "verified_by": "check spans in lesson HTML, independent Python/JavaScript comparison in tools/verify_models.py, and the Lesson 05 station-model reference case"
+    }
+  ],
+  "srs_cards": [
+    "Axial compressor rotor adds work; stator diffuses and redirects the flow",
+    "Compressor temperature rise depends on total pressure ratio and isentropic efficiency",
+    "Combustor flameholding uses a low-velocity recirculation zone despite high throughflow",
+    "Combustor dilution and cooling air protect the turbine but change the flow and cycle bookkeeping",
+    "Turbine work must satisfy compressor demand before residual energy can produce jet thrust",
+    "Compressor and turbine flow characteristics must be matched; downstream back pressure can affect compressor operability",
+    "A choked convergent nozzle can carry pressure thrust; a C–D nozzle can continue supersonic expansion when matched"
+  ],
+  "status": "published"
+}

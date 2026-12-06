@@ -110,7 +110,7 @@ Design: ideal vs. real encoded by dash pattern and direct labels (not colour alo
 
 | Item | Why deferred | Needed |
 |---|---|---|
-| Lessons 06–08 | Out of scope; must not be created. Order 00–05, 09 and “scramjet only as separately sourced extension” unchanged; smoke test pins the order. | Owner go-ahead, plus a propeller-turbine reference for 08 |
+| Lessons 07–08 | Deferred at the time of the audit. The owner later requested the next lesson, and Lesson 06 (components) was published in a follow-up; 07–08 remain planned. Order and “scramjet only as separately sourced extension” unchanged. | Owner go-ahead for 07, plus a propeller-turbine reference for 08 |
 | Any Anderson quote or page-level cite | OCR unreliable; cannot verify verbatim | A reliable OCR/ text layer or manual transcription with page photos |
 | Anderson Ch.7 (p. 381) | Seen only in OCR contents text | Look at printed contents p. xiv/xv (the third contents page) |
 | Constant-cp turbine (cp 1005 K on hot side) | Declared simplification; changing it alters every worked example | Owner decision whether to adopt γ = 1.33 / cp = 1150 course-wide |
@@ -153,7 +153,7 @@ Negative control: reverting `rr2-11-90pc` to p. 12 made `verify_sources_pdf.py` 
 | 05 Turbojet | Text, worked example, station SVG, interactive | L4 (nozzle), L8 (NASA). Worked example recomputed: Tt3 560.0, pt4 770.1, f 0.02049, Tt5 1133.6, pt5 335.3 kPa, V8 791.3, 807.5 N/(kg/s), 20.19 kN. 0–2–3–4–5–8 stations internally consistent. The end-of-lesson cards were read only in part. |
 | 09 Ramjet | Text, worked example, canvas, interactive | L4 (σd). Recomputed a₀ 297.3, V₀ 743.3, Tt2 495, pt2 407.5, pt3 387.1, T₄ 743.7, V₄ 1312.0, f 0.0271, F/ṁ 604.2 N/(kg/s). Mode-switch “Mach 3” is backed by `rr1-19-mode-switch` (“speeds up to Mach 3”). Scramjet is described as a separately sourced extension, not supplied by either book — left as is. |
 
-**Navigation:** footers go 00→01→02→03→04→05 and 09 links back to 05 (06–08 unpublished); manifests' `prereqs` are consistent with that; Library lists 06–08 as non-link placeholders. Verified by the smoke test.
+**Navigation at initial audit:** footers went 00→01→02→03→04→05 and 09 linked back to 05; 06–08 were unpublished. In the follow-up, 06 was added after 05; 07–08 remain planned. The current smoke test pins order 00,01,02,03,04,05,06,09 and verifies all published links.
 **Quizzes (structure only, by test):** options numbered, keyboard activation, every option carries `data-why` and `data-why-short`.
 
 ## 7. Limits and unresolved items (honest list)
@@ -169,4 +169,12 @@ Negative control: reverting `rr2-11-90pc` to p. 12 made `verify_sources_pdf.py` 
 
 This checkout is the course repository: it serves `app/index.html` directly and deploys through `vercel.json`. The separate Vite wrapper (`src/App.tsx`, its root entry page, and `public/` mirror) mentioned in the supplied archive is not part of this repository checkout, so no Vite build is claimed or required here.
 
-On this checkout, `PATH="$PWD/.venv/bin:$PATH" npm run check` passed end-to-end: lesson/source consistency, all 30 Rolls-Royce PDF quote/page/paragraph checks, 503 independent numeric model comparisons, and the jsdom smoke suite across the library, Lab and all seven published lessons. Additional checks passed for all inline JavaScript syntax (10 scripts), JSON syntax (15 files), and `git diff --check`. No real-browser visual test was available; see §7.
+At the initial audit snapshot, `PATH="$PWD/.venv/bin:$PATH" npm run check` passed with 30 Rolls-Royce PDF quote/page/paragraph checks, 503 independent numeric model comparisons and seven published lessons. A follow-up then published Lesson 06, adding 12 paragraph-anchored source quotes and a separate component-matching model. Current counts and validation are recorded in §9. Additional initial-audit checks included inline JavaScript syntax, JSON syntax and `git diff --check`. No real-browser visual test was available; see §7.
+
+## 9. Follow-up — Lesson 06: Inside the Core
+
+Published after the initial review at the owner's request, following the existing sequence (turbojet/origins → component lessons → turbofan → turboprop/turboshaft). Lesson 06 covers compressors, combustors, turbines and exhaust, drawing directly on the chapter text and printed-page anchors in Rolls-Royce, *The Jet Engine*, 5th ed.: Ch. 3 starts p. 19, Ch. 4 p. 35, Ch. 5 p. 45 and Ch. 6 p. 59. No Anderson quote or unverified Gorla & Khan material was added.
+
+The lesson includes 12 new source-index quotes, all checked against their PDF page and numbered paragraph; accessible inline SVG diagrams for the coupled core, an axial compressor stage, combustor zones, turbine stage and worked shaft balance; three numbered, reasoned quizzes; a step-revealed compressor/turbine matching example; and a labeled interactive single-spool model. The model's limits (constant properties, fixed component losses, static inlet, no bleed/accessory/mechanical losses, no maps/transients) are stated next to it.
+
+**Follow-up validation:** `npm run check` with the project virtualenv first on `PATH` passed. Current Rolls-Royce quote verification is **42/42**; the independent model suite passed **1,751 comparisons**, including the new core model across a parameter grid; smoke tests passed for the library, Lab and eight published lessons. Lesson/source checks passed for the new 12 citations and seven numeric spans; all planned links resolve, 07–08 remain placeholders, and the service-worker precache includes Lesson 06 and `tools/core.js`. A real-browser visual/service-worker execution remains unavailable and is not claimed.

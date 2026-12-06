@@ -239,6 +239,102 @@
    "page": 8,
    "quote": "the turbo-jet is shut down and the intake air is diverted from the compressor, by guide vanes, and ducted straight into the afterburning jet pipe",
    "use": "Textbook description of the turbojet-to-ramjet transition mechanism."
+  },
+  "rr3-19-rotor-stator": {
+   "book": "rollsroyce",
+   "ch": 3,
+   "para": 19,
+   "page": 25,
+   "quote": "The pressure rise results from the energy imparted to the air in the rotor which increases the air velocity. The air is then decelerated (diffused) in the following stator passage and the kinetic energy translated into pressure.",
+   "use": "Axial-compressor rotor work and stator diffusion; the per-stage mechanism behind pressure rise."
+  },
+  "rr3-20-stage-ratio": {
+   "book": "rollsroyce",
+   "ch": 3,
+   "para": 20,
+   "page": 25,
+   "quote": "Across each stage the ratio of total pressures of outgoing air and inlet air is quite small, being between 1:1 and 1:2.",
+   "use": "Why axial compression is staged and why an equal-stage example is only a teaching approximation."
+  },
+  "rr3-21-variable-stators": {
+   "book": "rollsroyce",
+   "ch": 3,
+   "para": 21,
+   "page": 25,
+   "quote": "Where high pressure ratios are required from a single compressor this problem can be overcome by introducing variable stator vanes in the front stages of the system. This corrects the incidence of air onto the rotor blades to angles which they can tolerate.",
+   "use": "Variable geometry manages off-design incidence; not a substitute for compressor-map operability analysis."
+  },
+  "rr4-1-combustor-task": {
+   "book": "rollsroyce",
+   "ch": 4,
+   "para": 1,
+   "page": 35,
+   "quote": "This task must be accomplished with the minimum loss in pressure and with the maximum heat release for the limited space available.",
+   "use": "The combustor's paired design goals: heat release with limited total-pressure loss and volume."
+  },
+  "rr4-7-flameholding": {
+   "book": "rollsroyce",
+   "ch": 4,
+   "para": 7,
+   "page": 36,
+   "quote": "The air from the swirl vanes and that from the secondary air holes interacts and creates a region of low velocity recirculation. This takes the form of a toroidal vortex, similar to a smoke ring, which has the effect of stabilizing and anchoring the flame (fig. 4-3).",
+   "use": "Recirculation creates a low-velocity flameholder inside the high-throughflow combustor."
+  },
+  "rr4-9-dilution-cooling": {
+   "book": "rollsroyce",
+   "ch": 4,
+   "para": 9,
+   "page": 37,
+   "quote": "The air not used for combustion, which amounts to about 60 per cent of the total airflow, is therefore introduced progressively into the flame tube. Approximately a third of this is used to lower the gas temperature in the dilution zone before it enters the turbine and the remainder is used for cooling the walls of the flame tube.",
+   "use": "Secondary and dilution air shape the turbine-entry temperature and protect the liner; source-era proportions are illustrative, not universal design targets."
+  },
+  "rr5-1-turbine-task": {
+   "book": "rollsroyce",
+   "ch": 5,
+   "para": 1,
+   "page": 45,
+   "quote": "The turbine has the task of providing the power to drive the compressor and accessories and, in the case of engines which do not make use solely of a jet for propulsion, of providing shaft power for a propeller or rotor.",
+   "use": "Turbine shaft-power role in turbojets and shaft-power engines."
+  },
+  "rr5-14-vane-cooling": {
+   "book": "rollsroyce",
+   "ch": 5,
+   "para": 14,
+   "page": 52,
+   "quote": "The nozzle guide vanes are usually of hollow form and may be cooled by passing compressor delivery air through them to reduce the effects of high thermal stresses and gas loads.",
+   "use": "Compressor bleed cooling keeps turbine vanes within material limits, at an efficiency cost."
+  },
+  "rr5-23-turbine-match": {
+   "book": "rollsroyce",
+   "ch": 5,
+   "para": 23,
+   "page": 53,
+   "quote": "The flow characteristics of the turbine must be very carefully matched with those of the compressor to obtain the maximum efficiency and performance of the engine.",
+   "use": "The compressor and turbine are a coupled flow system, not independent component selections."
+  },
+  "rr6-1-exhaust-task": {
+   "book": "rollsroyce",
+   "ch": 6,
+   "para": 1,
+   "page": 59,
+   "quote": "The design of the exhaust system therefore, exerts a considerable influence on the performance of the engine. The areas of the jet pipe and propelling or outlet nozzle affect the turbine entry temperature, the mass airflow and the velocity and pressure of the exhaust jet.",
+   "use": "Nozzle area couples downstream expansion to engine matching and operating point."
+  },
+  "rr6-5-pressure-thrust": {
+   "book": "rollsroyce",
+   "ch": 6,
+   "para": 5,
+   "page": 61,
+   "quote": "This pressure difference across the propelling nozzle gives what is known as 'pressure thrust' and is effective over the nozzle exit area. This is additional thrust to that obtained due to the momentum change of the gas stream (Part 20).",
+   "use": "Pressure thrust supplements momentum thrust when the nozzle exit remains above ambient pressure."
+  },
+  "rr6-6-cd-nozzle": {
+   "book": "rollsroyce",
+   "ch": 6,
+   "para": 6,
+   "page": 62,
+   "quote": "Depending on the aircraft flight plan, some high pressure ratio engines can with advantage use a convergent-divergent nozzle to recover some of the wasted energy. This nozzle utilizes the pressure energy to obtain a further increase in gas velocity and, consequently, an increase in thrust.",
+   "use": "Why a convergent-divergent nozzle can expand high-pressure-ratio exhaust beyond a convergent throat."
   }
  },
  "books": {

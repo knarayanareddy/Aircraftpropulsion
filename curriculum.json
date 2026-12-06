@@ -120,10 +120,12 @@
         },
         {
           "id": "06-components",
-          "title": "Inside the Core: Compressors, Combustors, Turbines & Exhaust",
+          "title": "Inside the Core: Compressor to Exhaust",
           "minutes": 25,
-          "source": "Rolls-Royce Ch.3–6; Gorla & Khan for deeper turbomachinery theory",
-          "status": "planned"
+          "source": "Rolls-Royce Ch.3–6 (compressors, combustion chambers, turbines, exhaust system)",
+          "status": "published",
+          "citations": 12,
+          "has_worked_problem": true
         },
         {
           "id": "07-turbofan",
