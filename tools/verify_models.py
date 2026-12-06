@@ -3,8 +3,8 @@
 verify_models.py - independent re-implementation check of every numeric model in the course.
 
 The Python below is written from the equations printed in the lessons (not copied from the JS) and
-compared with the *shipped* JavaScript (tools/turbojet.js, tools/ramjet.js, tools/cycle.js and the
-solvers in app/lab.html), executed by tools/dump_models.mjs. It also re-derives the headline numbers
+compared with the *shipped* JavaScript (tools/turbojet.js, tools/ramjet.js, tools/turbofan.js,
+tools/cycle.js and the solvers in app/lab.html), executed by tools/dump_models.mjs. It also re-derives the headline numbers
 quoted in lesson prose. Tolerance: relative 1e-6 (models) / displayed rounding (prose).
 """
 import json, math, subprocess, sys
@@ -107,6 +107,25 @@ for c in D["core"]:
         chk(tag + " " + key, o.get(key), e.get(key))
     if o["valid"]:
         chk(tag + " choked", 1 if o["choked"] else 0, 1 if e["choked"] else 0)
+# ---------------- Lesson 07 two-stream turbofan momentum model ----------------
+def turbofan_model(BPR, V0, Vcore, Vbypass, coreAir=1, f=.02):
+    m_core_exit, m_bypass = coreAir * (1 + f), coreAir * BPR
+    Fcore = m_core_exit * Vcore - coreAir * V0
+    Fbypass = m_bypass * (Vbypass - V0) if BPR > 0 else 0
+    thrust = Fcore + Fbypass
+    jet = .5 * (m_core_exit * (Vcore**2 - V0**2) + (m_bypass * (Vbypass**2 - V0**2) if BPR > 0 else 0))
+    total_air = coreAir * (1 + BPR)
+    return dict(valid=True, Fcore=Fcore, Fbypass=Fbypass, thrust=thrust,
+                specificThrust=thrust / total_air, usefulPower=thrust * V0,
+                jetPower=jet, etaP=(thrust * V0 / jet if jet > 0 else None),
+                bypassFraction=BPR / (1 + BPR))
+for c in D["turbofan"]:
+    a, o = c["in"], c["out"]
+    e = turbofan_model(a["BPR"], a["V0"], a["Vcore"], a["Vbypass"])
+    tag = f"turbofan {a}"
+    chk(tag + " valid", 1 if o["valid"] else 0, 1 if e["valid"] else 0)
+    for key in ("Fcore", "Fbypass", "thrust", "specificThrust", "usefulPower", "jetPower", "etaP", "bypassFraction"):
+        chk(tag + " " + key, o.get(key), e.get(key))
 # ---------------- headline numbers quoted in lesson prose ----------------
 chk("L00 WP2 fuel-mass effect (kN)", 3 * 500 / 1000, 1.5)
 chk("L00 WP2 total thrust (kN)", (303 * 500 - 300 * 200 + 2000 * .5) / 1000, 92.5)
@@ -120,4 +139,4 @@ chk("L03 choked mass flow coefficient 0.0404", math.sqrt(1.4 / 287) * (2 / 2.4)*
 chk("L03 WP5 mdot kg/s (5.42)", 0.04042 * 0.010 * 300000 / math.sqrt(500), 5.42, 2e-3)
 if fails:
     print(f"FAIL  {len(fails)} of {n} model comparisons"); [print("  x", f) for f in fails[:25]]; sys.exit(1)
-print(f"PASS  {n} independent model comparisons (turbojet, ramjet, core match, Brayton, lab solvers, lesson prose numbers)")
+print(f"PASS  {n} independent model comparisons (turbojet, turbofan, ramjet, core match, Brayton, lab solvers, lesson prose numbers)")

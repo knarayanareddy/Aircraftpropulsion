@@ -384,6 +384,42 @@
       "page_span": "62",
       "quote": "Depending on the aircraft flight plan, some high pressure ratio engines can with advantage use a convergent-divergent nozzle to recover some of the wasted energy. This nozzle utilizes the pressure energy to obtain a further increase in gas velocity and, consequently, an increase in thrust.",
       "use": "Why a convergent-divergent nozzle can expand high-pressure-ratio exhaust beyond a convergent throat."
+    },
+    {
+      "id": "rr6-10-two-streams",
+      "ch": 6,
+      "para": 10,
+      "page": 63,
+      "page_span": "63",
+      "quote": "The by-pass engine has two gas streams to eject to atmosphere, the cool by-pass airflow and the hot turbine discharge gases.",
+      "use": "Identifies the distinct core and bypass exhaust streams in a turbofan."
+    },
+    {
+      "id": "rr6-11-mixed-exhaust",
+      "ch": 6,
+      "para": 11,
+      "page": 63,
+      "page_span": "63",
+      "quote": "In a low by-pass ratio engine, the two flows are combined by a mixer unit (fig. 6-4) which allows the by-pass air to flow into the turbine exhaust gas flow in a manner that ensures thorough mixing of the two streams.",
+      "use": "Textbook description of a mixed-exhaust low-bypass layout."
+    },
+    {
+      "id": "rr6-12-separate-exhaust",
+      "ch": 6,
+      "para": 12,
+      "page": 63,
+      "page_span": "63",
+      "quote": "In high by-pass ratio engines, the two streams are usually exhausted separately. The hot and cold nozzles are co-axial and the area of each nozzle is designed to obtain maximum efficiency.",
+      "use": "Textbook description of separate core and bypass exhausts in a high-bypass layout."
+    },
+    {
+      "id": "rr3-16-multispool",
+      "ch": 3,
+      "para": 16,
+      "page": 24,
+      "page_span": "24",
+      "quote": "The multi-spool compressor consists of two or more rotor assemblies, each driven by their own turbine at an optimum speed to achieve higher pressure ratios and to give greater operating flexibility.",
+      "use": "Separate spools allow compressor groups to run at different optimum speeds."
     }
   ],
   "page_model": "PDF page = printed page + 10 (measured: 253/253 folio-bearing pages agree; tools/calibrate_books.py). 'page' is the printed page on which the quoted words appear, verified against the PDF text layer by tools/verify_sources_pdf.py."

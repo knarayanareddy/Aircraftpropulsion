@@ -16,7 +16,7 @@ function load(file, isHtml) {
   try { vm.runInContext(src, ctx); } catch (e) { /* DOM-driven init may fail in the stub; exported solvers are already set */ }
   return ctx.window;
 }
-const out = { turbojet: [], ramjet: [], cycle: [], core: [], lab: {} };
+const out = { turbojet: [], ramjet: [], cycle: [], core: [], turbofan: [], lab: {} };
 const tj = load('tools/turbojet.js').PropTurbojet;
 for (const PRc of [4, 6, 8, 10, 12, 16]) for (const T04 of [1100, 1250, 1400, 1600]) out.turbojet.push({ in: { PRc, T04, mAir: 25 }, out: tj.solve({ PRc, T04, mAir: 25 }) });
 out.turbojet.push({ in: { PRc: 16, T04: 600, mAir: 25 }, out: tj.solve({ PRc: 16, T04: 600, mAir: 25 }) });
@@ -25,6 +25,10 @@ for (const mach of [0.5, 1, 1.5, 2, 2.5, 3, 4, 5]) for (const recovery of [0.6, 
 const core = load('tools/core.js').PropCore;
 if (core) for (const PRc of [4, 6, 8, 10, 12, 14]) for (const etaC of [.75, .82, .86, .93]) for (const T04 of [1100, 1300, 1400, 1700]) {
   const input = { PRc, etaC, T04 }; out.core.push({ in: input, out: core.solve(input) });
+}
+const tf = load('tools/turbofan.js').PropTurbofan;
+if (tf) for (const BPR of [0, 1, 5, 10]) for (const V0 of [150, 250, 300]) for (const Vcore of [400, 500, 700]) for (const Vbypass of [350, 450]) {
+  const input = { BPR, V0, Vcore, Vbypass }; out.turbofan.push({ in: input, out: tf.solve(input) });
 }
 const cy = load('tools/cycle.js').PropCycle;
 if (cy) for (const PR of [4, 12, 30, 45]) for (const T3 of [900, 1500]) { const s = cy.solve({ PR, T3, ec: 0.9, et: 0.9 }); out.cycle.push({ in: { PR, T3, ec: .9, et: .9 }, out: { T: s.T, wc: s.wc, wt: s.wt, wnet: s.wnet, qin: s.qin, etaTh: s.etaTh } }); }

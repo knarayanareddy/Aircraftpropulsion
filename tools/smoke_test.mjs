@@ -20,6 +20,7 @@ const pages = [
   { file: 'lessons/04-brayton-cycle/index.html', name: 'lesson 04' },
   { file: 'lessons/05-turbojet/index.html', name: 'lesson 05' },
   { file: 'lessons/06-components/index.html', name: 'lesson 06' },
+  { file: 'lessons/07-turbofan/index.html', name: 'lesson 07' },
   { file: 'lessons/09-ramjet/index.html', name: 'lesson 09' }
 ];
 
@@ -78,7 +79,7 @@ for (const p of pages) {
   if (errors.length) errors.forEach(e => fail('runtime: ' + e.split('\n')[0]));
   else pass('no runtime errors');
 
-  if (p.name === 'lesson 06') {
+  if (p.name === 'lesson 06' || p.name === 'lesson 07') {
     const islandAt = html.indexOf('<script type="application/json" id="citeData">');
     const citeScriptAt = html.indexOf('<script src="../../tools/cite.js">');
     if (islandAt >= 0 && citeScriptAt > islandAt) pass('citation data island precedes parser-blocking cite.js');
@@ -172,10 +173,12 @@ for (const p of pages) {
     }
   }
 
-  if (p.name === 'lesson 06') {
-    const btn = doc.querySelector('[data-reveal="worked06"]');
+  if (p.name === 'lesson 06' || p.name === 'lesson 07') {
+    const lid = p.name === 'lesson 06' ? '06-components' : '07-turbofan';
+    const wid = p.name === 'lesson 06' ? 'worked06' : 'worked07';
+    const btn = doc.querySelector('[data-reveal="' + wid + '"]');
     let guard = 0; while (btn && !btn.disabled && guard++ < 6) btn.click();
-    const progress = JSON.parse(window.localStorage.getItem('prop.progress.06-components') || '{}');
+    const progress = JSON.parse(window.localStorage.getItem('prop.progress.' + lid) || '{}');
     if (progress.sections?.worked && btn?.disabled) pass('completed worked steps record lesson progress');
     else fail('worked-step completion was not saved for library progress');
   }
@@ -275,6 +278,22 @@ for (const p of pages) {
     else fail('core slider did not update model/readouts');
   }
 
+  // Lesson 07 two-stream turbofan momentum model and accessible controls.
+  if (p.name === 'lesson 07' && window.PropTurbofan) {
+    const s = window.PropTurbofan.solve({ BPR: 5, V0: 250, Vcore: 500, Vbypass: 300 });
+    const nearly = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol;
+    if (s.valid && nearly(s.Fcore, 260) && nearly(s.Fbypass, 250) && nearly(s.thrust, 510)
+      && nearly(s.specificThrust, 85) && nearly(s.etaP, 0.7756654, 1e-6) && nearly(s.bypassFraction, 5/6))
+      pass('two-stream model reproduces the worked turbofan case and adds both stream thrusts');
+    else fail('turbofan worked-state model mismatch');
+    const bad = window.PropTurbofan.solve({ BPR: 5, V0: 300, Vcore: 500, Vbypass: 280 });
+    if (!bad.valid && bad.warning) pass('turbofan model guards invalid bypass velocity states');
+    else fail('turbofan invalid-state guard failed');
+    const bpr = doc.getElementById('tfBPR'); bpr.value = '8'; bpr.dispatchEvent(new window.Event('input', { bubbles: true }));
+    if (doc.getElementById('tfBPRout').textContent === '8' && doc.getElementById('tfSpecific').textContent !== '—') pass('turbofan controls update bypass share and specific-thrust readouts');
+    else fail('turbofan control/readout update failed');
+  }
+
   // Ramjet station model must preserve the ideal-gas relations and reject invalid states.
   if (p.name === 'lesson 09' && window.PropRamjet) {
     const st = window.PropRamjet.solve({ mach: 2.5, recovery: 0.9, Tt3: 1600 });
@@ -315,9 +334,9 @@ for (const p of pages) {
     if (total === published) pass('library lesson total (' + total + ') equals published lesson folders'); else fail('library total ' + total + ' != ' + published + ' published lessons');
     const hrefs = [...doc.querySelectorAll('a.lesson[href]')].map(a => a.getAttribute('href'));
     const missing = hrefs.filter(h => !fs.existsSync(path.join(ROOT, 'app', h)));
-    if (!missing.length && hrefs.length === published) pass('all ' + hrefs.length + ' lesson links resolve; planned 07–08 are not linked'); else fail('lesson link problem: ' + (missing[0] || hrefs.length + ' vs ' + published));
+    if (!missing.length && hrefs.length === published) pass('all ' + hrefs.length + ' published lesson links resolve'); else fail('lesson link problem: ' + (missing[0] || hrefs.length + ' vs ' + published));
     const planned = [...doc.querySelectorAll('.lesson--planned')].map(e => e.querySelector('.lesson__num').textContent);
-    if (planned.join() === '07,08') pass('planned lessons 07 and 08 remain unpublished placeholders'); else fail('planned-lesson placeholders changed: ' + planned);
+    if (planned.join() === '08') pass('planned lesson 08 remains an unpublished placeholder'); else fail('planned-lesson placeholders changed: ' + planned);
   }
 
   // Propulsion Lab: solvers match closed-form values, invalid states are guarded, charts + tables render
@@ -361,7 +380,7 @@ for (const p of pages) {
     const quotes = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources/anderson.json'), 'utf8'));
     if (quotes.status === 'chapter-level only' && !('quotes' in quotes)) pass('Anderson index remains chapter-level only (no invented quotes)'); else fail('Anderson index contains quotes — must be verified first');
     const man = lessonDirs.map(d => JSON.parse(fs.readFileSync(path.join(ROOT, 'lessons', d, 'manifest.json'), 'utf8'))).sort((a, b) => a.order - b.order).map(m => m.order);
-    if (man.join() === '0,1,2,3,4,5,6,9') pass('lesson order is 00,01,02,03,04,05,06,09 (07–08 remain planned)'); else fail('lesson order changed: ' + man.join());
+    if (man.join() === '0,1,2,3,4,5,6,7,9') pass('lesson order is 00,01,02,03,04,05,06,07,09 (08 remains planned)'); else fail('lesson order changed: ' + man.join());
   }
 
   // sliders

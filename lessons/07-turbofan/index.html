@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>Turbofan and Bypass Ratio — Aircraft Propulsion</title>
+<link rel="stylesheet" href="../../tools/tech.css?v=11">
+<link rel="stylesheet" href="../../tools/cite.css">
+<style>
+  .tf-svg{font:10px var(--mono)}.tf-svg text{fill:var(--ink)}.tf-svg .muted{fill:var(--ink-3);font-size:8px}.tf-svg .core{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-dasharray:5 3}.tf-svg .bypass{fill:none;stroke:var(--cool);stroke-width:2.2;stroke-dasharray:7 3}.tf-svg .case{fill:var(--paper-2);stroke:var(--ink-3);stroke-width:1.4}.tf-svg .fan{fill:var(--cool);fill-opacity:.14;stroke:var(--cool);stroke-width:1.5}.tf-svg .hot{fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:1.5}.tf-widget{border:1px solid var(--rule);background:var(--paper-2);padding:1rem;border-radius:10px}.tf-controls{display:grid;gap:.8rem}.tf-control label{display:flex;justify-content:space-between;gap:1rem;font-weight:650}.tf-control output{font:600 .85rem var(--mono);color:var(--cool);white-space:nowrap}.tf-control input{width:100%;min-height:2.5rem;accent-color:var(--accent)}.tf-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:1rem}.tf-result{border:1px solid var(--rule);padding:.65rem;border-radius:7px;background:var(--paper)}.tf-result small{display:block;color:var(--ink-3);font:.65rem var(--mono);text-transform:uppercase}.tf-result b{font:600 .88rem var(--mono);font-variant-numeric:tabular-nums}.thrust-bars{display:grid;gap:.4rem;margin:1rem 0}.thrust-row{display:grid;grid-template-columns:5.4rem 1fr;gap:.5rem;align-items:center;font:.72rem var(--mono)}.thrust-track{height:1rem;background:var(--rule);border-radius:99px;overflow:hidden}.thrust-fill{height:100%;width:0;transition:width .15s}.thrust-fill.core{background:var(--accent)}.thrust-fill.bypass{background:var(--cool)}.tf-warning{padding:.7rem;border-left:3px solid var(--accent);background:var(--paper);margin-top:.8rem}.tf-warning[hidden]{display:none}.quiz{margin:.9rem 0}.tf-table td:first-child{font-weight:650}@media(max-width:560px){.tf-results{grid-template-columns:1fr}.tf-svg{font-size:9px}}
+</style>
+</head>
+<body data-lesson="07-turbofan">
+<main class="page">
+  <header class="masthead"><span class="masthead__kicker"><b>Module B</b> · Air-breathing engines</span><span class="masthead__n">Lesson 07 · ~25 min · 1 worked problem</span></header>
+  <h1>Turbofan:<br>two streams, one engine</h1>
+  <p class="deck">A turbofan keeps the gas-generator core from Lesson 06 and adds a fan that accelerates a much larger flow. Its advantage is not “more thrust from the same jet”; it is a different momentum and energy distribution, trading frontal area and fan work for lower average exhaust velocity and better propulsive efficiency in suitable flight regimes.</p>
+  <div class="note"><span class="note__lab">Prerequisites</span>Lessons 00–03: momentum, mass flow and compressible flow. Lesson 05: turbojet stations. Lesson 06: coupled core components. This lesson separates core and bypass momentum explicitly; its interactive model is not an engine map.</div>
+
+  <h2><span class="sec">01</span>What the fan changes</h2>
+  <p>A turbojet sends essentially all captured air through the core. A turbofan divides the inlet flow: the fan pressurizes the incoming stream, some proceeds through the compressor–combustor–turbine core, and the rest bypasses the hot core. The fan is a low-pressure compressor that acts on both streams before the split; the core turbine must supply the fan's shaft work as well as the core compressor's, through one or more spools.</p>
+  <div class="citation" data-cite="rr2-17-bypass-principle"></div><div class="citation" data-cite="rr3-16-multispool"></div>
+  <figure class="fig--bleed"><div class="fig__frame"><svg class="tf-svg" viewBox="0 0 760 270" role="img" aria-labelledby="tfFlowTitle tfFlowDesc">
+    <title id="tfFlowTitle">Turbofan core and bypass flow paths</title><desc id="tfFlowDesc">All incoming air passes through the fan. The inner stream enters the core compressor, combustor and turbine; the outer bypass stream travels around the core. The turbine drives the core compressor and fan through low- and high-pressure spools. Core and bypass streams leave through separate nozzles in this schematic.</desc>
+    <defs><marker id="tfCoreArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#a63d1f"/></marker><marker id="tfByArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1f5f6b"/></marker></defs>
+    <path class="case" d="M25 75H140L160 91H450L490 78H650L730 52M25 205H140L160 190H450L490 202H650L730 226"/>
+    <path class="fan" d="M150 79L177 103V177L150 201Z"/><path class="case" d="M202 108L278 114V166L202 172Z"/><rect class="hot" x="300" y="113" width="92" height="54" rx="4"/><path class="hot" d="M410 113L466 119V161L410 167Z"/>
+    <path class="bypass" d="M34 86H485Q510 86 535 100L710 73" marker-end="url(#tfByArrow)"/><path class="core" d="M34 140H710" marker-end="url(#tfCoreArrow)"/>
+    <line x1="218" y1="214" x2="456" y2="214" stroke="#666" stroke-width="2.5"/><path d="M224 172V214M440 167V214" stroke="#666" stroke-width="2"/><line x1="158" y1="228" x2="459" y2="228" stroke="#777" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="162" y="49" text-anchor="middle">FAN · adds work to both streams</text><text class="muted" x="162" y="63" text-anchor="middle">flow splits downstream</text>
+    <text x="239" y="138" text-anchor="middle">CORE</text><text class="muted" x="239" y="154" text-anchor="middle">compressor</text>
+    <text x="346" y="136" text-anchor="middle">COMBUSTOR</text><text class="muted" x="346" y="151" text-anchor="middle">fuel + heat</text>
+    <text x="438" y="139" text-anchor="middle">TURBINE</text><text class="muted" x="438" y="154" text-anchor="middle">drives spools</text>
+    <text class="muted" x="560" y="118" text-anchor="middle">bypass duct</text><text class="muted" x="684" y="95" text-anchor="end">cold-stream nozzle</text><text class="muted" x="685" y="158" text-anchor="end">core nozzle</text>
+    <text class="muted" x="310" y="244" text-anchor="middle">schematic: coaxial spools shown separately; real layouts vary</text>
+    <text class="muted" x="30" y="67">captured air</text><text class="muted" x="728" y="244" text-anchor="end">two exhaust streams</text>
+  </svg></div><figcaption><span class="fignum">Fig. 7.1</span><span><b>One inlet, two exhaust streams.</b> The bypass stream does not enter the combustor or core turbine. The fan, compressor and turbine remain coupled through shaft work.</span></figcaption><div class="fig__src">Flow split: Rolls-Royce Ch. 2 ¶17–18 and Ch. 3 ¶17–18; shaft/spool architecture: Ch. 3 ¶16. Separate and mixed exhaust arrangements are described in Ch. 6 ¶10–12.</div></figure>
+  <div class="citation" data-cite="rr2-18-bypass-ratio"></div>
+
+  <h2><span class="sec">02</span>Bypass ratio is a mass-flow ratio</h2>
+  <p>Define bypass ratio as bypass air mass flow divided by core air mass flow:</p>
+  <div class="eq">β = ṁ<sub>b</sub>/ṁ<sub>c</sub> &nbsp; ; &nbsp; ṁ<sub>in</sub> = ṁ<sub>c</sub>(1+β)</div>
+  <p>Do not confuse β with the fraction of total flow that bypasses. That fraction is β/(1+β). For β = 5, five units bypass for every one entering the core, so 5/6 ≈ 83.3% of the inlet air is bypass flow. Rolls-Royce describes a high-bypass arrangement with approximately one core-flow unit to five bypass units and reports a fan flow around six times the core requirement for its cited example—not a universal value for every turbofan.</p>
+  <div class="citation" data-cite="rr2-18-bypass-ratio"></div><div class="citation" data-cite="rr3-22-bypass-mass"></div>
+  <table class="readout tf-table"><thead><tr><th>Quantity</th><th>Definition / meaning</th></tr></thead><tbody>
+    <tr><td>Core flow, ṁ<sub>c</sub></td><td>Air entering the gas generator; fuel is added downstream in the combustor.</td></tr>
+    <tr><td>Bypass flow, ṁ<sub>b</sub></td><td>Fan-pressurized air routed around the combustor and core turbine.</td></tr>
+    <tr><td>Bypass ratio, β</td><td>ṁ<sub>b</sub>/ṁ<sub>c</sub>; architecture metric, not a thrust split.</td></tr>
+    <tr><td>Bypass fraction</td><td>ṁ<sub>b</sub>/(ṁ<sub>b</sub>+ṁ<sub>c</sub>) = β/(1+β).</td></tr>
+  </tbody></table>
+  <div class="note"><span class="note__lab">Two pressure ratios</span>The fan pressure ratio compares fan-exit and fan-inlet total pressure; the core compressor pressure ratio is a separate quantity. A high-bypass fan may have a modest fan pressure ratio while the core compressor has a much larger overall ratio.</div>
+  <div class="citation" data-cite="rr3-22-fan-pr"></div>
+
+  <h2><span class="sec">03</span>Thrust belongs to both streams</h2>
+  <p>For one-dimensional, steady, perfectly expanded separate nozzles, let V<sub>0</sub> be flight speed, V<sub>c</sub> and V<sub>b</sub> the core and bypass exit speeds, and f = ṁ<sub>f</sub>/ṁ<sub>c</sub>. Neglecting pressure thrust and installation forces,</p>
+  <div class="eq">F = [(1+f)ṁ<sub>c</sub>V<sub>c</sub> − ṁ<sub>c</sub>V<sub>0</sub>] + [ṁ<sub>b</sub>(V<sub>b</sub> − V<sub>0</sub>)]<br>= F<sub>c</sub> + F<sub>b</sub></div>
+  <p>Each bracket is a stream momentum change. The core receives fuel mass; the bypass stream does not. Pressure thrust, if p<sub>e</sub> ≠ p<sub>0</sub>, must be added separately for each nozzle. A mixed exhaust uses a different control-volume bookkeeping boundary, but total thrust still comes from the overall momentum balance.</p>
+  <div class="citation" data-cite="rr1-9-proportional"></div><div class="citation" data-cite="rr6-10-two-streams"></div>
+  <figure><div class="fig__frame"><svg class="tf-svg" viewBox="0 0 660 185" role="img" aria-labelledby="momentumTitle momentumDesc">
+    <title id="momentumTitle">Separate thrust contributions in a bypass engine</title><desc id="momentumDesc">The core and bypass paths each have an inlet momentum term at flight speed and an exit momentum term. Their net thrust contributions add. The share of thrust from each stream changes with operating point and design.</desc>
+    <text x="24" y="38">CORE STREAM</text><rect x="24" y="48" width="610" height="30" rx="5" fill="#a63d1f" fill-opacity=".12"/><rect x="24" y="48" width="300" height="30" rx="5" fill="#a63d1f"/><text x="337" y="68">(1+f)ṁcVc − ṁcV₀</text>
+    <text x="24" y="105">BYPASS STREAM</text><rect x="24" y="115" width="610" height="30" rx="5" fill="#1f5f6b" fill-opacity=".12"/><rect x="24" y="115" width="300" height="30" rx="5" fill="#1f5f6b"/><text x="337" y="135">ṁb(Vb − V₀)</text>
+    <text class="muted" x="330" y="170" text-anchor="middle">net engine thrust = core contribution + bypass contribution (+ pressure terms if unmatched)</text>
+  </svg></div><figcaption><span class="fignum">Fig. 7.2</span><span>Momentum bookkeeping, not a fixed percentage split. At a given operating point either stream can contribute more, depending on its mass flow and velocity increment.</span></figcaption></figure>
+
+  <h2><span class="sec">04</span>Why bypass can improve propulsive efficiency</h2>
+  <p>For a single pressure-matched stream with no fuel, ideal propulsive efficiency is η<sub>p</sub> = 2V<sub>0</sub>/(V<sub>e</sub>+V<sub>0</sub>). The physical idea is to produce required thrust by accelerating more air through a smaller velocity increment, so less kinetic energy remains as excess jet energy. A turbofan approximates this by moving a large bypass flow through a lower velocity increment while the core supplies heat and shaft power.</p>
+  <div class="citation" data-cite="rr1-9-prop-eff"></div>
+  <p>For two separate, perfectly expanded streams, useful propulsive power is FV<sub>0</sub>. The idealized jet kinetic-energy increase is</p>
+  <div class="eq">ΔĖ<sub>jet</sub> = ½[(1+f)ṁ<sub>c</sub>(V<sub>c</sub><sup>2</sup>−V<sub>0</sub><sup>2</sup>) + ṁ<sub>b</sub>(V<sub>b</sub><sup>2</sup>−V<sub>0</sub><sup>2</sup>)]<br>η<sub>p</sub> = FV<sub>0</sub>/ΔĖ<sub>jet</sub></div>
+  <p class="small">This η<sub>p</sub> is a propulsive-efficiency measure for the stated momentum/kinetic-energy boundary; it is not thermal or overall efficiency and excludes pressure thrust, inlet/installation losses and aircraft drag. A turbofan does not guarantee lower fuel burn at every speed, size or operating condition.</p>
+  <div class="citation" data-cite="rr3-22-flow-per-area"></div>
+
+  <h2><span class="sec">05</span>Fan aerodynamics and engine layout</h2>
+  <p>The fan is a large, highly loaded rotating blade row. Its design must trade pressure rise, mass flow, frontal area, tip speed, noise, weight and operability. Rolls-Royce gives a fan pressure rise near 1.6 for its described design and notes supersonic relative inlet flow near the blade tip; these are textbook-era design examples, not universal contemporary engine limits.</p>
+  <div class="citation" data-cite="rr3-22-tip-speed"></div>
+  <p>Core architecture also matters. The fan and low-pressure compressor may share a shaft with a low-pressure turbine, while a high-pressure spool drives the high-pressure compressor. A geared fan introduces a reduction gearbox so fan and low-pressure turbine can turn at different speeds; that trade changes mass, mechanical losses, noise and design freedom. This lesson sketches spool coupling but does not calculate a gear train or engine map.</p>
+  <div class="citation" data-cite="rr3-16-multispool"></div>
+  <p>The exhaust can mix the streams or keep them separate. Rolls-Royce describes mixer units for low-bypass engines and usually separate coaxial nozzles for high-bypass engines; real choices depend on nozzle matching, noise, installation and mission.</p>
+  <div class="citation" data-cite="rr6-11-mixed-exhaust"></div><div class="citation" data-cite="rr6-12-separate-exhaust"></div>
+
+  <h2><span class="sec">06</span>Worked example — same thrust, different flow</h2>
+  <p>Compare two idealized, perfectly expanded engines at V<sub>0</sub> = 250 m/s. Both have ṁ<sub>c</sub> = 1 kg/s of core air and f = 0.02. For the turbofan, choose β = 5, V<sub>c</sub> = 500 m/s and V<sub>b</sub> = 300 m/s. For a turbojet with the same core flow, choose its exit velocity to produce the same thrust. These are selected teaching states—not engine data or a matched thermodynamic cycle.</p>
+  <figure><div class="fig__frame"><svg class="tf-svg" viewBox="0 0 680 205" role="img" aria-labelledby="workedTitle workedDesc">
+    <title id="workedTitle">Worked turbofan thrust and propulsive-efficiency comparison</title><desc id="workedDesc">For the turbofan, 1.02 kilograms per second of core exhaust at 500 metres per second and five kilograms per second of bypass flow at 300 metres per second produce 510 newtons. A turbojet with the same core flow needs about 745 metres per second to produce the same thrust. The idealized propulsive efficiencies are approximately 77.6 percent and 50.7 percent, respectively.</desc>
+    <text x="25" y="32">TURBOFAN · core contribution</text><rect x="25" y="42" width="245" height="22" rx="4" fill="#a63d1f"/><text x="280" y="58">260 N</text>
+    <text x="25" y="87">TURBOFAN · bypass contribution</text><rect x="25" y="97" width="235" height="22" rx="4" fill="#1f5f6b"/><text x="280" y="113">250 N</text>
+    <text x="25" y="142">same-core-flow turbojet</text><rect x="25" y="152" width="480" height="22" rx="4" fill="#555"/><text x="515" y="168">510 N</text>
+    <text class="muted" x="645" y="58" text-anchor="end">ηp 77.6%</text><text class="muted" x="645" y="168" text-anchor="end">ηp 50.7%</text>
+  </svg></div><figcaption><span class="fignum">Fig. 7.3</span><span>At equal thrust and core-air flow, adding bypass mass lowers the required core jet velocity in this constructed example. The turbofan captures six times as much inlet air, so frontal area and fan work are not held constant.</span></figcaption></figure>
+  <div class="steps" id="worked07">
+    <div class="step on"><div class="step__lab">Step 1 · Convert bypass ratio to flow</div><div class="step__body">ṁ<sub>b</sub> = βṁ<sub>c</sub> = 5 × 1 = <span class="check" data-expr="5*1">5.0</span> kg/s. Total inlet air = (1+β)ṁ<sub>c</sub> = <span class="check" data-expr="(1+5)*1">6.0</span> kg/s; bypass fraction = 5/6 = <span class="check" data-expr="100*5/(1+5)">83.3</span>%.</div></div>
+    <div class="step"><div class="step__lab">Step 2 · Sum the two momentum increments</div><div class="step__body">F<sub>c</sub> = (1+0.02)(1)(500) − (1)(250) = <span class="check" data-expr="(1+.02)*1*500-1*250">260</span> N. F<sub>b</sub> = (5)(300−250) = <span class="check" data-expr="5*(300-250)">250</span> N. Total F = <span class="check" data-expr="(1+.02)*500-250+5*(300-250)">510</span> N.</div></div>
+    <div class="step"><div class="step__lab">Step 3 · Compute the turbofan propulsive efficiency</div><div class="step__body">Useful power = FV<sub>0</sub> = <span class="check" data-expr="510*250/1000">127.5</span> kW. Jet kinetic-energy increment = ½[1.02(500²−250²)+5(300²−250²)] = <span class="check" data-expr=".5*(1.02*(500**2-250**2)+5*(300**2-250**2))/1000">164.4</span> kW. Thus η<sub>p</sub> = <span class="check" data-expr="100*(510*250)/(.5*(1.02*(500**2-250**2)+5*(300**2-250**2)) )">77.6</span>%.</div></div>
+    <div class="step"><div class="step__lab">Step 4 · Same thrust from the same core flow, without bypass</div><div class="step__body">For a pure turbojet, 510 = 1.02V<sub>e</sub> − 250, so V<sub>e</sub> = <span class="check" data-expr="(510+250)/1.02">745.1</span> m/s. Its jet kinetic-energy increment is <span class="check" data-expr=".5*1.02*((760/1.02)**2-250**2)/1000">251.3</span> kW and its idealized η<sub>p</sub> is <span class="check" data-expr="100*510*250/(.5*1.02*((760/1.02)**2-250**2))">50.7</span>%. The higher exhaust speed delivers the same thrust with only the core flow, but leaves a larger kinetic-energy increment.</div></div>
+  </div>
+  <button class="btn btn--ghost" type="button" data-reveal="worked07">Reveal next step</button>
+  <p class="small">Boundary and caution: fixed flight speed, ideal separate pressure-matched nozzles, constant core fuel ratio, no pressure thrust, installation loss, fan work balance, gearbox, weight, noise or map constraints. The example isolates the momentum/propulsive-efficiency mechanism; it does not predict specific fuel consumption or compare engines at equal frontal area or equal fuel input.</p>
+
+  <h2><span class="sec">07</span>Interactive — split the flow</h2>
+  <p>Adjust bypass ratio and the two idealized exit speeds. The tool reports each stream's net thrust, total specific thrust and jet-based propulsive efficiency. It intentionally does not solve fan work or engine matching.</p>
+  <section class="tf-widget" aria-labelledby="tf-widget-title">
+    <h3 id="tf-widget-title">Two-stream momentum model</h3>
+    <div class="tf-controls">
+      <div class="tf-control"><label for="tfBPR">Bypass ratio, β<output id="tfBPRout">5</output></label><input id="tfBPR" type="range" min="0" max="12" value="5" step="1"></div>
+      <div class="tf-control"><label for="tfV0">Flight speed, V₀<output id="tfV0out">250 m/s</output></label><input id="tfV0" type="range" min="100" max="300" value="250" step="10"></div>
+      <div class="tf-control"><label for="tfVc">Core nozzle speed, Vc<output id="tfVcout">500 m/s</output></label><input id="tfVc" type="range" min="350" max="850" value="500" step="10"></div>
+      <div class="tf-control"><label for="tfVb">Bypass nozzle speed, Vb<output id="tfVbout">300 m/s</output></label><input id="tfVb" type="range" min="300" max="500" value="300" step="10"></div>
+    </div>
+    <div class="thrust-bars" role="img" aria-label="Relative core and bypass thrust contribution"><div class="thrust-row"><span>Core</span><div class="thrust-track"><div id="tfCoreBar" class="thrust-fill core"></div></div></div><div class="thrust-row"><span>Bypass</span><div class="thrust-track"><div id="tfBypassBar" class="thrust-fill bypass"></div></div></div></div>
+    <div class="tf-results" aria-live="polite" aria-atomic="true">
+      <div class="tf-result"><small>Core net thrust / core air flow</small><b id="tfCoreThrust">—</b></div><div class="tf-result"><small>Bypass net thrust / core air flow</small><b id="tfBypassThrust">—</b></div>
+      <div class="tf-result"><small>Specific thrust / total inlet flow</small><b id="tfSpecific">—</b></div><div class="tf-result"><small>Bypass share of inlet air</small><b id="tfBypassShare">—</b></div>
+      <div class="tf-result"><small>Propulsive efficiency, idealized</small><b id="tfEta">—</b></div>
+    </div>
+    <p class="tf-warning" id="tfWarning" role="status" aria-live="polite" hidden></p>
+  </section>
+  <p class="small">Model boundary: 1 kg/s core-air reference flow; f = 0.02; separate perfectly expanded nozzles; one-dimensional steady momentum balance; no pressure thrust or inlet drag beyond captured-air momentum; no fan/compressor shaft balance, cycle fuel-energy accounting, gearbox, map, noise or installation model. Results are conceptual sensitivity, not engine performance.</p>
+
+  <h2><span class="sec">08</span>Check yourself</h2>
+  <div class="quiz" data-quiz="tf07-q1" data-prompt="How is bypass ratio defined?"><div class="quiz__opts">
+    <div class="quiz__opt" data-correct="true" data-why-short="Correct — bypass flow divided by core flow." data-why="β = ṁbypass/ṁcore. The bypass fraction of total inlet flow is a different quantity, β/(1+β).">Bypass air mass flow divided by core air mass flow</div>
+    <div class="quiz__opt" data-why-short="No — that is the bypass fraction, not the bypass ratio." data-why="The fraction of total inlet air that bypasses is β/(1+β). For β=5 it is 5/6, not 5.">Bypass flow divided by total inlet flow</div>
+    <div class="quiz__opt" data-why-short="No — pressure ratio and bypass ratio describe different design quantities." data-why="The fan pressure ratio compares total pressure across the fan; bypass ratio compares stream mass flows.">Fan exit total pressure divided by ambient pressure</div>
+  </div><div class="quiz__why" hidden></div></div>
+  <div class="quiz" data-quiz="tf07-q2" data-prompt="For the same thrust and core flow, what is the central propulsive-efficiency benefit of adding bypass flow?"><div class="quiz__opts">
+    <div class="quiz__opt" data-correct="true" data-why-short="Correct — more mass receives a smaller velocity increment." data-why="The fan accelerates a larger bypass mass flow. For suitable subsonic conditions this can provide thrust with less excess kinetic energy in the exhaust, while requiring a larger fan and additional shaft work.">It can share the momentum change across more air at a lower bypass jet speed</div>
+    <div class="quiz__opt" data-why-short="No — the fan requires shaft work and adds mass and frontal area." data-why="Bypass does not provide free thrust. Fan work comes from the turbine and the larger flow path affects size, weight and installation.">It creates thrust without extracting any turbine shaft work</div>
+    <div class="quiz__opt" data-why-short="No — both streams contribute momentum and pressure thrust." data-why="Bypass air is a propulsive stream; its momentum change is part of net engine thrust.">It removes the bypass stream from the thrust equation</div>
+  </div><div class="quiz__why" hidden></div></div>
+  <div class="quiz" data-quiz="tf07-q3" data-prompt="Which statement correctly distinguishes bypass ratio from bypass fraction for β=5?"><div class="quiz__opts">
+    <div class="quiz__opt" data-correct="true" data-why-short="Correct — five core-flow units plus one core unit make six total." data-why="Bypass ratio is 5:1, while the bypass fraction of inlet air is 5/(1+5) = 0.833, or about 83.3%.">The ratio is 5, while the bypass fraction is 5/6 ≈ 83.3%</div>
+    <div class="quiz__opt" data-why-short="No — the bypass ratio is not a percentage." data-why="A ratio of five corresponds to a fraction of 5/6, not 500% of total inlet flow.">The ratio and fraction are both 5, or 500%</div>
+    <div class="quiz__opt" data-why-short="No — the core is 1/6 of the total in this example." data-why="For β=5, the bypass flow is five units and core flow is one unit; total is six units.">Only 16.7% of total inlet air bypasses the core</div>
+  </div><div class="quiz__why" hidden></div></div>
+
+  <h2><span class="sec">09</span>Takeaways &amp; sources</h2>
+  <details class="fc"><summary>What does bypass ratio count?</summary><div class="a">Bypass air flow divided by core air flow. Convert it to a bypass fraction with β/(1+β).</div></details>
+  <details class="fc"><summary>Why are there two thrust terms?</summary><div class="a">Core and bypass streams have distinct mass flows and exit states. Their momentum changes add; pressure terms must be added for unmatched nozzles.</div></details>
+  <details class="fc"><summary>Does high bypass automatically mean higher efficiency?</summary><div class="a">No universal guarantee. Lower exhaust velocity can improve propulsive efficiency in suitable regimes, but fan work, frontal area, weight, installation, noise, pressure losses and mission conditions matter.</div></details>
+  <p class="small">Primary source: Rolls-Royce, <i>The Jet Engine</i>, 5th ed., Ch. 2 ¶17–18 (bypass principle/ratio), Ch. 3 ¶16–18 and ¶22 (spools, fan and mass flow), Ch. 6 ¶10–12 (two-stream exhausts). Inline citation cards point to exact printed-page/paragraph anchors. No claim is attributed to the Anderson scan.</p>
+  <footer class="footnav"><div class="footnav__prog"><i id="progBar"></i></div><a href="../../app/index.html">Library</a><a href="../06-components/index.html">← 06 · Core Components</a></footer>
+</main>
+<script type="application/json" id="citeData">
+{
+  "rr1-9-proportional":{"book":"rollsroyce","ch":1,"para":9,"page":3,"quote":"the resultant reaction or thrust exerted on the engine is proportional to the mass or weight of air expelled by the engine and to the velocity change imparted to it","why":"Momentum change is the basis of each stream's separate thrust contribution."},
+  "rr1-9-prop-eff":{"book":"rollsroyce","ch":1,"para":9,"page":3,"quote":"by lowering the jet velocity relative to the atmosphere a higher propulsive efficiency is obtained","why":"Rolls-Royce states the mass-flow / velocity-increment trade that motivates bypass propulsion."},
+  "rr2-17-bypass-principle":{"book":"rollsroyce","ch":2,"para":17,"page":17,"quote":"the by-pass principle involves a division of the airflow","why":"The fan architecture splits incoming flow into core and bypass streams."},
+  "rr2-18-bypass-ratio":{"book":"rollsroyce","ch":2,"para":18,"page":17,"quote":"An important design feature of the by-pass engine is the by-pass ratio; that is, the ratio of cool air by-passed through the duct to the flow of air passed through the high pressure system.","why":"Textbook definition of bypass ratio."},
+  "rr3-16-multispool":{"book":"rollsroyce","ch":3,"para":16,"page":24,"quote":"The multi-spool compressor consists of two or more rotor assemblies, each driven by their own turbine at an optimum speed to achieve higher pressure ratios and to give greater operating flexibility.","why":"Separate spools let compressor groups operate at different speeds."},
+  "rr3-22-fan-pr":{"book":"rollsroyce","ch":3,"para":22,"page":26,"quote":"the by-pass flow has to be raised to a pressure of approximately 1.6 times the inlet pressure","why":"A source-specific example of modest fan pressure rise; not a universal design target."},
+  "rr3-22-bypass-mass":{"book":"rollsroyce","ch":3,"para":22,"page":26,"quote":"The mass flow passed by the fan is typically six times that required by the core","why":"Rolls-Royce's example illustrates the mass-flow scale associated with a high-bypass fan."},
+  "rr3-22-flow-per-area":{"book":"rollsroyce","ch":3,"para":22,"page":26,"quote":"achieves the cycle requirement of high flow per unit of frontal area, high efficiency and high pressure ratio in a single rotating blade row","why":"Fan mass flow per frontal area is a central turbofan design constraint."},
+  "rr3-22-tip-speed":{"book":"rollsroyce","ch":3,"para":22,"page":26,"quote":"utilizing very high tip speeds (1500 ft. per sec.) and airflow such that the by-pass section of the blades operate with a supersonic inlet air velocity of up to Mach 1.5 at the tip","why":"The cited fan-tip Mach is a textbook-specific example; fan tip aerodynamics matter to design."},
+  "rr6-10-two-streams":{"book":"rollsroyce","ch":6,"para":10,"page":63,"quote":"The by-pass engine has two gas streams to eject to atmosphere, the cool by-pass airflow and the hot turbine discharge gases.","why":"Rolls-Royce identifies the core and bypass exhaust streams."},
+  "rr6-11-mixed-exhaust":{"book":"rollsroyce","ch":6,"para":11,"page":63,"quote":"In a low by-pass ratio engine, the two flows are combined by a mixer unit (fig. 6-4) which allows the by-pass air to flow into the turbine exhaust gas flow in a manner that ensures thorough mixing of the two streams.","why":"Mixed exhaust is one turbofan layout, especially at lower bypass ratio in the book's discussion."},
+  "rr6-12-separate-exhaust":{"book":"rollsroyce","ch":6,"para":12,"page":63,"quote":"In high by-pass ratio engines, the two streams are usually exhausted separately. The hot and cold nozzles are co-axial and the area of each nozzle is designed to obtain maximum efficiency.","why":"High-bypass systems commonly use separate coaxial nozzles in the cited textbook description."}
+}
+</script>
+<script src="../../tools/cite.js"></script><script src="../../tools/quiz.js"></script><script src="../../tools/turbofan.js"></script>
+<script>
+document.querySelectorAll('[data-reveal]').forEach(btn=>{const host=document.getElementById(btn.dataset.reveal);btn.addEventListener('click',()=>{const steps=[...host.querySelectorAll('.step')],next=steps.find(s=>!s.classList.contains('on'));if(next)next.classList.add('on');const done=steps.every(s=>s.classList.contains('on'));btn.textContent=done?'All steps shown':'Reveal next step';btn.disabled=done;if(done&&window.PropCite)window.PropCite.record('sections','worked');});});
+function progress(){const h=document.documentElement,el=document.getElementById('progBar');if(el)el.style.width=Math.min(100,(h.scrollTop/(h.scrollHeight-h.clientHeight))*100)+'%'}document.addEventListener('scroll',progress,{passive:true});progress();
+</script>
+</body>
+</html>
