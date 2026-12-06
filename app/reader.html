@@ -6,218 +6,166 @@
 <meta name="theme-color" content="#0b1220">
 <title>Book Reader — Aircraft Propulsion</title>
 <style>
-  :root{ --bg:#0b1220; --card:#131c30; --text:#e8eefc; --muted:#9fb0d0; --accent:#4cc9f0; --ok:#06d6a0; --warn:#ffd166; }
+  :root{ --bg:#0b1220; --card:#131c30; --text:#e8eefc; --muted:#a9b8d6; --accent:#4cc9f0; --ok:#06d6a0; --warn:#ffd166; }
   *{box-sizing:border-box}
   body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--text)}
+  a:focus-visible,select:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   .top{position:sticky;top:0;background:#0b1220f0;backdrop-filter:blur(8px);border-bottom:1px solid #22345c;padding:10px 12px;z-index:10}
   .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
   #pageNav{display:flex;gap:6px;align-items:center;flex-wrap:nowrap}
-  @media (max-width:430px){
-    .top{padding:8px 10px}
-    .top .row{gap:6px}
-    select{max-width:150px}
-    input[type=number]{width:62px;padding:9px 8px}
-    button, select, input{min-height:40px;padding:8px 10px;font-size:14px}
-    #status{font-size:12px}
-  }
   select,input,button{font:inherit;border-radius:10px;border:1px solid #2a3f6b;background:var(--card);color:var(--text);padding:10px 12px;min-height:44px}
   button{background:var(--accent);color:#04202e;font-weight:800;border:none;cursor:pointer}
   button.secondary{background:var(--card);color:var(--text);border:1px solid #2a3f6b}
-  input[type=number]{width:80px}
-  .bar{padding:8px 12px;font-size:13px;color:var(--muted)}
-  .bar b{color:var(--accent)}
+  input[type=number]{width:84px}
+  input[type=checkbox]{min-height:auto;width:18px;height:18px}
+  .lib{color:var(--accent);font-weight:800;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
   #viewer{display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px 10px 40px}
-  canvas{max-width:100%;background:#fff;border-radius:8px;box-shadow:0 8px 30px #0008}
+  canvas{max-width:100%;height:auto;background:#fff;border-radius:8px;box-shadow:0 8px 30px #0008}
   .missing{max-width:560px;margin:30px auto;background:var(--card);border:1px dashed #2a3f6b;border-radius:14px;padding:20px}
-  .missing code{background:#0e1830;padding:2px 6px;border-radius:6px}
+  .missing a{color:var(--accent)}
   .toc{max-width:640px;margin:0 auto;padding:0 16px 30px}
-  .toc a{display:block;padding:10px 12px;background:var(--card);border:1px solid #22345c;border-radius:10px;margin:6px 0;color:var(--text);text-decoration:none}
-  .toc a small{color:var(--muted)}
-  .hl{background:#ffd166;color:#000;padding:0 2px;border-radius:3px}
+  .toc a{display:block;padding:12px;background:var(--card);border:1px solid #22345c;border-radius:10px;margin:6px 0;color:var(--text);text-decoration:none}
+  .toc small{color:var(--muted)}
   #status{font-size:13px;color:var(--muted)}
   .cite{background:#0e1830;border-left:4px solid var(--accent);border-radius:10px;padding:12px 14px;margin:10px auto;max-width:640px}
   #citeBox{max-width:640px;margin:0 auto;padding:6px 12px 0}
+  .note{max-width:640px;margin:8px auto;padding:0 12px;font-size:13px;color:var(--warn)}
+  @media (max-width:430px){select{max-width:150px}input[type=number]{width:70px}}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="row">
-    <a href="index.html" style="color:var(--accent);text-decoration:none;font-weight:800">← Library</a>
+    <a class="lib" href="index.html">← Library</a>
+    <label for="bookSel" class="sr" style="position:absolute;left:-999px">Book</label>
     <select id="bookSel">
       <option value="rollsroyce">Rolls-Royce — The Jet Engine</option>
       <option value="anderson">Anderson — Performance &amp; Design</option>
     </select>
     <span id="pageNav">
-      <button class="secondary" id="prev">‹</button>
-      <input type="number" id="pageIn" min="1" value="1" aria-label="page number">
-      <button class="secondary" id="next">›</button>
+      <button class="secondary" id="prev" aria-label="Previous page">‹</button>
+      <input type="number" id="pageIn" min="1" value="1" aria-label="Page number">
+      <button class="secondary" id="next" aria-label="Next page">›</button>
       <button id="go">Go</button>
     </span>
   </div>
   <div class="row" style="margin-top:8px">
-    <label style="font-size:13px;color:var(--muted)"><input type="checkbox" id="bookPage"> Book page (apply offset)</label>
-    <span id="status">Loading…</span>
+    <label style="font-size:13px;color:var(--muted)"><input type="checkbox" id="bookPage"> Enter printed (book) page numbers</label>
+    <span id="status" role="status" aria-live="polite">Loading…</span>
   </div>
 </div>
-
 <div id="citeBox"></div>
+<div class="note" id="note"></div>
 <div id="viewer"></div>
-<div class="toc" id="toc"></div>
+<nav class="toc" id="toc" aria-label="Chapters"></nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="vendor/pdfjs/pdf.min.js"></script>
 <script>
-pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-
-// Page offsets are MEASURED, not guessed (see comment below).
-const OFFSET = { rollsroyce: 0, anderson: 0, calibrated: false };
-
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js';   // vendored: works offline
+// Measured offsets (PDF page = printed page + offset). app/books/offsets.json overrides if present.
 const BOOKS = {
-  rollsroyce: { file: 'books/rollsroyce.pdf', title: 'The Jet Engine', offset: OFFSET.rollsroyce,
-    toc: [[1,'Basic mechanics',1],[2,'Working cycle and airflow',11],[3,'Compressors',19],[4,'Combustion chambers',35],[5,'Turbines',45],[6,'Exhaust system',59],[21,'Performance',215]] },
-  anderson: { file: 'books/anderson.pdf', title: 'Aircraft Performance and Design', offset: OFFSET.anderson,
-    toc: [[2,'Aerodynamics overview',null],[3,'Propulsion overview',null],[4,'Equations of motion',null],[5,'Static performance',265],[6,'Accelerated flight',321],[7,'Philosophy of design',381]] }
+  rollsroyce: { file: 'books/rollsroyce.pdf', title: 'The Jet Engine', offset: 10, toc: [] },
+  anderson:   { file: 'books/anderson.pdf',   title: 'Aircraft Performance and Design', offset: 19, toc: [] }
 };
-let pdf=null, curBook='rollsroyce', curPage=1, totalPages=0;
+let pdf = null, curBook = 'rollsroyce', curPage = 1, totalPages = 0;
+const $ = id => document.getElementById(id);
 
+async function loadMeta(){
+  try{
+    const o = await (await fetch('books/offsets.json')).json();
+    for(const k of Object.keys(BOOKS)){ const v = o.offsets && o.offsets[k]; if(v && Number.isInteger(v.offset)) BOOKS[k].offset = v.offset; }
+  }catch(e){ /* keep built-in measured offsets */ }
+  try{
+    const b = await (await fetch('books/books.json')).json();
+    for(const bk of b.books){ if(BOOKS[bk.id]) BOOKS[bk.id].toc = bk.toc || []; }
+  }catch(e){ /* no chapter list offline-first-run */ }
+}
 function parseHash(){
-  // #rollsroyce/45  or  #anderson/123
-  const m = location.hash.match(/#(rollsroyce|anderson)\/(\d+)/);
-  if(m){ curBook=m[1]; curPage=+m[2]; }
-  document.getElementById('bookSel').value = curBook;
+  const m = location.hash.match(/#(rollsroyce|anderson)\/(\d+)/);       // hash page = PDF page
+  if(m){ curBook = m[1]; curPage = +m[2]; return true; }
+  return false;
 }
 function showMissing(bookId){
   const b = BOOKS[bookId];
-  document.getElementById('viewer').innerHTML =
-    `<div class="missing"><h3>📕 ${b.title} not downloaded yet</h3>
-     <p>Place <code>${b.file}</code> in the <code>app/books/</code> folder (download from your Drive <b>Aircraft propulsion</b> folder, or run <code>python3 tools/download_books.py</code>).</p>
-     <p>Once the PDF is there, reload — citations like <code>#${bookId}/45</code> will jump straight to that page.</p>
-     <p style="color:var(--muted);font-size:13px">Tip: on Android, download the PDFs to your phone, then copy them into the app folder via Files.</p></div>`;
-  document.getElementById('status').textContent = 'PDF not found — see instructions above';
-  renderTOC(bookId);
+  $('viewer').innerHTML = '';
+  const d = document.createElement('div'); d.className = 'missing';
+  d.innerHTML = '<h3></h3><p>The PDF could not be loaded. If you are offline, open this book once while online (or use “Save books for offline use” in the Library) and it will be cached for later.</p><p><a href="">Open the PDF file directly</a></p>';
+  d.querySelector('h3').textContent = b.title + ' is not available right now';
+  d.querySelector('a').href = b.file + '#page=' + curPage;
+  $('viewer').appendChild(d);
+  $('status').textContent = 'PDF not available';
 }
 async function loadBook(bookId){
-  // returns a promise; caller may await for quote cards
-  curBook = bookId;
-  document.getElementById('status').textContent = 'Downloading ' + BOOKS[bookId].file + ' …';
-  document.getElementById('viewer').innerHTML = '';
+  curBook = bookId; $('bookSel').value = bookId; pdf = null;
+  $('status').textContent = 'Loading ' + BOOKS[bookId].title + ' …';
+  $('viewer').innerHTML = '';
+  $('note').textContent = bookId === 'anderson'
+    ? 'Anderson is an image scan with an unreliable text layer: lessons cite its chapters only, and no quotation from it has been machine-verified. Page offset +19 was measured by eye.' : '';
+  renderTOC(bookId);
   try{
     pdf = await pdfjsLib.getDocument(BOOKS[bookId].file).promise;
-    totalPages = pdf.numPages;
-    document.getElementById('status').textContent = `✓ ${BOOKS[bookId].title} — ${totalPages} pages`;
-    renderTOC(bookId);
+    totalPages = pdf.numPages; $('pageIn').max = totalPages;
     await renderPage(curPage);
   }catch(e){ showMissing(bookId); }
-  return true;
 }
 async function renderPage(n){
   if(!pdf) return;
-  n = Math.max(1, Math.min(totalPages, n));
-  curPage = n;
-  document.getElementById('pageIn').value = n;
-  history.replaceState(null,'',`#${curBook}/${n}`);
-  const page = await pdf.getPage(n);
-  const vp = page.getViewport({scale: 1.6});
-  const c = document.createElement('canvas');
-  c.width = vp.width; c.height = vp.height;
+  n = Math.max(1, Math.min(totalPages, n)); curPage = n;
+  const off = BOOKS[curBook].offset, printed = n - off;
+  $('pageIn').value = $('bookPage').checked ? printed : n;
+  history.replaceState(null, '', location.pathname + location.search + '#' + curBook + '/' + n);
+  const page = await pdf.getPage(n), vp = page.getViewport({scale: 1.6});
+  const c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
+  c.setAttribute('role', 'img');
+  c.setAttribute('aria-label', BOOKS[curBook].title + ', PDF page ' + n + (printed >= 1 ? ', printed page ' + printed : ', front matter'));
   await page.render({canvasContext: c.getContext('2d'), viewport: vp}).promise;
-  const v = document.getElementById('viewer');
-  v.innerHTML=''; v.appendChild(c);
-  const off = BOOKS[curBook].offset;
-  const bookPg = document.getElementById('bookPage').checked ? (n - off) : n;
-  document.getElementById('status').textContent =
-    `PDF page ${n} of ${totalPages}` + (document.getElementById('bookPage').checked ? ` · book page ${bookPg}` : '');
-  window.scrollTo({top:0});
+  $('viewer').replaceChildren(c);
+  $('status').textContent = 'PDF page ' + n + ' of ' + totalPages + (printed >= 1 ? ' · printed page ' + printed : ' · front matter');
+  window.scrollTo({top: 0});
 }
 function renderTOC(bookId){
-  const el = document.getElementById('toc');
-  el.innerHTML = '<h3 style="margin:14px 0 4px">Chapters — tap to jump</h3>' +
-    BOOKS[bookId].toc.map(([ch,t,p])=>{
-      const pdfPg = p ? (p + BOOKS[bookId].offset) : null;
-      return pdfPg ? `<a href="#${bookId}/${pdfPg}">Ch.${ch} — ${t} <small>(book p.${p} · PDF p.${pdfPg})</small></a>`
-                   : `<a href="#" onclick="return false" style="opacity:.6">Ch.${ch} — ${t} <small>(page TBD after ingest)</small></a>`;
-    }).join('');
+  const el = $('toc'), b = BOOKS[bookId];
+  el.replaceChildren();
+  const h = document.createElement('h2'); h.style.cssText = 'font-size:16px;margin:14px 0 4px'; h.textContent = 'Chapters — tap to jump'; el.appendChild(h);
+  (b.toc || []).forEach(c => {
+    const a = document.createElement('a'), pdfPg = c.page + b.offset;
+    a.href = '#' + bookId + '/' + pdfPg;
+    a.innerHTML = 'Ch. ' + c.ch + ' — <span></span> <small>(printed p. ' + c.page + ' · PDF p. ' + pdfPg + ')</small>';
+    a.querySelector('span').textContent = c.title;
+    el.appendChild(a);
+  });
 }
-document.getElementById('bookSel').addEventListener('change', e=>loadBook(e.target.value));
-document.getElementById('prev').addEventListener('click', ()=>renderPage(curPage-1));
-document.getElementById('next').addEventListener('click', ()=>renderPage(curPage+1));
-document.getElementById('go').addEventListener('click', ()=>renderPage(+document.getElementById('pageIn').value));
-document.getElementById('bookPage').addEventListener('change', ()=>renderPage(curPage));
-window.addEventListener('hashchange', ()=>{ parseHash(); if(pdf) renderPage(curPage); else loadBook(curBook); });
-
-// Deep link from a lesson citation:  reader.html#rollsroyce/12?q=<quote>
-// Also supports legacy ?cite=book/page.
-const params = new URLSearchParams(location.search);
-let incomingQuote = params.get('q') || params.get('quote');   // legacy
-const incomingCite = params.get('c');                          // preferred: citation id
-if(params.get('cite')){
-  const [b, pg] = params.get('cite').split('/');
-  curBook = b; curPage = +pg;
-}
-async function resolveCite(id){
-  if(!id) return null;
+async function showQuoteCard(id){
   try{
-    const r = await fetch('../sources/index.json', {cache:'no-store'});
-    if(!r.ok) return null;
-    const idx = await r.json();
-    return (idx.citations || {})[id] || null;
-  }catch(e){ return null; }
+    const c = ((await (await fetch('../sources/index.json')).json()).citations || {})[id];
+    if(!c) return;
+    const b = BOOKS[c.book], box = $('citeBox'); box.replaceChildren();
+    const d = document.createElement('div'); d.className = 'cite';
+    d.innerHTML = '<div style="font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:800">CITED IN LESSON</div><div class="q" style="margin-top:6px;font-style:italic"></div><div class="m" style="margin-top:8px;font-size:12px;color:var(--muted);line-height:1.5"></div>';
+    d.querySelector('.q').textContent = '“' + c.quote + '”';
+    d.querySelector('.m').textContent = b.title + ' · Ch. ' + c.ch + (c.para ? ' ¶' + c.para : '') + ' · printed p. ' + c.page + ' · PDF p. ' + (c.page + b.offset) + ' · quote matched to the PDF text layer by tools/verify_sources_pdf.py';
+    box.appendChild(d);
+    return c;
+  }catch(e){ /* offline and index not cached */ }
 }
-
-function showQuoteCard(quote, book, page){
-  if(!quote) return;
-  const b = BOOKS[book];
-  const bookPage = page - b.offset;
-  document.getElementById('citeBox').innerHTML =
-    `<div class="cite">
-       <div style="font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:800">CITED IN LESSON</div>
-       <div style="margin-top:6px;font-style:italic">\u201C${quote}\u201D</div>
-       <div style="margin-top:8px;font-size:12px;color:var(--muted);line-height:1.5">
-         ${b.title}${window.__citeMeta ? ' · Ch. ' + window.__citeMeta.ch + (window.__citeMeta.para ? ' ¶' + window.__citeMeta.para : '') : ''}
-         · printed p.${window.__citeMeta ? window.__citeMeta.page : (bookPage >= 1 ? bookPage : page)}
-         · PDF p.${page}
-         &nbsp;·&nbsp; <span style="color:var(--ok)">✓ verified verbatim</span>
-       </div>
-     </div>`;
-}
-// try to pick up measured offsets before first render
-(async function(){
-  try{
-    const r = await fetch('books/offsets.json', {cache:'no-store'});
-    if(r.ok){
-      const j = await r.json();
-      if(j && j.offsets){
-        Object.assign(OFFSET, j.offsets, {calibrated:true});
-        BOOKS.rollsroyce.offset = OFFSET.rollsroyce;
-        BOOKS.anderson.offset = OFFSET.anderson;
-        OFFSETS_LOADED = true;
-      }
-    }
-  }catch(e){ /* no offsets file yet */ }
-  if(!OFFSETS_LOADED){
-    const bar = document.getElementById('status');
-    if(bar && !bar.dataset.warned){
-      bar.dataset.warned = '1';
-      bar.innerHTML += ' &nbsp;·&nbsp; <span style="color:#ffd166">page offsets not calibrated — '
-        + 'run tools/calibrate_books.py</span>';
-    }
-  }
-  if(pdf) await renderPage(curPage);
-})();
+$('bookSel').addEventListener('change', e => { curPage = 1; loadBook(e.target.value); });
+$('prev').addEventListener('click', () => renderPage(curPage - 1));
+$('next').addEventListener('click', () => renderPage(curPage + 1));
+$('go').addEventListener('click', () => { const v = +$('pageIn').value; renderPage($('bookPage').checked ? v + BOOKS[curBook].offset : v); });
+$('pageIn').addEventListener('keydown', e => { if(e.key === 'Enter') $('go').click(); });
+$('bookPage').addEventListener('change', () => renderPage(curPage));
+window.addEventListener('hashchange', () => { const had = parseHash(); if(had){ if(pdf && $('bookSel').value === curBook) renderPage(curPage); else loadBook(curBook); } });
 
 (async function boot(){
-  if(incomingCite){
-    const c = await resolveCite(incomingCite);
-    if(c){
-      window.__citeMeta = c;
-      const off = BOOKS[c.book] ? BOOKS[c.book].offset : 0;
-      curBook = c.book;
-      curPage = (c.page || 1) + off;
-      incomingQuote = c.quote;
-    }
+  await loadMeta();                                   // offsets are known BEFORE any page is computed
+  const params = new URLSearchParams(location.search), cid = params.get('c');
+  const hasHash = parseHash();
+  let card = null;
+  if(cid){
+    card = await showQuoteCard(cid);
+    if(card && !hasHash){ curBook = card.book; curPage = card.page + BOOKS[card.book].offset; }
   }
-  parseHash();              // an explicit #book/page still wins
   await loadBook(curBook);
-  if(incomingQuote) showQuoteCard(decodeURIComponent(incomingQuote), curBook, curPage);
 })();
 </script>
 </body>

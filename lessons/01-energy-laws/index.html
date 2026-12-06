@@ -66,7 +66,7 @@
 
   <div class="note">
     <span class="note__lab">Hold this for Lesson 04</span>
-    Constant-pressure heat addition is what gives the gas turbine its beautifully simple efficiency formula, η = 1 − PR<sup>−(γ−1)/γ</sup>. A piston engine, adding heat at constant <i>volume</i>, gets a different and more complicated expression. Same thermodynamics, different constraint, different cycle.
+    Constant-pressure heat addition is what gives the gas turbine its beautifully simple efficiency formula, η = 1 − PR<sup>−(γ−1)/γ</sup>. A piston engine, adding heat at constant <i>volume</i>, has its own ideal result, η = 1 − r<sup>1−γ</sup> in terms of the volumetric compression ratio r — just as simple, but a different formula (textbook Otto result, not taken from the course books). Same thermodynamics, different constraint, different cycle.
   </div>
 
   <h2><span class="sec">03</span>Perfect against real: the efficiency tax</h2>
@@ -171,7 +171,7 @@ T₂ = 288 + 330.9 = <span class="check" data-expr="288+(288*12**(0.4/1.4)-288)/
 
   <h3>Your turn: the turbine side</h3>
 
-  <p>Same engine, now the turbine. Gas enters at <b>T₃ = 1500 K</b>, expands through a pressure ratio of <b>12</b>, and the turbine adiabatic efficiency is <b>0.90</b>. Hot-gas properties: γ = 1.33, c<sub>p</sub> = 1150 J/(kg·K).</p>
+  <p>Same engine, now the turbine. Gas enters at <b>T₃ = 1500 K</b>, expands through a pressure ratio of <b>12</b>, and the turbine adiabatic efficiency is <b>0.90</b>. Hot-gas properties: γ = 1.33, c<sub>p</sub> = 1150 J/(kg·K). Note: the later worked problems here and in Lesson 04 reuse the cold-air values (γ = 1.4, c<sub>p</sub> = 1005) for the turbine, which gives T₄ = 813.7 K at the same PR and T₃; the hot-gas values used in this exercise give 878.7 K. Both are simplified constant-property models.</p>
 
   <p><b>What is the turbine exit temperature T₄?</b> (In kelvin, to the nearest kelvin.)</p>
 
@@ -340,27 +340,27 @@ T₄ = 1500 − 621.3 = <b>878.7 K</b>
 <script type="application/json" id="citeData">
 {
   "rr2-7-heat-work": {
-    "book": "rollsroyce", "ch": 2, "para": 7, "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 7, "page": 14,
     "quote": "whether energy is added by combustion or by compression, or is extracted by the turbine, the heat change is directly proportional to the work added or taken from the gas",
     "why": "The energy ledger: heat in, work out, and the two are proportional."
   },
   "rr2-8-combustion-const-p": {
-    "book": "rollsroyce", "ch": 2, "para": 8, "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 8, "page": 14,
     "quote": "During combustion, when fuel is added to the air and burnt to increase the temperature, there is a corresponding increase in volume whilst the pressure remains almost constant",
     "why": "Why a gas turbine runs a Brayton (constant-pressure) cycle."
   },
   "rr2-8-expansion": {
-    "book": "rollsroyce", "ch": 2, "para": 8, "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 8, "page": 14,
     "quote": "During expansion, when work is taken from the gas stream by the turbine assembly, there is a decrease in temperature and pressure with a corresponding increase in volume",
     "why": "The turbine step: work out, temperature and pressure down."
   },
   "rr2-11-adiabatic": {
-    "book": "rollsroyce", "ch": 2, "para": 11, "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 11, "page": 14,
     "quote": "When the air is compressed or expanded at 100 per cent efficiency, the process is said to be adiabatic.",
     "why": "The ideal reference process used in every cycle calculation."
   },
   "rr2-11-90pc": {
-    "book": "rollsroyce", "ch": 2, "para": 11, "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 11, "page": 14,
     "quote": "90 per cent is a good adiabatic efficiency for the compressor and turbine",
     "why": "The efficiency figure used throughout this course's worked problems."
   }

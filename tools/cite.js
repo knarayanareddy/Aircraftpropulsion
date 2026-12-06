@@ -6,8 +6,8 @@
    ========================================================================== */
 (function () {
   const BOOKS = {
-    rollsroyce: { short: 'Rolls-Royce', title: 'The Jet Engine (5th ed.)', file: 'rollsroyce.pdf', offset: 8 },
-    anderson:   { short: 'Anderson',   title: 'Aircraft Performance and Design', file: 'anderson.pdf', offset: 15 }
+    rollsroyce: { short: 'Rolls-Royce', title: 'The Jet Engine (5th ed.)', file: 'rollsroyce.pdf', offset: 10 },
+    anderson:   { short: 'Anderson',   title: 'Aircraft Performance and Design', file: 'anderson.pdf', offset: 19 }
   };
 
   // Resolve the reader URL relative to this script's location (works at any depth).
@@ -24,7 +24,9 @@
     if (!b) return '#';
     let url = READER;
     if (citeId) url += '?c=' + encodeURIComponent(citeId);
-    url += '#' + book + '/' + (page || 1);   // printed page; reader adds the measured offset
+    // PDF page = printed page + measured offset (RR +10, Anderson +19; app/books/offsets.json).
+    // The hash is the PDF page, so the link lands correctly even if the reader JS cannot resolve ?c=.
+    url += '#' + book + '/' + ((page || 1) + b.offset);
     return url;
   }
 
@@ -98,11 +100,23 @@
     saveProgress(p);
   }
 
-  window.PropCite = { BOOKS, readerHref, renderCitation, mountAll, loadProgress, saveProgress, record };
+  // Give every range slider an accessible name (several lessons ship bare <input type=range>).
+  function labelRanges() {
+    document.querySelectorAll('input[type=range]').forEach(function (r) {
+      if (r.getAttribute('aria-label') || r.getAttribute('aria-labelledby') || (r.labels && r.labels.length)) return;
+      var host = r.closest('.slider,.ctl,.lab') || r.parentElement, lab = host && host.querySelector('.slider__lab,label,.lab');
+      if (!lab && host) lab = host;
+      var c = lab ? lab.cloneNode(true) : null, t = '';
+      if (c) { c.querySelectorAll('b,output,strong,input').forEach(function (n) { n.remove(); }); t = c.textContent.replace(/\s+/g, ' ').trim(); }
+      if (t) r.setAttribute('aria-label', t.slice(0, 80));
+    });
+  }
+
+  window.PropCite = { labelRanges, BOOKS, readerHref, renderCitation, mountAll, loadProgress, saveProgress, record };
 
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', mountAll);
+    document.addEventListener('DOMContentLoaded', function () { mountAll(); labelRanges(); });
   } else {
-    mountAll();
+    mountAll(); labelRanges();
   }
 })();

@@ -13,7 +13,7 @@ Python verifier proves the quote and the numbers match before anything ships.
 | Piece | Path | What it does |
 |---|---|---|
 | Library / home | `app/index.html` | Published lessons, reading progress, review queue, install-to-home-screen |
-| **Full-books reader** | `app/books/reader.html` | pdf.js viewer for the complete Rolls-Royce + Anderson PDFs, hash-routed (`#book/page`), chapter jump list |
+| **Full-books reader** | `app/reader.html` | pdf.js viewer for the complete Rolls-Royce + Anderson PDFs, hash-routed (`#book/page`), chapter jump list |
 | Citation layer | `tools/cite.js`, `tools/cite.css` | Renders verified quote cards; **Open page ↗** deep-links to the exact PDF page and shows the quote above it |
 | Module A lessons | `lessons/00…03` | Interactive lessons: recall, sliders/canvas, step-by-step worked problems, quizzes, flashcards |
 | Source index | `sources/*.json` | Verbatim quotes with chapter, **paragraph number**, printed page |
@@ -34,8 +34,9 @@ python3 -m http.server 8080
 #    open http://localhost:8080/app/index.html
 
 # 3. Verify everything still holds
-python3 tools/verify_lessons.py
-node tools/smoke_test.mjs          # needs: npm i -D jsdom
+npm install                        # jsdom for the smoke test
+pip install pymupdf                # optional: enables the PDF page/quote check
+npm run check                      # verify + verify:pdf + verify:models + smoke (self-hosting)
 ```
 
 On Android: open the site in Chrome → ⋮ → **Add to Home screen**.

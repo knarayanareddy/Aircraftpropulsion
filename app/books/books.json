@@ -9,14 +9,43 @@
       "size_mb": 21,
       "priority": 1,
       "toc": [
-        { "ch": 1, "title": "Basic mechanics", "page": 1 },
-        { "ch": 2, "title": "Working cycle and airflow", "page": 11 },
-        { "ch": 3, "title": "Compressors", "page": 19 },
-        { "ch": 4, "title": "Combustion chambers", "page": 35 },
-        { "ch": 5, "title": "Turbines", "page": 45 },
-        { "ch": 6, "title": "Exhaust system", "page": 59 },
-        { "ch": 21, "title": "Performance", "page": 215 }
-      ]
+        {
+          "ch": 1,
+          "title": "Basic mechanics",
+          "page": 1
+        },
+        {
+          "ch": 2,
+          "title": "Working cycle and airflow",
+          "page": 11
+        },
+        {
+          "ch": 3,
+          "title": "Compressors",
+          "page": 19
+        },
+        {
+          "ch": 4,
+          "title": "Combustion chambers",
+          "page": 35
+        },
+        {
+          "ch": 5,
+          "title": "Turbines",
+          "page": 45
+        },
+        {
+          "ch": 6,
+          "title": "Exhaust system",
+          "page": 59
+        },
+        {
+          "ch": 21,
+          "title": "Performance",
+          "page": 215
+        }
+      ],
+      "offset": 10
     },
     {
       "id": "anderson",
@@ -27,14 +56,39 @@
       "size_mb": 23,
       "priority": 1,
       "toc": [
-        { "ch": 2, "title": "Aerodynamics overview", "page": null },
-        { "ch": 3, "title": "Propulsion overview", "page": null },
-        { "ch": 4, "title": "Equations of motion", "page": null },
-        { "ch": 5, "title": "Static performance", "page": 265 },
-        { "ch": 6, "title": "Accelerated flight", "page": 321 },
-        { "ch": 7, "title": "Philosophy of design", "page": 381 }
-      ]
+        {
+          "ch": 2,
+          "title": "Aerodynamics of the Airplane: The Drag Polar",
+          "page": 51
+        },
+        {
+          "ch": 3,
+          "title": "Some Propulsion Characteristics",
+          "page": 145
+        },
+        {
+          "ch": 4,
+          "title": "The Equations of Motion",
+          "page": 191
+        },
+        {
+          "ch": 5,
+          "title": "Airplane Performance: Steady Flight",
+          "page": 199
+        },
+        {
+          "ch": 6,
+          "title": "Airplane Performance: Accelerated Flight",
+          "page": 321
+        },
+        {
+          "ch": 7,
+          "title": "The Philosophy of Airplane Design",
+          "page": 381
+        }
+      ],
+      "offset": 19
     }
   ],
-  "note": "The Rolls-Royce and Anderson PDFs are bundled under written redistribution permission confirmed by the project owner. Lesson citations use printed book pages; PDF page = book page + front-matter offset (Rolls-Royce ≈ +8, Anderson ≈ +15; tools/ingest_ebooks.py can verify). The reader accepts both: #rollsroyce/45 means PDF page 45; use the offset toggle for book pages. Anderson is an image scan with no reliable extracted text layer, so its source index is chapter-level only."
+  "note": "Bundled under written redistribution permission confirmed by the project owner. Lessons cite PRINTED page numbers; PDF page = printed + offset (Rolls-Royce +10, measured on 253/253 folio pages; Anderson +19, measured by eye from chapter openers). Anderson is an image scan with an unreliable OCR text layer, so its source index is chapter-level only; its chapter titles/pages were read from the printed contents (pp. xiii-xiv), except Ch.7 which comes from OCR text only."
 }

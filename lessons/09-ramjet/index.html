@@ -116,7 +116,7 @@
   <p class="fig__src">Assumptions: calorically perfect air, fixed ambient values, σ<sub>d</sub> = 0.90, σ<sub>b</sub> = 0.95, η<sub>b</sub> = 0.99, no fuel sensible enthalpy or variable c<sub>p</sub>, steady flow, and pressure-matched nozzle. The example is deliberately transparent, not a detailed engine design point.</p>
 
   <h2><span class="sec">05</span>Interactive — how flight Mach and inlet recovery change thrust</h2>
-  <p>Move one control at a time. The plot recomputes a simplified specific-thrust curve using the same station model as the worked example. Ambient temperature and pressure stay fixed at 220 K and 26.5 kPa; they do <b>not</b> follow a real atmospheric model.</p>
+  <p>Move one control at a time. <strong>Model boundary:</strong> σd is a free input here — the model does not compute it from Mach number — so moving M₀ at fixed σd is a what-if, not a prediction for a real inlet (Lesson 03: shocks reduce total pressure). The plot recomputes a simplified specific-thrust curve using the same station model as the worked example. Ambient temperature and pressure stay fixed at 220 K and 26.5 kPa; they do <b>not</b> follow a real atmospheric model.</p>
   <div class="inst" id="ramjet-lab">
     <div class="inst__head"><span>Interactive · ramjet station model</span><span>steady · ideal nozzle</span></div>
     <div class="inst__body">
@@ -194,13 +194,13 @@
 </div>
 <script type="application/json" id="citeData">
 {
-  "rr1-18-turbo-ramjet":{"book":"rollsroyce","ch":1,"para":18,"page":7,"quote":"The turbo/ram jet engine (fig. 1-11) combines the turbo-jet engine (which is used for speeds up to Mach 3) with the ram jet engine, which has good performance at high Mach numbers.","why":"The book explicitly treats a turbo/ramjet as a combined architecture that bridges turbojet and ramjet operating regimes."},
-  "rr1-19-mode-switch":{"book":"rollsroyce","ch":1,"para":19,"page":7,"quote":"the turbo-jet is shut down and the intake air is diverted from the compressor, by guide vanes, and ducted straight into the afterburning jet pipe","why":"This describes the mode-switch concept; it is not modeled by the pure-ramjet calculator in this lesson."},
+  "rr1-18-turbo-ramjet":{"book":"rollsroyce","ch":1,"para":18,"page":8,"quote":"The turbo/ram jet engine (fig. 1-11) combines the turbo-jet engine (which is used for speeds up to Mach 3) with the ram jet engine, which has good performance at high Mach numbers.","why":"The book explicitly treats a turbo/ramjet as a combined architecture that bridges turbojet and ramjet operating regimes."},
+  "rr1-19-mode-switch":{"book":"rollsroyce","ch":1,"para":19,"page":8,"quote":"the turbo-jet is shut down and the intake air is diverted from the compressor, by guide vanes, and ducted straight into the afterburning jet pipe","why":"This describes the mode-switch concept; it is not modeled by the pure-ramjet calculator in this lesson."},
   "rr1-11-ramjet": {"book":"rollsroyce","ch":1,"para":11,"page":3,"quote":"has no major rotating parts and consists of a duct with a divergent entry and a convergent or convergent-divergent exit.","why":"The ramjet has no compressor or turbine; pressure rise comes from the inlet and forward motion."},
   "rr1-11-forward-motion": {"book":"rollsroyce","ch":1,"para":11,"page":3,"quote":"because it requires forward motion imparting to it before any thrust is produced.","why":"The source states the key no-static-thrust limitation of the simple ramjet."},
-  "rr2-12-nozzle-thrust": {"book":"rollsroyce","ch":2,"para":12,"page":12,"quote":"At the propelling nozzle a high exit velocity is required, for it is the change in the momentum of the air that provides the thrust on the aircraft.","why":"The nozzle supplies the exhaust momentum change that produces thrust."},
-  "rr2-13-divergent": {"book":"rollsroyce","ch":2,"para":13,"page":12,"quote":"Where a conversion from velocity (kinetic) energy to pressure is required, the passages are divergent in shape.","why":"A diffuser decelerates subsonic flow through a divergent passage; supersonic inlet systems additionally require shock/area analysis."},
-  "rr2-13-cd": {"book":"rollsroyce","ch":2,"para":13,"page":12,"quote":"a convergent-divergent nozzle or venturi (fig. 2-4) is used to obtain the maximum conversion of the energy in the combustion gases to kinetic energy","why":"Supersonic nozzle expansion needs a convergent-divergent passage under the stated conditions."}
+  "rr2-12-nozzle-thrust": {"book":"rollsroyce","ch":2,"para":12,"page":14,"quote":"At the propelling nozzle a high exit velocity is required, for it is the change in the momentum of the air that provides the thrust on the aircraft.","why":"The nozzle supplies the exhaust momentum change that produces thrust."},
+  "rr2-13-divergent": {"book":"rollsroyce","ch":2,"para":13,"page":14,"quote":"Where a conversion from velocity (kinetic) energy to pressure is required, the passages are divergent in shape.","why":"A diffuser decelerates subsonic flow through a divergent passage; supersonic inlet systems additionally require shock/area analysis."},
+  "rr2-13-cd": {"book":"rollsroyce","ch":2,"para":13,"page":14,"quote":"a convergent-divergent nozzle or venturi (fig. 2-4) is used to obtain the maximum conversion of the energy in the combustion gases to kinetic energy","why":"Supersonic nozzle expansion needs a convergent-divergent passage under the stated conditions."}
 }
 </script>
 <script src="../../tools/cite.js"></script>

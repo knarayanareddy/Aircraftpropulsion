@@ -26,9 +26,9 @@
 
   <h2><span class="sec">01</span>Where the push comes from</h2>
 
-  <p>A large turbofan at takeoff can produce thrust on the order of <b>120 kN</b> — comparable to the static weight of about 12 tonnes. It produces that force without touching the ground, without a propeller in any obvious sense, and without anything to push against except air it has itself accelerated.</p>
+  <p>A large turbofan at takeoff can produce thrust on the order of <b>120 kN</b> (an illustrative round figure, not taken from the course books) — comparable to the static weight of about 12 tonnes. It produces that force without touching the ground, without a propeller in any obvious sense, and without anything to push against except air it has itself accelerated.</p>
 
-  <p>The accounting is Newton's third law, and Rolls-Royce opens the book with it:</p>
+  <p>The accounting is Newton's third law, and Chapter 1 of Rolls-Royce states it:</p>
 
   <div class="citation" data-cite="rr1-6-newton"></div>
 
@@ -40,7 +40,7 @@
     <span class="note__lab">Before you read on</span>
     <p class="recall__q">A common intuition is that a jet "pushes against the air behind it", the way a swimmer pushes against water. Is that right?</p>
     <button class="btn btn--ghost" data-reveal-recall="recall1">Show the answer</button>
-    <p class="recall__a"><b>No — and the difference matters.</b> The engine does not push against a stationary medium; it accelerates a mass that it carries with it, and the reaction comes from that acceleration. This is why a rocket works in vacuum while a swimmer does not. Thrust is a momentum flux, not a pressure on a surface. It also explains why thrust is largest at low flight speed, where the engine is accelerating air from nearly rest.</p>
+    <p class="recall__a"><b>No — and the difference matters.</b> The engine does not push against a stationary medium; it accelerates a mass that it carries with it, and the reaction comes from that acceleration. This is why a rocket works in vacuum while a swimmer does not. Thrust is a momentum flux, not a pressure on a surface. It also explains why a fixed-mass-flow, fixed-exhaust-speed engine loses net thrust as flight speed rises. Real engines change ṁ and Ve with flight speed (ram effect), and a ramjet (Lesson 09) has no static thrust at all, so "thrust is largest at low speed" is not a universal rule.</p>
   </div>
 
   <h2><span class="sec">02</span>The equation, read term by term</h2>
@@ -125,7 +125,7 @@
     <div class="step on"><div class="step__lab">Step 1 · Keep the mass streams distinct</div><div class="step__body">ṁ<sub>e</sub> = 300 + 3 = 303 kg/s; ṁ<sub>0</sub> = 300 kg/s. The fuel adds mass to the outgoing momentum flux.</div></div>
     <div class="step"><div class="step__lab">Step 2 · Momentum contribution</div><div class="step__body"><span class="calc">F<sub>mom</sub> = 303×500 − 300×200 = <span class="check" data-expr="(303*500-300*200)/1000">91.5</span> kN</span></div></div>
     <div class="step"><div class="step__lab">Step 3 · Pressure contribution</div><div class="step__body"><span class="calc">F<sub>p</sub> = (2 000 Pa)(0.50 m²) = <span class="check" data-expr="2000*.5/1000">1.0</span> kN</span></div></div>
-    <div class="step"><div class="step__lab">Step 4 · Sum and interpret</div><div class="step__body"><span class="calc">F = 91.5 + 1.0 = <span class="check" data-expr="(303*500-300*200+2000*.5)/1000">92.5</span> kN</span>Dropping fuel mass would underpredict momentum thrust by 0.75 kN here; dropping pressure thrust would miss another 1.0 kN. These are modest but not interchangeable corrections.</div></div>
+    <div class="step"><div class="step__lab">Step 4 · Sum and interpret</div><div class="step__body"><span class="calc">F = 91.5 + 1.0 = <span class="check" data-expr="(303*500-300*200+2000*.5)/1000">92.5</span> kN</span>Dropping fuel mass would underpredict momentum thrust by <span class="check" data-expr="3*500/1000">1.5</span> kN here; dropping pressure thrust would miss another 1.0 kN. These are modest but not interchangeable corrections.</div></div>
   </div><button class="btn btn--ghost" data-reveal="worked2">Reveal next step</button>
 
   <h3>Worked problem 3 — compare jet-energy cost at equal thrust</h3>
@@ -159,7 +159,7 @@
 
   <figure class="fig--bleed">
     <div class="fig__frame">
-      <canvas id="flow" style="width:100%;height:auto;display:block"></canvas>
+      <canvas id="flow" role="img" aria-label="Particle flow diagram: air enters at flight speed V0 and leaves at jet speed Ve. Particle density shows mass flow and particle spacing shows velocity; the numeric values are in the readouts below." style="width:100%;height:auto;display:block"></canvas>
     </div>
     <figcaption><span class="fignum">Fig. 0.1</span><span>Air enters at flight speed and leaves at jet speed. The particle density shows mass flow, the spacing shows velocity — the two things that trade against each other at fixed thrust.</span></figcaption>
     <div class="fig__src">Drawn live from F = ṁ(V<sub>e</sub> − V<sub>0</sub>)</div>
@@ -190,7 +190,7 @@
     </div>
   </div>
 
-  <p>Three things to try, each of which makes a point that recurs for the rest of the course:</p>
+  <p><strong>Model boundary:</strong> ṁ, Ve and V₀ are independent sliders here. In a real engine they are coupled through the cycle, so these are what-if exercises, not engine performance curves. <a href="../../app/lab.html#thrust">Plot thrust and efficiency against flight speed in the Lab →</a><br>Three things to try, each of which makes a point that recurs for the rest of the course:</p>
 
   <ol>
     <li><b>Double ṁ, halve V<sub>e</sub>.</b> Thrust is unchanged. Watch the kinetic power roughly double. This is high-bypass in one drag.</li>

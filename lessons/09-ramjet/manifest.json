@@ -71,7 +71,7 @@
     {
       "id": "rr2-12-nozzle-thrust",
       "pages": [
-        12
+        14
       ],
       "anchors": [
         "ch2/para12"
@@ -80,7 +80,7 @@
     {
       "id": "rr2-13-divergent",
       "pages": [
-        12
+        14
       ],
       "anchors": [
         "ch2/para13"
@@ -89,7 +89,7 @@
     {
       "id": "rr2-13-cd",
       "pages": [
-        12
+        14
       ],
       "anchors": [
         "ch2/para13"
@@ -98,7 +98,7 @@
     {
       "id": "rr1-18-turbo-ramjet",
       "pages": [
-        7
+        8
       ],
       "anchors": [
         "ch1/para18"
@@ -107,7 +107,7 @@
     {
       "id": "rr1-19-mode-switch",
       "pages": [
-        7
+        8
       ],
       "anchors": [
         "ch1/para19"

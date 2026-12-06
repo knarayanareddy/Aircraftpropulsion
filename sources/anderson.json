@@ -3,15 +3,51 @@
   "title": "Aircraft Performance and Design",
   "author": "J. D. Anderson Jr.",
   "drive_id": "1P7Qu5-Uhf63cT51Jd8Vy4arNqJqv1hTH",
-  "pdf_offset": 15,
+  "pdf_offset": 19,
   "status": "chapter-level only",
-  "why_no_quotes": "This PDF is an image scan whose text layer extracts as letter-spaced glyphs ('A I R C R A F T') with no reliable page markers, so verbatim paragraph-level quotes cannot be machine-verified from the Drive text extraction. Chapter-level citations are used in lessons; page-level cites unlock when you run tools/ingest_ebooks.py locally on the PDF (PyMuPDF gives true per-page text).",
+  "why_no_quotes": "This PDF is an image scan whose OCR text layer is letter-spaced and error-prone (e.g. 'chapter30some...'), so no verbatim quotes are indexed. Chapter titles and starting pages below were read visually from the printed contents pages (xiii-xiv) unless marked otherwise. No Anderson claim in a lesson may be presented as a verified quote or page-level citation.",
   "chapters": [
-    { "ch": 2, "title": "Aerodynamics overview", "role": "lift, drag, drag polar", "page": null },
-    { "ch": 3, "title": "Propulsion overview", "role": "thrust, efficiency definitions", "page": null },
-    { "ch": 4, "title": "Equations of motion", "role": "forces in flight", "page": null },
-    { "ch": 5, "title": "Static performance", "role": "takeoff, landing, climb", "page": 265 },
-    { "ch": 6, "title": "Accelerated flight", "role": "range, endurance, Breguet", "page": 321 },
-    { "ch": 7, "title": "Philosophy of design", "role": "sizing, design case studies", "page": 381 }
+    {
+      "ch": 2,
+      "title": "Aerodynamics of the Airplane: The Drag Polar",
+      "role": "lift, drag, drag polar",
+      "page": 51,
+      "verified": "printed contents, read visually"
+    },
+    {
+      "ch": 3,
+      "title": "Some Propulsion Characteristics",
+      "role": "thrust and efficiency, turbojet §3.4, turbofan §3.5, turboprop §3.6, afterburning §3.7",
+      "page": 145,
+      "verified": "printed contents, read visually"
+    },
+    {
+      "ch": 4,
+      "title": "The Equations of Motion",
+      "role": "forces in flight",
+      "page": 191,
+      "verified": "printed contents + opener page folio 191 viewed"
+    },
+    {
+      "ch": 5,
+      "title": "Airplane Performance: Steady Flight",
+      "role": "thrust required/available, rate of climb (§5.10 p.265), range, endurance",
+      "page": 199,
+      "verified": "printed contents, read visually"
+    },
+    {
+      "ch": 6,
+      "title": "Airplane Performance: Accelerated Flight",
+      "role": "turns, V-n diagram, takeoff and landing",
+      "page": 321,
+      "verified": "printed contents, read visually"
+    },
+    {
+      "ch": 7,
+      "title": "The Philosophy of Airplane Design",
+      "role": "phases of design, constraint diagram",
+      "page": 381,
+      "verified": "OCR text of contents only - NOT visually confirmed"
+    }
   ]
 }

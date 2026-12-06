@@ -1,0 +1,23 @@
+{
+  "offsets": {
+    "rollsroyce": {
+      "offset": 10,
+      "confidence": 1.0,
+      "pages_with_folio": 253,
+      "votes": 253,
+      "runner_up_votes": 0,
+      "method": "folio-detection",
+      "page_count": 292
+    },
+    "anderson": {
+      "offset": 19,
+      "confidence": null,
+      "method": "manual-visual",
+      "evidence": "Ch.4 opener shows folio 191 on PDF p.210; Ch.6 opener (printed contents p.321) is PDF p.340",
+      "page_count": 599
+    }
+  },
+  "notes": [
+    "anderson: automatic folio detection rejected (2/22 agreement); manual visual offset +19 retained"
+  ]
+}

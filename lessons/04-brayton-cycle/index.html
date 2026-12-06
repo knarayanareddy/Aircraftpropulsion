@@ -53,7 +53,7 @@
 
   <h2><span class="sec">02</span>The four processes, stated properly</h2>
 
-  <p>Textbook treatments call it the <b>Brayton</b> cycle, or Joule cycle, after the same George Brayton and James Joule whose names attach to the constant-pressure combustion engine and the first law. Rolls-Royce's own description is refreshingly direct about the energy ledger:</p>
+  <p>Textbook treatments call it the <b>Brayton</b> cycle, or Joule cycle, after the same George Brayton and James Joule whose names attach to the constant-pressure combustion engine and the first law (a naming aside from general knowledge, not from the course books). Rolls-Royce's own description is refreshingly direct about the energy ledger:</p>
 
   <div class="citation" data-cite="rr2-7-heat-work"></div>
 
@@ -72,7 +72,7 @@
 
   <div class="eq">
     1 → 2 &nbsp; isentropic compression &nbsp;&nbsp; <em>T₂/T₁ = PR<sup>(γ−1)/γ</sup></em>
-    <span class="gloss">Adiabatic and reversible. No heat crosses the casing, and friction is neglected — so entropy is constant and the line is vertical on T–s. Real compressors lean right (see §4).</span>
+    <span class="gloss">Adiabatic and reversible. No heat crosses the casing, and friction is neglected — so entropy is constant and the line is vertical on T–s. Real compressors lean right (see §5).</span>
   </div>
 
   <div class="eq">
@@ -394,7 +394,7 @@ T₃,min = 332 500 / (0.90 × 1005 × 0.5083) = <span class="check" data-expr="3
     </div>
     <div class="step">
       <div class="step__lab">Step 5 · Why this matters in a real engine</div>
-      <div class="step__body">This is not an academic corner. Every gas turbine is <b>started</b> by an external motor — air starter, electric starter, or in some cases a cartridge — because at zero speed there is no compression and no turbine work, and even once fuel lights the cycle must clear this threshold before it will accelerate on its own. It also explains why the threshold <b>rises with pressure ratio</b>: a higher PR means more compressor work to pay for, so hotter combustion is needed before net output appears. That is a real design coupling between the cycle and the starter system.</div>
+      <div class="step__body">This is not an academic corner. Gas turbines are <b>started</b> by an external power source (general engineering practice, not sourced from the course books) — air starter, electric starter, or in some cases a cartridge — because at zero speed there is no compression and no turbine work, and even once fuel lights the cycle must clear this threshold before it will accelerate on its own. It also explains why the threshold <b>rises with pressure ratio</b>: a higher PR means more compressor work to pay for, so hotter combustion is needed before net output appears. That is a real design coupling between the cycle and the starter system.</div>
     </div>
   </div>
   <button class="btn btn--ghost" data-reveal="worked4">Reveal next step</button>
@@ -410,7 +410,7 @@ T₃,min = 332 500 / (0.90 × 1005 × 0.5083) = <span class="check" data-expr="3
     <div class="step">
       <div class="step__lab">Step 2 · Compression</div>
       <div class="step__body"><span class="calc">T₂ᵢ = 288 × 30<sup>0.2857</sup> = <span class="check" data-expr="288*30**(0.4/1.4)">761.1</span> K
-ΔT<sub>c</sub> = (762.6 − 288)/0.9 = <span class="check" data-expr="(288*30**(0.4/1.4)-288)/0.9">525.7</span> K
+ΔT<sub>c</sub> = (761.1 − 288)/0.9 = <span class="check" data-expr="(288*30**(0.4/1.4)-288)/0.9">525.7</span> K
 T₂ = <span class="check" data-expr="288+(288*30**(0.4/1.4)-288)/0.9">813.7</span> K
 w<sub>c</sub> = <span class="check" data-expr="1005*((288*30**(0.4/1.4)-288)/0.9)/1000">528.3</span> kJ/kg</span>
       </div>
@@ -752,11 +752,11 @@ w<sub>net</sub> = 899.6 − 528.3 = <span class="check" data-expr="(1005*(0.9*16
 
 <script type="application/json" id="citeData">
 {
-  "rr2-7-heat-work": {"book":"rollsroyce","ch":2,"para":7,"page":12,"quote":"whether energy is added by combustion or by compression, or is extracted by the turbine, the heat change is directly proportional to the work added or taken from the gas","why":"The energy ledger: heat in, work out, proportional."},
-  "rr2-8-combustion-const-p": {"book":"rollsroyce","ch":2,"para":8,"page":12,"quote":"During combustion, when fuel is added to the air and burnt to increase the temperature, there is a corresponding increase in volume whilst the pressure remains almost constant","why":"Constant-pressure heat addition defines the Brayton cycle."},
-  "rr2-8-expansion": {"book":"rollsroyce","ch":2,"para":8,"page":12,"quote":"During expansion, when work is taken from the gas stream by the turbine assembly, there is a decrease in temperature and pressure with a corresponding increase in volume","why":"The turbine step: work extraction shows up as temperature and pressure falling."},
-  "rr2-11-adiabatic": {"book":"rollsroyce","ch":2,"para":11,"page":12,"quote":"When the air is compressed or expanded at 100 per cent efficiency, the process is said to be adiabatic.","why":"The ideal reference process for the isentropic legs."},
-  "rr2-11-90pc": {"book":"rollsroyce","ch":2,"para":11,"page":12,"quote":"90 per cent is a good adiabatic efficiency for the compressor and turbine","why":"The realistic efficiency used throughout the problems."}
+  "rr2-7-heat-work": {"book":"rollsroyce","ch":2,"para":7,"page":14,"quote":"whether energy is added by combustion or by compression, or is extracted by the turbine, the heat change is directly proportional to the work added or taken from the gas","why":"The energy ledger: heat in, work out, proportional."},
+  "rr2-8-combustion-const-p": {"book":"rollsroyce","ch":2,"para":8,"page":14,"quote":"During combustion, when fuel is added to the air and burnt to increase the temperature, there is a corresponding increase in volume whilst the pressure remains almost constant","why":"Constant-pressure heat addition defines the Brayton cycle."},
+  "rr2-8-expansion": {"book":"rollsroyce","ch":2,"para":8,"page":14,"quote":"During expansion, when work is taken from the gas stream by the turbine assembly, there is a decrease in temperature and pressure with a corresponding increase in volume","why":"The turbine step: work extraction shows up as temperature and pressure falling."},
+  "rr2-11-adiabatic": {"book":"rollsroyce","ch":2,"para":11,"page":14,"quote":"When the air is compressed or expanded at 100 per cent efficiency, the process is said to be adiabatic.","why":"The ideal reference process for the isentropic legs."},
+  "rr2-11-90pc": {"book":"rollsroyce","ch":2,"para":11,"page":14,"quote":"90 per cent is a good adiabatic efficiency for the compressor and turbine","why":"The realistic efficiency used throughout the problems."}
 }
 </script>
 <script src="../../tools/cite.js"></script>

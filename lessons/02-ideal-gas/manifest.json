@@ -16,11 +16,11 @@
     "Fan sizing from required mass flow and axial velocity"
   ],
   "citations": [
-    { "id": "rr2-12-nozzle-thrust", "pages": [12], "anchors": ["ch2/para12"] },
-    { "id": "rr3-22-bypass-mass", "pages": [25], "anchors": ["ch3/para22"] },
+    { "id": "rr2-12-nozzle-thrust", "pages": [14], "anchors": ["ch2/para12"] },
+    { "id": "rr3-22-bypass-mass", "pages": [26], "anchors": ["ch3/para22"] },
     { "id": "rr2-18-bypass-ratio", "pages": [17], "anchors": ["ch2/para18"] },
-    { "id": "rr3-22-flow-per-area", "pages": [25], "anchors": ["ch3/para22"] },
-    { "id": "rr2-13-divergent", "pages": [12], "anchors": ["ch2/para13"] }
+    { "id": "rr3-22-flow-per-area", "pages": [26], "anchors": ["ch3/para22"] },
+    { "id": "rr2-13-divergent", "pages": [14], "anchors": ["ch2/para13"] }
   ],
   "worked_problems": [
     {
