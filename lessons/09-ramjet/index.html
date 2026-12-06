@@ -189,7 +189,7 @@
   <footer class="footnav">
     <div class="footnav__prog"><i id="progBar"></i></div>
     <a href="../../app/index.html">Library</a>
-    <a href="../05-turbojet/index.html">← 05 · Turbojet</a>
+    <a href="../08-turboprop/index.html">← 08 · Turboprop &amp; Turboshaft</a>
   </footer>
 </div>
 <script type="application/json" id="citeData">
@@ -210,7 +210,7 @@
 <script>
 document.querySelectorAll('[data-reveal]').forEach(btn=>{
   const target=document.getElementById(btn.dataset.reveal);
-  btn.addEventListener('click',()=>{const steps=[...target.querySelectorAll('.step')];const next=steps.find(s=>!s.classList.contains('on'));if(next)next.classList.add('on');const done=steps.every(s=>s.classList.contains('on'));btn.textContent=done?'All steps shown':'Reveal next step';btn.disabled=done;});
+  btn.addEventListener('click',()=>{const steps=[...target.querySelectorAll('.step')];const next=steps.find(s=>!s.classList.contains('on'));if(next)next.classList.add('on');const done=steps.every(s=>s.classList.contains('on'));btn.textContent=done?'All steps shown':'Reveal next step';btn.disabled=done;if(done&&window.PropCite)window.PropCite.record('sections','worked');});
 });
 function prog(){const h=document.documentElement,pct=Math.min(100,(h.scrollTop/(h.scrollHeight-h.clientHeight))*100),el=document.getElementById('progBar');if(el)el.style.width=pct+'%'}
 document.addEventListener('scroll',prog,{passive:true});prog();
