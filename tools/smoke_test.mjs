@@ -369,23 +369,23 @@ for (const p of pages) {
   const unnamed = [...doc.querySelectorAll('input[type=range]')].filter(r => !(r.getAttribute('aria-label') || r.getAttribute('aria-labelledby') || (r.labels && r.labels.length)));
   if (doc.querySelector('input[type=range]')) { if (unnamed.length) fail(unnamed.length + ' range slider(s) have no accessible name (' + unnamed[0].id + ')'); else pass('all range sliders have accessible names'); }
 
-  // Library: tabs (ARIA pattern), Review & rationale content, stat totals
+  // Library: course / Lab tabs, hidden review report, stat totals
   if (p.name === 'library') {
-    const tabs = [...doc.querySelectorAll('[role=tab]')], rev = doc.getElementById('tab-review');
-    if (tabs.length === 2 && rev && /Review\s*&\s*rationale/.test(rev.textContent) && tabs.every(t => doc.getElementById(t.getAttribute('aria-controls')))) pass('Library has a “Review & rationale” tab wired to a tabpanel');
-    else fail('Review & rationale tab missing or not wired (aria-controls)');
-    const panel = doc.getElementById('panel-review');
-    if (panel.hidden) pass('review panel hidden until selected'); else fail('review panel visible on load');
-    rev.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    if (!panel.hidden && rev.getAttribute('aria-selected') === 'true' && doc.getElementById('panel-course').hidden) pass('clicking the tab shows the review panel and hides the course');
-    else fail('tab click did not switch panels');
-    rev.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    const tabs = [...doc.querySelectorAll('[role=tab]')], labTab = doc.getElementById('tab-lab');
+    if (tabs.length === 2 && labTab && /Propulsion Lab/.test(labTab.textContent) && tabs.every(t => doc.getElementById(t.getAttribute('aria-controls')))) pass('Library has Course and Propulsion Lab tabs wired to tabpanels');
+    else fail('Course/Lab tabs missing or not wired (aria-controls)');
+    const panel = doc.getElementById('panel-lab');
+    if (panel.hidden) pass('Lab tab panel is hidden until selected'); else fail('Lab tab panel visible on load');
+    labTab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    if (!panel.hidden && labTab.getAttribute('aria-selected') === 'true' && doc.getElementById('panel-course').hidden) pass('clicking the Lab tab reveals its panel and hides the course');
+    else fail('Lab tab click did not switch panels');
+    if (panel.textContent.includes('Thrust & efficiency') && panel.textContent.includes('Brayton sweep') && panel.querySelector('a[href="lab.html"]')) pass('Lab tab describes four simulations and links to the interactive lab');
+    else fail('Lab tab missing simulation overview or launch link');
+    if (!doc.getElementById('tab-review') && !doc.getElementById('panel-review') && !doc.body.textContent.includes('Review & rationale')) pass('Review & rationale section is removed from the app');
+    else fail('Review & rationale is still exposed in the app');
+    labTab.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
     if (doc.getElementById('tab-course').getAttribute('aria-selected') === 'true') pass('Home key moves to the first tab');
     else fail('keyboard tab navigation failed');
-    const links = [...panel.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
-    if (links.includes('../docs/CLAUDE_REVIEW_REPORT.md') && fs.existsSync(path.join(ROOT, 'docs/CLAUDE_REVIEW_REPORT.md'))) pass('review tab links to an existing docs/CLAUDE_REVIEW_REPORT.md');
-    else fail('review tab does not link to an existing report file');
-    if (panel.textContent.length > 2500) pass('review panel is substantive (' + panel.textContent.length + ' chars), not a placeholder'); else fail('review panel is too thin');
     const total = Number(doc.getElementById('sTotal').textContent), published = fs.readdirSync(path.join(ROOT, 'lessons')).filter(d => !d.startsWith('_') && fs.existsSync(path.join(ROOT, 'lessons', d, 'index.html'))).length;
     if (total === published) pass('library lesson total (' + total + ') equals published lesson folders'); else fail('library total ' + total + ' != ' + published + ' published lessons');
     const hrefs = [...doc.querySelectorAll('a.lesson[href]')].map(a => a.getAttribute('href'));
@@ -433,7 +433,7 @@ for (const p of pages) {
     if (!gone.length) pass('service-worker precache lists ' + shell.length + ' files and every one exists'); else fail('precache lists missing files: ' + gone.join(', '));
     const lessonDirs = fs.readdirSync(path.join(ROOT, 'lessons')).filter(d => !d.startsWith('_'));
     const unlisted = lessonDirs.filter(d => !sw.includes('lessons/' + d + '/index.html'));
-    if (!unlisted.length && sw.includes('./lab.html') && sw.includes('CLAUDE_REVIEW_REPORT.md')) pass('precache covers every lesson, the Lab and the review report'); else fail('precache is missing: ' + unlisted.concat(['lab/report?']).join(', '));
+    if (!unlisted.length && sw.includes('./lab.html') && sw.includes('./reader.html') && !sw.includes('CLAUDE_REVIEW_REPORT.md')) pass('precache covers every lesson, the Lab and the reader without bundling the removed review report'); else fail('precache is missing a course tool or still includes the review report: ' + unlisted.join(', '));
     const quotes = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources/anderson.json'), 'utf8'));
     if (quotes.status === 'chapter-level only' && !('quotes' in quotes)) pass('Anderson index remains chapter-level only (no invented quotes)'); else fail('Anderson index contains quotes — must be verified first');
     const man = lessonDirs.map(d => JSON.parse(fs.readFileSync(path.join(ROOT, 'lessons', d, 'manifest.json'), 'utf8'))).sort((a, b) => a.order - b.order).map(m => m.order);

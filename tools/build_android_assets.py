@@ -9,9 +9,8 @@ if OUT.exists():
     shutil.rmtree(OUT)
 OUT.mkdir(parents=True)
 for name in ("app", "lessons", "tools", "sources"):
-    shutil.copytree(ROOT / name, OUT / name, ignore=shutil.ignore_patterns("__pycache__", ".DS_Store"))
-(OUT / "docs").mkdir()
-shutil.copy2(ROOT / "docs/CLAUDE_REVIEW_REPORT.md", OUT / "docs/CLAUDE_REVIEW_REPORT.md")
+    ignore = shutil.ignore_patterns("__pycache__", ".DS_Store", "*.py", "*.mjs") if name == "tools" else shutil.ignore_patterns("__pycache__", ".DS_Store")
+    shutil.copytree(ROOT / name, OUT / name, ignore=ignore)
 # The Android entry point is app/index.html. These root aliases keep future
 # relative references to the repository's deployment redirects predictable.
 (OUT / "index.html").write_text(
