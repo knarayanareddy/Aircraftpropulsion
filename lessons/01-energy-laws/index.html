@@ -192,26 +192,77 @@
   </details>
 
   <h2>7. Check yourself</h2>
-  <div class="quiz" data-q="1">
-    <b>A compressor has ideal exit temperature 586 K and real exit 620 K, inlet 288 K. What is η<sub>c</sub>?</b>
-    <button class="opt" data-ok="1">0.90</button>
-    <button class="opt">1.00</button>
-    <button class="opt">0.78</button>
-    <div class="fb"></div>
+  <div class="quiz" data-quiz="1"
+       data-prompt="A compressor has isentropic exit temperature 586 K, real exit 620 K, inlet 288 K. What is η_c?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-figure="compWork" data-figure-args="{&quot;mode&quot;:&quot;eta&quot;}"
+        data-why-short="Correct — about 0.90."
+        data-why="η<sub>c</sub> = ΔT<sub>ideal</sub>/ΔT<sub>real</sub> = (586 − 288)/(620 − 288) = 298/332 = <b>0.898</b>. Note the two traps: using absolute temperatures as the ratio (586/620 = 0.945) is wrong because efficiency is about the <i>change</i>, not the level; and 0.78 is what you get if you divide the wrong way round or use the wrong denominator. The definition is always ideal rise over real rise for a compressor.">
+        0.90
+      </div>
+      <div class="quiz__opt"
+        data-figure="heatPath" data-figure-args="{&quot;cv&quot;:true}"
+        data-why-short="No — 1.00 would be the isentropic case."
+        data-why="An efficiency of 1.00 means the real exit equals the ideal exit, 586 K. But the real exit is 620 K — 34 K hotter than ideal. That extra 34 K is friction heating, purchased with extra compressor work, and it is exactly what an efficiency below 1.00 measures. Answering 1.00 means you have not yet connected ‘efficiency’ to ‘extra temperature rise’.">
+        1.00
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — this is the reciprocal."
+        data-why="0.78 is close to 332/298 = 1.11 turned upside down, which is the shape of the <i>turbine</i> definition. For a compressor the ideal rise sits in the numerator because you are asking ‘how much of the work I paid for actually went into pressure rather than heat’. Getting this upside down is the single most common error in the topic; keep the direction straight by remembering that a compressor always needs <i>more</i> work than ideal.">
+        0.78
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
   </div>
-  <div class="quiz" data-q="2">
-    <b>Combustion in a gas turbine is modelled as:</b>
-    <button class="opt">constant-volume heat addition</button>
-    <button class="opt" data-ok="1">constant-pressure heat addition</button>
-    <button class="opt">adiabatic work extraction</button>
-    <div class="fb"></div>
+  <div class="quiz" data-quiz="2"
+       data-prompt="In a gas turbine, combustion is modelled as:">
+    <div class="quiz__opts">
+      <div class="quiz__opt"
+        data-figure="heatPath" data-figure-args="{&quot;cv&quot;:true}"
+        data-why-short="No — that is the Otto cycle."
+        data-why="Constant-volume heat addition is the Otto cycle, which describes a reciprocating piston engine where the charge is trapped in a fixed volume. A gas turbine combustor is an <i>open duct</i> — the gas expands freely as it is heated, so pressure stays nearly constant while volume grows. Rolls-Royce ¶2-8 says the pressure ‘remains almost constant’. This single choice is what makes the gas turbine a Brayton cycle rather than an Otto cycle.">
+        constant-volume heat addition
+      </div>
+      <div class="quiz__opt" data-correct="true"
+        data-figure="heatPath" data-figure-args="{}"
+        data-why-short="Correct — Brayton is constant-pressure."
+        data-why="Gas expanding freely in an open duct does work against nothing, so its pressure does not rise: it accelerates and expands. The combustor is essentially a constant-pressure heater. This is more than pedantry — it is why the Brayton efficiency formula has the simple form 1 − PR<sup>−(γ−1)/γ</sup>, while Otto's depends on compression <i>ratio</i> rather than pressure ratio.">
+        constant-pressure heat addition
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — that is the turbine."
+        data-why="Adiabatic work extraction is the turbine leg (3 → 4). The question is about the combustor, where no shaft work is extracted at all — the only energy transfer is heat. Distinguishing ‘where heat is added’ from ‘where work is removed’ is the basic bookkeeping of the cycle; mixing them up will misplace every term in the energy balance.">
+        adiabatic work extraction
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
   </div>
-  <div class="quiz" data-q="3">
-    <b>You raise the pressure ratio at fixed T₃. Compressor work:</b>
-    <button class="opt">falls, so net output rises</button>
-    <button class="opt" data-ok="1">rises, but cycle efficiency rises faster</button>
-    <button class="opt">is unchanged</button>
-    <div class="fb"></div>
+  <div class="quiz" data-quiz="3"
+       data-prompt="You raise the pressure ratio at fixed T₃. What happens to compressor work?">
+    <div class="quiz__opts">
+      <div class="quiz__opt"
+        data-figure="compWork" data-figure-args="{&quot;mode&quot;:&quot;work&quot;,&quot;PR&quot;:12}"
+        data-why-short="No — it rises."
+        data-why="Compressor work is w<sub>c</sub> = c<sub>p</sub>T₁(PR<sup>(γ−1)/γ</sup> − 1)/η<sub>c</sub>, which increases monotonically with PR. It cannot fall, because compressing to a higher pressure always takes at least as much work. If it fell, engines could gain efficiency for free by cranking pressure ratio forever — which is precisely what the specific-work optimum prevents.">
+        falls, so net output rises
+      </div>
+      <div class="quiz__opt" data-correct="true"
+        data-figure="compWork" data-figure-args="{&quot;mode&quot;:&quot;eta&quot;}"
+        data-why-short="Correct — but efficiency still improves."
+        data-why="At fixed T₃, raising PR increases w<sub>c</sub> (as PR<sup>0.286</sup>) and also increases w<sub>t</sub>. Net work peaks at PR = √τ and then declines, but <i>efficiency</i> keeps climbing toward its asymptote because the heat input shrinks as T₂ rises. That is the split you must hold in your head: pressure ratio buys efficiency, temperature buys work, and the two optima are not the same point.">
+        rises, but cycle efficiency rises faster
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — nothing in the compressor is constant with PR."
+        data-why="w<sub>c</sub> depends explicitly on PR through T₂/T₁ = PR<sup>(γ−1)/γ</sup>. Only the <i>inlet conditions</i> are unchanged in this question. If compressor work were independent of pressure ratio, the back-work ratio would not climb with PR — and it does, which is the whole reason very high pressure ratios are hard (Lesson 04 §5).">
+        is unchanged
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
   </div>
 
   <h2>8. Flashcards</h2>
@@ -373,20 +424,6 @@ document.getElementById('checkBtn').addEventListener('click', ()=>{
   if(within && window.PropCite) window.PropCite.record('quiz','your-turn',true);
 });
 
-// ---------- quiz ----------
-document.querySelectorAll('.quiz').forEach(q=>{
-  q.querySelectorAll('.opt').forEach(b=>{
-    b.addEventListener('click', ()=>{
-      if(q.dataset.done) return;
-      const ok = b.hasAttribute('data-ok');
-      b.classList.add(ok?'right':'wrong');
-      if(!ok) q.querySelectorAll('.opt').forEach(o=>{ if(o.hasAttribute('data-ok')) o.classList.add('right'); });
-      q.dataset.done='1';
-      q.querySelector('.fb').innerHTML = ok ? '<span class="ok">✓ Right.</span>' : '<span class="no">✗</span> The green option is correct.';
-      if(window.PropCite) window.PropCite.record('quiz', q.dataset.q, ok);
-    });
-  });
-});
 
 // ---------- flashcards ----------
 document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('open')));
@@ -400,5 +437,7 @@ function updateProgress(){
 document.addEventListener('scroll', updateProgress, {passive:true});
 updateProgress();
 </script>
+<script src="../../tools/quiz.js"></script>
+<script src="../../tools/quizfigs.js"></script>
 </body>
 </html>

@@ -14,15 +14,17 @@
   const SELF = document.currentScript ? document.currentScript.src : location.href;
   // cite.js lives at /tools/cite.js; the reader is served from /app/books/reader.html.
   // Inline PDFs without a server (file://) also work via this relative hop.
-  const READER = SELF.replace(/tools\/cite\.js.*$/, 'app/books/reader.html');
+  const READER = SELF.replace(/tools\/cite\.js.*$/, 'app/reader.html');
 
-  function readerHref(book, page, quote) {
+  // Compact, stable deep link: ?c=<citation id>#<book>/<printed page>
+  // The reader looks the quote up in sources/index.json instead of carrying
+  // 200 characters of text in the URL.
+  function readerHref(book, page, citeId) {
     const b = BOOKS[book];
     if (!b) return '#';
-    const pdfPage = page ? page + b.offset : 1;
     let url = READER;
-    if (quote) url += '?q=' + encodeURIComponent(quote);   // query FIRST
-    url += '#' + book + '/' + pdfPage;                     // then the page hash
+    if (citeId) url += '?c=' + encodeURIComponent(citeId);
+    url += '#' + book + '/' + (page || 1);   // printed page; reader adds the measured offset
     return url;
   }
 
@@ -37,7 +39,7 @@
     if (data.para) loc.push('¶' + data.para);
     if (data.page) loc.push('p. ' + data.page);
     const locStr = loc.join(' · ') || 'chapter';
-    const href = readerHref(data.book, data.page, data.quote);
+    const href = readerHref(data.book, data.page, data.id || data.cite);
 
     const el = document.createElement('div');
     el.className = 'cite';
@@ -49,8 +51,10 @@
       (data.quote ? '<blockquote class="cite-quote">“' + data.quote + '”</blockquote>' : '') +
       (data.why ? '<div class="cite-why">' + data.why + '</div>' : '') +
       '<div class="cite-verified">' +
-        '<span class="dot"></span> verbatim text, book page ' + (data.page || '—') +
-        (data.para ? ' (¶' + data.para + ')' : '') +
+        '<span class="dot"></span> verbatim · ' + b.title +
+        ' · page ' + (data.page || '—') +
+        (data.para ? ' · ¶' + data.para : '') +
+        (data.id ? ' · <code style="opacity:.7">' + data.id + '</code>' : '') +
       '</div>';
     return el;
   }
@@ -72,7 +76,7 @@
       const key = host.getAttribute('data-cite');
       const data = (window.CITE_DATA || {})[key];
       if (!data) { host.textContent = '⚠ missing citation: ' + key; return; }
-      host.appendChild(renderCitation(Object.assign({ book: data.book }, data)));
+      host.appendChild(renderCitation(Object.assign({ book: data.book }, data, { id: key })));
     });
   }
 

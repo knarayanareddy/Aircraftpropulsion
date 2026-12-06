@@ -132,26 +132,75 @@
   </details>
 
   <h2>6. Check yourself</h2>
-  <div class="quiz" data-q="1">
-    <b>Air enters a duct at 100 m/s and leaves at 150 m/s. The duct's cross-section must:</b>
-    <button class="opt" data-ok="1">narrow</button>
-    <button class="opt">widen</button>
-    <button class="opt">stay constant</button>
-    <div class="fb"></div>
+  <div class="quiz" data-quiz="1"
+       data-prompt="Air enters a duct at 100 m/s and leaves at 150 m/s. What must the cross-section do?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-figure="ductNum" data-figure-args="{&quot;v1&quot;:100,&quot;v2&quot;:150}"
+        data-why-short="Correct — it narrows."
+        data-why="For subsonic flow, dA/A = (M² − 1)·dV/V. With M < 1 the bracket is negative, so a positive dV (accelerating from 100 to 150 m/s) requires a negative dA — the duct must narrow. This is the familiar nozzle shape. Rolls-Royce ¶2-13 describes the convergent duct as the means of accelerating the gas. Sanity check with continuity: ρAV is constant, and accelerating subsonic flow loses density more slowly than it gains velocity, so A must fall.">
+        narrow
+      </div>
+      <div class="quiz__opt"
+        data-figure="ductNum" data-figure-args="{&quot;v1&quot;:100,&quot;v2&quot;:150,&quot;narrow&quot;:false}"
+        data-why-short="No — that is the supersonic rule."
+        data-why="A widening duct accelerates <i>supersonic</i> flow. At 100–150 m/s the flow is around M = 0.3–0.45, firmly subsonic. Applying the supersonic rule here would build a diffuser where a nozzle was needed, and the air would slow down instead of speeding up. This is the single most common sign error in compressible flow — always check M before choosing the geometry.">
+        widen
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — constant area cannot accelerate this flow."
+        data-why="With A constant, continuity requires ρV constant. Accelerating from 100 to 150 m/s would need the density to fall by a third in a duct where, at these speeds, it barely changes at all. A constant-area duct at M = 0.4 does nothing to the flow except add a little friction. Changing speed at constant area is not a design option — it is a contradiction with continuity.">
+        stay constant
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
   </div>
-  <div class="quiz" data-q="2">
-    <b>Bypass ratio is defined as:</b>
-    <button class="opt">fan diameter / core diameter</button>
-    <button class="opt" data-ok="1">bypass mass flow / core mass flow</button>
-    <button class="opt">bypass pressure / core pressure</button>
-    <div class="fb"></div>
+  <div class="quiz" data-quiz="2"
+       data-prompt="Bypass ratio is defined as:">
+    <div class="quiz__opts">
+      <div class="quiz__opt"
+        data-why-short="No — that is a diameter ratio."
+        data-why="Fan diameter and core diameter are <i>geometric</i> quantities. Bypass ratio is a <i>mass-flow</i> quantity, and the two are related but not equal — a fan with 5× the core diameter might pass 9× the mass flow, because the annulus area scales with diameter squared and the bypass duct has a different velocity. Confusing them will mis-size an engine by a large factor.">
+        fan diameter / core diameter
+      </div>
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — it is a mass-flow ratio."
+        data-why="BPR = ṁ<sub>bypass</sub>/ṁ<sub>core</sub>. Rolls-Royce ¶2-18 defines it this way, and ¶3-22 notes that a given flow per unit area sets the frontal area for that mass flow — which is why high-bypass engines are physically large. BPR is the single number that best characterises a turbofan's cycle: it sets the exhaust velocity, and therefore the propulsive efficiency.">
+        bypass mass flow / core mass flow
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — pressures are nearly equal across the split."
+        data-why="The bypass and core streams leave the fan at essentially the <i>same</i> pressure; that is what makes the fan a single-stage device with one delivery pressure. The ratio of their pressures is therefore close to 1 and carries no information. Bypass ratio is about how the fan's mass flow is <i>divided</i>, not about pressure.">
+        bypass pressure / core pressure
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
   </div>
-  <div class="quiz" data-q="3">
-    <b>At 11 km the same fan passes far less air because:</b>
-    <button class="opt">the fan spins slower</button>
-    <button class="opt" data-ok="1">air density is lower</button>
-    <button class="opt">the air is hotter</button>
-    <div class="fb"></div>
+  <div class="quiz" data-quiz="3"
+       data-prompt="At 11 km the same fan passes far less air. Why?">
+    <div class="quiz__opts">
+      <div class="quiz__opt"
+        data-figure="lapseBars" data-figure-args="{&quot;sea&quot;:true}"
+        data-why-short="No — the fan's mechanical speed is unchanged."
+        data-why="The fan turns at the same rpm for a given throttle setting; what changes is the <i>mass</i> of each cubic metre of air it sweeps. At 11 km the air is roughly a third as dense as at sea level, so the same swept volume delivers a third of the mass flow. Blaming the fan speed would send you looking for a mechanical fault that is not there.">
+        the fan spins slower
+      </div>
+      <div class="quiz__opt" data-correct="true"
+        data-figure="lapseBars" data-figure-args="{}"
+        data-why-short="Correct — density falls with altitude."
+        data-why="ṁ = ρAV. A and V are set by the fan and the flight condition, but ρ at 11 km is about 0.36 kg/m³ against 1.225 at sea level — a factor of 3.4. This is why thrust falls with altitude far faster than either pressure or temperature, and why an engine rated at 120 kN at sea level delivers perhaps 25–30 kN at cruise.">
+        air density is lower
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — the air is colder, not hotter."
+        data-why="At 11 km the ISA temperature is about 217 K, some 70 K <i>colder</i> than at sea level. Colder air is actually denser per unit pressure, so temperature is working weakly <i>against</i> the density loss, not causing it. The dominant effect is the pressure fall from 101.3 kPa to 22.7 kPa, which the ideal gas law turns directly into a density fall.">
+        the air is hotter
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
   </div>
 
   <h2>7. Flashcards</h2>
@@ -280,19 +329,6 @@ document.getElementById('checkBtn').addEventListener('click', ()=>{
 });
 
 // quiz
-document.querySelectorAll('.quiz').forEach(q=>{
-  q.querySelectorAll('.opt').forEach(b=>{
-    b.addEventListener('click', ()=>{
-      if(q.dataset.done) return;
-      const ok = b.hasAttribute('data-ok');
-      b.classList.add(ok?'right':'wrong');
-      if(!ok) q.querySelectorAll('.opt').forEach(o=>{ if(o.hasAttribute('data-ok')) o.classList.add('right'); });
-      q.dataset.done='1';
-      q.querySelector('.fb').innerHTML = ok ? '<span class="ok">✓ Right.</span>' : '<span class="no">✗</span> Green is correct.';
-      if(window.PropCite) window.PropCite.record('quiz', q.dataset.q, ok);
-    });
-  });
-});
 
 // flashcards + progress
 document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('open')));
@@ -303,5 +339,7 @@ function updateProgress(){
 }
 document.addEventListener('scroll', updateProgress, {passive:true}); updateProgress();
 </script>
+<script src="../../tools/quiz.js"></script>
+<script src="../../tools/quizfigs.js"></script>
 </body>
 </html>

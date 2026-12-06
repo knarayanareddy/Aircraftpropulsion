@@ -72,22 +72,27 @@ for (const p of pages) {
     else pass(citeHosts.length + ' citation cards mounted');
     const links = citeHosts.map(h => h.querySelector('.cite-open')?.getAttribute('href')).filter(Boolean);
     if (links.length) {
-      const bad = links.filter(h => !/books\/reader\.html\?q=.*#(rollsroyce|anderson)\/\d+$/.test(decodeURIComponent(h)));
+      // current form: ../../app/reader.html?c=<citeId>#<book>/<printedPage>
+      const bad = links.filter(h => !/app\/reader\.html\?c=[a-z0-9-]+#(rollsroyce|anderson)\/\d+$/.test(decodeURIComponent(h)));
       if (bad.length) fail('bad reader links: ' + bad[0]);
-      else pass('reader deep-links well-formed (e.g. ' + links[0].replace(/^.*books/, 'books') + ')');
+      else pass(links.length + ' reader deep-links well-formed (?c= form, e.g. '
+        + decodeURIComponent(links[0]).replace(/^.*app\/reader\.html/, 'app/reader.html') + ')');
     }
   }
 
   // quiz interaction
   const quiz = doc.querySelector('.quiz');
   if (quiz) {
-    const right = quiz.querySelector('.opt[data-ok]');
+    const right = quiz.querySelector('.opt[data-ok]') || quiz.querySelector('.quiz__opt[data-correct="true"]');
     right.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    if (!right.classList.contains('right')) fail('quiz correct answer did not highlight');
-    else pass('quiz answering works');
+    const lit = right.classList.contains('right') || right.classList.contains('is-right');
+    const why = quiz.querySelector('.quiz__why, .why');
+    if (!lit) fail('quiz correct answer did not highlight');
+    else if (why && why.hasAttribute('hidden')) fail('quiz feedback panel stayed hidden');
+    else pass('quiz answering works' + (why ? ' (+ reasoning shown)' : ''));
   }
 
-  // worked steps
+  // worked steps — classic #revealBtn first, then the generic [data-reveal] pattern
   const reveal = doc.getElementById('revealBtn');
   if (reveal) {
     const before = doc.querySelectorAll('.step.on').length;
@@ -95,6 +100,33 @@ for (const p of pages) {
     const after = doc.querySelectorAll('.step.on').length;
     if (after !== before + 1) fail('reveal advanced ' + (after - before) + ' steps (expected 1)');
     else pass('step-through worked problem works (' + after + ' visible)');
+  } else {
+    const btn = doc.querySelector('[data-reveal]');
+    if (btn) {
+      const host = doc.getElementById(btn.getAttribute('data-reveal'));
+      const before = host.querySelectorAll('.step.on').length;
+      btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+      const after = host.querySelectorAll('.step.on').length;
+      if (after !== before + 1) fail('data-reveal advanced ' + (after - before) + ' steps (expected 1)');
+      else {
+        const problems = doc.querySelectorAll('.steps[id]').length;
+        pass('step-through works (' + problems + ' worked problems, advanced 1 → ' + after + ')');
+      }
+    }
+  }
+
+  // reasoned quizzes: every option must carry its own explanation
+  const quizzes = [...doc.querySelectorAll('.quiz[data-quiz]')];
+  if (quizzes.length) {
+    let bare = 0, total = 0;
+    quizzes.forEach(q => {
+      [...q.querySelectorAll('.quiz__opt')].forEach(o => {
+        total++;
+        if (!o.getAttribute('data-why') || !o.getAttribute('data-why-short')) bare++;
+      });
+    });
+    if (bare) fail(bare + ' of ' + total + ' quiz options have no reasoning text');
+    else pass(quizzes.length + ' quizzes, all ' + total + ' options reasoned');
   }
 
   // sliders

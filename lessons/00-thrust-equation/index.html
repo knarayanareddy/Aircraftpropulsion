@@ -124,27 +124,76 @@
   <!-- STEP 4: QUIZ -->
   <section class="card" id="step4">
     <h2>4 · Check Yourself</h2>
-    <div class="quiz-q" data-q="1">
-      <p><b>Q1.</b> You double ṁ but halve V<sub>e</sub> (same power-ish). What happens to thrust (static, ideal)?</p>
-      <button class="opt" data-c="0">Doubles</button>
-      <button class="opt" data-c="0">Halves</button>
-      <button class="opt" data-c="1">Stays the same</button>
-      <div class="feedback"></div>
+    <div class="quiz" data-quiz="1"
+       data-prompt="You double ṁ but halve V_e (roughly the same jet power). What happens to static thrust?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-figure="jetPlume" data-figure-args="{&quot;fast&quot;:false}"
+        data-why-short="Correct — it stays the same."
+        data-why="F = ṁV<sub>e</sub>, so doubling one and halving the other leaves the product unchanged. This is the cleanest demonstration that thrust is a <i>momentum</i> quantity: you can buy the same thrust with a small mass at high speed or a large mass at low speed. What <i>does</i> change is the kinetic energy deposited in the jet, which is ½ṁV<sub>e</sub>² — and that doubles. So the large-slow jet delivers the same thrust for less energy, which is the entire argument for high-bypass. Rolls-Royce ¶1-9 makes both points in one paragraph.">
+        stays the same
+      </div>
+      <div class="quiz__opt"
+        data-figure="jetPlume" data-figure-args="{&quot;fast&quot;:true}"
+        data-why-short="No — F = ṁV_e is unchanged."
+        data-why="Doubling ṁ and halving V<sub>e</sub> gives F = (2ṁ)(V<sub>e</sub>/2) = ṁV<sub>e</sub>, exactly the original value. If thrust doubled while jet power stayed the same, you would be getting free momentum. What actually doubles is the wasted kinetic energy ½ṁV<sub>e</sub>², which is why the large-slow option is the efficient one despite identical thrust.">
+        doubles
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — the product is what matters."
+        data-why="F = ṁV<sub>e</sub> is a product of the two quantities, so halving either one halves the thrust and doubling either one doubles it. Holding the product constant while changing the split gives the <i>same</i> thrust. This is the simplest possible check of whether you are thinking in momentum or in speed alone.">
+        halves
+      </div>
     </div>
-    <div class="quiz-q" data-q="2">
-      <p><b>Q2.</b> Why does a high-bypass turbofan (big fan, slow exhaust) use less fuel than a turbojet for the same thrust?</p>
-      <button class="opt" data-c="0">It burns fuel faster</button>
-      <button class="opt" data-c="1">It moves more air, slower — less wasted kinetic energy in the jet</button>
-      <button class="opt" data-c="0">It has no turbine</button>
-      <div class="feedback"></div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
+    <div class="quiz" data-quiz="2"
+       data-prompt="Why does a high-bypass turbofan use less fuel than a turbojet for the same thrust?">
+    <div class="quiz__opts">
+      <div class="quiz__opt"
+        data-figure="jetPlume" data-figure-args="{&quot;fast&quot;:true}"
+        data-why-short="No — it burns fuel more slowly."
+        data-why="Specific fuel consumption is fuel mass per unit thrust per unit time, and the whole point of the turbofan is that its SFC is <i>lower</i>. If it burned fuel faster for the same thrust it would be a worse engine, and eighty years of development would have gone in the wrong direction. The mechanism is thermodynamic, not a matter of fuel rate.">
+        it burns fuel faster
+      </div>
+      <div class="quiz__opt" data-correct="true"
+        data-figure="jetPlume" data-figure-args="{&quot;fast&quot;:false}"
+        data-why-short="Correct — large mass, low velocity, less wasted KE."
+        data-why="Propulsive efficiency η<sub>p</sub> = 2V₀/(V₀ + Vⱼ) rises as Vⱼ approaches V₀. A high-bypass fan achieves a given thrust with a large mass flow accelerated only slightly, so the exhaust carries away far less residual kinetic energy than a turbojet's fast jet. Rolls-Royce ¶1-9: ‘by lowering the jet velocity relative to the atmosphere a higher propulsive efficiency is obtained’. The price is a large fan, which is why the trend stops somewhere around 12:1.">
+        it moves more air, slower — less wasted kinetic energy in the jet
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — it has a turbine, and a demanding one."
+        data-why="Every turbofan has a turbine that drives both the core compressor and the fan; in a high-bypass engine the low-pressure turbine may extract tens of megawatts. If anything the turbine is the hardest-working component, because the fan absorbs so much power. The efficiency advantage comes from the <i>exhaust velocity</i>, not from omitting hardware.">
+        it has no turbine
+      </div>
     </div>
-    <div class="quiz-q" data-q="3">
-      <p><b>Q3.</b> The pressure term (p<sub>e</sub>−p<sub>0</sub>)·A<sub>e</sub> matters when…</p>
-      <button class="opt" data-c="0">Always, equally</button>
-      <button class="opt" data-c="1">The nozzle is not perfectly expanded (e.g. at altitude)</button>
-      <button class="opt" data-c="0">Never</button>
-      <div class="feedback"></div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
+    <div class="quiz" data-quiz="3"
+       data-prompt="The pressure term (p_e − p_0)·A_e matters when…">
+    <div class="quiz__opts">
+      <div class="quiz__opt"
+        data-why-short="No — it vanishes when the nozzle is perfectly expanded."
+        data-why="If the nozzle expands the gas exactly to ambient pressure, p<sub>e</sub> = p<sub>0</sub> and the term is identically zero. It is not ‘always equal’; it is always <i>present in the equation</i> but frequently negligible in magnitude. Saying it always matters equally would rob you of the ability to judge when to keep it and when to drop it.">
+        always, equally
+      </div>
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — when the nozzle is not perfectly expanded."
+        data-why="A choked convergent nozzle at altitude is over-expanded relative to ambient in the sense that p<sub>e</sub> can differ from p<sub>0</sub>; a convergent-divergent nozzle at low altitude may be under-expanded. In either case (p<sub>e</sub> − p<sub>0</sub>)A<sub>e</sub> is a real contribution to thrust and can be several percent of the total. Rolls-Royce ¶2-12 includes the term explicitly for this reason. It is the term that makes nozzle pressure ratio a design variable and not just a consequence.">
+        the nozzle is not perfectly expanded (e.g. at altitude)
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — that throws away a real force."
+        data-why="At the design point of a fixed nozzle the term is often small, but at off-design conditions — high altitude, afterburning, or a badly matched C-D nozzle — it can be worth several percent of thrust. Discarding it is a modelling shortcut, not a physical truth. The term is also what makes thrust reverse and vectoring possible, because both work by redirecting or blocking the exhaust momentum and pressure.">
+        never
+      </div>
     </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
   </section>
 
   <!-- STEP 5: FLASHCARDS -->
@@ -248,23 +297,6 @@
   [mdot,ve,v0].forEach(el=>el.addEventListener('input',update));
   update(); draw();
 
-  // --- quiz ---
-  const answers={1:'✓ Correct — F = ṁ·Vₑ, so 2×ṁ and ½Vₑ cancel. Same thrust, different efficiency (more air = less jet waste).',
-                 2:'✓ Correct — moving a large mass slowly wastes less kinetic energy than a small mass very fast. That is the whole turbofan idea.',
-                 3:'✓ Correct — when pₑ ≠ p₀ (under/over-expanded nozzle), the pressure force adds (or subtracts) thrust.'};
-  document.querySelectorAll('.quiz-q').forEach(q=>{
-    const fb=q.querySelector('.feedback');
-    q.querySelectorAll('.opt').forEach(btn=>{
-      btn.addEventListener('click',()=>{
-        q.querySelectorAll('.opt').forEach(b=>{b.classList.remove('correct','wrong'); b.disabled=false;});
-        const ok=btn.dataset.c==='1';
-        btn.classList.add(ok?'correct':'wrong');
-        fb.textContent= ok? answers[q.dataset.q] : '✗ Not quite — re-read the equation above and try again.';
-        fb.className='feedback show '+(ok?'ok':'no');
-        if(ok) complete(4);
-      });
-    });
-  });
 </script>
 <script type="application/json" id="citeData">
 {
@@ -317,5 +349,7 @@
     <a href="../01-energy-laws/index.html" style="background:#4cc9f0;color:#04202e;font-weight:800;border-radius:10px;padding:12px 16px;text-decoration:none">Next: 01 Energy →</a>
   </div>
 </div>
+<script src="../../tools/quiz.js"></script>
+<script src="../../tools/quizfigs.js"></script>
 </body>
 </html>

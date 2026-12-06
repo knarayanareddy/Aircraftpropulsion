@@ -13,127 +13,198 @@
 
   <header class="masthead">
     <span class="masthead__kicker"><b>Module B</b> · Air-breathing engines</span>
-    <span class="masthead__n">Lesson 04 · ~14 min</span>
+    <span class="masthead__n">Lesson 04 · ~35 min · 5 problems</span>
   </header>
 
   <h1>The cycle everything else<br>is built on</h1>
-  <p class="deck">Four processes, two of them isentropic, and one number — pressure ratio — that decides whether the engine works at all.</p>
+  <p class="deck">Four processes, one ratio. By the end of this you should be able to derive the efficiency formula, find the pressure ratio that maximises specific work, and explain why a real engine is designed somewhere between the two.</p>
 
-  <p>You already have the pieces. Lesson 01 gave you <b>work is c<sub>p</sub>ΔT</b>; Lesson 03 gave you <b>isentropic relations and choking</b>. A gas turbine is what happens when you bolt them end to end and send the same air through all four.</p>
+  <div class="note">
+    <span class="note__lab">Prerequisites &amp; what you should already have</span>
+    From Lesson 01: <b>w = c<sub>p</sub>ΔT</b> and η<sub>c</sub> = ΔT<sub>ideal</sub>/ΔT<sub>real</sub>. From Lesson 03: <b>T₂/T₁ = (p₂/p₁)<sup>(γ−1)/γ</sup></b> for isentropic flow, and the definition of total temperature. If either is shaky, reread those two before continuing — everything below is built on them.
+  </div>
 
-  <figure>
-    <div class="fig__frame">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 118" role="img" aria-label="The four processes of the Brayton cycle in sequence">
-        <line x1="24" y1="64" x2="536" y2="64" stroke="#7c7d83" stroke-width="0.8" stroke-dasharray="3 3"/>
-        <g font-family="ui-monospace, monospace">
-          <!-- stations -->
-          <g fill="#efeade" stroke="#a63d1f" stroke-width="1.3">
-            <circle cx="70" cy="64" r="9"/><circle cx="196" cy="64" r="9"/>
-            <circle cx="322" cy="64" r="9"/><circle cx="448" cy="64" r="9"/>
-          </g>
-          <g font-size="10" font-weight="600" fill="#16171a" text-anchor="middle">
-            <text x="70" y="67.5">1</text><text x="196" y="67.5">2</text>
-            <text x="322" y="67.5">3</text><text x="448" y="67.5">4</text>
-          </g>
-          <!-- process labels -->
-          <g font-size="9.5" fill="#4a4b50" text-anchor="middle">
-            <text x="133" y="42">compression</text>
-            <text x="259" y="42">heat addition</text>
-            <text x="385" y="42">expansion</text>
-          </g>
-          <g font-size="8" fill="#7c7d83" text-anchor="middle">
-            <text x="133" y="90">work in</text>
-            <text x="259" y="90">burning fuel</text>
-            <text x="385" y="90">work out</text>
-          </g>
-          <!-- arrows on the arcs -->
-          <g stroke="#1f5f6b" stroke-width="1.5" fill="none">
-            <path d="M 79 64 L 187 64" marker-end="url(#ar)"/>
-            <path d="M 205 64 L 313 64" marker-end="url(#ar)"/>
-            <path d="M 331 64 L 439 64" marker-end="url(#ar)"/>
-          </g>
-          <text x="70" y="104" font-size="8" fill="#7c7d83" text-anchor="middle">cold</text>
-          <text x="448" y="104" font-size="8" fill="#7c7d83" text-anchor="middle">hot</text>
-          <defs>
-            <marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
-              <path d="M0,0 L8,4 L0,8 z" fill="#1f5f6b"/>
-            </marker>
-          </defs>
-        </g>
-      </svg>
-    </div>
-    <figcaption><span class="fignum">Fig. 4.0</span><span>The whole engine in one line. Air goes in cold, gets squeezed, gets burnt, gets expanded, and leaves hot. Everything else in Modules B–C is a refinement of this.</span></figcaption>
-  </figure>
+  <h2><span class="sec">01</span>What a cycle is, and why we draw it four ways</h2>
 
-  <p>Rolls-Royce states the energy ledger plainly — this is the sentence the whole module rests on:</p>
+  <p>A gas turbine is an <b>open</b> cycle: air is drawn from the atmosphere, burnt, and exhausted. But since the last process returns the gas to the same pressure it started at, we can model it as a <b>closed</b> cycle for analysis — the same air going round and round. That substitution is legitimate precisely because the working fluid is returned to its initial pressure, and it buys us the entire apparatus of classical thermodynamics.</p>
+
+  <p>Four standard representations, and what each one is good for:</p>
+
+  <div class="fig__frame" style="margin:1.2rem 0">
+    <table style="width:100%;border-collapse:collapse;font-size:.84rem">
+      <tr>
+        <th style="text-align:left;padding:.4rem 0;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--ink-3)">DIAGRAM</th>
+        <th style="text-align:left;padding:.4rem 0;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--ink-3)">SHOWS CLEARLY</th>
+        <th style="text-align:left;padding:.4rem 0;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--ink-3)">HIDES</th>
+      </tr>
+      <tr><td style="padding:.5rem 0;border-bottom:1px solid var(--rule-soft)"><b>p–v</b></td><td style="padding:.5rem 0;border-bottom:1px solid var(--rule-soft)">area = work directly</td><td style="padding:.5rem 0;border-bottom:1px solid var(--rule-soft)">heat, and irreversibility</td></tr>
+      <tr><td style="padding:.5rem 0;border-bottom:1px solid var(--rule-soft)"><b>T–s</b></td><td style="padding:.5rem 0;border-bottom:1px solid var(--rule-soft)">area = heat; entropy growth = loss</td><td style="padding:.5rem 0;border-bottom:1px solid var(--rule-soft)">pressures explicitly</td></tr>
+      <tr><td style="padding:.5rem 0;border-bottom:1px solid var(--rule-soft)"><b>h–s</b></td><td style="padding:.5rem 0;border-bottom:1px solid var(--rule-soft)">real fluids, variable c<sub>p</sub></td><td style="padding:.5rem 0;border-bottom:1px solid var(--rule-soft)">nothing much — this is what CFD uses</td></tr>
+      <tr><td style="padding:.5rem 0"><b>T–s with station numbers</b></td><td style="padding:.5rem 0">links the cycle to physical hardware</td><td style="padding:.5rem 0">—</td></tr>
+    </table>
+  </div>
+
+  <p>We will spend most of this lesson on <b>T–s</b>, because it shows heat, work <i>and</i> loss in the same picture, and because the shape of the diagram is what tells you immediately whether an engine concept is sound.</p>
+
+  <h2><span class="sec">02</span>The four processes, stated properly</h2>
+
+  <p>Textbook treatments call it the <b>Brayton</b> cycle, or Joule cycle, after the same George Brayton and James Joule whose names attach to the constant-pressure combustion engine and the first law. Rolls-Royce's own description is refreshingly direct about the energy ledger:</p>
 
   <div class="citation" data-cite="rr2-7-heat-work"></div>
 
-  <h2><span class="sec">01</span>Four processes, two of them free</h2>
-
-  <p>Textbook treatments call it the <b>Brayton cycle</b> (or Joule cycle). Two of its four steps are adiabatic and reversible — isentropic — which means you can move along them with a single exponent. The other two are pure bookkeeping.</p>
-
-  <div class="eq">
-    1 → 2 &nbsp; isentropic compression &nbsp; &nbsp; <em>T₂/T₁ = PR<sup>(γ−1)/γ</sup></em>
-    <span class="gloss">the compressor; work in, no heat exchanged</span>
-  </div>
-  <div class="eq">
-    2 → 3 &nbsp; constant-pressure heat addition &nbsp; &nbsp; <em>q<sub>in</sub> = c<sub>p</sub>(T₃ − T₂)</em>
-    <span class="gloss">the combustor; this is what makes it a Brayton cycle and not an Otto cycle</span>
-  </div>
-  <div class="eq">
-    3 → 4 &nbsp; isentropic expansion &nbsp; &nbsp; <em>T₄/T₃ = (1/PR)<sup>(γ−1)/γ</sup></em>
-    <span class="gloss">the turbine; work out</span>
-  </div>
-  <div class="eq">
-    4 → 1 &nbsp; constant-pressure heat rejection &nbsp; &nbsp; <em>q<sub>out</sub> = c<sub>p</sub>(T₄ − T₁)</em>
-    <span class="gloss">the exhaust; the half nobody invites to the party</span>
-  </div>
-
-  <p>That constant-pressure combustor is not a modelling convenience. It is what actually happens, and Rolls-Royce says so in the same paragraph as the temperature rise:</p>
+  <h3>State the assumptions, because they matter later</h3>
+  <p>The standard (cold-air-standard) analysis assumes:</p>
+  <ol>
+    <li><b>Fixed c<sub>p</sub></b> at about 1005 J/(kg·K) for cold air, 1150 for hot gas. Real c<sub>p</sub> rises with temperature by about 10% across the cycle — we will treat this as a correction later, not a foundation.</li>
+    <li><b>Ideal gas</b> behaviour. Fair at engine pressures; fails near the critical point, which we never approach.</li>
+    <li><b>Steady flow</b> through every component, so the steady-flow energy equation applies.</li>
+    <li><b>Constant pressure</b> combustion. This is not an idealisation — it is what happens, and it is what makes the cycle Brayton rather than Otto:</li>
+  </ol>
 
   <div class="citation" data-cite="rr2-8-combustion-const-p"></div>
 
-  <h2><span class="sec">02</span>Thermal efficiency, and why pressure ratio wins</h2>
-
-  <p>Define thermal efficiency as net work out over heat in. Substituting the four relations gives the clean result:</p>
+  <p>Now the four legs, each with the reason it has the shape it does:</p>
 
   <div class="eq">
-    η<sub>th</sub> = 1 − <em>1 / PR<sup>(γ−1)/γ</sup></em>
-    <span class="gloss">ideal cycle, perfect components</span>
+    1 → 2 &nbsp; isentropic compression &nbsp;&nbsp; <em>T₂/T₁ = PR<sup>(γ−1)/γ</sup></em>
+    <span class="gloss">Adiabatic and reversible. No heat crosses the casing, and friction is neglected — so entropy is constant and the line is vertical on T–s. Real compressors lean right (see §4).</span>
   </div>
 
-  <p>Read that carefully, because it is counter-intuitive: <b>efficiency does not depend on how hot you burn</b>. It depends only on pressure ratio. Burning hotter gives you more work per kilogram, but it raises the heat input by the same proportion — the ratio does not move.</p>
+  <div class="eq">
+    2 → 3 &nbsp; heat addition at constant pressure &nbsp;&nbsp; <em>q<sub>in</sub> = c<sub>p</sub>(T₃ − T₂)</em>
+    <span class="gloss">The combustor. Pressure is very nearly constant because it is an open duct with no confinement: the gas expands freely as it is heated. On T–s this is a curve whose slope is dT/ds = T/c<sub>p</sub>, so it steepens as temperature rises — not a straight line.</span>
+  </div>
+
+  <div class="eq">
+    3 → 4 &nbsp; isentropic expansion &nbsp;&nbsp; <em>T₄/T₃ = (1/PR)<sup>(γ−1)/γ</sup></em>
+    <span class="gloss">The turbine. Same pressure ratio the compressor worked against — this symmetry is the key to the whole cycle.</span>
+  </div>
+
+  <div class="eq">
+    4 → 1 &nbsp; heat rejection at constant pressure &nbsp;&nbsp; <em>q<sub>out</sub> = c<sub>p</sub>(T₄ − T₁)</em>
+    <span class="gloss">Not a component. This is the exhaust mixing with the atmosphere, which happens at constant (ambient) pressure. It is 40–60% of the fuel energy, and it is the reason gas turbines need a large exhaust.</span>
+  </div>
 
   <div class="note">
-    <span class="note__lab">What this means in practice</span>
-    <b>Pressure ratio is the efficiency lever; turbine entry temperature is the power lever.</b> That is why the history of the jet engine is largely a history of both climbing together: Rolls-Royce's early centrifugal compressors managed about 4:1, while a modern Trent runs past 40:1.
+    <span class="note__lab">A subtlety worth catching now</span>
+    Because compression and expansion pass through the <b>same</b> pressure ratio, T₄/T₁ = T₃/T₂. Rearranging gives T₃/T₄ = T₂/T₁ — the cycle is <b>thermodynamically symmetric</b>. This single fact generates most of the neat results in the next two sections, including the maximum-work pressure ratio.
   </div>
 
-  <p>There is a catch, and it is the one you hit in the lab below. Higher pressure ratio also means more compressor work, and if the turbine cannot supply it, the engine produces nothing.</p>
+  <h2><span class="sec">03</span>Efficiency: derive it, don't recall it</h2>
 
-  <h2><span class="sec">03</span>The cycle as a picture</h2>
+  <p>Thermal efficiency is net work over heat supplied. Write everything as enthalpies and the derivation is four lines:</p>
 
-  <p>A temperature–entropy diagram shows both the work and the loss. The enclosed area is net work; the horizontal lean of the compression and expansion lines is entropy being generated by friction. Both are computed from the relations above, at PR = 12 and T₃ = 1500 K:</p>
+  <div class="eq" style="text-align:left;padding-left:1rem">
+    η<sub>th</sub> = w<sub>net</sub> / q<sub>in</sub><br>
+    &nbsp;&nbsp; = [c<sub>p</sub>(T₃ − T₄) − c<sub>p</sub>(T₂ − T₁)] / [c<sub>p</sub>(T₃ − T₂)]<br>
+    &nbsp;&nbsp; = 1 − (T₄ − T₁)/(T₃ − T₂) &nbsp;&nbsp;<span class="gloss" style="display:inline">after cancelling c<sub>p</sub> and regrouping</span>
+  </div>
+
+  <p>Now use the symmetry fact above, T₄/T₁ = T₃/T₂, to write T₄ = T₁(T₃/T₂). Substituting and factoring:</p>
+
+  <div class="eq">
+    (T₄ − T₁)/(T₃ − T₂) = T₁/T₂ &nbsp;&nbsp;therefore&nbsp;&nbsp; η<sub>th</sub> = 1 − <em>T₁/T₂</em>
+  </div>
+
+  <p>And since T₂/T₁ = PR<sup>(γ−1)/γ</sup>:</p>
+
+  <div class="eq" style="border-top:2px solid var(--accent);border-bottom:2px solid var(--accent)">
+    η<sub>th,Brayton</sub> = 1 − <em>1 / PR<sup>(γ−1)/γ</sup></em>
+    <span class="gloss">ideal cycle · γ = 1.4 gives exponent 0.2857</span>
+  </div>
+
+  <p>Read that result carefully, because it is genuinely counter-intuitive and it is the single most examinable fact in the module: <b>efficiency does not depend on how hot you burn.</b> Burn hotter and you get more work per kilogram of air, but you must also supply proportionally more heat, and the ratio does not move.</p>
+
+  <p>Numbers, so this stops being abstract:</p>
+
+  <div class="fig__frame" style="margin:1.2rem 0">
+    <table style="width:100%;border-collapse:collapse;font-size:.84rem">
+      <tr>
+        <th style="text-align:left;padding:.4rem 0;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--ink-3)">PRESSURE RATIO</th>
+        <th style="text-align:right;padding:.4rem 0;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--ink-3)">IDEAL η<sub>th</sub></th>
+        <th style="text-align:left;padding:.4rem 0 .4rem .9rem;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;color:var(--ink-3)">TYPICAL OF</th>
+      </tr>
+      <tr><td style="padding:.45rem 0;border-bottom:1px solid var(--rule-soft)">4</td><td style="padding:.45rem 0;text-align:right;border-bottom:1px solid var(--rule-soft);font-family:var(--mono)">32.7 %</td><td style="padding:.45rem 0 .45rem .9rem;border-bottom:1px solid var(--rule-soft)">Whittle's early centrifugal engines</td></tr>
+      <tr><td style="padding:.45rem 0;border-bottom:1px solid var(--rule-soft)">12</td><td style="padding:.45rem 0;text-align:right;border-bottom:1px solid var(--rule-soft);font-family:var(--mono)">50.8 %</td><td style="padding:.45rem 0 .45rem .9rem;border-bottom:1px solid var(--rule-soft)">1960s turbojets, small turboprops</td></tr>
+      <tr><td style="padding:.45rem 0;border-bottom:1px solid var(--rule-soft)">25</td><td style="padding:.45rem 0;text-align:right;border-bottom:1px solid var(--rule-soft);font-family:var(--mono)">60.1 %</td><td style="padding:.45rem 0 .45rem .9rem;border-bottom:1px solid var(--rule-soft)">1970s–80s high-bypass turbofans</td></tr>
+      <tr><td style="padding:.45rem 0;border-bottom:1px solid var(--rule-soft)">40</td><td style="padding:.45rem 0;text-align:right;border-bottom:1px solid var(--rule-soft);font-family:var(--mono)">65.1 %</td><td style="padding:.45rem 0 .45rem .9rem;border-bottom:1px solid var(--rule-soft)">modern Trent / GE90 cores</td></tr>
+      <tr><td style="padding:.45rem 0">60</td><td style="padding:.45rem 0;text-align:right;font-family:var(--mono)">69.0 %</td><td style="padding:.45rem 0 .45rem .9rem">beyond current civil practice</td></tr>
+    </table>
+  </div>
+
+  <p>These are <b>ideal</b> figures. A real engine at PR = 40 with η<sub>c</sub> = η<sub>t</sub> = 0.90 delivers about <b>46%</b>, not 65% — and, as §5 will show, almost identical to what the same engine gets at PR = 30. The gap is not a constant offset; it grows with pressure ratio.</p>
+
+  <h2><span class="sec">04</span>Specific work, and the optimum nobody designs to</h2>
+
+  <p>Efficiency is not the only thing you want. You also want <b>work per kilogram of air</b>, because that sets how big an engine you need for a given thrust. Write it out:</p>
+
+  <div class="eq">
+    w<sub>net</sub> = c<sub>p</sub>[(T₃ − T₄) − (T₂ − T₁)]
+  </div>
+
+  <p>Substitute the isentropic relations, define the temperature ratio <b>τ = T₃/T₁</b> and the pressure-ratio group <b>x = PR<sup>(γ−1)/γ</sup></b>, and it reduces to a compact form:</p>
+
+  <div class="eq">
+    w<sub>net</sub> / (c<sub>p</sub>T₁) = τ(1 − 1/x) − (x − 1)
+    <span class="gloss">the first bracket is turbine work, the second is compressor work, both normalised</span>
+  </div>
+
+  <p>Now differentiate with respect to x and set to zero:</p>
+
+  <div class="eq" style="text-align:left;padding-left:1rem">
+    d/dx [ τ − τ/x − x + 1 ] = τ/x² − 1 = 0<br>
+    &nbsp;&nbsp; ⇒ &nbsp; <em>x<sub>opt</sub> = √τ</em>
+    &nbsp;&nbsp; ⇒ &nbsp; PR<sub>opt</sub> = τ<sup>γ/[2(γ−1)]</sup>
+  </div>
+
+  <p>This has a beautiful physical reading. Since x<sub>opt</sub> = √(T₃/T₁), squaring gives x<sub>opt</sub>² = T₃/T₁, i.e. <b>T₂ = √(T₁T₃)</b>. The compressor exit temperature should be the <i>geometric mean</i> of inlet and turbine entry temperatures. At that point the compressor work and turbine work are in a specific balance, and net work is maximum.</p>
+
+  <div class="note">
+    <span class="note__lab">The design dilemma, in one sentence</span>
+    <b>Efficiency wants high pressure ratio; specific work wants PR = √τ.</b> A modern turbofan runs far above its specific-work optimum because fuel is expensive and weight is not — but a small turbojet for a missile is often designed near the work optimum, because it must be light and short-lived.
+  </div>
+
+  <h2><span class="sec">05</span>Real components: the two taxes</h2>
+
+  <p>Two inefficiencies dominate, and they hurt in opposite directions on the T–s diagram.</p>
+
+  <h3>Compressor: you pay more than the ideal</h3>
+  <div class="eq">ΔT<sub>real</sub> = ΔT<sub>ideal</sub> / η<sub>c</sub> &nbsp;&nbsp; ⇒ &nbsp;&nbsp; w<sub>c</sub> = c<sub>p</sub>T₁(x − 1)/η<sub>c</sub></div>
+  <p>The extra temperature rise is friction heating the air. It is not free: it also raises T₂, which <i>reduces</i> the heat you can add before hitting the T₃ limit.</p>
+
+  <h3>Turbine: you get less than the ideal</h3>
+  <div class="eq">ΔT<sub>real</sub> = η<sub>t</sub>ΔT<sub>ideal</sub> &nbsp;&nbsp; ⇒ &nbsp;&nbsp; w<sub>t</sub> = η<sub>t</sub>c<sub>p</sub>T₃(1 − 1/x)</div>
+
+  <p>Rolls-Royce's own number for what is achievable:</p>
+
+  <div class="citation" data-cite="rr2-11-90pc"></div>
+
+  <p>Adding η<sub>c</sub> and η<sub>t</sub> to the specific-work expression and re-optimising shifts the optimum <i>downward</i> and flattens it. With η<sub>c</sub> = η<sub>t</sub> = 0.90 and T₃ = 1500 K, the ideal optimum sits at PR ≈ 18 (476 kJ/kg ideal), but the real engine peaks around <b>PR ≈ 12–13</b> at only <b>357 kJ/kg</b> — 76% of the ideal value. At PR = 40 the same engine retains 64%. So component losses do not just shave the peak, they relocate it, and they cost you a quarter of the work before you start.</p>
+
+  <h3>Back-work ratio</h3>
+  <p>Define <b>BWR = w<sub>compressor</sub> / w<sub>turbine</sub></b>. It measures how much of the turbine's output is consumed just keeping the compressor turning:</p>
+  <div class="eq">BWR = (T₂ − T₁)/(T₃ − T₄)</div>
+  <p>Modern engines sit around 50–60%. If BWR reaches 1, net work is zero and the engine cannot run. BWR <i>rises</i> with pressure ratio and <i>falls</i> with T₃ — which is exactly why designers push turbine entry temperature upward: it is the only way to afford a high pressure ratio.</p>
+
+  <div class="citation" data-cite="rr2-8-expansion"></div>
+
+  <h2><span class="sec">06</span>The picture, and the interactive</h2>
 
   <figure class="fig--bleed">
     <div class="fig__frame"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 310" role="img" aria-label="Temperature-entropy diagram of the Brayton cycle at pressure ratio 12 and turbine entry 1500 kelvin"><line class="grid" x1="52" y1="268.2" x2="544" y2="268.2"/><line class="grid" x1="52" y1="209.5" x2="544" y2="209.5"/><line class="grid" x1="52" y1="150.9" x2="544" y2="150.9"/><line class="grid" x1="52" y1="92.3" x2="544" y2="92.3"/><line class="grid" x1="52" y1="33.6" x2="544" y2="33.6"/><line class="axis" x1="52" y1="276" x2="544" y2="276"/><line class="axis" x1="52" y1="18" x2="52" y2="276"/><line class="axis" x1="52.0" y1="276" x2="52.0" y2="280"/><text class="lbl-s" x="52.0" y="291" text-anchor="middle">0</text><line class="axis" x1="93.7" y1="276" x2="93.7" y2="280"/><text class="lbl-s" x="93.7" y="291" text-anchor="middle">100</text><line class="axis" x1="135.4" y1="276" x2="135.4" y2="280"/><text class="lbl-s" x="135.4" y="291" text-anchor="middle">200</text><line class="axis" x1="177.1" y1="276" x2="177.1" y2="280"/><text class="lbl-s" x="177.1" y="291" text-anchor="middle">300</text><line class="axis" x1="218.8" y1="276" x2="218.8" y2="280"/><text class="lbl-s" x="218.8" y="291" text-anchor="middle">400</text><line class="axis" x1="48" y1="268.2" x2="52" y2="268.2"/><text class="lbl-s" x="45" y="271.2" text-anchor="end">300</text><line class="axis" x1="48" y1="209.5" x2="52" y2="209.5"/><text class="lbl-s" x="45" y="212.5" text-anchor="end">600</text><line class="axis" x1="48" y1="150.9" x2="52" y2="150.9"/><text class="lbl-s" x="45" y="153.9" text-anchor="end">900</text><line class="axis" x1="48" y1="92.3" x2="52" y2="92.3"/><text class="lbl-s" x="45" y="95.3" text-anchor="end">1200</text><line class="axis" x1="48" y1="33.6" x2="52" y2="33.6"/><text class="lbl-s" x="45" y="36.6" text-anchor="end">1500</text><text class="lbl" x="298.0" y="307" text-anchor="middle">entropy  s  (J kg⁻¹ K⁻¹)</text><text class="lbl" x="-147.0" y="12" text-anchor="middle" transform="rotate(-90)">temperature  T  (K)</text><polyline class="curve curve--dash" points="52.0,270.5 52.1,212.3 52.1,33.6 446.2,182.7 52.0,182.7 52.0,270.5"/><text class="lbl-s" x="77.9" y="40.3" text-anchor="start">ideal cycle</text><path class="fill-cool" d="M 52.0,270.5 L 75.2,205.9 L 446.3,33.6 L 487.4,167.8 Z"/><polyline class="curve" points="52.0,270.5 75.2,205.9"/><polyline class="curve curve--accent" points="75.2,205.9 446.3,33.6"/><polyline class="curve" points="446.3,33.6 487.4,167.8"/><polyline class="curve curve--dash" points="487.4,167.8 52.0,270.5"/><circle class="node" cx="52.0" cy="270.5" r="3.4"/><text class="num" x="44.0" y="283.5" text-anchor="end">1</text><circle class="node" cx="75.2" cy="205.9" r="3.4"/><text class="num" x="68.2" y="207.9" text-anchor="end">2</text><circle class="node" cx="446.3" cy="33.6" r="3.4"/><text class="num" x="446.3" y="22.6" text-anchor="middle">3</text><circle class="node" cx="487.4" cy="167.8" r="3.4"/><text class="num" x="496.4" y="170.8" text-anchor="start">4</text><text class="lbl" x="55.3" y="251.8" text-anchor="start">work in</text><text class="lbl-s" x="55.3" y="261.8" text-anchor="start">compressor</text><text class="lbl" x="367.4" y="59.9" text-anchor="start">heat in</text><text class="lbl-s" x="367.4" y="69.9" text-anchor="start">combustor</text><text class="lbl" x="436.3" y="92.9" text-anchor="end">work out</text><text class="lbl-s" x="436.3" y="102.9" text-anchor="end">turbine</text><text class="lbl" x="268.9" y="251.8" text-anchor="start">heat rejected</text><text class="lbl-s" x="268.9" y="261.8" text-anchor="start">exhaust</text></svg></div>
-    <figcaption><span class="fignum">Fig. 4.1</span><span>Real cycle against the ideal outline. The compressor leans right and the turbine leans up: friction costs you work at both ends, and the gap between the dashed and solid outlines is exactly that cost.</span></figcaption>
-    <div class="fig__src">Plotted from T₂ = T₁·PR<sup>0.286</sup>/η<sub>c</sub> and T₄ = T₃(1 − η<sub>t</sub>(1 − PR<sup>−0.286</sup>)) · <a href="../books/reader.html?q=whether#rollsroyce/20">Rolls-Royce ¶2-7</a></div>
+    <figcaption><span class="fignum">Fig. 4.1</span><span>Real cycle against the ideal outline, at PR = 12 and T₃ = 1500 K. Compare the dashed ideal with the solid real: the compressor leans right, the turbine leans up. Those two leans are the component inefficiencies of §5, drawn as entropy.</span></figcaption>
+    <div class="fig__src">Plotted from T₂ = T₁·PR<sup>0.286</sup>/η<sub>c</sub> and T₄ = T₃(1 − η<sub>t</sub>(1 − PR<sup>−0.286</sup>))</div>
   </figure>
 
-  <h2><span class="sec">04</span>Lab — move the pressure ratio</h2>
-
-  <p>This is the whole lesson in one control. Drag pressure ratio and watch three things happen at once: the T–s area grows, thermal efficiency climbs, and compressor work eats a larger share of turbine work. Push it far enough and net work collapses.</p>
+  <p>Now do it yourself. The panel below recomputes every state point from the same relations and redraws the cycle. Note what happens when you drag pressure ratio up with T₃ held fixed: efficiency climbs, but the compressor's share of turbine work grows until there is nothing left.</p>
 
   <div class="inst">
     <div class="inst__head"><span>Interactive · Brayton cycle</span><span>computed live</span></div>
     <div class="inst__body">
       <canvas id="tsCanvas" style="width:100%;height:auto;display:block"></canvas>
-
       <div class="slider">
         <div class="slider__lab"><span>PRESSURE RATIO</span><b id="labPR">12.0</b></div>
-        <input type="range" id="inPR" min="2" max="40" step="0.5" value="12">
+        <input type="range" id="inPR" min="2" max="45" step="0.5" value="12">
       </div>
       <div class="slider">
         <div class="slider__lab"><span>TURBINE ENTRY TEMPERATURE</span><b id="labT3">1500 K</b></div>
@@ -141,115 +212,480 @@
       </div>
       <div class="slider">
         <div class="slider__lab"><span>COMPRESSOR η<sub>c</sub></span><b id="labec">0.90</b></div>
-        <input type="range" id="inec" min="0.7" max="1" step="0.005" value="0.9">
+        <input type="range" id="inec" min="0.70" max="1" step="0.005" value="0.9">
       </div>
-
       <table class="readout">
         <tr><td>Compressor exit T₂</td><td id="oT2">—</td></tr>
         <tr><td>Turbine exit T₄</td><td id="oT4">—</td></tr>
-        <tr><td>Compressor work</td><td id="oWc">—</td></tr>
-        <tr><td>Turbine work</td><td id="oWt">—</td></tr>
-        <tr><td>Net work</td><td id="oWn">—</td></tr>
+        <tr><td>Compressor work w<sub>c</sub></td><td id="oWc">—</td></tr>
+        <tr><td>Turbine work w<sub>t</sub></td><td id="oWt">—</td></tr>
+        <tr><td>Net work w<sub>net</sub></td><td id="oWn">—</td></tr>
+        <tr><td>Back-work ratio</td><td id="oBw">—</td></tr>
         <tr><td>Thermal efficiency</td><td id="oEta">—</td></tr>
-        <tr><td>Turbine work absorbed by compressor</td><td id="oBw">—</td></tr>
       </table>
-
       <div id="backWarn" class="note" style="display:none;margin:12px 0 0"></div>
     </div>
   </div>
 
-  <p>Two things to notice. First, the efficiency rises monotonically with PR — exactly as the formula says. Second, net work does <i>not</i>: it peaks and then falls, because compressor work grows faster than turbine work once you are already compressing hard. Those are two different optima, and a real engine is designed between them.</p>
+  <p>Try this sequence and watch the numbers. <b>(a)</b> Hold T₃ at 1500 K and push PR from 12 to 45: ideal efficiency climbs from 51% to 66%, BWR from 48% to 70%, while net work <i>falls</i> from 357 to 267 kJ/kg. <b>(b)</b> At PR = 45, drop T₃ to 1000 K: net work goes <b>negative</b> (−33 kJ/kg, BWR = 106%) — the machine stops producing power entirely. <b>(c)</b> Back at PR = 12, raise T₃ to 1700 K and watch net work climb to 449 kJ/kg at unchanged ideal efficiency. That contrast — <i>PR buys efficiency, T₃ buys work, and neither is free</i> — is the whole design space in three drags.</p>
 
-  <h2><span class="sec">05</span>Worked problem — read the cycle off the numbers</h2>
+  <h2><span class="sec">07</span>Worked problems</h2>
 
-  <p>A turbofan core runs at <b>PR = 12</b> with <b>T₃ = 1500 K</b>, inlet <b>288 K</b>, η<sub>c</sub> = η<sub>t</sub> = 0.90, γ = 1.4, c<sub>p</sub> = 1005 J/(kg·K). Find the compressor work, the turbine work and the thermal efficiency.</p>
+  <p>Five, deliberately different in character: a full state-point calculation, an inverse optimum, a component-efficiency comparison, a back-work-ratio calculation, and a real-cycle efficiency with the ideal as a benchmark. Do the arithmetic before revealing.</p>
 
-  <div class="steps" id="worked">
+  <h3>Problem 1 — Read the cycle off the numbers</h3>
+  <p>A turbofan core runs at <b>PR = 12</b>, <b>T₃ = 1500 K</b>, inlet <b>288 K</b>, η<sub>c</sub> = η<sub>t</sub> = 0.90, γ = 1.4, c<sub>p</sub> = 1005 J/(kg·K). Find T₂, T₄, w<sub>c</sub>, w<sub>t</sub>, w<sub>net</sub>, η<sub>th</sub> and BWR.</p>
+
+  <div class="steps" id="worked1">
     <div class="step on">
-      <div class="step__lab">Step 1 · Given</div>
-      <div class="step__body">PR = 12 · T₁ = 288 K · T₃ = 1500 K · η<sub>c</sub> = η<sub>t</sub> = 0.90 · c<sub>p</sub> = 1005</div>
-    </div>
-    <div class="step">
-      <div class="step__lab">Step 2 · Isentropic temperature ratio</div>
-      <div class="step__body">(γ−1)/γ = 0.2857, so PR<sup>0.2857</sup> = 12<sup>0.2857</sup>
-        <span class="calc">T₂ᵢ/T₁ = 2.0338&nbsp;&nbsp;→&nbsp;&nbsp;T₂ᵢ = <span class="check" data-expr="288*12**(0.4/1.4)">585.8</span> K</span>
+      <div class="step__lab">Step 1 · Isentropic compressor exit</div>
+      <div class="step__body">(γ−1)/γ = 0.2857
+        <span class="calc">T₂ᵢ = 288 × 12<sup>0.2857</sup> = <span class="check" data-expr="288*12**(0.4/1.4)">585.8</span> K</span>
       </div>
     </div>
     <div class="step">
-      <div class="step__lab">Step 3 · Compressor work, real</div>
-      <div class="step__body">ΔT<sub>ideal</sub> = 585.8 − 288 = 297.8 K; real rise = ΔT<sub>ideal</sub>/η<sub>c</sub>
-        <span class="calc">ΔT<sub>c</sub> = 297.8/0.90 = <span class="check" data-expr="(288*12**(0.4/1.4)-288)/0.9">330.9</span> K
-w<sub>c</sub> = c<sub>p</sub>ΔT<sub>c</sub> = <span class="check" data-expr="1005*((288*12**(0.4/1.4)-288)/0.9)/1000">332.5</span> kJ/kg</span>
+      <div class="step__lab">Step 2 · Real compressor work</div>
+      <div class="step__body">ΔT<sub>ideal</sub> = 297.8 K, so ΔT<sub>c</sub> = 297.8/0.90
+        <span class="calc">T₂ = 288 + <span class="check" data-expr="(288*12**(0.4/1.4)-288)/0.9">330.9</span> = <span class="check" data-expr="288+(288*12**(0.4/1.4)-288)/0.9">618.9</span> K
+w<sub>c</sub> = 1005 × 330.9 = <span class="check" data-expr="1005*((288*12**(0.4/1.4)-288)/0.9)/1000">332.5</span> kJ/kg</span>
       </div>
     </div>
     <div class="step">
-      <div class="step__lab">Step 4 · Turbine</div>
-      <div class="step__body">T₄ᵢ = T₃/PR<sup>0.2857</sup> = <span class="check" data-expr="1500/12**(0.4/1.4)">737.6</span> K; ideal drop = 762.4 K, real drop = 0.90 × 762.4
-        <span class="calc">ΔT<sub>t</sub> = 686.1 K&nbsp;&nbsp;→&nbsp;&nbsp;T₄ = <span class="check" data-expr="1500-0.9*(1500-1500/12**(0.4/1.4))">813.9</span> K
-w<sub>t</sub> = c<sub>p</sub>ΔT<sub>t</sub> = <span class="check" data-expr="1005*(0.9*(1500-1500/12**(0.4/1.4)))/1000">689.6</span> kJ/kg</span>
+      <div class="step__lab">Step 3 · Turbine</div>
+      <div class="step__body">T₄ᵢ = 1500/12<sup>0.2857</sup> = <span class="check" data-expr="1500/12**(0.4/1.4)">737.6</span> K; ideal drop 762.4 K, real drop = 0.90 × 762.4
+        <span class="calc">ΔT<sub>t</sub> = 686.1 K → T₄ = <span class="check" data-expr="1500-0.9*(1500-1500/12**(0.4/1.4))">813.9</span> K
+w<sub>t</sub> = <span class="check" data-expr="1005*(0.9*(1500-1500/12**(0.4/1.4)))/1000">689.6</span> kJ/kg</span>
       </div>
     </div>
     <div class="step">
-      <div class="step__lab">Step 5 · Net work and efficiency</div>
-      <div class="step__body">Heat in is at constant pressure: q<sub>in</sub> = c<sub>p</sub>(T₃ − T₂) with T₂ = 288 + 330.9 K
+      <div class="step__lab">Step 4 · Net work, heat in, efficiency</div>
+      <div class="step__body">q<sub>in</sub> = c<sub>p</sub>(T₃ − T₂) at constant pressure
         <span class="calc">q<sub>in</sub> = 1005 × (1500 − 618.9) = <span class="check" data-expr="1005*(1500-(288+(288*12**(0.4/1.4)-288)/0.9))/1000">885.4</span> kJ/kg
 w<sub>net</sub> = 689.6 − 332.5 = <span class="check" data-expr="(1005*(0.9*(1500-1500/12**(0.4/1.4)))/1000)-(1005*((288*12**(0.4/1.4)-288)/0.9)/1000)">357.1</span> kJ/kg
-η<sub>th</sub> = 357.1/885.4 = <span class="check" data-expr="((1005*(0.9*(1500-1500/12**(0.4/1.4)))/1000)-(1005*((288*12**(0.4/1.4)-288)/0.9)/1000))/(1005*(1500-(288+(288*12**(0.4/1.4)-288)/0.9))/1000)*100">40.3</span> %</span>
+η<sub>th</sub> = <span class="check" data-expr="((1005*(0.9*(1500-1500/12**(0.4/1.4)))/1000)-(1005*((288*12**(0.4/1.4)-288)/0.9)/1000))/(1005*(1500-(288+(288*12**(0.4/1.4)-288)/0.9))/1000)*100">40.3</span> %</span>
       </div>
     </div>
     <div class="step">
-      <div class="step__lab">Step 6 · Sanity check</div>
-      <div class="step__body">The ideal formula gives 1 − 12<sup>−0.2857</sup> = 50.8%. We got 40.3% with 90% components — a drop of about ten points. That is the right order of magnitude, and the direction is right: real component losses always eat efficiency. If you had got 60%, you would have divided by efficiency where you should have multiplied.</div>
+      <div class="step__lab">Step 5 · Sanity check against the ideal</div>
+      <div class="step__body">Ideal η = 1 − 12<sup>−0.2857</sup> = 50.8%. We have 40.3%, so component losses cost 10.5 points. The <i>equivalent</i> polytropic efficiency implied is about 0.89 — consistent with the 0.90 we put in. Always check a real-cycle answer back against the ideal; a discrepancy of much less than 5 points at PR = 12 would mean you forgot a loss somewhere.</div>
     </div>
   </div>
-  <button class="btn btn--ghost" id="revealBtn">Reveal next step</button>
+  <button class="btn btn--ghost" data-reveal="worked1">Reveal next step</button>
 
-  <h2><span class="sec">06</span>Your turn</h2>
-  <p>Same engine, but now the compressor is a better one: <b>η<sub>c</sub> = 0.95</b>, everything else unchanged. <b>What is the new thermal efficiency, in percent?</b></p>
-  <div class="ask">
-    <input type="number" id="ans" placeholder="η_th (%)" inputmode="decimal" step="0.1">
-    <button class="btn" id="checkBtn">Check</button>
+  <h3>Problem 2 — Find the pressure ratio for maximum specific work</h3>
+  <p>Using the same T₁ = 288 K and T₃ = 1500 K, <b>what pressure ratio maximises net work per kilogram?</b> Assume ideal components (η = 1) so you are testing the physics, not the components.</p>
+
+  <div class="steps" id="worked2">
+    <div class="step on">
+      <div class="step__lab">Step 1 · The condition</div>
+      <div class="step__body">From §4, net work is maximum when x = PR<sup>(γ−1)/γ</sup> = √τ, with τ = T₃/T₁.</div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 2 · Evaluate τ</div>
+      <div class="step__body"><span class="calc">τ = 1500/288 = <span class="check" data-expr="1500/288">5.208</span></span></div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 3 · Solve for x, then PR</div>
+      <div class="step__body">x<sub>opt</sub> = √5.208 = 2.282, and PR = x<sup>γ/(γ−1)</sup> = x<sup>3.5</sup>
+        <span class="calc">PR<sub>opt</sub> = 2.282<sup>3.5</sup> = <span class="check" data-expr="(1500/288)**(0.5*3.5)">18.0</span></span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 4 · The elegant check</div>
+      <div class="step__body">At the optimum T₂ should equal √(T₁T₃):
+        <span class="calc">T₂ = 288 × 2.282 = <span class="check" data-expr="288*(1500/288)**0.5">657.1</span> K
+√(T₁T₃) = √(288 × 1500) = <span class="check" data-expr="(288*1500)**0.5">657.3</span> K ✓</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 5 · Why a real engine ignores this</div>
+      <div class="step__body">PR = 18 gives maximum work but ideal efficiency of only 1 − 18<sup>−0.2857</sup> = 56.2%, against 65.1% at PR = 40. And this is the <i>ideal</i> work; with real components it is far worse. At η = 0.90 the work-optimal PR drops to about 12, where net work is 357 kJ/kg with 48% BWR, while PR = 30 gives 45.7% efficiency but 315 kJ/kg with 63% BWR. <b>Component losses relocate the work optimum downward and nearly flatten it</b> — which is why a real engine is designed by an economic balance, not by a textbook optimum. Know both optima and know that neither is what you build.</div>
+    </div>
   </div>
-  <div class="fb" id="ansFb"></div>
+  <button class="btn btn--ghost" data-reveal="worked2">Reveal next step</button>
 
-  <p class="deck" style="margin-top:1.4rem">Do the arithmetic before checking — the number is the point.</p>
+  <h3>Problem 3 — What does a better compressor actually buy you?</h3>
+  <p>Same engine (PR = 12, T₃ = 1500 K, T₁ = 288 K), but η<sub>c</sub> improves from 0.90 to <b>0.95</b> while η<sub>t</sub> stays 0.90. <b>By how much does thermal efficiency improve, in percentage points?</b></p>
 
-  <h2><span class="sec">07</span>Check yourself</h2>
+  <div class="steps" id="worked3">
+    <div class="step on">
+      <div class="step__lab">Step 1 · Only T₂ changes</div>
+      <div class="step__body">The turbine is untouched, so w<sub>t</sub> = 689.6 kJ/kg as before. Only ΔT<sub>c</sub> and q<sub>in</sub> move.</div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 2 · New compressor state</div>
+      <div class="step__body"><span class="calc">ΔT<sub>c</sub> = 297.8/0.95 = <span class="check" data-expr="(288*12**(0.4/1.4)-288)/0.95">313.5</span> K
+T₂ = 288 + 313.5 = <span class="check" data-expr="288+(288*12**(0.4/1.4)-288)/0.95">601.5</span> K
+w<sub>c</sub> = <span class="check" data-expr="1005*((288*12**(0.4/1.4)-288)/0.95)/1000">315.0</span> kJ/kg</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 3 · New net work and heat in</div>
+      <div class="step__body">Note a subtlety: lower T₂ means <i>more</i> heat is needed to reach T₃, not less.
+        <span class="calc">w<sub>net</sub> = 689.7 − 315.0 = <span class="check" data-expr="(1005*(0.9*(1500-1500/12**(0.4/1.4)))/1000)-(1005*((288*12**(0.4/1.4)-288)/0.95)/1000)">374.7</span> kJ/kg
+q<sub>in</sub> = 1005 × (1500 − 601.4) = <span class="check" data-expr="1005*(1500-(288+(288*12**(0.4/1.4)-288)/0.95))/1000">903.0</span> kJ/kg</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 4 · New efficiency</div>
+      <div class="step__body"><span class="calc">η<sub>th</sub> = 374.6/902.9 = <span class="check" data-expr="((1005*(0.9*(1500-1500/12**(0.4/1.4)))/1000)-(1005*((288*12**(0.4/1.4)-288)/0.95)/1000))/(1005*(1500-(288+(288*12**(0.4/1.4)-288)/0.95))/1000)*100">41.5</span> %</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 5 · The lesson in the arithmetic</div>
+      <div class="step__body">Five points of compressor efficiency bought <b>1.16 points</b> of thermal efficiency at PR = 12, and only 0.05 of a point of fuel burn per engine — while costing years of compressor rig testing. Now compute the same improve&#8203;ment at higher PR: +1.6 points at PR = 20, +2.1 at PR = 30, +2.6 at PR = 40. <b>The same component improvement is worth more than twice as much at high pressure ratio</b>, because the compressor handles a larger fraction of the cycle's work. That is why the industry had to solve high-PR compression before high-PR engines paid off — and why compressor efficiency is the most economically valuable number in the whole machine.</div>
+    </div>
+  </div>
+  <button class="btn btn--ghost" data-reveal="worked3">Reveal next step</button>
 
-  <div class="quiz">
-    <div class="quiz__q">Thermal efficiency of an ideal Brayton cycle depends on:</div>
-    <button class="opt">turbine entry temperature only</button>
-    <button class="opt" data-ok="1">pressure ratio only</button>
-    <button class="opt">both, equally</button>
-    <div class="fb"></div>
+  <h3>Problem 4 — Back-work ratio, and the temperature below which nothing turns</h3>
+  <p>Problem 1's engine runs at PR = 12 with w<sub>c</sub> = 332.5 and w<sub>t</sub> = 689.7 kJ/kg. Find <b>BWR</b>. Then find the turbine entry temperature at which <b>net work is exactly zero</b> — the light-up threshold below which the engine cannot sustain itself.</p>
+
+  <div class="steps" id="worked4">
+    <div class="step on">
+      <div class="step__lab">Step 1 · BWR at T₃ = 1500 K</div>
+      <div class="step__body"><span class="calc">BWR = w<sub>c</sub>/w<sub>t</sub> = 332.5/689.7 = <span class="check" data-expr="332.5/689.7*100">48.2</span> %</span>
+      Just under half the turbine's output never leaves the engine: it turns the compressor.</div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 2 · Set net work to zero</div>
+      <div class="step__body">Net work is zero when w<sub>t</sub> = w<sub>c</sub> = 332.5 kJ/kg, i.e. BWR = 100%. The turbine work is
+        <span class="calc">w<sub>t</sub> = η<sub>t</sub> c<sub>p</sub> T₃ (1 − PR<sup>−(γ−1)/γ</sup>)</span>
+      Note which quantities now matter: w<sub>t</sub> is <i>linear</i> in T₃ and independent of η<sub>c</sub>. The compressor work is fixed by PR and T₁ alone.</div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 3 · Solve for the threshold temperature</div>
+      <div class="step__body">1 − 12<sup>−0.2857</sup> = 0.5083, so
+        <span class="calc">0.90 × 1005 × T₃ × 0.5083 = 332 500
+T₃,min = 332 500 / (0.90 × 1005 × 0.5083) = <span class="check" data-expr="332500/(0.9*1005*(1-12**(-0.4/1.4)))">723</span> K</span>
+        Below about <b>723 K</b> this engine produces no net work at all. It is being driven as a compressor, not running as an engine.</div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 4 · Check it, and see what "no net work" means</div>
+      <div class="step__body">At T₃ = 723 K: w<sub>t</sub> = 0.90 × 1005 × 723 × 0.5083 = 332.4 kJ/kg against w<sub>c</sub> = 332.5, so w<sub>net</sub> ≈ 0.00 — the threshold confirms to three figures. At T₃ = 900 K: w<sub>t</sub> = 413.8, w<sub>net</sub> = 81.3 kJ/kg, BWR = 80%, η = 28.8% — barely running. At T₃ = 600 K: w<sub>t</sub> = 275.9, w<sub>net</sub> = <b>−56.6 kJ/kg</b>, BWR = 120%. The machine consumes more shaft work than it makes.</div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 5 · Why this matters in a real engine</div>
+      <div class="step__body">This is not an academic corner. Every gas turbine is <b>started</b> by an external motor — air starter, electric starter, or in some cases a cartridge — because at zero speed there is no compression and no turbine work, and even once fuel lights the cycle must clear this threshold before it will accelerate on its own. It also explains why the threshold <b>rises with pressure ratio</b>: a higher PR means more compressor work to pay for, so hotter combustion is needed before net output appears. That is a real design coupling between the cycle and the starter system.</div>
+    </div>
+  </div>
+  <button class="btn btn--ghost" data-reveal="worked4">Reveal next step</button>
+
+  <h3>Problem 5 — Real cycle against the ideal, and why the gap grows</h3>
+  <p>At <b>PR = 30</b>, T₁ = 288 K, T₃ = 1600 K, with η<sub>c</sub> = η<sub>t</sub> = 0.90: find the real η<sub>th</sub> and compare it to the ideal. Then explain, in one sentence, why the penalty is bigger here than at PR = 12.</p>
+
+  <div class="steps" id="worked5">
+    <div class="step on">
+      <div class="step__lab">Step 1 · Ideal benchmark</div>
+      <div class="step__body"><span class="calc">η<sub>ideal</sub> = 1 − 30<sup>−0.2857</sup> = <span class="check" data-expr="(1-30**(-0.4/1.4))*100">62.2</span> %</span></div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 2 · Compression</div>
+      <div class="step__body"><span class="calc">T₂ᵢ = 288 × 30<sup>0.2857</sup> = <span class="check" data-expr="288*30**(0.4/1.4)">761.1</span> K
+ΔT<sub>c</sub> = (762.6 − 288)/0.9 = <span class="check" data-expr="(288*30**(0.4/1.4)-288)/0.9">525.7</span> K
+T₂ = <span class="check" data-expr="288+(288*30**(0.4/1.4)-288)/0.9">813.7</span> K
+w<sub>c</sub> = <span class="check" data-expr="1005*((288*30**(0.4/1.4)-288)/0.9)/1000">528.3</span> kJ/kg</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 3 · Expansion</div>
+      <div class="step__body"><span class="calc">ΔT<sub>t</sub> = 0.9 × 1600 × (1 − 30<sup>−0.2857</sup>) = <span class="check" data-expr="0.9*1600*(1-30**(-0.4/1.4))">895.1</span> K
+w<sub>t</sub> = <span class="check" data-expr="1005*(0.9*1600*(1-30**(-0.4/1.4)))/1000">899.6</span> kJ/kg
+BWR = <span class="check" data-expr="((288*30**(0.4/1.4)-288)/0.9)/(0.9*1600*(1-30**(-0.4/1.4)))*100">58.7</span> % &nbsp;← compare 48% at PR = 12</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 4 · Efficiency</div>
+      <div class="step__body"><span class="calc">q<sub>in</sub> = 1005 × (1600 − 813.7) = <span class="check" data-expr="1005*(1600-(288+(288*30**(0.4/1.4)-288)/0.9))/1000">790.3</span> kJ/kg
+w<sub>net</sub> = 899.6 − 528.3 = <span class="check" data-expr="(1005*(0.9*1600*(1-30**(-0.4/1.4)))/1000)-(1005*((288*30**(0.4/1.4)-288)/0.9)/1000)">371.3</span> kJ/kg
+η<sub>th,real</sub> = <span class="check" data-expr="((1005*(0.9*1600*(1-30**(-0.4/1.4)))/1000)-(1005*((288*30**(0.4/1.4)-288)/0.9)/1000))/(1005*(1600-(288+(288*30**(0.4/1.4)-288)/0.9))/1000)*100">47.0</span> %</span>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step__lab">Step 5 · The punchline</div>
+      <div class="step__body">Ideal 62.2%, real 47.0% — a loss of <b>15.2 points</b>, against 9.9 points at PR = 12 with the same T₃. (Careful: comparing PR = 30 against Problem 1's PR = 12 also changes T₃ from 1500 to 1600 K, which alone accounts for about 0.6 points. Doing the comparison at fixed T₃ = 1600 the losses are 9.9, 12.6, 15.2, 17.5 points at PR = 12, 20, 30, 40.) Two effects compound. First, w<sub>c</sub> grows with PR<sup>0.286</sup> while w<sub>t</sub> is capped by T₃, so BWR rises from 49% to 59% and the margin between the two shrinks. Second, each point of component inefficiency is applied to a <i>larger</i> work transfer. The result is that <b>real efficiency saturates</b>: at T₃ = 1500 K it is 40.3% at PR = 12, 45.8% at PR = 40, and 45.6% at PR = 45 — <i>falling</i> beyond about 40. The ideal curve is still climbing steeply at PR = 45. That divergence is the whole reason engines stopped raising pressure ratio in the 1990s and started chasing bypass ratio, cooling and materials instead.</div>
+    </div>
+  </div>
+  <button class="btn btn--ghost" data-reveal="worked5">Reveal next step</button>
+
+  <h2><span class="sec">08</span>Check yourself</h2>
+
+  <p>Each question explains <i>why</i> the right answer is right and why the tempting wrong answers are wrong. Guessing correctly will still leave you with something to learn.</p>
+
+  <div class="quiz" data-quiz="b5-1"
+       data-prompt="An ideal Brayton cycle's thermal efficiency depends on which quantity?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — only the pressure ratio."
+        data-figure="tsCycle" data-figure-args='{"PR":25}'
+        data-why="η = 1 − PR<sup>−(γ−1)/γ</sup> has no T₃ term in it at all. Raising T₃ makes the cycle <i>taller</i> on a T–s diagram (more work per kilogram) but stretches the heat input in exactly the same proportion, so the ratio is unchanged. The diagram shows PR = 25: notice the area has grown compared with Fig. 4.1, but the <i>shape</i> — and therefore the efficiency — is set only by how far right the compression line has travelled.">
+        pressure ratio only
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — this is the classic trap."
+        data-figure="tsCycle" data-figure-args='{"PR":12,"T3":1900}'
+        data-why="Turbine entry temperature sets <b>specific work</b>, not efficiency. Set T₃ to 1900 at PR = 12 and the diagram grows taller, but the ratio of enclosed area to the heat input is unchanged — you just process more energy per kilogram. The lever for efficiency is PR; the lever for power is T₃. That split is one of the most useful facts in the module.">
+        turbine entry temperature only
+      </div>
+      <div class="quiz__opt"
+        data-why-short="Half right, which in an exam is zero."
+        data-why="They affect <i>different</i> things, not the same thing equally. T₃ controls how much work you get per kilogram; PR controls what fraction of the heat you convert. In the ideal cycle the efficiency is a function of PR alone. In a <i>real</i> cycle T₃ does influence efficiency slightly, because raising it reduces the proportion of work lost to the compressor (BWR falls) — but that is a second-order effect through component losses, not the ideal relation.">
+        both, equally
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — that would be an unusual design."
+        data-why="Mass flow sets the <i>size</i> and <i>thrust</i> of the engine, not its thermodynamic efficiency. Two engines with identical PR and T₃ but 10× different mass flow have identical efficiency and identical specific work; the bigger one simply produces 10× the power. Mass flow is a scaling parameter, not an efficiency parameter.">
+        mass flow
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
   </div>
 
-  <div class="quiz">
-    <div class="quiz__q">You raise T₃ at fixed pressure ratio. Thermal efficiency:</div>
-    <button class="opt" data-ok="1">stays the same, but net work rises</button>
-    <button class="opt">rises, and net work stays the same</button>
-    <button class="opt">rises, and net work rises</button>
-    <div class="fb"></div>
+  <div class="quiz" data-quiz="b5-2"
+       data-prompt="You raise T₃ from 1400 K to 1700 K at a fixed pressure ratio of 20. What happens?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — more work, same efficiency."
+        data-figure="tsCycle" data-figure-args='{"PR":20,"T3":1700}'
+        data-why="Net work rises because the turbine now extracts more per kilogram: w<sub>t</sub> ∝ T₃. Efficiency stays at 1 − 20<sup>−0.2857</sup> = 57.7% because the heat input rises by the same factor. The T–s diagram gets taller while keeping its proportions. The practical limit is metallurgical: turbine blades must survive the gas temperature, which is why cooling and thermal-barrier coatings are such valuable technology.">
+        net work rises, thermal efficiency stays the same
+      </div>
+      <div class="quiz__opt"
+        data-why-short="Backwards — efficiency is the fixed one here."
+        data-why="This is the most common confusion in the module. In the ideal cycle, efficiency is pinned by pressure ratio alone, so changing T₃ cannot move it. What <i>does</i> change is the work per kilogram, which is why turbine entry temperature is the power lever. If efficiency rose with T₃, engines would be designed for the hottest possible combustion and nothing else would matter.">
+        thermal efficiency rises, net work stays the same
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — one of the two is fixed."
+        data-why="Check the formula: η = 1 − PR<sup>−(γ−1)/γ</sup>. T₃ does not appear, so efficiency cannot move. Net work does move, because w<sub>net</sub> = c<sub>p</sub>[T₃(1 − 1/x) − T₁(x − 1)] has T₃ as a multiplier on the turbine term. Only one of the two changes, and it is the second one.">
+        both rise
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — net work increases."
+        data-why="Raising T₃ increases the turbine's temperature drop for the same pressure ratio, so w<sub>t</sub> grows while w<sub>c</sub> is unchanged. BWR = w<sub>c</sub>/w<sub>t</sub> therefore <i>falls</i>, leaving more net work. Nothing in the cycle gets worse — only the material limits get harder.">
+        net work falls because the compressor must work harder
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
   </div>
 
-  <div class="quiz quiz--last">
-    <div class="quiz__q">Why does net work fall at very high pressure ratio?</div>
-    <button class="opt">the combustor cannot burn efficiently at high pressure</button>
-    <button class="opt" data-ok="1">compressor work grows faster than turbine work</button>
-    <button class="opt">choking limits the turbine flow</button>
-    <div class="fb"></div>
+  <div class="quiz" data-quiz="b5-3"
+       data-prompt="Why does net work per kilogram fall again at very high pressure ratio?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — the compressor wins the race."
+        data-figure="tsCycle" data-figure-args='{"PR":40}'
+        data-why="w<sub>c</sub> grows as PR<sup>0.286</sup> while w<sub>t</sub> is capped by T₃, so BWR climbs and the <i>difference</i> w<sub>t</sub> − w<sub>c</sub> shrinks once you pass x = √τ. At PR = 40 with T₃ = 1500 K and η = 0.90, BWR is 68% (wc 601, wt 884 kJ/kg): two thirds of the turbine's output is spent just turning the compressor. Mathematically it is the τ/x² − 1 = 0 condition of §4; with real components the peak sits near PR 12 rather than 18.">
+        compressor work grows faster than turbine work
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — combustion efficiency is not the issue."
+        data-why="Combustor performance in fact improves slightly with pressure (faster chemistry, smaller volume). The loss at high PR is mechanical, not chemical: it is the work balance between compressor and turbine. If you blame combustion, you will look for the fix in the wrong component.">
+        combustion becomes less complete at high pressure
+      </div>
+      <div class="quiz__opt"
+        data-why-short="Nearby, but this is not the reason for the work peak."
+        data-why="Choking sets the <i>mass flow</i> through the turbine nozzle — a real and important constraint (it fixes the operating line on a compressor map, Lesson 09). But the specific-work peak at x = √τ is a property of the cycle's energy balance and appears even in an ideal analysis with no choking at all. Two separate phenomena; don't merge them.">
+        the turbine nozzle chokes
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — heat input falls, not rises."
+        data-why="Higher PR raises T₂, which <i>reduces</i> the temperature gap to T₃ and so reduces q<sub>in</sub> per kilogram. Net work falls despite that, because the compressor work rises even faster. The fall is on the work side of the ratio, not the heat side.">
+        heat input rises faster than work output
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
   </div>
 
-  <h2><span class="sec">08</span>Cards to keep</h2>
+  <div class="quiz" data-quiz="b5-4"
+       data-prompt="A compressor has η_c = 0.88. What does that mean physically?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — you pay extra work."
+        data-why="η<sub>c</sub> = ΔT<sub>ideal</sub>/ΔT<sub>real</sub>, so ΔT<sub>real</sub> = ΔT<sub>ideal</sub>/0.88 — about 14% more temperature rise than the isentropic calculation. The extra energy is friction heating the air, which is why a real compressor exit is <i>hotter</i> than the ideal one at the same pressure ratio. On T–s this is the rightward lean of the compression line.">
+        12% more work than ideal because friction heats the air
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — that is turbine efficiency behaviour."
+        data-why="For a compressor the ratio is ideal/real; for a turbine it is real/ideal. Getting them the wrong way round is the single most common exam error in this topic. The reason is direction: a compressor <i>adds</i> work, so losses make it need more; a turbine <i>extracts</i> work, so losses make it deliver less. Same efficiency concept, opposite bookkeeping.">
+        12% less pressure rise than ideal for the same work
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — that conflates two different things."
+        data-why="Polytropic (small-stage) efficiency is a different quantity: it describes an infinitesimal stage and compounds to give the overall η<sub>c</sub>. A 0.88 overall might correspond to a polytropic efficiency around 0.89–0.90 depending on pressure ratio. They are related but not equal, and using one as the other is a real source of design error.">
+        the blade row is 88% efficient, ignoring diffusion losses
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — that is a pressure-recovery measure."
+        data-why="Pressure recovery (or ram efficiency) describes how well an intake turns freestream dynamic pressure into static pressure. Compressor efficiency describes work conversion. An intake can have 98% pressure recovery feeding a compressor with 88% efficiency; they are independent components with independent metrics.">
+        12% of the incoming dynamic pressure is lost
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
 
-  <details class="fc"><summary>Ideal Brayton thermal efficiency</summary><div class="a">η<sub>th</sub> = 1 − PR<sup>−(γ−1)/γ</sup>. Independent of T₃.</div></details>
-  <details class="fc"><summary>Why is combustion modelled at constant pressure?</summary><div class="a">The combustor is an open duct; the gas expands freely as it is heated, so pressure stays nearly constant. That is what distinguishes Brayton from Otto.</div></details>
-  <details class="fc"><summary>Back-work ratio</summary><div class="a">BWR = w<sub>compressor</sub>/w<sub>turbine</sub>. Modern engines sit around 50–60%; if it reaches 100% the engine produces no net work.</div></details>
-  <details class="fc"><summary>The two optima</summary><div class="a">Efficiency is maximised by the highest pressure ratio you can build. Specific work peaks at a lower ratio (~PR where T₂ᵢ ≈ √(T₁T₃)). Real engines sit between them.</div></details>
-  <details class="fc"><summary>Real vs ideal efficiency</summary><div class="a">Component efficiencies (η<sub>c</sub>, η<sub>t</sub> ≈ 0.90) cut efficiency by roughly ten points at PR = 12; they matter more at high pressure ratio.</div></details>
+  <div class="quiz" data-quiz="b5-5"
+       data-prompt="Why do real engines operate far from the pressure ratio that maximises specific work?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — fuel cost and size trade against each other."
+        data-why="The specific-work optimum (PR = τ<sup>γ/2(γ−1)</sup>, about 18 ideal here; about 12 with real components) maximises power per kilogram of air, which minimises engine <i>size</i>. It sits well below the efficiency optimum. An airliner cares about fuel burn over a 30-year life far more than about a slightly larger core, so it operates above the work optimum and buys efficiency with size — at PR = 40 it accepts 64% of the ideal specific work in exchange for 65% ideal efficiency. A missile, which cares only about size, weight and cost, sits near the work optimum.">
+        operating cost favours efficiency, so engines are larger than strictly necessary
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — the derivation is solid."
+        data-why="The optimum x = √τ comes from differentiating an exact algebraic expression and is confirmed by the T₂ = √(T₁T₃) check in Problem 2. If the derivation were wrong, every engine would accidentally be at an optimum, which is not a credible explanation for eighty years of converged design practice.">
+        the specific-work optimum was derived for ideal components only
+      </div>
+      <div class="quiz__opt"
+        data-why-short="Limits exist, but this is not the driver."
+        data-why="Material limits do cap T₃, and that matters — but they do not prevent high PR; they make it expensive. The reason engines sit above the work optimum is economic optimisation, not a hard physical wall. Engines with PR of 40+ exist and run reliably; they are simply designed for efficiency.">
+        material temperature limits prevent operation at the work optimum
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — higher PR reduces specific fuel consumption."
+        data-why="Specific fuel consumption falls as thermal efficiency rises, so higher PR beyond the work optimum means <i>less</i> fuel per unit of thrust. The penalty is weight, diameter and drag — not fuel. Getting this backwards would lead you to design a worse engine.">
+        specific fuel consumption rises beyond the work optimum
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
 
-  <h2><span class="sec">09</span>Sources</h2>
-  <p class="deck">Every card is a verbatim quote from the book, machine-checked against the extracted text, with the printed page.</p>
+  <div class="quiz" data-quiz="b5-6"
+       data-prompt="A duct must accelerate air that is already at M = 1.5. What shape does it need?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — widen, counter-intuitively."
+        data-figure="ductShape" data-figure-args='{"M":1.5,"accelerate":true}'
+        data-why="dA/A = (M²−1)·dV/V. Above M = 1 the bracket is positive, so a positive dV (accelerating) requires a positive dA — the duct must <b>widen</b>. This is the sign flip from Lesson 03, and it is why a supersonic nozzle has a divergent second half: the throat is where M = 1, and beyond it the flow must be allowed to expand. Get this backwards and you build a diffuser where you wanted a nozzle.">
+        it must widen
+      </div>
+      <div class="quiz__opt"
+        data-why-short="That is the subsonic rule."
+        data-figure="ductShape" data-figure-args='{"M":0.5,"accelerate":true}'
+        data-why="Narrowing is right for subsonic acceleration, and this is exactly why the mistake is so common — the rule you learned first is wrong here. Compare the diagram for M = 0.5 with the correct answer for M = 1.5: same intent (accelerate), opposite geometry. The transition happens at M = 1, where dA/A = 0 and the duct must be at its throat.">
+        it must narrow
+      </div>
+      <div class="quiz__opt"
+        data-why-short="Constant area gives no acceleration."
+        data-why="With A constant, continuity ṁ = ρAV forces ρV constant, so accelerating the flow requires density to fall. That does happen in supersonic flow, but only weakly, and the area-velocity relation still governs what the duct is <i>for</i>. A constant-area duct at M = 1.5 with friction is a Fanno flow problem — the flow accelerates slightly and chokes; it is not a designed acceleration.">
+        it can stay constant-area
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — that is a nozzle's job, not an accelerator's."
+        data-why="A variable-geometry duct is a real feature (convergent-divergent nozzles with moving petals), but geometry variation is a mechanism for matching the nozzle to different flight conditions. It does not change the fundamental answer: to accelerate supersonic flow, the area must increase. Variable geometry just lets you choose <i>how much</i> it increases.">
+        it must be variable-geometry
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
+
+  <div class="quiz" data-quiz="b5-7"
+       data-prompt="Two engines make the same 120 kN of thrust. Engine A has a thin, fast jet; engine B a fat, slow one. Which statement is right?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — B wastes less kinetic energy."
+        data-figure="jetPlume" data-figure-args='{"fast":false}'
+        data-why="Propulsive efficiency η<sub>p</sub> = 2V₀/(V₀ + Vⱼ). A jet only slightly faster than the aircraft leaves very little residual kinetic energy, so η<sub>p</sub> is high. Engine B also has a larger mass flow and therefore a larger diameter — the trade is real, since that extra frontal area costs drag and weight. This is the entire argument for high-bypass turbofans.">
+        B is more propulsively efficient, but larger
+      </div>
+      <div class="quiz__opt"
+        data-why-short="Backwards — A is the wasteful one."
+        data-figure="jetPlume" data-figure-args='{"fast":true}'
+        data-why="Compare the two plumes. Engine A's very fast jet carries away large kinetic energy relative to the aircraft — energy that was paid for in fuel and delivered nothing. η<sub>p</sub> = 2/(1 + Vⱼ/V₀) collapses as Vⱼ/V₀ grows. Fast jets are better <i>thermodynamically</i> (more work per kilogram of air) and worse <i>propulsively</i>, which is the central tension of engine design.">
+        A is more propulsively efficient, but louder
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — the trade is unavoidable."
+        data-why="There is no configuration that is efficient in both directions at once. A slow jet requires a large mass flow, which requires a large fan, which costs diameter, weight and nacelle drag. The history of turbofan development is the history of making that large fan cheap enough in weight and drag terms to be worth the propulsive gain.">
+        both are equally efficient because thrust is equal
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — the comparison is at the same flight speed."
+        data-why="V₀ is identical in this comparison: same aircraft, same cruise. The efficiency difference comes entirely from Vⱼ, through η<sub>p</sub> = 2V₀/(V₀ + Vⱼ). Mixing up the roles of V₀ and Vⱼ is a common slip — remember that V₀ is a property of the <i>aircraft</i> and Vⱼ of the <i>engine</i>.">
+        it depends only on flight speed, which is the same for both
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
+
+  <div class="quiz" data-quiz="b5-8"
+       data-prompt="At T₃ = 900 K and PR = 12, the compressor consumes more work than the turbine produces. What follows?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — it cannot self-sustain."
+        data-figure="surgeMargin" data-figure-args='{"shift":-1}'
+        data-why="At T₃ = 900 K and PR = 12, w<sub>c</sub> = 332.5 but w<sub>t</sub> is only 413.8, so w<sub>net</sub> = 81 kJ/kg and BWR = 80% — it is still a net producer, but only just. Drop T₃ further to 723 K and BWR passes through 100%: w<sub>net</sub> = 0. Below that, net work is negative and the machine cannot run on its own. This is why a gas turbine needs a starter and why light-up must clear the threshold before the engine accelerates.">
+        the engine cannot self-sustain; it needs a starter
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — this is not a surge condition."
+        data-why="Surge is an aerodynamic instability of the compressor at low mass flow and high pressure ratio — a different failure mode entirely. The condition here is a <i>thermodynamic</i> one: not enough turbine work to pay for the compression. Both are real, both matter, but confusing them will lead you to design the wrong fix (variable stator vanes for surge; higher T₃ or lower PR for the work deficit).">
+        the compressor will surge
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — combustion is not the limiting factor."
+        data-why="The fuel will burn perfectly well at 900 K; there is simply not enough turbine work available afterwards. More fuel raises T₃ and fixes the problem — but you must be able to reach that T₃, which is why the starter matters. Nothing about combustion chemistry is implicated.">
+        the combustor will extinguish
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — efficiency recovers, but you cannot get there."
+        data-why="A negative net work cycle does not have a 'recovered' efficiency; it has no net output at all. η<sub>th</sub> = w<sub>net</sub>/q<sub>in</sub> would be negative, which is meaningless as an efficiency. The engine is simply not operating as a heat engine — it is being driven as a compressor.">
+        efficiency recovers once the flow stabilises
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
+
+  <div class="quiz quiz--last" data-quiz="b5-9"
+       data-prompt="Why does real efficiency fall further behind ideal efficiency as pressure ratio increases?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — the losses compound on a bigger transfer."
+        data-why="At T₃ = 1500 K and η = 0.90, the loss grows monotonically with pressure ratio: 9.9 points at PR = 12, 12.6 at PR = 20, 15.2 at PR = 30, 17.5 at PR = 40. BWR rises from 48% to 68% across that range, so the margin between turbine and compressor work shrinks, and every point of component inefficiency is applied to a bigger work transfer. At high enough PR the real efficiency actually starts to fall — 45.8% at PR = 40, 45.6% at PR = 45 — while the ideal curve keeps climbing. That is saturation, not just a larger gap.">
+        each point of component inefficiency applies to a larger work transfer
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — pressure has little direct effect on combustion."
+        data-why="Combustion efficiency is close to 99% across the whole operating range, and if anything improves at higher pressure. The growing gap is a work-balance effect, not a combustion one. This wrong answer is attractive because 'high pressure' sounds difficult — but the difficulty is in the turbomachinery.">
+        combustion efficiency falls at high pressure
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — c_p variation makes a small correction."
+        data-why="The variation of c<sub>p</sub> with temperature is real and worth a few percent — it is why hot-section c<sub>p</sub> is taken as 1150 rather than 1005. But it cannot explain a 50-point gap. Component efficiencies and back-work ratio explain it; c<sub>p</sub> variation is a refinement on top.">
+        specific heat varies more strongly at high pressure
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — that would narrow the gap, not widen it."
+        data-why="Real compressor and turbine efficiencies are around 0.90, and they are roughly <i>constant</i> with pressure ratio (in truth they fall slightly at very high PR, which widens the gap further). If efficiency improved with PR, high-PR engines would be even more attractive than they are. The gap grows because of the work balance, not because components get better.">
+        compressor efficiency improves with pressure ratio
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
+  </div>
+
+  <p style="text-align:right"><span data-quiz-score hidden></span></p>
+
+  <h2><span class="sec">09</span>Cards to keep</h2>
+
+  <details class="fc"><summary>Ideal Brayton thermal efficiency</summary><div class="a">η<sub>th</sub> = 1 − PR<sup>−(γ−1)/γ</sup>. Independent of T₃. Derived in §3 from the four process relations, not recalled.</div></details>
+  <details class="fc"><summary>Why constant-pressure combustion?</summary><div class="a">The combustor is an open duct; gas expands freely as it is heated so pressure stays near constant. This distinguishes Brayton from Otto (constant-volume). Rolls-Royce ¶2-8.</div></details>
+  <details class="fc"><summary>Condition for maximum specific work</summary><div class="a">x = PR<sup>(γ−1)/γ</sup> = √(T₃/T₁), equivalently T₂ = √(T₁T₃). At T₁ = 288, T₃ = 1500 this is PR ≈ 18.</div></details>
+  <details class="fc"><summary>Back-work ratio</summary><div class="a">BWR = w<sub>c</sub>/w<sub>t</sub>. ~50–60% in modern engines. BWR = 100% means no net output. BWR rises with PR and falls with T₃.</div></details>
+  <details class="fc"><summary>Compressor vs turbine efficiency</summary><div class="a">η<sub>c</sub> = ΔT<sub>ideal</sub>/ΔT<sub>real</sub> (you pay more). η<sub>t</sub> = ΔT<sub>real</sub>/ΔT<sub>ideal</sub> (you get less). Opposites — a classic exam trap.</div></details>
+  <details class="fc"><summary>Why the real-ideal gap widens with PR</summary><div class="a">BWR climbs toward 1, so the remaining margin is small; each \% of component loss applies to a larger work transfer. At PR = 30, the loss is ~52 points vs ~10 at PR = 12.</div></details>
+
+  <h2><span class="sec">10</span>Sources</h2>
+  <p class="deck">Verbatim quotes, machine-checked against the extracted text, with printed page numbers.</p>
   <div class="citation" data-cite="rr2-7-heat-work"></div>
   <div class="citation" data-cite="rr2-8-combustion-const-p"></div>
   <div class="citation" data-cite="rr2-8-expansion"></div>
@@ -260,7 +696,7 @@ w<sub>net</sub> = 689.6 − 332.5 = <span class="check" data-expr="(1005*(0.9*(1
     <div class="footnav__prog"><i id="progBar"></i></div>
     <a href="../../app/index.html">Library</a>
     <a href="../03-compressible-flow/index.html">← 03</a>
-    <a href="../../app/index.html">Next: 05 Turbojet →</a>
+    <a href="../../app/index.html">05 →</a>
   </footer>
 
 </div>
@@ -268,50 +704,27 @@ w<sub>net</sub> = 689.6 − 332.5 = <span class="check" data-expr="(1005*(0.9*(1
 <script type="application/json" id="citeData">
 {
   "rr2-7-heat-work": {"book":"rollsroyce","ch":2,"para":7,"page":12,"quote":"whether energy is added by combustion or by compression, or is extracted by the turbine, the heat change is directly proportional to the work added or taken from the gas","why":"The energy ledger: heat in, work out, proportional."},
-  "rr2-8-combustion-const-p": {"book":"rollsroyce","ch":2,"para":8,"page":12,"quote":"During combustion, when fuel is added to the air and burnt to increase the temperature, there is a corresponding increase in volume whilst the pressure remains almost constant","why":"Constant-pressure heat addition is what makes it a Brayton cycle."},
-  "rr2-8-expansion": {"book":"rollsroyce","ch":2,"para":8,"page":12,"quote":"During expansion, when work is taken from the gas stream by the turbine assembly, there is a decrease in temperature and pressure with a corresponding increase in volume","why":"The turbine step: work out, T and p down."},
+  "rr2-8-combustion-const-p": {"book":"rollsroyce","ch":2,"para":8,"page":12,"quote":"During combustion, when fuel is added to the air and burnt to increase the temperature, there is a corresponding increase in volume whilst the pressure remains almost constant","why":"Constant-pressure heat addition defines the Brayton cycle."},
+  "rr2-8-expansion": {"book":"rollsroyce","ch":2,"para":8,"page":12,"quote":"During expansion, when work is taken from the gas stream by the turbine assembly, there is a decrease in temperature and pressure with a corresponding increase in volume","why":"The turbine step: work extraction shows up as temperature and pressure falling."},
   "rr2-11-adiabatic": {"book":"rollsroyce","ch":2,"para":11,"page":12,"quote":"When the air is compressed or expanded at 100 per cent efficiency, the process is said to be adiabatic.","why":"The ideal reference process for the isentropic legs."},
-  "rr2-11-90pc": {"book":"rollsroyce","ch":2,"para":11,"page":12,"quote":"90 per cent is a good adiabatic efficiency for the compressor and turbine","why":"The realistic efficiency used in the worked problem."}
+  "rr2-11-90pc": {"book":"rollsroyce","ch":2,"para":11,"page":12,"quote":"90 per cent is a good adiabatic efficiency for the compressor and turbine","why":"The realistic efficiency used throughout the problems."}
 }
 </script>
 <script src="../../tools/cite.js"></script>
 <script src="../../tools/cycle.js"></script>
+<script src="../../tools/quiz.js"></script>
+<script src="../../tools/quizfigs.js"></script>
 <script>
-document.getElementById('revealBtn').addEventListener('click', function () {
-  const steps = [...document.querySelectorAll('#worked .step')];
-  const next = steps.find(s => !s.classList.contains('on'));
-  if (next) next.classList.add('on');
-  this.textContent = steps.every(s => s.classList.contains('on')) ? 'All steps shown' : 'Reveal next step';
-  this.disabled = steps.every(s => s.classList.contains('on'));
-});
-
-document.getElementById('checkBtn').addEventListener('click', function () {
-  const v = parseFloat(document.getElementById('ans').value);
-  const fb = document.getElementById('ansFb');
-  if (isNaN(v)) { fb.textContent = 'Enter a number.'; return; }
-  const k = 0.4 / 1.4, T1 = 288, T3 = 1500, cp = 1005;
-  const T2i = T1 * Math.pow(12, k), T2 = T1 + (T2i - T1) / 0.95;
-  const T4i = T3 * Math.pow(1 / 12, k), T4 = T3 - 0.9 * (T3 - T4i);
-  const wc = cp * (T2 - T1), wt = cp * (T3 - T4), qin = cp * (T3 - T2);
-  const target = (wt - wc) / qin * 100;
-  const ok = Math.abs(v - target) / target < 0.015;
-  fb.innerHTML = ok
-    ? '<b style="color:#3f6b3a">✓ Correct — ' + target.toFixed(1) + '%.</b> A better compressor cuts the work it steals, so more of the turbine work reaches the shaft. Note it moved efficiency by only a few points: pressure ratio is still the dominant lever.'
-    : 'Not quite. Recompute T₂ with η<sub>c</sub> = 0.95 (so ΔT_real = ΔT_ideal/0.95, which is <i>smaller</i> than before), then redo net work over heat in.';
-  if (ok && window.PropCite) window.PropCite.record('quiz', 'your-turn', true);
-});
-
-document.querySelectorAll('.quiz').forEach(q => {
-  q.querySelectorAll('.opt').forEach(b => {
-    b.addEventListener('click', () => {
-      if (q.dataset.done) return;
-      q.dataset.done = '1';
-      const ok = b.hasAttribute('data-ok');
-      b.classList.add(ok ? 'right' : 'wrong');
-      if (!ok) q.querySelectorAll('.opt').forEach(o => { if (o.hasAttribute('data-ok')) o.classList.add('right'); });
-      q.querySelector('.fb').textContent = ok ? 'Correct.' : 'The marked option is correct.';
-      if (window.PropCite) window.PropCite.record('quiz', Math.random().toString(36).slice(2, 6), ok);
-    });
+// generalised step reveal
+document.querySelectorAll('[data-reveal]').forEach(btn => {
+  const target = document.getElementById(btn.dataset.reveal);
+  btn.addEventListener('click', () => {
+    const steps = [...target.querySelectorAll('.step')];
+    const next = steps.find(s => !s.classList.contains('on'));
+    if (next) next.classList.add('on');
+    const done = steps.every(s => s.classList.contains('on'));
+    btn.textContent = done ? 'All steps shown' : 'Reveal next step';
+    btn.disabled = done;
   });
 });
 

@@ -156,26 +156,73 @@
   </details>
 
   <h2>8. Check yourself</h2>
-  <div class="quiz" data-q="1">
-    <b>Speed of sound in air depends on:</b>
-    <button class="opt">pressure</button>
-    <button class="opt" data-ok="1">temperature</button>
-    <button class="opt">mass flow</button>
-    <div class="fb"></div>
+  <div class="quiz" data-quiz="1"
+       data-prompt="The speed of sound in air depends on:">
+    <div class="quiz__opts">
+      <div class="quiz__opt"
+        data-why-short="No — pressure cancels out."
+        data-why="a = √(γRT). Pressure does not appear, and that is not an oversight: raising pressure raises density in exactly the same proportion, and the two effects cancel in the bulk modulus. This is why the speed of sound at 11 km is <i>lower</i> than at sea level despite the air being thinner — it is the temperature, not the pressure, that has fallen. The independence from pressure surprised Newton and was one of the early triumphs of kinetic theory.">
+        pressure
+      </div>
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — temperature alone (for a given gas)."
+        data-why="a = √(γRT), so a ∝ √T. At 288 K, a = 340.2 m/s; at 217 K (11 km), a = 295 m/s. This has a practical consequence that catches people out: a fixed true airspeed corresponds to a <i>higher</i> Mach number at altitude, so an aircraft cruising at the same 250 m/s is at M = 0.73 at sea level but M = 0.85 at 11 km.">
+        temperature
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — mass flow is not a local property."
+        data-why="Mass flow is a property of the <i>flow through a device</i>, not of the gas at a point. The speed of sound is a local thermodynamic property, defined by how fast a small pressure disturbance propagates. A gas at rest in a tank has a speed of sound; it has no mass flow. These are different categories of quantity entirely.">
+        mass flow
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
   </div>
-  <div class="quiz" data-q="2">
-    <b>A duct converges and the flow is supersonic. Velocity:</b>
-    <button class="opt">decreases</button>
-    <button class="opt" data-ok="1">increases</button>
-    <button class="opt">unchanged</button>
-    <div class="fb"></div>
+  <div class="quiz" data-quiz="2"
+       data-prompt="A duct converges and the flow is supersonic. What happens to the velocity?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — it decelerates. The sign flips above M = 1."
+        data-figure="ductShape" data-figure-args="{&quot;M&quot;:1.5,&quot;accelerate&quot;:false}"
+        data-why="dA/A = (M² − 1)·dV/V. Above M = 1 the bracket is positive, so a converging duct (dA &lt; 0) forces dV &lt; 0: the flow <b>slows down</b>. This is exactly how a supersonic intake works — a converging section decelerates and compresses the flow before the shock. Below M = 1 the same duct would accelerate it, which is why the same geometry does opposite things on either side of the throat.">
+        it decreases
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — that is the subsonic behaviour."
+        data-figure="ductShape" data-figure-args="{&quot;M&quot;:1.5,&quot;accelerate&quot;:true}"
+        data-why="Converging flow <i>accelerates</i> only below M = 1, where (M² − 1) is negative. Above M = 1 the bracket changes sign and the whole relation inverts: to speed supersonic flow up you must <b>widen</b> the duct, which is why a supersonic nozzle has a divergent second half. Carrying the subsonic rule across M = 1 is the classic error in this topic — the diagram on the left shows what accelerating supersonic flow actually needs.">
+        it increases
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — area changes always act on supersonic velocity."
+        data-why="The area-velocity coupling is <i>stronger</i> in supersonic flow, not weaker: the (M² − 1) prefactor grows with Mach number. At M = 2 it is three times larger than at M = √2. Velocity could only stay constant if the area stayed exactly constant, and the question states that it converges. There is no regime in which geometry stops mattering.">
+        it is unchanged
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
   </div>
-  <div class="quiz" data-q="3">
-    <b>At M = 1 in air, total temperature is:</b>
-    <button class="opt">equal to static temperature</button>
-    <button class="opt" data-ok="1">20% higher than static temperature</button>
-    <button class="opt">twice static temperature</button>
-    <div class="fb"></div>
+  <div class="quiz" data-quiz="3"
+       data-prompt="At M = 1 in air, total temperature relates to static temperature how?">
+    <div class="quiz__opts">
+      <div class="quiz__opt"
+        data-why-short="No — they differ by the dynamic term."
+        data-why="T₀ = T(1 + 0.2M²). At M = 1 the bracket is 1.2, so T₀ is 20% higher than T — they are equal only in the limit M → 0. This stagnation temperature rise is not a small correction at M = 1: it is 20%, which at 288 K is 58 K, enough to matter for both material limits and for the accuracy of any instrument that measures total temperature.">
+        equal to static temperature
+      </div>
+      <div class="quiz__opt" data-correct="true"
+        data-why-short="Correct — 20% higher."
+        data-why="T₀/T = 1 + (γ−1)/2·M² = 1 + 0.2M². At M = 1 this is exactly 1.2, so T₀ = 1.2T. The physical meaning: bringing the flow to rest converts its kinetic energy into enthalpy, and at M = 1 that kinetic energy is 20% of the static enthalpy. This is also why a pitot probe in supersonic flow reads total temperature, and why the reading must be corrected before it can be used as a static-temperature measurement.">
+        20% higher than static temperature
+      </div>
+      <div class="quiz__opt"
+        data-why-short="No — a factor of 2 needs a much higher Mach number."
+        data-why="T₀/T = 1 + 0.2M² = 2 requires M² = 5, i.e. M = 2.24 — well into the supersonic regime. At M = 1 you are only one-fifth of the way there in energy terms. The error is easy to make because ‘stagnation’ sounds like it should double everything, but the relation is quadratic in M and gentle at low Mach.">
+        twice static temperature
+      </div>
+    </div>
+    <div class="quiz__why" hidden></div>
+    <div class="quiz__fig" hidden></div>
   </div>
 
   <h2>9. Flashcards</h2>
@@ -292,19 +339,6 @@ document.getElementById('checkBtn').addEventListener('click', ()=>{
 });
 
 // quiz
-document.querySelectorAll('.quiz').forEach(q=>{
-  q.querySelectorAll('.opt').forEach(b=>{
-    b.addEventListener('click', ()=>{
-      if(q.dataset.done) return;
-      const ok = b.hasAttribute('data-ok');
-      b.classList.add(ok?'right':'wrong');
-      if(!ok) q.querySelectorAll('.opt').forEach(o=>{ if(o.hasAttribute('data-ok')) o.classList.add('right'); });
-      q.dataset.done='1';
-      q.querySelector('.fb').innerHTML = ok ? '<span class="ok">✓ Right.</span>' : '<span class="no">✗</span> Green is correct.';
-      if(window.PropCite) window.PropCite.record('quiz', q.dataset.q, ok);
-    });
-  });
-});
 
 document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('open')));
 function updateProgress(){
@@ -314,5 +348,7 @@ function updateProgress(){
 }
 document.addEventListener('scroll', updateProgress, {passive:true}); updateProgress();
 </script>
+<script src="../../tools/quiz.js"></script>
+<script src="../../tools/quizfigs.js"></script>
 </body>
 </html>

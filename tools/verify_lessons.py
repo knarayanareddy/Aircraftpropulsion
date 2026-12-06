@@ -44,9 +44,14 @@ def norm(s):
 
 def load_sources():
     quotes = {}
+    SKIP = {"index.json", "page-fingerprints.json", "books.json"}
     for f in sorted(SOURCES.glob("*.json")):
+        if f.name in SKIP or f.name.endswith(".pages.json"):
+            continue
         data = json.loads(f.read_text())
-        book = data["book"]
+        book = data.get("book")
+        if not book:
+            continue
         for q in data.get("quotes", []):
             q = dict(q)
             q["book"] = book
@@ -168,6 +173,19 @@ def check_lesson(d: Path, quotes, verbose=False):
     return problems, notes
 
 
+def check_offsets():
+    """A citation is only trustworthy if PDF page = printed page + measured offset."""
+    off_file = ROOT / "app" / "books" / "offsets.json"
+    if not off_file.exists():
+        return True, "no app/books/offsets.json yet (run tools/calibrate_books.py once the PDFs are in)"
+    data = json.loads(off_file.read_text()).get("offsets", {})
+    unmeasured = [b for b, v in data.items() if v.get("offset") is None]
+    if unmeasured:
+        return False, ("page offset could not be measured for: " + ", ".join(unmeasured) +
+                       " — citations will land on the wrong page")
+    return True, "offsets: " + ", ".join(f"{b}+{v['offset']}" for b, v in data.items())
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--lesson")
@@ -175,13 +193,32 @@ def main():
     args = ap.parse_args()
 
     quotes = load_sources()
-    print(f"{DIM}source index: {len(quotes)} verified quotes{RST}\n")
+    # index must be regenerated whenever the quote files change
+    idx_file = SOURCES / "index.json"
+    if not idx_file.exists():
+        print(f"{RED}✗ sources/index.json missing — run python3 tools/build_index.py{RST}\n")
+    else:
+        idx = json.loads(idx_file.read_text()).get("citations", {})
+        missing = [k for k in quotes if k not in idx]
+        stale = [k for k in idx if k not in quotes]
+        if missing or stale:
+            print(f"{RED}✗ sources/index.json out of date "
+                  f"({len(missing)} missing, {len(stale)} stale) — run tools/build_index.py{RST}\n")
+        else:
+            print(f"{GREEN}✓ citation index in sync ({len(idx)} entries){RST}")
+    ok_off, off_msg = check_offsets()
+    print(f"{DIM}source index: {len(quotes)} verified quotes{RST}")
+    print(f"{GREEN if ok_off else RED}{'✓' if ok_off else '✗'} {off_msg}{RST}\n")
+    if not ok_off:
+        total_early = 1
+    else:
+        total_early = 0
 
     targets = sorted(p for p in LESSONS.iterdir() if p.is_dir() and not p.name.startswith("_"))
     if args.lesson:
         targets = [p for p in targets if p.name == args.lesson]
 
-    total_problems = 0
+    total_problems = total_early
     for d in targets:
         problems, notes = check_lesson(d, quotes, args.verbose)
         status = f"{GREEN}PASS{RST}" if not problems else f"{RED}FAIL{RST}"

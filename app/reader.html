@@ -68,10 +68,13 @@
 <script>
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
+// Page offsets are MEASURED, not guessed (see comment below).
+const OFFSET = { rollsroyce: 0, anderson: 0, calibrated: false };
+
 const BOOKS = {
-  rollsroyce: { file: 'books/rollsroyce.pdf', title: 'The Jet Engine', offset: 8,
+  rollsroyce: { file: 'books/rollsroyce.pdf', title: 'The Jet Engine', offset: OFFSET.rollsroyce,
     toc: [[1,'Basic mechanics',1],[2,'Working cycle and airflow',11],[3,'Compressors',19],[4,'Combustion chambers',35],[5,'Turbines',45],[6,'Exhaust system',59],[21,'Performance',215]] },
-  anderson: { file: 'books/anderson.pdf', title: 'Aircraft Performance and Design', offset: 15,
+  anderson: { file: 'books/anderson.pdf', title: 'Aircraft Performance and Design', offset: OFFSET.anderson,
     toc: [[2,'Aerodynamics overview',null],[3,'Propulsion overview',null],[4,'Equations of motion',null],[5,'Static performance',265],[6,'Accelerated flight',321],[7,'Philosophy of design',381]] }
 };
 let pdf=null, curBook='rollsroyce', curPage=1, totalPages=0;
@@ -144,11 +147,22 @@ window.addEventListener('hashchange', ()=>{ parseHash(); if(pdf) renderPage(curP
 // Deep link from a lesson citation:  reader.html#rollsroyce/12?q=<quote>
 // Also supports legacy ?cite=book/page.
 const params = new URLSearchParams(location.search);
-let incomingQuote = params.get('q') || params.get('quote');
+let incomingQuote = params.get('q') || params.get('quote');   // legacy
+const incomingCite = params.get('c');                          // preferred: citation id
 if(params.get('cite')){
   const [b, pg] = params.get('cite').split('/');
   curBook = b; curPage = +pg;
 }
+async function resolveCite(id){
+  if(!id) return null;
+  try{
+    const r = await fetch('../sources/index.json', {cache:'no-store'});
+    if(!r.ok) return null;
+    const idx = await r.json();
+    return (idx.citations || {})[id] || null;
+  }catch(e){ return null; }
+}
+
 function showQuoteCard(quote, book, page){
   if(!quote) return;
   const b = BOOKS[book];
@@ -157,14 +171,54 @@ function showQuoteCard(quote, book, page){
     `<div class="cite">
        <div style="font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:800">CITED IN LESSON</div>
        <div style="margin-top:6px;font-style:italic">\u201C${quote}\u201D</div>
-       <div style="margin-top:8px;font-size:12px;color:var(--muted)">
-         ${b.title} · PDF p.${page} · book p.${bookPage >= 1 ? bookPage : page}
-         &nbsp;·&nbsp; <span style="color:var(--ok)">verified verbatim in sources/</span>
+       <div style="margin-top:8px;font-size:12px;color:var(--muted);line-height:1.5">
+         ${b.title}${window.__citeMeta ? ' · Ch. ' + window.__citeMeta.ch + (window.__citeMeta.para ? ' ¶' + window.__citeMeta.para : '') : ''}
+         · printed p.${window.__citeMeta ? window.__citeMeta.page : (bookPage >= 1 ? bookPage : page)}
+         · PDF p.${page}
+         &nbsp;·&nbsp; <span style="color:var(--ok)">✓ verified verbatim</span>
        </div>
      </div>`;
 }
-parseHash();   // hash sets book + pdf page; query only carries the quote
-loadBook(curBook).then(()=>{ if(incomingQuote) showQuoteCard(decodeURIComponent(incomingQuote), curBook, curPage); });
+// try to pick up measured offsets before first render
+(async function(){
+  try{
+    const r = await fetch('books/offsets.json', {cache:'no-store'});
+    if(r.ok){
+      const j = await r.json();
+      if(j && j.offsets){
+        Object.assign(OFFSET, j.offsets, {calibrated:true});
+        BOOKS.rollsroyce.offset = OFFSET.rollsroyce;
+        BOOKS.anderson.offset = OFFSET.anderson;
+        OFFSETS_LOADED = true;
+      }
+    }
+  }catch(e){ /* no offsets file yet */ }
+  if(!OFFSETS_LOADED){
+    const bar = document.getElementById('status');
+    if(bar && !bar.dataset.warned){
+      bar.dataset.warned = '1';
+      bar.innerHTML += ' &nbsp;·&nbsp; <span style="color:#ffd166">page offsets not calibrated — '
+        + 'run tools/calibrate_books.py</span>';
+    }
+  }
+  if(pdf) await renderPage(curPage);
+})();
+
+(async function boot(){
+  if(incomingCite){
+    const c = await resolveCite(incomingCite);
+    if(c){
+      window.__citeMeta = c;
+      const off = BOOKS[c.book] ? BOOKS[c.book].offset : 0;
+      curBook = c.book;
+      curPage = (c.page || 1) + off;
+      incomingQuote = c.quote;
+    }
+  }
+  parseHash();              // an explicit #book/page still wins
+  await loadBook(curBook);
+  if(incomingQuote) showQuoteCard(decodeURIComponent(incomingQuote), curBook, curPage);
+})();
 </script>
 </body>
 </html>

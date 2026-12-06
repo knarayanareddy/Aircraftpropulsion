@@ -1,0 +1,190 @@
+{
+ "citations": {
+  "rr1-6-newton": {
+   "book": "rollsroyce",
+   "ch": 1,
+   "para": 6,
+   "page": 2,
+   "quote": "Jet propulsion is a practical application of Sir Isaac Newton's third law of motion which states that, 'for every force acting on a body there is an opposite and equal reaction'.",
+   "use": "Newton's third law is the basis of thrust"
+  },
+  "rr1-9-mass-dv": {
+   "book": "rollsroyce",
+   "ch": 1,
+   "para": 9,
+   "page": 3,
+   "quote": "the same thrust can be provided either by giving a large mass of air a little extra velocity or a small mass of air a large extra velocity",
+   "use": "Thrust = mass flow x velocity change; two ways to make the same thrust"
+  },
+  "rr1-9-prop-eff": {
+   "book": "rollsroyce",
+   "ch": 1,
+   "para": 9,
+   "page": 3,
+   "quote": "by lowering the jet velocity relative to the atmosphere a higher propulsive efficiency is obtained",
+   "use": "Why high-bypass fans beat pure turbojets"
+  },
+  "rr1-9-proportional": {
+   "book": "rollsroyce",
+   "ch": 1,
+   "para": 9,
+   "page": 3,
+   "quote": "the resultant reaction or thrust exerted on the engine is proportional to the mass or weight of air expelled by the engine and to the velocity change imparted to it",
+   "use": "Proportionality statement behind F = m_dot (Vj - V0)"
+  },
+  "rr1-14-2000fps": {
+   "book": "rollsroyce",
+   "ch": 1,
+   "para": 14,
+   "page": 4,
+   "quote": "forces It out of the propelling nozzle at a velocity of up to 2,000 feet per second or about 1,400 miles per hour",
+   "use": "Typical turbojet jet velocity; numeric unit-conversion check"
+  },
+  "rr1-16-450mph": {
+   "book": "rollsroyce",
+   "ch": 1,
+   "para": 16,
+   "page": 7,
+   "quote": "At aircraft speeds below approximately 450 miles per hour, the pure jet engine is less efficient than a propeller-type engine, since its propulsive efficiency depends largely on its forward speed",
+   "use": "Propulsive efficiency depends on flight speed"
+  },
+  "rr1-16-350mph": {
+   "book": "rollsroyce",
+   "ch": 1,
+   "para": 16,
+   "page": 7,
+   "quote": "The propeller efficiency does, however, decrease rapidly above 350 miles per hour due to the disturbance of the airflow caused by the high blade-tip speeds of the propeller",
+   "use": "Tip-speed limit of propellers -> turboprops/gearing"
+  },
+  "rr2-7-heat-work": {
+   "book": "rollsroyce",
+   "ch": 2,
+   "para": 7,
+   "page": 12,
+   "quote": "whether energy is added by combustion or by compression, or is extracted by the turbine, the heat change is directly proportional to the work added or taken from the gas",
+   "use": "First law across engine modules; W = m_dot cp dT"
+  },
+  "rr2-8-combustion-const-p": {
+   "book": "rollsroyce",
+   "ch": 2,
+   "para": 8,
+   "page": 12,
+   "quote": "During combustion, when fuel is added to the air and burnt to increase the temperature, there is a corresponding increase in volume whilst the pressure remains almost constant",
+   "use": "Heat addition in a gas turbine is nearly constant-pressure (Brayton)"
+  },
+  "rr2-8-expansion": {
+   "book": "rollsroyce",
+   "ch": 2,
+   "para": 8,
+   "page": 12,
+   "quote": "During expansion, when work is taken from the gas stream by the turbine assembly, there is a decrease in temperature and pressure with a corresponding increase in volume",
+   "use": "Turbine energy extraction"
+  },
+  "rr2-11-adiabatic": {
+   "book": "rollsroyce",
+   "ch": 2,
+   "para": 11,
+   "page": 12,
+   "quote": "When the air is compressed or expanded at 100 per cent efficiency, the process is said to be adiabatic.",
+   "use": "Definition of isentropic/adiabatic ideal process"
+  },
+  "rr2-11-90pc": {
+   "book": "rollsroyce",
+   "ch": 2,
+   "para": 11,
+   "page": 12,
+   "quote": "90 per cent is a good adiabatic efficiency for the compressor and turbine",
+   "use": "Realistic component efficiency for worked problems"
+  },
+  "rr2-13-divergent": {
+   "book": "rollsroyce",
+   "ch": 2,
+   "para": 13,
+   "page": 12,
+   "quote": "Where a conversion from velocity (kinetic) energy to pressure is required, the passages are divergent in shape.",
+   "use": "Diffuser = divergent duct (intakes)"
+  },
+  "rr2-13-convergent": {
+   "book": "rollsroyce",
+   "ch": 2,
+   "para": 13,
+   "page": 12,
+   "quote": "where it is required to convert the energy stored in the combustion gases to velocity energy, a convergent passage or nozzle (fig. 2-3) is used",
+   "use": "Nozzle = convergent duct (subsonic)"
+  },
+  "rr2-13-cd": {
+   "book": "rollsroyce",
+   "ch": 2,
+   "para": 13,
+   "page": 12,
+   "quote": "a convergent-divergent nozzle or venturi (fig. 2-4) is used to obtain the maximum conversion of the energy in the combustion gases to kinetic energy",
+   "use": "Supersonic expansion needs a C-D nozzle; ties to choking in Lesson 03"
+  },
+  "rr2-12-nozzle-thrust": {
+   "book": "rollsroyce",
+   "ch": 2,
+   "para": 12,
+   "page": 12,
+   "quote": "At the propelling nozzle a high exit velocity is required, for it is the change in the momentum of the air that provides the thrust on the aircraft.",
+   "use": "Momentum change = thrust"
+  },
+  "rr2-18-bypass-ratio": {
+   "book": "rollsroyce",
+   "ch": 2,
+   "para": 18,
+   "page": 17,
+   "quote": "An important design feature of the by-pass engine is the by-pass ratio; that is, the ratio of cool air by-passed through the duct to the flow of air passed through the high pressure system.",
+   "use": "Definition of bypass ratio"
+  },
+  "rr2-17-bypass-principle": {
+   "book": "rollsroyce",
+   "ch": 2,
+   "para": 17,
+   "page": 17,
+   "quote": "the by-pass principle involves a division of the airflow",
+   "use": "Bypass engine splits the flow"
+  },
+  "rr3-22-fan-pr": {
+   "book": "rollsroyce",
+   "ch": 3,
+   "para": 22,
+   "page": 25,
+   "quote": "the by-pass flow has to be raised to a pressure of approximately 1.6 times the inlet pressure",
+   "use": "Typical fan pressure ratio"
+  },
+  "rr3-22-bypass-mass": {
+   "book": "rollsroyce",
+   "ch": 3,
+   "para": 22,
+   "page": 25,
+   "quote": "The mass flow passed by the fan is typically six times that required by the core",
+   "use": "Bypass ratio ~6:1 in a modern high-bypass turbofan; mass-flow arithmetic in Lesson 02"
+  },
+  "rr3-22-flow-per-area": {
+   "book": "rollsroyce",
+   "ch": 3,
+   "para": 22,
+   "page": 25,
+   "quote": "achieves the cycle requirement of high flow per unit of frontal area, high efficiency and high pressure ratio in a single rotating blade row",
+   "use": "Why fans are designed for mass flow per unit frontal area (Lesson 02)"
+  },
+  "rr3-22-tip-speed": {
+   "book": "rollsroyce",
+   "ch": 3,
+   "para": 22,
+   "page": 25,
+   "quote": "utilizing very high tip speeds (1500 ft. per sec.) and airflow such that the by-pass section of the blades operate with a supersonic inlet air velocity of up to Mach 1.5 at the tip",
+   "use": "Fan tip speed and transonic tip Mach number; compressible-flow check"
+  }
+ },
+ "books": {
+  "anderson": {
+   "title": "Aircraft Performance and Design",
+   "author": "J. D. Anderson Jr."
+  },
+  "rollsroyce": {
+   "title": "The Jet Engine (5th ed.)",
+   "author": "Rolls-Royce Ltd"
+  }
+ }
+}
