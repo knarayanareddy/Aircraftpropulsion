@@ -82,6 +82,31 @@ for c in D["lab"]["nozzle"]:
     chk(f"nozzle {r} choked", 1 if c["out"]["choked"] else 0, 1 if ch else 0); chk(f"nozzle {r} Me", c["out"]["Me"], Me)
 for c in D["lab"]["thrust"]:
     a = c["in"]; m = a["F"] / (a["Vj"] - a["V0"]); chk(f"thrust {a} m", c["out"]["m"], m); chk(f"thrust {a} eta", c["out"]["eta"], 2 * a["V0"] / (a["V0"] + a["Vj"]))
+# ---------------- Lesson 06 single-spool core model ----------------
+def core_model(PRc, etaC, T04):
+    g, cp, T02, p02, sigmaB, etaB, etaT, LHV = 1.4, 1004, 288.15, 101325, .95, .99, .90, 43e6
+    k = (g - 1) / g
+    if not (PRc > 1 and 0 < etaC <= 1 and T04 > T02): return {"valid": False}
+    T03 = T02 * (1 + (PRc**k - 1) / etaC)
+    if T04 <= T03: return {"valid": False}
+    p03, p04 = p02 * PRc, p02 * PRc * sigmaB
+    den = etaB * LHV - cp * T04
+    if den <= 0: return {"valid": False}
+    f = cp * (T04 - T03) / den; wc = cp * (T03 - T02)
+    T05 = T04 - (T03 - T02) / (1 + f); T05s = T04 - (T04 - T05) / etaT
+    if not (T05 > 0 and T05 < T04 and T05s > 0 and T05s < T04): return {"valid": False}
+    p05 = p04 * (T05s / T04)**(1 / k); ratio = p05 / p02
+    critical = ((g + 1) / 2)**(g / (g - 1))
+    return dict(valid=True, T03=T03, p03=p03, p04=p04, f=f, wc=wc,
+                wt=(1 + f) * cp * (T04 - T05), T05=T05, T05s=T05s,
+                p05=p05, ratio=ratio, critical=critical, choked=ratio >= critical)
+for c in D["core"]:
+    a, o = c["in"], c["out"]; e = core_model(a["PRc"], a["etaC"], a["T04"]); tag = f"core {a}"
+    chk(tag + " valid", 1 if o["valid"] else 0, 1 if e["valid"] else 0)
+    for key in ("T03", "p03", "p04", "f", "wc", "wt", "T05", "T05s", "p05", "ratio", "critical"):
+        chk(tag + " " + key, o.get(key), e.get(key))
+    if o["valid"]:
+        chk(tag + " choked", 1 if o["choked"] else 0, 1 if e["choked"] else 0)
 # ---------------- headline numbers quoted in lesson prose ----------------
 chk("L00 WP2 fuel-mass effect (kN)", 3 * 500 / 1000, 1.5)
 chk("L00 WP2 total thrust (kN)", (303 * 500 - 300 * 200 + 2000 * .5) / 1000, 92.5)
@@ -95,4 +120,4 @@ chk("L03 choked mass flow coefficient 0.0404", math.sqrt(1.4 / 287) * (2 / 2.4)*
 chk("L03 WP5 mdot kg/s (5.42)", 0.04042 * 0.010 * 300000 / math.sqrt(500), 5.42, 2e-3)
 if fails:
     print(f"FAIL  {len(fails)} of {n} model comparisons"); [print("  x", f) for f in fails[:25]]; sys.exit(1)
-print(f"PASS  {n} independent model comparisons (turbojet, ramjet, Brayton, lab solvers, lesson prose numbers)")
+print(f"PASS  {n} independent model comparisons (turbojet, ramjet, core match, Brayton, lab solvers, lesson prose numbers)")
