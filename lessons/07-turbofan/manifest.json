@@ -24,8 +24,9 @@
   "interactive": [
     {
       "id": "two-stream-momentum",
-      "file": "tools/turbofan.js",
+      "file": "tools/turbofan.js + tools/turbofan-viz.js",
       "controls": ["bypass ratio 0–12", "flight speed 100–300 m/s", "core exit speed 350–850 m/s", "bypass exit speed 300–500 m/s"],
+      "visualizations": ["live core/bypass/total thrust sweep versus bypass ratio", "live idealized propulsive-efficiency sweep with a data-table alternative"],
       "note": "1 kg/s reference core-air flow, fixed f=0.02, steady 1-D momentum, perfectly expanded separate nozzles; excludes cycle/fan work matching, pressure thrust, maps, weight, installation and noise"
     }
   ],

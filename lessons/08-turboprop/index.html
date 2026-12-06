@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>Turboprop &amp; Turboshaft — Aircraft Propulsion</title>
+<link rel="stylesheet" href="../../tools/tech.css?v=11">
+<link rel="stylesheet" href="../../tools/cite.css">
+<style>
+  .drive-svg{font:10px var(--mono)}.drive-svg text{fill:var(--ink)}.drive-svg .muted{fill:var(--ink-3);font-size:8px}.drive-svg .gas{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:5 3}.drive-svg .shaft{fill:none;stroke:var(--cool);stroke-width:3}.drive-svg .case{fill:var(--paper-2);stroke:var(--ink-3);stroke-width:1.3}.drive-svg .hot{fill:var(--accent);fill-opacity:.14;stroke:var(--accent);stroke-width:1.3}.drive-svg .load{fill:var(--cool);fill-opacity:.13;stroke:var(--cool);stroke-width:1.5}.tb-widget{border:1px solid var(--rule);background:var(--paper-2);padding:1rem;border-radius:10px}.tb-controls{display:grid;gap:.75rem}.tb-control label{display:flex;justify-content:space-between;gap:.8rem;font-weight:650}.tb-control output{font:600 .84rem var(--mono);color:var(--cool);white-space:nowrap}.tb-control input{width:100%;min-height:2.5rem;accent-color:var(--accent)}.tb-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:1rem}.tb-result{border:1px solid var(--rule);padding:.65rem;border-radius:7px;background:var(--paper)}.tb-result small{display:block;color:var(--ink-3);font:.64rem var(--mono);text-transform:uppercase}.tb-result b{font:600 .88rem var(--mono);font-variant-numeric:tabular-nums}.tb-warning{padding:.7rem;border-left:3px solid var(--accent);background:var(--paper);margin-top:.8rem}.tb-warning[hidden]{display:none}.tb-equation{overflow-wrap:anywhere}.tb-viz{display:grid;gap:1rem;margin-top:1.3rem}.tb-flow,.tb-torque{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--rule);border-radius:8px}.tb-flow text,.tb-torque text{font:10px var(--mono);fill:var(--ink)}.tb-flow .muted,.tb-torque .muted{fill:var(--ink-3);font-size:8px}.tb-flow .track{fill:var(--rule);opacity:.6}.tb-flow .shaft-bar{fill:var(--accent)}.tb-flow .gear-loss{fill:#b45b27}.tb-flow .prop-useful{fill:var(--cool)}.tb-flow .prop-loss{fill:#a9a39a}.tb-flow .rotor-bar{fill:#7051a8}.tb-torque .grid{stroke:var(--rule);stroke-width:1}.tb-torque .axis{stroke:var(--ink-3);stroke-width:1}.tb-torque .curve{fill:none;stroke:#7051a8;stroke-width:2.6;stroke-linecap:round}.tb-torque .marker-prop{fill:var(--cool);stroke:var(--paper);stroke-width:2}.tb-torque .marker-rotor{fill:var(--accent);stroke:var(--paper);stroke-width:2}.tb-viz-legend{display:flex;gap:1rem;flex-wrap:wrap;font:.72rem var(--mono)}.tb-viz-legend span{display:inline-flex;align-items:center;gap:.4rem}.tb-viz-legend i{width:.8rem;height:.8rem;border-radius:50%;background:var(--cool)}.tb-viz-legend .rot i{background:var(--accent)}@media(max-width:560px){.tb-results{grid-template-columns:1fr}.drive-svg{font-size:9px}}
+</style>
+</head>
+<body data-lesson="08-turboprop">
+<main class="page">
+  <header class="masthead"><span class="masthead__kicker"><b>Module B</b> · Air-breathing engines</span><span class="masthead__n">Lesson 08 · ~25 min · 1 worked problem</span></header>
+  <h1>Turboprop &amp;<br>turboshaft</h1>
+  <p class="deck">A gas turbine can make useful output as shaft power instead of asking a fast exhaust jet to do all the propelling. A turboprop turns that shaft power into propeller thrust; a turboshaft delivers power to a rotor or another mechanical load. The turbine, shaft, reduction gearing and propeller or rotor form one coupled propulsion system.</p>
+  <div class="note"><span class="note__lab">Prerequisites</span>Lesson 01: power and energy. Lesson 05: turbine work. Lesson 06: gas-generator components. Lesson 07: fan flow and propulsive efficiency. Here we track power and torque outside the engine core; we do not design propeller blades, a helicopter rotor, or an engine cycle.</div>
+
+  <h2><span class="sec">01</span>Where the gas energy goes</h2>
+  <p>Every gas-turbine engine uses a turbine to drive the compressor and accessories. A turboprop extracts additional energy in turbine stages and routes most of the useful output through internal shafts to a propeller; only a smaller share remains as exhaust jet thrust. A turboshaft uses turbine output to drive a rotor or another shaft load. Neither name means “no exhaust thrust”: the exhaust may still contribute, but shaft power is the principal output being discussed.</p>
+  <div class="citation" data-cite="rr2-16-turboprop-power"></div>
+  <div class="citation" data-cite="rr5-1-propeller-rotor-shaft"></div>
+  <figure><div class="fig__frame"><svg class="drive-svg" viewBox="0 0 740 245" role="img" aria-labelledby="driveTitle driveDesc">
+    <title id="driveTitle">Two shaft-power applications of a gas turbine</title>
+    <desc id="driveDesc">In both simplified layouts, the compressor and gas-generator turbine share a shaft. Hot gas then drives a power turbine. The turboprop branch sends output through a reduction gearbox to a propeller; the turboshaft branch sends output through a transmission to a rotor or other load. Some engine layouts combine or rearrange these shafts.</desc>
+    <defs><marker id="driveArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1f5f6b"/></marker><marker id="gasArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#a63d1f"/></marker></defs>
+    <text x="22" y="22">COMMON GAS GENERATOR</text>
+    <rect class="case" x="25" y="42" width="125" height="58" rx="6"/><text x="87" y="67" text-anchor="middle">COMPRESSOR</text><text class="muted" x="87" y="83" text-anchor="middle">shaft work in</text>
+    <rect class="hot" x="177" y="42" width="106" height="58" rx="6"/><text x="230" y="67" text-anchor="middle">COMBUSTOR</text><text class="muted" x="230" y="83" text-anchor="middle">fuel adds heat</text>
+    <rect class="case" x="310" y="42" width="130" height="58" rx="6"/><text x="375" y="67" text-anchor="middle">GAS-GENERATOR</text><text class="muted" x="375" y="83" text-anchor="middle">turbine drives core</text>
+    <path class="gas" d="M8 71H25M150 71H177M283 71H310M440 71H500" marker-end="url(#gasArrow)"/><line class="shaft" x1="87" y1="124" x2="375" y2="124"/><path class="shaft" d="M87 100V124M375 100V124"/><text class="muted" x="230" y="144" text-anchor="middle">gas-generator spool</text>
+    <path d="M20 157H720" stroke="#bbb" stroke-width="1" stroke-dasharray="4 4"/>
+    <text x="22" y="179">TURBOPROP</text><rect class="hot" x="25" y="191" width="116" height="38" rx="5"/><text x="83" y="207" text-anchor="middle">POWER</text><text class="muted" x="83" y="220" text-anchor="middle">TURBINE</text><path class="shaft" d="M141 210H250" marker-end="url(#driveArrow)"/><rect class="case" x="250" y="191" width="110" height="38" rx="5"/><text x="305" y="214" text-anchor="middle">REDUCTION GEAR</text><path class="shaft" d="M360 210H445" marker-end="url(#driveArrow)"/><path class="load" d="M465 191L485 210L465 229M505 191L485 210L505 229"/><text x="540" y="214">PROPELLER → AIR THRUST</text>
+    <text x="22" y="248" class="muted">Alternative output: power turbine → transmission → helicopter rotor / mechanical load (turboshaft application)</text>
+  </svg></div><figcaption><span class="fignum">Fig. 8.1</span><span><b>Power has a destination.</b> Simplified layout only: real engines may use a free power turbine, coupled turbine stages, multiple spools, and different gear arrangements.</span></figcaption><div class="fig__src">Turboprop energy path: Rolls-Royce Ch. 2 ¶16; turbine shaft output and free turbine: Ch. 5 ¶1, ¶3.</div></figure>
+
+  <h2><span class="sec">02</span>Power, torque and thrust are different quantities</h2>
+  <p>Torque <i>Q</i> is a turning moment; angular speed <i>ω</i> says how quickly the shaft turns. Their product is shaft power:</p>
+  <div class="eq tb-equation">P<sub>shaft</sub> = Qω &nbsp; ; &nbsp; ω = 2πN/60 &nbsp; ; &nbsp; Q = P<sub>shaft</sub>/ω</div>
+  <p>Here <i>N</i> is rotational speed in revolutions per minute. A high-speed turbine can deliver substantial power with less torque than a slower output shaft. A gearbox trades speed for torque; it does not create power, and real gearing loses some power as heat and oil shear.</p>
+  <div class="citation" data-cite="rr12-18-torquemeter"></div>
+  <p>For a propeller, a useful idealized relationship is <i>η<sub>prop</sub> = F<sub>prop</sub>V<sub>0</sub>/P<sub>prop</sub></i>, or <i>F<sub>prop</sub> ≈ η<sub>prop</sub>P<sub>prop</sub>/V<sub>0</sub></i> at nonzero flight speed. Add any residual exhaust thrust separately to estimate total installed thrust. This relation is a power-accounting approximation; it is not valid as a static-thrust equation at <i>V<sub>0</sub> = 0</i> and it does not replace actuator-disk or blade-element analysis.</p>
+  <div class="eq">F<sub>total</sub> ≈ η<sub>prop</sub>P<sub>prop</sub>/V<sub>0</sub> + F<sub>jet</sub></div>
+  <div class="citation" data-cite="rr1-9-prop-eff"></div>
+
+  <h2><span class="sec">03</span>Why use reduction gearing?</h2>
+  <p>The turbine and the propeller have different preferred rotational speeds. A reduction gearbox lets a fast engine shaft drive a slower propeller with greater output torque. The propeller speed cannot be raised without limit: blade-tip speed combines rotation and aircraft forward speed, and compressibility losses grow as local flow approaches sonic conditions. This is a design trade, not a single rpm rule that applies to every propeller.</p>
+  <div class="citation" data-cite="rr21-42-propeller-speed-limit"></div>
+  <p>The gearbox is a highly loaded part of the power path. Propeller pitch control also needs a reliable oil supply; the reduction gear, bearings and pitch mechanism add lubrication, monitoring and maintenance requirements.</p>
+  <div class="citation" data-cite="rr8-2-prop-reduction-gear"></div>
+  <div class="note"><span class="note__lab">Keep the source-era context</span>Rolls-Royce's 5th edition discusses broad speed ranges and propeller-tip limits using the technology and examples of its publication period. Modern swept, multi-blade propellers and specific installations can differ; use the reference as a physical explanation, not as a current certification limit.</div>
+
+  <h2><span class="sec">04</span>Free power turbine and turboshaft</h2>
+  <p>Some engines take useful output from a <b>free power turbine</b> that is mechanically independent of the compressor-driving turbine shafts. Hot gas from the gas generator expands through this turbine, which drives an output shaft and can turn at a speed suited to its load. This arrangement is especially useful when the load speed should not dictate the gas-generator spool speed.</p>
+  <div class="citation" data-cite="rr5-3-free-power-turbine"></div>
+  <p>A helicopter turboshaft couples that output to a transmission and rotor system. The rotor produces aerodynamic lift and thrust; the engine supplies power and torque rather than directly prescribing rotor force. As collective pitch increases, the demanded rotor power changes, so engine control must coordinate power with the rotor system. A loss of power, gearbox failure, rotor inertia or control transient is beyond this calculator's scope.</p>
+  <div class="citation" data-cite="rr12-6-collective-control"></div>
+  <table class="readout tb-table"><thead><tr><th>Architecture</th><th>Useful output</th><th>What creates most aircraft propulsion?</th></tr></thead><tbody>
+    <tr><td>Turboprop</td><td>Shaft power through reduction gearing</td><td>Propeller thrust, plus residual exhaust thrust</td></tr>
+    <tr><td>Turboshaft</td><td>Shaft power through transmission</td><td>Rotor or driven load; rotor aerodynamics make aircraft force</td></tr>
+    <tr><td>Turbojet / turbofan</td><td>Core/fan streams and exhaust momentum</td><td>Net thrust from the engine's airflow and pressure forces</td></tr>
+  </tbody></table>
+
+  <h2><span class="sec">05</span>Worked example — from turbine shaft to thrust and torque</h2>
+  <p>Consider a <b>hypothetical</b> turbine output of 1,200 kW at 18,000 rpm. A reduction gearbox has ratio 15:1 and efficiency 0.98. At this flight condition, assume a propeller efficiency of 0.82, speed 130 m/s, and residual exhaust thrust 400 N. These numbers are selected to practice power flow; they are not data for a real engine.</p>
+  <div class="steps" id="worked08">
+    <div class="step"><span class="step__num">01</span><div><b>Engine-side torque.</b><br><span class="eq">ω<sub>e</sub> = 2π(18,000/60) = <span class="check" data-expr="2*pi*18000/60">1885.0</span> rad/s</span><br>Q<sub>e</sub> = 1,200,000 / 1,885.0 = <span class="check" data-expr="1200000/(2*pi*18000/60)">636.6</span> N·m.</div></div>
+    <div class="step"><span class="step__num">02</span><div><b>Power after the gearbox.</b><br>P<sub>prop</sub> = 1,200 × 0.98 = <span class="check" data-expr="1200*.98">1176</span> kW; output speed = 18,000 / 15 = <span class="check" data-expr="18000/15">1200</span> rpm.</div></div>
+    <div class="step"><span class="step__num">03</span><div><b>Propeller-shaft torque.</b><br>Q<sub>prop</sub> = 1,176,000 / [2π(1,200/60)] = <span class="check" data-expr="1200000*.98/(2*pi*(18000/15)/60)">9358.3</span> N·m. Lower speed means much higher torque, with less power after gearbox losses.</div></div>
+    <div class="step"><span class="step__num">04</span><div><b>Estimate propeller thrust at this flight speed.</b><br>F<sub>prop</sub> ≈ 0.82 × 1,176,000 / 130 = <span class="check" data-expr="1200000*.98*.82/130">7417.8</span> N.<br>F<sub>total</sub> ≈ 7,417.8 + 400 = <span class="check" data-expr="1200000*.98*.82/130+400">7817.8</span> N.</div></div>
+    <div class="step"><span class="step__num">05</span><div><b>Same output power as a turboshaft example.</b><br>If 1,176 kW reaches a rotor turning at 400 rpm, Q<sub>rotor</sub> = 1,176,000 / [2π(400/60)] = <span class="check" data-expr="1200000*.98/(2*pi*400/60)">28074.9</span> N·m. This is output torque bookkeeping—not a rotor-lift or helicopter-performance prediction.</div></div>
+  </div>
+  <button class="btn btn--ghost" type="button" data-reveal="worked08">Reveal next step</button>
+  <p class="small">Boundary: steady shaft power, one idealized reduction ratio, lumped gearbox efficiency, one chosen propeller efficiency and nonzero flight speed. Excludes gas-turbine cycle matching, fuel flow, transient/governor control, blade aerodynamics, installation drag, rotor transmission stages and structural limits.</p>
+
+  <h2><span class="sec">06</span>Interactive — follow the shaft power</h2>
+  <p>Change the shaft output, reduction ratio and operating point. The display calculates the same hypothetical propeller thrust and, separately, torque if that delivered power turned a rotor at the selected rpm. It does not model an actual engine, propeller or helicopter.</p>
+  <section class="tb-widget" aria-labelledby="tb-widget-title">
+    <h3 id="tb-widget-title">Turboprop / turboshaft power ledger</h3>
+    <div class="tb-controls">
+      <div class="tb-control"><label for="tbPower">Turbine output power, P<sub>shaft</sub><output id="tbPowerOut">1200 kW</output></label><input id="tbPower" type="range" min="500" max="2400" value="1200" step="50"></div>
+      <div class="tb-control"><label for="tbEngineRPM">Engine output speed<output id="tbEngineRPMOut">18,000 rpm</output></label><input id="tbEngineRPM" type="range" min="8000" max="30000" value="18000" step="1000"></div>
+      <div class="tb-control"><label for="tbGearRatio">Reduction ratio<output id="tbGearRatioOut">15.0:1</output></label><input id="tbGearRatio" type="range" min="5" max="25" value="15" step="1"></div>
+      <div class="tb-control"><label for="tbGearEta">Gearbox efficiency<output id="tbGearEtaOut">98%</output></label><input id="tbGearEta" type="range" min="95" max="100" value="98" step="1"></div>
+      <div class="tb-control"><label for="tbPropEta">Propeller efficiency<output id="tbPropEtaOut">82%</output></label><input id="tbPropEta" type="range" min="65" max="90" value="82" step="1"></div>
+      <div class="tb-control"><label for="tbFlightSpeed">Flight speed, V<sub>0</sub><output id="tbFlightSpeedOut">130 m/s</output></label><input id="tbFlightSpeed" type="range" min="50" max="200" value="130" step="10"></div>
+      <div class="tb-control"><label for="tbJetThrust">Residual jet thrust<output id="tbJetThrustOut">400 N</output></label><input id="tbJetThrust" type="range" min="0" max="2000" value="400" step="100"></div>
+      <div class="tb-control"><label for="tbRotorRPM">Turboshaft rotor speed<output id="tbRotorRPMOut">400 rpm</output></label><input id="tbRotorRPM" type="range" min="200" max="700" value="400" step="25"></div>
+    </div>
+    <div class="tb-results" aria-live="polite" aria-atomic="true">
+      <div class="tb-result"><small>Engine-side torque</small><b id="tbEngineTorque">—</b></div>
+      <div class="tb-result"><small>Power after gearbox</small><b id="tbPowerAfterGear">—</b></div>
+      <div class="tb-result"><small>Propeller-side speed</small><b id="tbOutputRPM">—</b></div>
+      <div class="tb-result"><small>Propeller-shaft torque</small><b id="tbPropTorque">—</b></div>
+      <div class="tb-result"><small>Estimated propeller thrust</small><b id="tbPropThrust">—</b></div>
+      <div class="tb-result"><small>Propeller + residual jet</small><b id="tbTotalThrust">—</b></div>
+      <div class="tb-result"><small>Rotor torque at chosen rotor speed</small><b id="tbRotorTorque">—</b></div>
+    </div>
+    <p class="tb-warning" id="tbWarning" role="status" aria-live="polite" hidden></p>
+    <section class="tb-viz" aria-labelledby="tb-viz-title">
+      <h3 id="tb-viz-title">See the power path and speed–torque trade</h3>
+      <p class="small">The propeller and rotor rows are <b>alternative loads</b> on the same gearbox output, not simultaneous power consumers.</p>
+      <svg class="tb-flow" viewBox="0 0 740 320" role="img" aria-labelledby="tbFlowTitle tbFlowDesc">
+        <title id="tbFlowTitle">Live turbine-to-load power flow</title>
+        <desc id="tbFlowDesc">A proportional power-flow view updates with the controls. It shows turbine shaft input, gearbox-delivered power and gearbox loss, then alternative propeller useful power and propeller loss or rotor mechanical power. The propeller and rotor branches use the same delivered shaft power in separate scenarios.</desc>
+        <text x="25" y="23">INPUT SHAFT</text><rect class="track" x="25" y="34" width="400" height="28" rx="4"/><rect id="tbFlowInputBar" class="shaft-bar" x="25" y="34" width="200" height="28" rx="4"/><text id="tbFlowInputText" x="445" y="53">—</text>
+        <path d="M225 71V87" stroke="#777" stroke-width="1.5" marker-end="url(#tbFlowArrow)"/>
+        <defs><marker id="tbFlowArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#777"/></marker></defs>
+        <text x="25" y="91">AFTER GEARBOX · GEARBOX LOSS SHOWN AT RIGHT EDGE</text><rect class="track" x="25" y="101" width="400" height="28" rx="4"/><rect id="tbFlowDeliveredBar" class="shaft-bar" x="25" y="101" width="196" height="28" rx="4"/><rect id="tbFlowGearLossBar" class="gear-loss" x="221" y="101" width="4" height="28"/><text id="tbFlowGearText" x="445" y="120">—</text>
+        <path d="M225 138V157M225 157H110V169M225 157H338V249" fill="none" stroke="#777" stroke-width="1.5" marker-end="url(#tbFlowArrow)"/>
+        <text x="25" y="174">TURBOPROP OPTION · USEFUL PROPULSIVE POWER + LOSS</text><rect class="track" x="25" y="184" width="400" height="28" rx="4"/><rect id="tbFlowPropUsefulBar" class="prop-useful" x="25" y="184" width="169" height="28" rx="4"/><rect id="tbFlowPropLossBar" class="prop-loss" x="194" y="184" width="37" height="28"/><text id="tbFlowPropText" x="445" y="203">—</text>
+        <text x="25" y="255">TURBOSHAFT OPTION · MECHANICAL POWER TO ROTOR / LOAD</text><rect class="track" x="25" y="265" width="400" height="28" rx="4"/><rect id="tbFlowRotorBar" class="rotor-bar" x="25" y="265" width="196" height="28" rx="4"/><text id="tbFlowRotorText" x="445" y="284">—</text>
+        <text class="muted" x="25" y="311">Bar lengths use the same 0–2400 kW scale; gear and propeller losses are distinct stages.</text>
+      </svg>
+      <p id="tbFlowSummary" class="small" aria-live="polite"></p>
+      <h3>Torque falls as shaft speed rises at fixed power</h3>
+      <div class="tb-viz-legend" aria-hidden="true"><span><i></i>Propeller-side point</span><span class="rot"><i></i>Rotor/load point</span></div>
+      <svg class="tb-torque" viewBox="0 0 660 250" role="img" aria-labelledby="tbTorqueTitle tbTorqueDesc">
+        <title id="tbTorqueTitle">Shaft torque versus output speed at fixed power</title>
+        <desc id="tbTorqueDesc">The curve plots Q equals P divided by angular speed, using the current gearbox-delivered power. Markers show the propeller-side speed from the reduction ratio and the selected rotor speed as alternative loads.</desc>
+        <line class="grid" id="tbTorqueGrid1" x1="62" x2="620" y1="149" y2="149"/><line class="grid" id="tbTorqueGrid2" x1="62" x2="620" y1="108" y2="108"/><line class="grid" id="tbTorqueGrid3" x1="62" x2="620" y1="66" y2="66"/><line class="grid" id="tbTorqueGrid4" x1="62" x2="620" y1="25" y2="25"/>
+        <line class="axis" x1="62" x2="62" y1="25" y2="190"/><line class="axis" x1="62" x2="620" y1="190" y2="190"/>
+        <text class="muted" id="tbTorqueY1" x="54" y="152" text-anchor="end">—</text><text class="muted" id="tbTorqueY2" x="54" y="111" text-anchor="end">—</text><text class="muted" id="tbTorqueY3" x="54" y="69" text-anchor="end">—</text><text class="muted" id="tbTorqueY4" x="54" y="28" text-anchor="end">—</text>
+        <line class="grid" id="tbTorqueXGrid1" x1="201" x2="201" y1="25" y2="190"/><line class="grid" id="tbTorqueXGrid2" x1="341" x2="341" y1="25" y2="190"/><line class="grid" id="tbTorqueXGrid3" x1="480" x2="480" y1="25" y2="190"/><line class="grid" id="tbTorqueXGrid4" x1="620" x2="620" y1="25" y2="190"/>
+        <text class="muted" x="62" y="205" text-anchor="middle">100</text><text class="muted" id="tbTorqueX1" x="201" y="205" text-anchor="middle">—</text><text class="muted" id="tbTorqueX2" x="341" y="205" text-anchor="middle">—</text><text class="muted" id="tbTorqueX3" x="480" y="205" text-anchor="middle">—</text><text class="muted" id="tbTorqueX4" x="620" y="205" text-anchor="middle">—</text>
+        <text x="341" y="226" text-anchor="middle">Shaft speed (rpm)</text><text class="muted" transform="translate(14 108) rotate(-90)" text-anchor="middle">Torque Q (N·m)</text>
+        <path id="tbTorqueCurve" class="curve" d=""/><circle id="tbPropPoint" class="marker-prop" r="5" visibility="hidden"/><circle id="tbRotorPoint" class="marker-rotor" r="5" visibility="hidden"/><text class="muted" id="tbPropPointLabel" x="0" y="0">Prop</text><text class="muted" id="tbRotorPointLabel" x="0" y="0">Rotor</text>
+      </svg>
+      <p id="tbTorqueSummary" class="small" aria-live="polite"></p>
+      <details><summary>Accessible torque–speed data table</summary><table><thead><tr><th>Alternative shaft</th><th>Speed (rpm)</th><th>Torque (N·m)</th></tr></thead><tbody id="tbTorqueRows"></tbody></table></details>
+    </section>
+  </section>
+
+  <h2><span class="sec">07</span>Check your understanding</h2>
+  <div class="quiz" data-quiz="tp08-q1" data-prompt="A turbine delivers the same shaft power at a lower rpm. What happens to shaft torque?"><div class="quiz__opts">
+    <div class="quiz__opt" data-correct="true" data-why-short="Correct — Q=P/ω, so torque rises as angular speed falls at fixed power." data-why="Power is torque multiplied by angular speed. A reduction gear lowers speed and ideally raises torque; real efficiency losses mean output power is a little lower than input power.">Torque increases, while power is approximately conserved less gearbox losses</div>
+    <div class="quiz__opt" data-why-short="No — torque and speed together set power." data-why="If power were unchanged, lowering angular speed would require higher—not lower—torque.">Torque decreases in the same proportion as speed</div>
+    <div class="quiz__opt" data-why-short="No — the gearbox redirects shaft power and incurs losses." data-why="A reduction gear changes the speed/torque combination. It cannot provide additional power." >The gearbox creates extra power as well as extra torque</div>
+  </div></div>
+  <div class="quiz" data-quiz="tp08-q2" data-prompt="What is the main output distinction between a turboprop and a turboshaft?"><div class="quiz__opts">
+    <div class="quiz__opt" data-correct="true" data-why-short="Correct — the propeller is the aircraft propulsor for a turboprop; a turboshaft serves a rotor or other mechanical load." data-why="Both use turbine stages to produce shaft power. Their labels distinguish the driven application; neither implies that residual exhaust thrust must be exactly zero.">A turboprop drives a propeller; a turboshaft delivers power to a rotor or mechanical load</div>
+    <div class="quiz__opt" data-why-short="No — both are gas turbines with a shaft-power output." data-why="A turboshaft is not an electric motor; both architectures convert gas energy to mechanical shaft power.">A turboprop uses a turbine, while a turboshaft is an electric motor</div>
+    <div class="quiz__opt" data-why-short="No — propeller thrust is not the only force on a turboprop." data-why="A turboprop may retain residual exhaust thrust, which contributes alongside propeller thrust.">A turboprop has no exhaust thrust under any condition</div>
+  </div></div>
+  <div class="quiz" data-quiz="tp08-q3" data-prompt="Why is a reduction gearbox useful between a fast turbine shaft and a propeller?"><div class="quiz__opts">
+    <div class="quiz__opt" data-correct="true" data-why-short="Correct — it trades high input speed for lower propeller speed and greater output torque." data-why="The turbine and propeller have different preferred speeds. The gearbox transmits power with losses; it does not eliminate propeller-tip-speed constraints.">It lets the turbine and propeller operate at different suitable speeds</div>
+    <div class="quiz__opt" data-why-short="No — a reduction gear does not raise rotational speed." data-why="The gear ratio reduces output rpm here; torque increases correspondingly for a given power.">It makes the propeller rotate faster than the turbine</div>
+    <div class="quiz__opt" data-why-short="No — gearing changes speed and torque, not the energy source." data-why="Gearboxes have mechanical losses and require lubrication; they do not create energy.">It adds energy so the propeller can exceed the turbine's power</div>
+  </div></div>
+
+  <h2><span class="sec">08</span>Takeaways &amp; sources</h2>
+  <details class="fc"><summary>Why does a turboprop have a reduction gearbox?</summary><div class="a">The turbine can run fast while the propeller runs more slowly. Reducing speed raises output torque for the transmitted power, less gearbox losses.</div></details>
+  <details class="fc"><summary>What does a free power turbine do?</summary><div class="a">It extracts energy from the gas stream and drives an output shaft independently of the compressor/gas-generator shafts.</div></details>
+  <details class="fc"><summary>Does a turboshaft make no thrust?</summary><div class="a">No. It is designed primarily to deliver shaft power to a rotor or mechanical load; residual exhaust thrust may remain.</div></details>
+  <details class="fc"><summary>What is the basic shaft-power equation?</summary><div class="a">P = Qω, where Q is torque and ω is angular speed in radians per second.</div></details>
+  <p class="small">Primary source: Rolls-Royce, <i>The Jet Engine</i>, 5th ed., Ch. 2 ¶16 (turboprop energy path), Ch. 5 ¶1 and ¶3 (shaft power and free power turbine), Ch. 8 ¶2 (propeller reduction gear and pitch-control lubrication), Ch. 12 ¶6 and ¶18 (control coordination and torque indication), Ch. 21 ¶42 (propeller speed trade). The worked problem and interactive are explicit power-accounting examples; the source-era propeller-speed discussion is not a modern universal limit. No blade-element, engine-cycle, helicopter-flight or fuel-consumption prediction is made.</p>
+  <div class="citation" data-cite="rr12-18-torquemeter"></div>
+  <div class="citation" data-cite="rr5-3-free-power-turbine"></div>
+  <footer class="footnav"><div class="footnav__prog"><i id="progBar"></i></div><a href="../../app/index.html">Library</a><a href="../07-turbofan/index.html">← 07 · Turbofan</a><a href="../09-ramjet/index.html">09 · Ramjet →</a></footer>
+</main>
+<script type="application/json" id="citeData">
+{
+  "rr2-16-turboprop-power":{"book":"rollsroyce","ch":2,"para":16,"page":17,"quote":"The major difference of a turbo-propeller engine is the conversion of gas energy into mechanical power to drive the propeller. Only a small amount of 'jet thrust' is available from the exhaust system. The majority of the energy in the gas stream is absorbed by additional turbine stages, which drive the propeller through internal shafts (Part 5).","why":"This chapter describes the turboprop's primary energy path: shaft power to the propeller, plus a smaller exhaust contribution."},
+  "rr5-1-propeller-rotor-shaft":{"book":"rollsroyce","ch":5,"para":1,"page":45,"quote":"in the case of engines which do not make use solely of a jet for propulsion, of providing shaft power for a propeller or rotor.","why":"The turbine can provide shaft power to either propeller or rotor applications."},
+  "rr5-3-free-power-turbine":{"book":"rollsroyce","ch":5,"para":3,"page":46,"quote":"On some engines, driving torque is derived from a free-power turbine (fig. 5-4). This method allows the turbine to run at its optimum speed because it is mechanically independent of other turbine and compressor shafts.","why":"A free power turbine mechanically separates output speed from gas-generator spool speed."},
+  "rr8-2-prop-reduction-gear":{"book":"rollsroyce","ch":8,"para":2,"page":73,"quote":"This is due to the additional lubrication of the heavily loaded propeller reduction gears and the need for a high pressure oil supply to operate the propeller pitch control mechanism.","why":"Propeller reduction gear and pitch-control hardware add lubrication and reliability requirements."},
+  "rr12-6-collective-control":{"book":"rollsroyce","ch":12,"para":6,"page":135,"quote":"the throttle control lever of a helicopter is interconnected with the collective pitch lever, so ensuring that an increase in pitch is accompanied by an increase in engine power","why":"Rotor pitch demand and engine power need coordinated control; not represented in this lesson's calculator."},
+  "rr12-18-torquemeter":{"book":"rollsroyce","ch":12,"para":18,"page":138,"quote":"Engine torque is used to indicate the power that is developed by a turbo-propeller engine, and the indicator is known as a torquemeter. The engine torque or turning moment is proportional to the horse-power and is transmitted through the propeller reduction gear.","why":"Turboprop shaft power is monitored through torque measurement across the reduction gearing."},
+  "rr21-42-propeller-speed-limit":{"book":"rollsroyce","ch":21,"para":42,"page":225,"quote":"The disadvantage of the propeller at the higher aircraft speeds is its rapid fall off in efficiency, due to shock waves created around the propeller as the blade tip speed approaches Mach 1.0.","why":"Propeller tip speed and compressibility constrain the speed/efficiency trade in the source's design discussion."},
+  "rr1-9-prop-eff":{"book":"rollsroyce","ch":1,"para":9,"page":3,"quote":"by lowering the jet velocity relative to the atmosphere a higher propulsive efficiency is obtained","why":"This propulsive-efficiency principle motivates using a propeller to accelerate a larger airflow by a smaller velocity change."}
+}
+</script>
+<script src="../../tools/cite.js"></script><script src="../../tools/quiz.js"></script><script src="../../tools/turboprop.js"></script><script src="../../tools/turboprop-viz.js"></script>
+<script>
+document.querySelectorAll('[data-reveal]').forEach(btn=>{const host=document.getElementById(btn.dataset.reveal);btn.addEventListener('click',()=>{const steps=[...host.querySelectorAll('.step')],next=steps.find(s=>!s.classList.contains('on'));if(next)next.classList.add('on');const done=steps.every(s=>s.classList.contains('on'));btn.textContent=done?'All steps shown':'Reveal next step';btn.disabled=done;if(done&&window.PropCite)window.PropCite.record('sections','worked');});});
+function progress(){const h=document.documentElement,el=document.getElementById('progBar');if(el)el.style.width=Math.min(100,(h.scrollTop/(h.scrollHeight-h.clientHeight))*100)+'%'}document.addEventListener('scroll',progress,{passive:true});progress();
+</script>
+</body>
+</html>

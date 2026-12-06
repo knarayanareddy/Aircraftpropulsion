@@ -367,6 +367,62 @@
    "page": 24,
    "quote": "The multi-spool compressor consists of two or more rotor assemblies, each driven by their own turbine at an optimum speed to achieve higher pressure ratios and to give greater operating flexibility.",
    "use": "Separate spools allow compressor groups to run at different optimum speeds."
+  },
+  "rr2-16-turboprop-power": {
+   "book": "rollsroyce",
+   "ch": 2,
+   "para": 16,
+   "page": 17,
+   "quote": "The major difference of a turbo-propeller engine is the conversion of gas energy into mechanical power to drive the propeller. Only a small amount of 'jet thrust' is available from the exhaust system. The majority of the energy in the gas stream is absorbed by additional turbine stages, which drive the propeller through internal shafts (Part 5).",
+   "use": "A turboprop extracts most available gas energy as shaft power for the propeller; residual exhaust thrust is a smaller contribution in the source's description."
+  },
+  "rr5-1-propeller-rotor-shaft": {
+   "book": "rollsroyce",
+   "ch": 5,
+   "para": 1,
+   "page": 45,
+   "quote": "in the case of engines which do not make use solely of a jet for propulsion, of providing shaft power for a propeller or rotor.",
+   "use": "Turbine output can drive either a propeller or a rotor instead of producing all propulsion as an exhaust jet."
+  },
+  "rr5-3-free-power-turbine": {
+   "book": "rollsroyce",
+   "ch": 5,
+   "para": 3,
+   "page": 46,
+   "quote": "On some engines, driving torque is derived from a free-power turbine (fig. 5-4). This method allows the turbine to run at its optimum speed because it is mechanically independent of other turbine and compressor shafts.",
+   "use": "A free power turbine is mechanically independent of the gas-generator spool and can turn at a suitable load speed."
+  },
+  "rr8-2-prop-reduction-gear": {
+   "book": "rollsroyce",
+   "ch": 8,
+   "para": 2,
+   "page": 73,
+   "quote": "This is due to the additional lubrication of the heavily loaded propeller reduction gears and the need for a high pressure oil supply to operate the propeller pitch control mechanism.",
+   "use": "Propeller reduction gearing and pitch actuation add lubrication and mechanical-system requirements."
+  },
+  "rr12-6-collective-control": {
+   "book": "rollsroyce",
+   "ch": 12,
+   "para": 6,
+   "page": 135,
+   "quote": "the throttle control lever of a helicopter is interconnected with the collective pitch lever, so ensuring that an increase in pitch is accompanied by an increase in engine power",
+   "use": "A helicopter's engine power schedule must respond to collective-pitch demand; the lesson's calculator does not model this governor/control loop."
+  },
+  "rr12-18-torquemeter": {
+   "book": "rollsroyce",
+   "ch": 12,
+   "para": 18,
+   "page": 138,
+   "quote": "Engine torque is used to indicate the power that is developed by a turbo-propeller engine, and the indicator is known as a torquemeter. The engine torque or turning moment is proportional to the horse-power and is transmitted through the propeller reduction gear.",
+   "use": "Turboprop power is monitored through torque transmitted across the reduction gear, consistent with P = Qω."
+  },
+  "rr21-42-propeller-speed-limit": {
+   "book": "rollsroyce",
+   "ch": 21,
+   "para": 42,
+   "page": 225,
+   "quote": "The disadvantage of the propeller at the higher aircraft speeds is its rapid fall off in efficiency, due to shock waves created around the propeller as the blade tip speed approaches Mach 1.0.",
+   "use": "Propeller tip-speed compressibility limits are a design trade; this is the 5th-edition text's general description, not a universal modern speed limit."
   }
  },
  "books": {

@@ -1,5 +1,5 @@
-// Runs the shipped JS models (tools/turbojet.js, tools/ramjet.js, tools/cycle.js, tools/core.js, app/lab.html) in a
-// stub-DOM VM and prints their numeric outputs as JSON, for tools/verify_models.py to compare.
+// Runs the shipped JS models (including turbojet, turbofan, turboprop/turboshaft, ramjet, cycle, core and lab)
+// in a stub-DOM VM and prints their numeric outputs as JSON for tools/verify_models.py to compare.
 import vm from 'node:vm'; import fs from 'node:fs'; import path from 'node:path';
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 function sandbox() {
@@ -16,7 +16,7 @@ function load(file, isHtml) {
   try { vm.runInContext(src, ctx); } catch (e) { /* DOM-driven init may fail in the stub; exported solvers are already set */ }
   return ctx.window;
 }
-const out = { turbojet: [], ramjet: [], cycle: [], core: [], turbofan: [], lab: {} };
+const out = { turbojet: [], ramjet: [], cycle: [], core: [], turbofan: [], turboprop: [], lab: {} };
 const tj = load('tools/turbojet.js').PropTurbojet;
 for (const PRc of [4, 6, 8, 10, 12, 16]) for (const T04 of [1100, 1250, 1400, 1600]) out.turbojet.push({ in: { PRc, T04, mAir: 25 }, out: tj.solve({ PRc, T04, mAir: 25 }) });
 out.turbojet.push({ in: { PRc: 16, T04: 600, mAir: 25 }, out: tj.solve({ PRc: 16, T04: 600, mAir: 25 }) });
@@ -25,6 +25,11 @@ for (const mach of [0.5, 1, 1.5, 2, 2.5, 3, 4, 5]) for (const recovery of [0.6, 
 const core = load('tools/core.js').PropCore;
 if (core) for (const PRc of [4, 6, 8, 10, 12, 14]) for (const etaC of [.75, .82, .86, .93]) for (const T04 of [1100, 1300, 1400, 1700]) {
   const input = { PRc, etaC, T04 }; out.core.push({ in: input, out: core.solve(input) });
+}
+const tp = load('tools/turboprop.js').PropTurboprop;
+if (tp) for (const PshaftKW of [500, 1200, 2400]) for (const engineRPM of [12000, 18000, 24000]) for (const gearRatio of [8, 12, 15, 20]) {
+  const input = { PshaftKW, engineRPM, gearRatio, gearboxEta: .98, propEta: .82, V0: 130, residualJetN: 400, rotorRPM: 400 };
+  out.turboprop.push({ in: input, out: tp.solve(input) });
 }
 const tf = load('tools/turbofan.js').PropTurbofan;
 if (tf) for (const BPR of [0, 1, 5, 10]) for (const V0 of [150, 250, 300]) for (const Vcore of [400, 500, 700]) for (const Vbypass of [350, 450]) {

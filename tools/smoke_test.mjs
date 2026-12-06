@@ -21,6 +21,7 @@ const pages = [
   { file: 'lessons/05-turbojet/index.html', name: 'lesson 05' },
   { file: 'lessons/06-components/index.html', name: 'lesson 06' },
   { file: 'lessons/07-turbofan/index.html', name: 'lesson 07' },
+  { file: 'lessons/08-turboprop/index.html', name: 'lesson 08' },
   { file: 'lessons/09-ramjet/index.html', name: 'lesson 09' }
 ];
 
@@ -79,7 +80,7 @@ for (const p of pages) {
   if (errors.length) errors.forEach(e => fail('runtime: ' + e.split('\n')[0]));
   else pass('no runtime errors');
 
-  if (p.name === 'lesson 06' || p.name === 'lesson 07') {
+  if (p.name === 'lesson 06' || p.name === 'lesson 07' || p.name === 'lesson 08') {
     const islandAt = html.indexOf('<script type="application/json" id="citeData">');
     const citeScriptAt = html.indexOf('<script src="../../tools/cite.js">');
     if (islandAt >= 0 && citeScriptAt > islandAt) pass('citation data island precedes parser-blocking cite.js');
@@ -173,14 +174,35 @@ for (const p of pages) {
     }
   }
 
-  if (p.name === 'lesson 06' || p.name === 'lesson 07') {
-    const lid = p.name === 'lesson 06' ? '06-components' : '07-turbofan';
-    const wid = p.name === 'lesson 06' ? 'worked06' : 'worked07';
+  if (p.name === 'lesson 06' || p.name === 'lesson 07' || p.name === 'lesson 08' || p.name === 'lesson 09') {
+    const lid = p.name === 'lesson 06' ? '06-components' : p.name === 'lesson 07' ? '07-turbofan' : p.name === 'lesson 08' ? '08-turboprop' : '09-ramjet';
+    const wid = p.name === 'lesson 06' ? 'worked06' : p.name === 'lesson 07' ? 'worked07' : p.name === 'lesson 08' ? 'worked08' : 'worked1';
     const btn = doc.querySelector('[data-reveal="' + wid + '"]');
     let guard = 0; while (btn && !btn.disabled && guard++ < 6) btn.click();
     const progress = JSON.parse(window.localStorage.getItem('prop.progress.' + lid) || '{}');
     if (progress.sections?.worked && btn?.disabled) pass('completed worked steps record lesson progress');
     else fail('worked-step completion was not saved for library progress');
+  }
+
+  if (['lesson 06', 'lesson 07', 'lesson 08', 'lesson 09'].includes(p.name)) {
+    const adjacent = {
+      'lesson 06': ['../05-turbojet/index.html', '../07-turbofan/index.html'],
+      'lesson 07': ['../06-components/index.html', '../08-turboprop/index.html'],
+      'lesson 08': ['../07-turbofan/index.html', '../09-ramjet/index.html'],
+      'lesson 09': ['../08-turboprop/index.html']
+    }[p.name];
+    const nav = [...doc.querySelectorAll('.footnav a[href]')].map(a => a.getAttribute('href'));
+    if (adjacent.every(h => nav.includes(h))) pass('lesson footer navigation links to adjacent published lessons');
+    else fail('lesson footer navigation is missing adjacent links: ' + adjacent.filter(h => !nav.includes(h)).join(', '));
+    const visuals = [...doc.querySelectorAll('svg,canvas')];
+    const unlabeled = visuals.filter(el => {
+      if (el.getAttribute('aria-label')?.trim()) return false;
+      const refs = (el.getAttribute('aria-labelledby') || '').split(/\s+/).filter(Boolean);
+      if (refs.length && refs.every(id => doc.getElementById(id)?.textContent.trim())) return false;
+      return !(el.querySelector('title')?.textContent.trim() && el.querySelector('desc')?.textContent.trim());
+    });
+    if (!unlabeled.length) pass(visuals.length + ' SVG/canvas visuals have accessible text names/descriptions');
+    else fail(unlabeled.length + ' SVG/canvas visuals need accessible text alternatives');
   }
 
   // reasoned quizzes: every option must carry its own explanation
@@ -289,9 +311,43 @@ for (const p of pages) {
     const bad = window.PropTurbofan.solve({ BPR: 5, V0: 300, Vcore: 500, Vbypass: 280 });
     if (!bad.valid && bad.warning) pass('turbofan model guards invalid bypass velocity states');
     else fail('turbofan invalid-state guard failed');
-    const bpr = doc.getElementById('tfBPR'); bpr.value = '8'; bpr.dispatchEvent(new window.Event('input', { bubbles: true }));
+    const flight = doc.getElementById('tfV0'); flight.value = '300'; flight.dispatchEvent(new window.Event('input', { bubbles: true }));
+    if (!doc.getElementById('tfSweepNotice').hidden) pass('sweep explains when active exhaust speeds make the model invalid');
+    else fail('invalid-state sweep notice was not shown');
+    flight.value = '250'; flight.dispatchEvent(new window.Event('input', { bubbles: true }));
+    const bpr = doc.getElementById('tfBPR'), beforeSweepDot = doc.getElementById('tfSweepTotalDot')?.getAttribute('cx');
+    bpr.value = '8'; bpr.dispatchEvent(new window.Event('input', { bubbles: true }));
     if (doc.getElementById('tfBPRout').textContent === '8' && doc.getElementById('tfSpecific').textContent !== '—') pass('turbofan controls update bypass share and specific-thrust readouts');
     else fail('turbofan control/readout update failed');
+    if (doc.getElementById('tfSweepTotal')?.getAttribute('d') && doc.getElementById('tfEtaSweep')?.getAttribute('d') && doc.getElementById('tfSweepTotalDot')?.getAttribute('cx') !== beforeSweepDot && doc.querySelectorAll('#tfSweepRows tr').length === 5 && /bypass ratio 8/.test(doc.getElementById('tfSweepSummary').textContent)) pass('bypass-ratio control moves the current marker on thrust and efficiency sweeps and updates summary/table');
+    else fail('turbofan sweep visualization did not update with controls');
+  }
+
+  // Lesson 08 shaft-power ledger and turboprop/turboshaft output controls.
+  if (p.name === 'lesson 08' && window.PropTurboprop) {
+    const s = window.PropTurboprop.solve();
+    const near = (a, b, tol = 1e-6) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(b));
+    if (s.valid && near(s.engineTorqueNm, 636.61977) && near(s.gearboxPowerKW, 1176)
+      && near(s.outputRPM, 1200) && near(s.propTorqueNm, 9358.31065)
+      && near(s.propThrustN, 7417.84615) && near(s.netThrustN, 7817.84615)
+      && near(s.rotorTorqueNm, 28074.93196)) pass('shaft model reproduces the worked power, torque and thrust values');
+    else fail('turboprop/turboshaft worked-state model mismatch');
+    const bad = window.PropTurboprop.solve({ V0: 0 });
+    if (!bad.valid && bad.warning) pass('shaft model guards static-speed division and invalid input');
+    else fail('shaft model invalid-state guard failed');
+    const topTorqueTick = doc.getElementById('tbTorqueY4')?.textContent, flowWidth = doc.getElementById('tbFlowInputBar')?.getAttribute('width');
+    const propX = doc.getElementById('tbPropPoint')?.getAttribute('cx');
+    if (doc.getElementById('tbTorqueCurve')?.getAttribute('d') && doc.getElementById('tbFlowSummary').textContent.includes('Alternative propeller load')
+      && doc.getElementById('tbTorqueTitle') && doc.querySelectorAll('#tbTorqueRows tr').length === 3) pass('power-flow view, accessible torque-speed chart and alternative-output data table render');
+    else fail('turboprop/turboshaft visual alternatives did not render');
+    const ratio = doc.getElementById('tbGearRatio'); ratio.value = '12'; ratio.dispatchEvent(new window.Event('input', { bubbles: true }));
+    if (doc.getElementById('tbGearRatioOut').textContent === '12.0:1' && doc.getElementById('tbOutputRPM').textContent === '1,500 rpm'
+      && doc.getElementById('tbPropPoint').getAttribute('cx') !== propX) pass('gear-ratio control updates output speed and plotted propeller point');
+    else fail('shaft model control/readout update failed');
+    const power = doc.getElementById('tbPower'); power.value = '1300'; power.dispatchEvent(new window.Event('input', { bubbles: true }));
+    if (doc.getElementById('tbFlowInputBar').getAttribute('width') !== flowWidth && doc.getElementById('tbTorqueY4').textContent !== topTorqueTick
+      && doc.getElementById('tbTorqueSummary').textContent.includes('1,274 kW') && doc.getElementById('tbPropTorque').textContent.includes('8,111')) pass('power slider redraws proportional flow and updates torque-curve scale/values');
+    else fail('power visualization did not respond to shaft-power input');
   }
 
   // Ramjet station model must preserve the ideal-gas relations and reject invalid states.
@@ -336,7 +392,7 @@ for (const p of pages) {
     const missing = hrefs.filter(h => !fs.existsSync(path.join(ROOT, 'app', h)));
     if (!missing.length && hrefs.length === published) pass('all ' + hrefs.length + ' published lesson links resolve'); else fail('lesson link problem: ' + (missing[0] || hrefs.length + ' vs ' + published));
     const planned = [...doc.querySelectorAll('.lesson--planned')].map(e => e.querySelector('.lesson__num').textContent);
-    if (planned.join() === '08') pass('planned lesson 08 remains an unpublished placeholder'); else fail('planned-lesson placeholders changed: ' + planned);
+    if (planned.length === 0) pass('all listed lesson slots 00–09 are published'); else fail('published sequence still has planned placeholders: ' + planned);
   }
 
   // Propulsion Lab: solvers match closed-form values, invalid states are guarded, charts + tables render
@@ -380,7 +436,7 @@ for (const p of pages) {
     const quotes = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources/anderson.json'), 'utf8'));
     if (quotes.status === 'chapter-level only' && !('quotes' in quotes)) pass('Anderson index remains chapter-level only (no invented quotes)'); else fail('Anderson index contains quotes — must be verified first');
     const man = lessonDirs.map(d => JSON.parse(fs.readFileSync(path.join(ROOT, 'lessons', d, 'manifest.json'), 'utf8'))).sort((a, b) => a.order - b.order).map(m => m.order);
-    if (man.join() === '0,1,2,3,4,5,6,7,9') pass('lesson order is 00,01,02,03,04,05,06,07,09 (08 remains planned)'); else fail('lesson order changed: ' + man.join());
+    if (man.join() === '0,1,2,3,4,5,6,7,8,9') pass('lesson order is 00 through 09'); else fail('lesson order changed: ' + man.join());
   }
 
   // sliders
