@@ -54,7 +54,7 @@
     <span class="gloss">at M = 1 in air the bracket is exactly 1.2 — a 20% temperature excess that a static probe never sees</span>
   </div>
 
-  <p>Two thermometers in the same flow read different numbers, and both are correct. The static probe reads T. The pitot probe, facing into the flow, reads T₀. The difference is the kinetic energy per unit mass, expressed as a temperature.</p>
+  <p>Two thermometers in the same flow read different numbers, and both are correct. The static probe reads T. A stagnation (total-temperature) probe facing into the flow reads close to T₀. A pitot tube, by contrast, measures total pressure, not temperature. The difference is the kinetic energy per unit mass, expressed as a temperature.</p>
 
   <div class="note">
     <span class="note__lab">Why this makes compressors hard</span>
@@ -120,7 +120,7 @@
         <tr><td>Total / static temperature at tip</td><td id="tratio">—</td></tr>
         <tr><td>Tip total temperature</td><td id="t0">—</td></tr>
       </table>
-      <p class="gloss" style="margin:10px 0 0">The regime labels are illustrative bands for this slider, not universal design thresholds.</p>
+      <p class="gloss" style="margin:10px 0 0">The regime labels are illustrative bands for this slider, not universal design thresholds. <a href="../../app/lab.html#area-mach">Explore area–Mach, choking and nozzle pressure ratio in the Lab →</a></p>
       <div id="mNote" class="note" style="margin:14px 0 0"></div>
     </div>
   </div>
@@ -164,7 +164,7 @@ M<sub>rel</sub> = W / a</span>
     </div>
     <div class="step">
       <div class="step__lab">Step 6 · Sanity check</div>
-      <div class="step__body">M<sub>rel</sub> = 1.44 against Rolls-Royce's "up to Mach 1.5 at the tip" — agreement within 4%, which confirms the claim rather than contradicting it. Had you used the tip speed alone you would have got 1.34 and understated the problem. Had you forgotten the axial component entirely on a low-speed design you would have got a plausible-looking 0.9 and concluded the fan was subsonic, which is the error that makes transonic fan design surprising to newcomers.</div>
+      <div class="step__body">M<sub>rel</sub> = 1.44 against Rolls-Royce's "up to Mach 1.5 at the tip" — agreement within 4%, which is consistent with the quoted value (a plausibility check, not an independent verification: the axial speed and temperature were assumed). Had you used the tip speed alone you would have got 1.34 and understated the problem. Had you forgotten the axial component entirely on a low-speed design you would have got a plausible-looking 0.9 and concluded the fan was subsonic, which is the error that makes transonic fan design surprising to newcomers.</div>
     </div>
   </div>
   <button class="btn btn--ghost" data-reveal="worked">Reveal next step</button>
@@ -318,7 +318,7 @@ T = 0.843 × 500 = <b>421.5 K</b>
   <details class="fc"><summary>Area–velocity relation</summary><div class="a">dA/A = (M² − 1)·dV/V. Subsonic acceleration needs a converging duct; supersonic acceleration needs a diverging one. Zero divergence at M = 1, the throat.</div></details>
   <details class="fc"><summary>Choking</summary><div class="a">A converging nozzle cannot exceed M = 1 at its throat. Mass flow then depends only on p₀, T₀ and throat area: ṁ ≈ 0.0404 A* p₀/√T₀ for air.</div></details>
   <details class="fc"><summary>Critical pressure ratio</summary><div class="a">For air, p₀/p* = ((γ+1)/2)<sup>γ/(γ−1)</sup> = 1.893. Above this the nozzle chokes and the exit temperature freezes at T* = 2T₀/(γ+1).</div></details>
-  <details class="fc"><summary>Why transonic fan blades are shaped the way they are</summary><div class="a">The relative Mach number at the tip of a modern fan reaches about 1.44, so shocks stand on the blade. Thin, swept, 3-D blades are the response.</div></details>
+  <details class="fc"><summary>Why transonic fan blades are shaped the way they are</summary><div class="a">Rolls-Royce ¶3-22 quotes up to Mach 1.5 at the blade tip of its high-bypass fan. With the assumed 288 K and 180 m/s axial speed this lesson's arithmetic gives 1.44. Either way the tip is supersonic, so shocks stand on the blade. Thin, swept, 3-D blades are the response.</div></details>
 
   <h2><span class="sec">09</span>Sources</h2>
   <p class="deck">Verbatim, machine-checked against the extracted text, with printed page numbers.</p>
@@ -339,22 +339,22 @@ T = 0.843 × 500 = <b>421.5 K</b>
 <script type="application/json" id="citeData">
 {
   "rr2-13-convergent": {
-    "book": "rollsroyce", "ch": 2, "para": 13, "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 13, "page": 14,
     "quote": "where it is required to convert the energy stored in the combustion gases to velocity energy, a convergent passage or nozzle (fig. 2-3) is used",
     "why": "Converging = accelerating. The subsonic nozzle rule."
   },
   "rr2-13-divergent": {
-    "book": "rollsroyce", "ch": 2, "para": 13, "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 13, "page": 14,
     "quote": "Where a conversion from velocity (kinetic) energy to pressure is required, the passages are divergent in shape.",
     "why": "Divergent = diffusing. The intake rule, and the supersonic nozzle rule."
   },
   "rr2-13-cd": {
-    "book": "rollsroyce", "ch": 2, "para": 13, "page": 12,
+    "book": "rollsroyce", "ch": 2, "para": 13, "page": 14,
     "quote": "a convergent-divergent nozzle or venturi (fig. 2-4) is used to obtain the maximum conversion of the energy in the combustion gases to kinetic energy",
     "why": "The C-D nozzle: converge through the throat, then diverge to expand - the maximum kinetic energy conversion."
   },
   "rr3-22-tip-speed": {
-    "book": "rollsroyce", "ch": 3, "para": 22, "page": 25,
+    "book": "rollsroyce", "ch": 3, "para": 22, "page": 26,
     "quote": "utilizing very high tip speeds (1500 ft. per sec.) and airflow such that the by-pass section of the blades operate with a supersonic inlet air velocity of up to Mach 1.5 at the tip",
     "why": "The transonic fan regime this lesson verifies numerically."
   }

@@ -26,11 +26,11 @@
     { "id": "ts-lab", "file": "tools/cycle.js", "controls": ["PR 2-45", "T3 900-1900 K", "eta_c 0.70-1.00"], "note": "linked interactive T-s and p-v diagrams; one control set recomputes shared state points, selects/highlights processes in both plots, and warns when net work <= 0" }
   ],
   "citations": [
-    { "id": "rr2-7-heat-work", "pages": [12], "anchors": ["ch2/para7"] },
-    { "id": "rr2-8-combustion-const-p", "pages": [12], "anchors": ["ch2/para8"] },
-    { "id": "rr2-8-expansion", "pages": [12], "anchors": ["ch2/para8"] },
-    { "id": "rr2-11-adiabatic", "pages": [12], "anchors": ["ch2/para11"] },
-    { "id": "rr2-11-90pc", "pages": [12], "anchors": ["ch2/para11"] }
+    { "id": "rr2-7-heat-work", "pages": [14], "anchors": ["ch2/para7"] },
+    { "id": "rr2-8-combustion-const-p", "pages": [14], "anchors": ["ch2/para8"] },
+    { "id": "rr2-8-expansion", "pages": [14], "anchors": ["ch2/para8"] },
+    { "id": "rr2-11-adiabatic", "pages": [14], "anchors": ["ch2/para11"] },
+    { "id": "rr2-11-90pc", "pages": [14], "anchors": ["ch2/para11"] }
   ],
   "worked_problems": [
     {

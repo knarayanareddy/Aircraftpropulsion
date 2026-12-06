@@ -144,6 +144,8 @@ def check_lesson(d: Path, quotes, verbose=False):
             if cid and not quotes.get(cid, {}).get("page"):
                 notes.append(f"chapter-only cite: {cid}")
             for p in c.get("pages", []):
+                if cid in quotes and quotes[cid].get("page") and p != quotes[cid]["page"]:
+                    problems.append(f"{d.name}: manifest page {p} for {cid} differs from sources index page {quotes[cid]['page']}")
                 if not isinstance(p, int) or p < 1:
                     problems.append(f"{d.name}: bad page anchor {p!r} for {cid}")
 
@@ -158,6 +160,8 @@ def check_lesson(d: Path, quotes, verbose=False):
             notes.append("CITE_DATA block not strict JSON (deep quote check skipped)")
         for k, v in inline.items():
             if k in quotes and v.get("quote"):
+                if v.get("page") is not None and v.get("page") != quotes[k].get("page"):
+                    problems.append(f"{d.name}: inline page for '{k}' is {v.get('page')} but sources index says {quotes[k].get('page')}")
                 if norm(v["quote"]) not in norm(quotes[k]["quote"]) and norm(quotes[k]["quote"]) not in norm(v["quote"]):
                     problems.append(f"{d.name}: inline quote for '{k}' differs from verified source text")
 

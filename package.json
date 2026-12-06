@@ -8,7 +8,9 @@
     "verify": "python3 tools/verify_lessons.py",
     "verify:verbose": "python3 tools/verify_lessons.py -v",
     "smoke": "node tools/smoke_test.mjs",
-    "check": "npm run verify && npm run smoke"
+    "check": "npm run verify && npm run verify:pdf && npm run verify:models && npm run smoke",
+    "verify:pdf": "python3 tools/verify_sources_pdf.py",
+    "verify:models": "python3 tools/verify_models.py"
   },
   "devDependencies": {
     "@resvg/resvg-js": "^2.6.2",

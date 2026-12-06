@@ -1,12 +1,18 @@
 /* Precache the shell + lessons so the app opens offline.
    Bump CACHE when lessons change. PDFs are cached on demand by the reader. */
-const CACHE = 'propulsion-v11';
+const CACHE = 'propulsion-v12';
 const SHELL = [
   './',
   './index.html',
   './manifest.webmanifest',
   './icon.svg',
   './reader.html',
+  './lab.html',
+  './vendor/pdfjs/pdf.min.js',
+  './vendor/pdfjs/pdf.worker.min.js',
+  './books/offsets.json',
+  '../docs/CLAUDE_REVIEW_REPORT.md',
+  '../sources/rollsroyce.json',
   './books/books.json',
   '../tools/cite.js',
   '../tools/cite.css',
@@ -38,7 +44,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== CACHE && k !== 'propulsion-books').map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -51,9 +57,8 @@ self.addEventListener('fetch', e => {
   if (url.pathname.endsWith('.pdf')) {
     e.respondWith(
       caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
-        return res;
+        if (res.status === 200) { const copy = res.clone(); caches.open('propulsion-books').then(c => c.put(e.request, copy)); }
+        return res;   // 206 range responses cannot be cached; only whole 200 responses are stored
       }).catch(() => new Response('', { status: 504 })))
     );
     return;
@@ -63,10 +68,9 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     fetch(e.request)
       .then(res => {
-        const copy = res.clone();
-        caches.open(CACHE).then(c => c.put(e.request, copy));
+        if (res.ok && res.status === 200) { const copy = res.clone(); caches.open(CACHE).then(c => c.put(e.request, copy)); }
         return res;
       })
-      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(hit => hit || caches.match('./index.html')))
+      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(hit => hit || (e.request.mode === 'navigate' ? caches.match('./index.html') : Response.error())))
   );
 });

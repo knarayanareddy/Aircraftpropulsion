@@ -60,7 +60,7 @@
    "book": "rollsroyce",
    "ch": 2,
    "para": 7,
-   "page": 12,
+   "page": 14,
    "quote": "whether energy is added by combustion or by compression, or is extracted by the turbine, the heat change is directly proportional to the work added or taken from the gas",
    "use": "First law across engine modules; W = m_dot cp dT"
   },
@@ -68,7 +68,7 @@
    "book": "rollsroyce",
    "ch": 2,
    "para": 8,
-   "page": 12,
+   "page": 14,
    "quote": "During combustion, when fuel is added to the air and burnt to increase the temperature, there is a corresponding increase in volume whilst the pressure remains almost constant",
    "use": "Heat addition in a gas turbine is nearly constant-pressure (Brayton)"
   },
@@ -76,7 +76,7 @@
    "book": "rollsroyce",
    "ch": 2,
    "para": 8,
-   "page": 12,
+   "page": 14,
    "quote": "During expansion, when work is taken from the gas stream by the turbine assembly, there is a decrease in temperature and pressure with a corresponding increase in volume",
    "use": "Turbine energy extraction"
   },
@@ -84,7 +84,7 @@
    "book": "rollsroyce",
    "ch": 2,
    "para": 11,
-   "page": 12,
+   "page": 14,
    "quote": "When the air is compressed or expanded at 100 per cent efficiency, the process is said to be adiabatic.",
    "use": "Definition of isentropic/adiabatic ideal process"
   },
@@ -92,7 +92,7 @@
    "book": "rollsroyce",
    "ch": 2,
    "para": 11,
-   "page": 12,
+   "page": 14,
    "quote": "90 per cent is a good adiabatic efficiency for the compressor and turbine",
    "use": "Realistic component efficiency for worked problems"
   },
@@ -100,7 +100,7 @@
    "book": "rollsroyce",
    "ch": 2,
    "para": 13,
-   "page": 12,
+   "page": 14,
    "quote": "Where a conversion from velocity (kinetic) energy to pressure is required, the passages are divergent in shape.",
    "use": "Diffuser = divergent duct (intakes)"
   },
@@ -108,7 +108,7 @@
    "book": "rollsroyce",
    "ch": 2,
    "para": 13,
-   "page": 12,
+   "page": 14,
    "quote": "where it is required to convert the energy stored in the combustion gases to velocity energy, a convergent passage or nozzle (fig. 2-3) is used",
    "use": "Nozzle = convergent duct (subsonic)"
   },
@@ -116,7 +116,7 @@
    "book": "rollsroyce",
    "ch": 2,
    "para": 13,
-   "page": 12,
+   "page": 14,
    "quote": "a convergent-divergent nozzle or venturi (fig. 2-4) is used to obtain the maximum conversion of the energy in the combustion gases to kinetic energy",
    "use": "Supersonic expansion needs a C-D nozzle; ties to choking in Lesson 03"
   },
@@ -124,7 +124,7 @@
    "book": "rollsroyce",
    "ch": 2,
    "para": 12,
-   "page": 12,
+   "page": 14,
    "quote": "At the propelling nozzle a high exit velocity is required, for it is the change in the momentum of the air that provides the thrust on the aircraft.",
    "use": "Momentum change = thrust"
   },
@@ -148,7 +148,7 @@
    "book": "rollsroyce",
    "ch": 3,
    "para": 22,
-   "page": 25,
+   "page": 26,
    "quote": "the by-pass flow has to be raised to a pressure of approximately 1.6 times the inlet pressure",
    "use": "Typical fan pressure ratio"
   },
@@ -156,7 +156,7 @@
    "book": "rollsroyce",
    "ch": 3,
    "para": 22,
-   "page": 25,
+   "page": 26,
    "quote": "The mass flow passed by the fan is typically six times that required by the core",
    "use": "Bypass ratio ~6:1 in a modern high-bypass turbofan; mass-flow arithmetic in Lesson 02"
   },
@@ -164,7 +164,7 @@
    "book": "rollsroyce",
    "ch": 3,
    "para": 22,
-   "page": 25,
+   "page": 26,
    "quote": "achieves the cycle requirement of high flow per unit of frontal area, high efficiency and high pressure ratio in a single rotating blade row",
    "use": "Why fans are designed for mass flow per unit frontal area (Lesson 02)"
   },
@@ -172,7 +172,7 @@
    "book": "rollsroyce",
    "ch": 3,
    "para": 22,
-   "page": 25,
+   "page": 26,
    "quote": "utilizing very high tip speeds (1500 ft. per sec.) and airflow such that the by-pass section of the blades operate with a supersonic inlet air velocity of up to Mach 1.5 at the tip",
    "use": "Fan tip speed and transonic tip Mach number; compressible-flow check"
   },
@@ -228,7 +228,7 @@
    "book": "rollsroyce",
    "ch": 1,
    "para": 18,
-   "page": 7,
+   "page": 8,
    "quote": "The turbo/ram jet engine (fig. 1-11) combines the turbo-jet engine (which is used for speeds up to Mach 3) with the ram jet engine, which has good performance at high Mach numbers.",
    "use": "Combined turbojet/ramjet architecture for distinct operating regimes."
   },
@@ -236,7 +236,7 @@
    "book": "rollsroyce",
    "ch": 1,
    "para": 19,
-   "page": 7,
+   "page": 8,
    "quote": "the turbo-jet is shut down and the intake air is diverted from the compressor, by guide vanes, and ducted straight into the afterburning jet pipe",
    "use": "Textbook description of the turbojet-to-ramjet transition mechanism."
   }

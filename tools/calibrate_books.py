@@ -145,6 +145,15 @@ def calibrate(report=False):
                     pg = doc[p - 1]
                     print(f"    {DIM}pdf {p:>4} = printed {p - offset:>4} · {header_title(pg)!r}{RST}")
 
+    # Anderson is a scan; folio detection is unreliable (2/22 agreement). The offset below was
+    # measured by eye: chapter-opener folio 191 (Ch.4) is on PDF page 210, and the printed
+    # contents list Ch.6 at p.321 with its opener on PDF page 340  =>  +19.
+    a = results.get("anderson")
+    if a is not None and (a.get("offset") is None or a.get("confidence", 0) < 0.5):
+        results["anderson"] = {"offset": 19, "confidence": None, "method": "manual-visual",
+                               "evidence": "Ch.4 opener shows folio 191 on PDF p.210; Ch.6 opener (printed p.321) is PDF p.340",
+                               "page_count": a.get("page_count")}
+        notes.append("anderson: automatic folio detection rejected (low confidence); manual visual offset +19 retained")
     payload = {"offsets": results, "notes": notes}
     OUT.write_text(json.dumps(payload, indent=2))
     print(f"\n{GREEN}wrote {OUT.relative_to(ROOT)}{RST}")

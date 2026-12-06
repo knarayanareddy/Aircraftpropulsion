@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>Propulsion Lab — interactive models · Aircraft Propulsion</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root{--paper:#f7f4ed;--paper-2:#efeade;--ink:#16171a;--ink-2:#4a4b50;--rule:#d6cfc0;--accent:#a63d1f;--cool:#1f5f6b;--warn:#7a5612;
+    --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color-scheme:light}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:.6rem 1rem;z-index:9}
+  .skip:focus{left:0}
+  main{max-width:62rem;margin:0 auto;padding:1.2rem clamp(1rem,4vw,2.5rem) 4rem}
+  a{color:var(--accent)}
+  a:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+  h1{font-size:clamp(2rem,6vw,3.2rem);line-height:1.05;margin:.4rem 0 .6rem}
+  h2{font-size:1.5rem;margin:0 0 .3rem}
+  .kicker{font:600 .7rem var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2)}
+  nav.lablinks{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 0;padding:0;list-style:none}
+  nav.lablinks a{display:inline-block;border:1px solid var(--rule);padding:.55rem .8rem;min-height:2.75rem;text-decoration:none;color:var(--ink);font-weight:600}
+  nav.lablinks a:hover{border-color:var(--accent);color:var(--accent)}
+  section.lab{border-top:2px solid var(--ink);margin-top:2.6rem;padding-top:1rem}
+  .meta{font:.78rem var(--mono);color:var(--ink-2)}
+  .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem;margin-top:1rem}
+  @media(min-width:50rem){.grid{grid-template-columns:minmax(0,17rem) minmax(0,1fr)}}
+  .controls{display:grid;gap:.9rem;align-content:start}
+  .ctl label{display:flex;justify-content:space-between;gap:.5rem;font:600 .72rem var(--mono);letter-spacing:.04em;text-transform:uppercase}
+  .ctl output{color:var(--accent);font-weight:700}
+  .ctl input[type=range]{width:100%;min-height:2.75rem;accent-color:var(--accent)}
+  .charts{display:grid;gap:1rem}
+  figure{margin:0;border:1px solid var(--rule);background:#fff;padding:.5rem}
+  figcaption{font-size:.82rem;color:var(--ink-2);padding:.3rem .3rem .1rem}
+  svg{width:100%;height:auto;display:block}
+  svg text{font:12.5px var(--mono);fill:var(--ink)}
+  svg .ax{stroke:var(--ink-2);stroke-width:1.2;fill:none}
+  svg .gr{stroke:var(--rule);stroke-width:.8}
+  .read{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.4rem;margin:.9rem 0 0}
+  .read div{border:1px solid var(--rule);padding:.45rem .6rem;background:#fff}
+  .read span{display:block;font:.64rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2)}
+  .read b{font:700 1.05rem var(--mono);font-variant-numeric:tabular-nums}
+  .warn{border-left:4px solid var(--warn);background:#fbf1d9;padding:.5rem .8rem;margin:.8rem 0;font-size:.9rem}
+  .warn[hidden]{display:none}
+  .model{font-size:.88rem;color:var(--ink-2);border-left:3px solid var(--cool);padding:.2rem .8rem;margin:.9rem 0}
+  details{margin-top:.6rem;font-size:.85rem}
+  summary{cursor:pointer;font-weight:600;min-height:2.25rem}
+  table{border-collapse:collapse;width:100%;font:.78rem var(--mono)}
+  th,td{border-bottom:1px solid var(--rule);padding:.3rem .4rem;text-align:right}
+  th:first-child,td:first-child{text-align:left}
+  code{font:.85em var(--mono);background:var(--paper-2);padding:.05em .25em}
+  footer{margin-top:3rem;border-top:1px solid var(--rule);padding-top:1rem;font-size:.85rem;color:var(--ink-2)}
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main">
+  <p class="kicker"><a href="index.html">← Course library</a> · Propulsion Lab</p>
+  <h1>Propulsion Lab</h1>
+  <p>Four small simulations that plot what the lessons only state at one operating point. Each one uses the equations already derived in Lessons 00–04, shows its assumptions beside the result, and refuses to report numbers outside its model. They are teaching models: not engine maps, not performance predictions. Everything runs offline once the app has loaded.</p>
+  <ul class="lablinks" aria-label="Lab sections">
+    <li><a href="#thrust">1 · Thrust &amp; efficiency</a></li>
+    <li><a href="#bypass">2 · Bypass trade</a></li>
+    <li><a href="#area-mach">3 · Area–Mach &amp; choking</a></li>
+    <li><a href="#brayton">4 · Brayton sweep</a></li>
+  </ul>
+
+  <!-- ===================== 1 THRUST ===================== -->
+  <section class="lab" id="thrust" aria-labelledby="h-thrust">
+    <h2 id="h-thrust">1 · Same thrust, different jet</h2>
+    <p class="meta">Lessons 00–01 · F = ṁ(Vj − V₀) · ηp = 2V₀/(V₀ + Vj)</p>
+    <p>Hold the thrust requirement fixed and choose the jet speed. Watch the air the engine must move (left chart) and how much of the jet's kinetic-energy rise is useful (right chart).</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctl"><label for="t-F">Required thrust F <output id="o-t-F"></output></label><input id="t-F" type="range" min="50" max="200" step="5" value="120"></div>
+        <div class="ctl"><label for="t-V0">Flight speed V₀ <output id="o-t-V0"></output></label><input id="t-V0" type="range" min="50" max="300" step="10" value="250"></div>
+        <div class="ctl"><label for="t-Vj">Jet speed Vj <output id="o-t-Vj"></output></label><input id="t-Vj" type="range" min="60" max="1200" step="10" value="650"></div>
+      </div>
+      <div class="charts">
+        <figure><div id="c-t1"></div><figcaption>Fig. L1a · Required air mass flow ṁ = F/(Vj − V₀). Solid line: model. Circle: current setting.</figcaption></figure>
+        <figure><div id="c-t2"></div><figcaption>Fig. L1b · Propulsive efficiency ηp = 2V₀/(V₀ + Vj) for the current V₀. Circle: current setting.</figcaption></figure>
+      </div>
+    </div>
+    <div class="warn" id="w-t" role="status" hidden></div>
+    <div class="read" aria-live="polite"><div><span>Mass flow ṁ</span><b id="r-t-m">—</b></div><div><span>Propulsive eff. ηp</span><b id="r-t-eta">—</b></div><div><span>Useful power F·V₀</span><b id="r-t-pu">—</b></div><div><span>Jet KE rise ½ṁ(Vj²−V₀²)</span><b id="r-t-ke">—</b></div></div>
+    <p class="model"><strong>Model boundary.</strong> One uniform, pressure-matched jet; fuel mass, pressure thrust, drag, weight and cycle limits are ignored. Mass flow and jet speed are set independently, which a real engine cannot do. ηp → 1 as Vj → V₀ only because ṁ grows without bound — the left chart is the price. Source for the physical trend: Rolls-Royce Ch.1 ¶9 (<code>rr1-9-prop-eff</code>, printed p. 3).</p>
+    <details><summary>Data table (accessible alternative to the charts)</summary><div id="d-t"></div></details>
+  </section>
+
+  <!-- ===================== 2 BYPASS ===================== -->
+  <section class="lab" id="bypass" aria-labelledby="h-bypass">
+    <h2 id="h-bypass">2 · The bypass trade</h2>
+    <p class="meta">Lesson 02 · ṁ = ṁcore(1 + BPR) · A = ṁ/(ρVx) · F, V₀, ṁcore fixed</p>
+    <p>For fixed thrust, adding bypass air lowers the jet speed and raises ηp, but the capture area grows. The hatched band marks jet speeds above the ≈610 m/s (2,000 ft/s) the book quotes for a turbojet.</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctl"><label for="b-bpr">Bypass ratio BPR <output id="o-b-bpr"></output></label><input id="b-bpr" type="range" min="0" max="12" step="0.5" value="5"></div>
+        <div class="ctl"><label for="b-V0">Flight speed V₀ <output id="o-b-V0"></output></label><input id="b-V0" type="range" min="100" max="300" step="10" value="250"></div>
+        <div class="ctl"><label for="b-vx">Axial speed Vx <output id="o-b-vx"></output></label><input id="b-vx" type="range" min="120" max="240" step="10" value="180"></div>
+      </div>
+      <div class="charts">
+        <figure><div id="c-b1"></div><figcaption>Fig. L2a · Jet speed required for 120 kN with ṁcore = 50 kg/s. Hatched band: above the quoted turbojet jet speed.</figcaption></figure>
+        <figure><div id="c-b2"></div><figcaption>Fig. L2b · Propulsive efficiency (solid, left scale) and the full-circle capture diameter divided by 4 m (dashed, same scale; the readout above gives D in metres) versus BPR.</figcaption></figure>
+      </div>
+    </div>
+    <div class="warn" id="w-b" role="status" hidden></div>
+    <div class="read" aria-live="polite"><div><span>Total flow</span><b id="r-b-m">—</b></div><div><span>Jet speed Vj</span><b id="r-b-vj">—</b></div><div><span>ηp</span><b id="r-b-eta">—</b></div><div><span>Capture diameter</span><b id="r-b-d">—</b></div></div>
+    <p class="model"><strong>Model boundary.</strong> ρ = 1.21 kg/m³ at the capture plane, uniform flow, no hub (a real fan annulus is larger in tip diameter), F = 120 kN, ṁcore = 50 kg/s. Fan power, nacelle drag, weight and noise are not modelled, so this shows the direction of the trade, not an optimum. Source: Rolls-Royce Ch.3 ¶22 quotes a typical fan flow of six times the core flow (<code>rr3-22-bypass-mass</code>, printed p. 26) for its design context.</p>
+    <details><summary>Data table</summary><div id="d-b"></div></details>
+  </section>
+
+  <!-- ===================== 3 AREA-MACH ===================== -->
+  <section class="lab" id="area-mach" aria-labelledby="h-am">
+    <h2 id="h-am">3 · Area–Mach relation and a choking nozzle</h2>
+    <p class="meta">Lesson 03 · A/A* = (1/M)[(2/(γ+1))(1+(γ−1)M²/2)]^((γ+1)/(2(γ−1))) · γ = 1.4</p>
+    <p>The left chart is why a supersonic nozzle needs a throat: every A/A* above 1 has a subsonic and a supersonic Mach number. The right chart shows a converging nozzle's mass flow saturating at the critical pressure ratio.</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctl"><label for="m-M">Mach number M <output id="o-m-M"></output></label><input id="m-M" type="range" min="0.1" max="3" step="0.05" value="0.5"></div>
+        <div class="ctl"><label for="m-npr">Nozzle pressure ratio p₀/p_b <output id="o-m-npr"></output></label><input id="m-npr" type="range" min="1" max="4" step="0.05" value="1.5"></div>
+      </div>
+      <div class="charts">
+        <figure><div id="c-m1"></div><figcaption>Fig. L3a · Isentropic area ratio A/A* versus Mach number. Vertical dashed line: M = 1 (throat). Circle: current Mach number.</figcaption></figure>
+        <figure><div id="c-m2"></div><figcaption>Fig. L3b · Converging-nozzle mass flow relative to its choked value versus pressure ratio. Vertical dashed line: critical ratio 1.893.</figcaption></figure>
+      </div>
+    </div>
+    <div class="read" aria-live="polite"><div><span>A/A*</span><b id="r-m-a">—</b></div><div><span>p/p₀</span><b id="r-m-p">—</b></div><div><span>T/T₀</span><b id="r-m-t">—</b></div><div><span>Nozzle state</span><b id="r-m-s">—</b></div><div><span>Exit Mach (converging)</span><b id="r-m-me">—</b></div><div><span>ṁ / ṁ_choked</span><b id="r-m-mr">—</b></div></div>
+    <p class="model"><strong>Model boundary.</strong> Steady, one-dimensional, isentropic, calorically perfect air (γ = 1.4); no shocks, friction or heat transfer. For a converging nozzle, exit Mach is capped at 1 once p₀/p_b ≥ 1.893; below that the exit static pressure equals the back pressure. Source: Rolls-Royce Ch.2 ¶13 for the convergent / convergent–divergent distinction (<code>rr2-13-convergent</code>, <code>rr2-13-cd</code>, printed p. 14); the equations are derived in Lesson 03, not quoted from either book.</p>
+    <details><summary>Data table</summary><div id="d-m"></div></details>
+  </section>
+
+  <!-- ===================== 4 BRAYTON ===================== -->
+  <section class="lab" id="brayton" aria-labelledby="h-br">
+    <h2 id="h-br">4 · Brayton cycle: efficiency and specific work versus pressure ratio</h2>
+    <p class="meta">Lessons 01 &amp; 04 · cold-air-standard · T₁ = 288 K · γ = 1.4 · cp = 1005 J/(kg·K)</p>
+    <p>Efficiency keeps rising with pressure ratio, but specific work peaks — and with real component efficiencies both peaks move. Compare the dashed ideal curves with the solid real-component curves.</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctl"><label for="y-PR">Pressure ratio PR <output id="o-y-PR"></output></label><input id="y-PR" type="range" min="2" max="60" step="0.5" value="12"></div>
+        <div class="ctl"><label for="y-T3">Turbine entry T₃ <output id="o-y-T3"></output></label><input id="y-T3" type="range" min="900" max="2000" step="25" value="1500"></div>
+        <div class="ctl"><label for="y-ec">Compressor ηc <output id="o-y-ec"></output></label><input id="y-ec" type="range" min="0.7" max="1" step="0.01" value="0.9"></div>
+        <div class="ctl"><label for="y-et">Turbine ηt <output id="o-y-et"></output></label><input id="y-et" type="range" min="0.7" max="1" step="0.01" value="0.9"></div>
+      </div>
+      <div class="charts">
+        <figure><div id="c-y1"></div><figcaption>Fig. L4a · Thermal efficiency. Dashed: ideal 1 − PR^(−0.2857). Solid: with ηc, ηt. Circle: current PR.</figcaption></figure>
+        <figure><div id="c-y2"></div><figcaption>Fig. L4b · Net specific work. Squares mark the maximum of each curve.</figcaption></figure>
+      </div>
+    </div>
+    <div class="warn" id="w-y" role="status" hidden></div>
+    <div class="read" aria-live="polite"><div><span>Real ηth</span><b id="r-y-eta">—</b></div><div><span>Real net work</span><b id="r-y-w">—</b></div><div><span>Back-work ratio</span><b id="r-y-bw">—</b></div><div><span>Ideal PR for max work</span><b id="r-y-pi">—</b></div><div><span>Real PR for max work</span><b id="r-y-pr">—</b></div></div>
+    <p class="model"><strong>Model boundary.</strong> Same constant-property model as Lesson 04 (cp = 1005 J/(kg·K) for compressor <em>and</em> turbine, no combustor pressure loss, no cooling or bleed). Hot-gas cp is higher in a real turbine, so absolute work values are optimistic. A point where T₃ ≤ T₂ has no positive heat input and is left blank rather than plotted. Equations: <code>wc = cp·T₁(x−1)/ηc</code>, <code>wt = ηt·cp·T₃(1−1/x)</code>, x = PR^0.2857. Source for the component-efficiency magnitude: Rolls-Royce Ch.2 ¶11 (<code>rr2-11-90pc</code>, printed p. 14).</p>
+    <details><summary>Data table</summary><div id="d-y"></div></details>
+  </section>
+
+  <footer>Models are independently recomputed in <code>tools/verify_models.py</code> and exercised by <code>tools/smoke_test.mjs</code>. <a href="index.html">Back to the course library</a></footer>
+</main>
+<script>
+(function(){
+'use strict';
+var G=1.4,R=287,CP=1005,T1=288;
+/* ------------------------------- physics (exported for tests) ------------------------------- */
+function thrust(o){ // F[N], V0, Vj [m/s]
+  if(!(o.Vj>o.V0)) return {valid:false,warning:'Jet speed must exceed flight speed V₀ for positive thrust in this model.'};
+  var m=o.F/(o.Vj-o.V0),eta=2*o.V0/(o.V0+o.Vj);
+  return {valid:true,m:m,eta:eta,Puse:o.F*o.V0,dKE:0.5*m*(o.Vj*o.Vj-o.V0*o.V0)};
+}
+function bypass(o){ // BPR, V0, Vx, F, core, rho
+  var F=o.F||120000,core=o.core||50,rho=o.rho||1.21,m=core*(1+o.bpr),Vj=o.V0+F/m,A=m/(rho*o.Vx);
+  return {m:m,Vj:Vj,eta:2*o.V0/(o.V0+Vj),A:A,D:Math.sqrt(4*A/Math.PI)};
+}
+function areaMach(M){
+  var t=1+(G-1)/2*M*M;
+  return {A:(1/M)*Math.pow(2/(G+1)*t,(G+1)/(2*(G-1))),p:Math.pow(t,-G/(G-1)),T:1/t};
+}
+var NCRIT=Math.pow((G+1)/2,G/(G-1));
+function flux(M){return M*Math.pow(1+(G-1)/2*M*M,-(G+1)/(2*(G-1)));}
+function nozzle(npr){ // converging nozzle, p0/pb
+  if(!(npr>=1)) return {valid:false};
+  var choked=npr>=NCRIT,Me=choked?1:Math.sqrt(2/(G-1)*(Math.pow(npr,(G-1)/G)-1));
+  return {valid:true,choked:choked,Me:Me,ratio:flux(Me)/flux(1)};
+}
+function brayton(o){ // PR,T3,ec,et
+  var k=(G-1)/G,x=Math.pow(o.PR,k),T2=T1+T1*(x-1)/o.ec,T4=o.T3-o.et*(o.T3-o.T3/x);
+  var wc=CP*(T2-T1),wt=CP*(o.T3-T4),q=CP*(o.T3-T2);
+  return {T2:T2,T4:T4,wc:wc,wt:wt,wnet:wt-wc,q:q,eta:q>0?(wt-wc)/q:null,bwr:wc/wt,valid:q>0};
+}
+function sweep(T3,ec,et){
+  var out=[];for(var PR=1.5;PR<=60.001;PR+=0.25){var r=brayton({PR:PR,T3:T3,ec:ec,et:et});out.push({PR:PR,r:r});}return out;
+}
+function argmaxWork(T3,ec,et){var b=null;sweep(T3,ec,et).forEach(function(p){if(b===null||p.r.wnet>b.r.wnet)b=p;});return b;}
+
+/* ------------------------------- SVG chart helper ------------------------------- */
+var uid=0;
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function chart(host,o){
+  var W=480,H=330,l=58,r=14,t=16,b=50,id='ch'+(uid++);
+  var X=function(x){return l+(x-o.xmin)/(o.xmax-o.xmin)*(W-l-r);},Y=function(y){return H-b-(y-o.ymin)/(o.ymax-o.ymin)*(H-t-b);};
+  var clip=function(y){return Math.max(o.ymin,Math.min(o.ymax,y));};
+  var s='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-labelledby="'+id+'t '+id+'d"><title id="'+id+'t">'+esc(o.title)+'</title><desc id="'+id+'d">'+esc(o.desc)+'</desc>';
+  s+='<defs><pattern id="'+id+'h" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#4a4b50" stroke-width="1.4"/></pattern></defs>';
+  (o.xticks||[]).forEach(function(v){s+='<line class="gr" x1="'+X(v)+'" y1="'+t+'" x2="'+X(v)+'" y2="'+(H-b)+'"/><text x="'+X(v)+'" y="'+(H-b+16)+'" text-anchor="middle">'+esc((o.xfmt||String)(v))+'</text>';});
+  (o.yticks||[]).forEach(function(v){s+='<line class="gr" x1="'+l+'" y1="'+Y(v)+'" x2="'+(W-r)+'" y2="'+Y(v)+'"/><text x="'+(l-6)+'" y="'+(Y(v)+4)+'" text-anchor="end">'+esc((o.yfmt||String)(v))+'</text>';});
+  (o.bands||[]).forEach(function(bd){s+='<rect x="'+X(bd.x0)+'" y="'+Y(clip(bd.y1))+'" width="'+Math.max(0,X(bd.x1)-X(bd.x0))+'" height="'+Math.max(0,Y(clip(bd.y0))-Y(clip(bd.y1)))+'" fill="url(#'+id+'h)" opacity=".35"/><text x="'+(X(bd.x0)+4)+'" y="'+(Y(clip(bd.y1))+14)+'" font-size="11">'+esc(bd.label)+'</text>';});
+  s+='<path class="ax" d="M'+l+' '+t+'V'+(H-b)+'H'+(W-r)+'"/>';
+  (o.vlines||[]).forEach(function(v){s+='<line x1="'+X(v.x)+'" y1="'+t+'" x2="'+X(v.x)+'" y2="'+(H-b)+'" stroke="#4a4b50" stroke-width="1.4" stroke-dasharray="2 4"/><text x="'+(X(v.x)+4)+'" y="'+(t+12)+'">'+esc(v.label)+'</text>';});
+  (o.hlines||[]).forEach(function(v){s+='<line x1="'+l+'" y1="'+Y(v.y)+'" x2="'+(W-r)+'" y2="'+Y(v.y)+'" stroke="#4a4b50" stroke-width="1.4" stroke-dasharray="2 4"/><text x="'+(W-r-4)+'" y="'+(Y(v.y)-5)+'" text-anchor="end">'+esc(v.label)+'</text>';});
+  (o.series||[]).forEach(function(se){
+    var d='',pen=false;se.pts.forEach(function(p){if(p[1]===null||!isFinite(p[1])){pen=false;return;}d+=(pen?'L':'M')+X(p[0]).toFixed(1)+' '+Y(clip(p[1])).toFixed(1);pen=true;});
+    s+='<path d="'+d+'" fill="none" stroke="'+se.color+'" stroke-width="'+(se.w||2.6)+'"'+(se.dash?' stroke-dasharray="'+se.dash+'"':'')+'/>';
+    if(se.label){var q=se.pts[Math.min(se.pts.length-1,Math.floor(se.pts.length*(se.lf||0.7)))];if(q&&isFinite(q[1]))s+='<text x="'+X(q[0])+'" y="'+(Y(clip(q[1]))+(se.ldy||-8))+'" fill="'+se.color+'" style="fill:'+se.color+'" font-weight="700">'+esc(se.label)+'</text>';}
+  });
+  (o.marks||[]).forEach(function(m){if(m.y===null||!isFinite(m.y))return;var cx=X(m.x),cy=Y(clip(m.y));
+    s+=(m.sq?'<rect x="'+(cx-5)+'" y="'+(cy-5)+'" width="10" height="10" fill="#fff" stroke="'+(m.color||'#16171a')+'" stroke-width="2.4"/>':'<circle cx="'+cx+'" cy="'+cy+'" r="6" fill="'+(m.color||'#a63d1f')+'" stroke="#fff" stroke-width="2"/>');
+    if(m.label)s+='<text x="'+Math.min(W-r-60,cx+9)+'" y="'+(cy-9)+'" font-weight="700">'+esc(m.label)+'</text>';});
+  s+='<text x="'+((l+W-r)/2)+'" y="'+(H-8)+'" text-anchor="middle">'+esc(o.xlabel)+'</text>';
+  s+='<text transform="translate(14 '+((t+H-b)/2)+') rotate(-90)" text-anchor="middle">'+esc(o.ylabel)+'</text></svg>';
+  host.innerHTML=s;
+}
+function lin(a,b,n){var o=[];for(var i=0;i<=n;i++)o.push(a+(b-a)*i/n);return o;}
+function f(v,d){return v.toLocaleString(undefined,{minimumFractionDigits:d,maximumFractionDigits:d});}
+function $(id){return document.getElementById(id);}
+function put(id,t){var e=$(id);if(e)e.textContent=t;}
+function warn(id,msg){var e=$(id);if(!e)return;e.textContent=msg||'';e.hidden=!msg;}
+function table(id,head,rows){var e=$(id);if(e)e.innerHTML='<table><thead><tr>'+head.map(function(h){return '<th scope="col">'+h+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c,i){return (i?'<td>':'<th scope="row">')+c+(i?'</td>':'</th>');}).join('')+'</tr>';}).join('')+'</tbody></table>';}
+function bind(ids,fn){ids.forEach(function(i){var e=$(i);if(e)e.addEventListener('input',fn);});}
+var OUT='#a63d1f',COOL='#1f5f6b',INK='#16171a';
+
+/* ------------------------------- 1 thrust ------------------------------- */
+function updThrust(){
+  var F=+$('t-F').value*1000,V0=+$('t-V0').value,Vj=+$('t-Vj').value;
+  put('o-t-F',F/1000+' kN');put('o-t-V0',V0+' m/s');put('o-t-Vj',Vj+' m/s');
+  var s=thrust({F:F,V0:V0,Vj:Vj});
+  warn('w-t',s.valid?'':s.warning);
+  put('r-t-m',s.valid?f(s.m,1)+' kg/s':'—');put('r-t-eta',s.valid?f(s.eta*100,1)+' %':'—');
+  put('r-t-pu',f(F*V0/1e6,1)+' MW');put('r-t-ke',s.valid?f(s.dKE/1e6,1)+' MW':'—');
+  var xs=lin(V0+30,1200,120),mp=xs.map(function(v){return [v,thrust({F:F,V0:V0,Vj:v}).m];});
+  var mmax=Math.ceil(Math.max.apply(null,mp.map(function(p){return p[1];}))/200)*200;
+  chart($('c-t1'),{title:'Required mass flow versus jet speed',desc:'Mass flow falls as jet speed rises. Currently '+(s.valid?f(s.m,0)+' kilograms per second at '+Vj+' metres per second.':'jet speed is not above flight speed, so no thrust.'),xmin:0,xmax:1200,ymin:0,ymax:Math.min(2000,mmax),xticks:[0,300,600,900,1200],yticks:lin(0,Math.min(2000,mmax),4),xlabel:'jet speed Vj (m/s)',ylabel:'air mass flow (kg/s)',series:[{pts:mp,color:COOL,label:'ṁ = F/(Vj−V₀)',lf:.35,ldy:-10}],vlines:[{x:V0,label:'V₀'}],marks:s.valid?[{x:Vj,y:s.m,label:f(s.m,0)+' kg/s'}]:[]});
+  var ep=xs.map(function(v){return [v,2*V0/(V0+v)];});
+  chart($('c-t2'),{title:'Propulsive efficiency versus jet speed',desc:'Efficiency falls from 1 as jet speed rises above flight speed. Currently '+(s.valid?f(s.eta*100,0)+' percent.':'not defined.'),xmin:0,xmax:1200,ymin:0,ymax:1,xticks:[0,300,600,900,1200],yticks:[0,.25,.5,.75,1],yfmt:function(v){return Math.round(v*100)+'%';},xlabel:'jet speed Vj (m/s)',ylabel:'propulsive efficiency ηp',series:[{pts:ep,color:OUT,dash:'7 4',label:'ηp = 2V₀/(V₀+Vj)',lf:.45,ldy:-10}],vlines:[{x:V0,label:'V₀'}],marks:s.valid?[{x:Vj,y:s.eta,label:f(s.eta*100,0)+' %'}]:[]});
+  table('d-t',['Vj (m/s)','ṁ (kg/s)','ηp'],[V0+50,V0+150,V0+300,V0+450,V0+600,1000,1200].filter(function(v){return v<=1200;}).map(function(v){var q=thrust({F:F,V0:V0,Vj:v});return [v,f(q.m,1),f(q.eta*100,1)+' %'];}));
+}
+/* ------------------------------- 2 bypass ------------------------------- */
+function updBypass(){
+  var bpr=+$('b-bpr').value,V0=+$('b-V0').value,Vx=+$('b-vx').value;
+  put('o-b-bpr',f(bpr,1));put('o-b-V0',V0+' m/s');put('o-b-vx',Vx+' m/s');
+  var s=bypass({bpr:bpr,V0:V0,Vx:Vx});
+  put('r-b-m',f(s.m,0)+' kg/s');put('r-b-vj',f(s.Vj,0)+' m/s');put('r-b-eta',f(s.eta*100,1)+' %');put('r-b-d',f(s.D,2)+' m');
+  warn('w-b',s.Vj>609.6?'Jet speed '+f(s.Vj,0)+' m/s exceeds the ≈610 m/s (2,000 ft/s) that Rolls-Royce Ch.1 ¶14 quotes for a turbojet. Read this point as trend only, not a realizable single-jet design.':'');
+  var xs=lin(0,12,48),pts=function(k){return xs.map(function(b){return [b,bypass({bpr:b,V0:V0,Vx:Vx})[k]];});};
+  var vmax=Math.ceil(bypass({bpr:0,V0:V0,Vx:Vx}).Vj/500)*500;
+  chart($('c-b1'),{title:'Required jet speed versus bypass ratio',desc:'Jet speed falls steeply as bypass ratio rises. Currently '+f(s.Vj,0)+' metres per second at bypass ratio '+f(bpr,1)+'.',xmin:0,xmax:12,ymin:0,ymax:vmax,xticks:[0,2,4,6,8,10,12],yticks:lin(0,vmax,4),xlabel:'bypass ratio BPR',ylabel:'jet speed Vj (m/s)',bands:[{x0:0,x1:12,y0:609.6,y1:vmax,label:'above quoted turbojet jet speed'}],hlines:[{y:609.6,label:'610 m/s (RR ¶14)'}],series:[{pts:pts('Vj'),color:COOL,label:'Vj',lf:.5,ldy:-10}],marks:[{x:bpr,y:s.Vj,label:f(s.Vj,0)+' m/s'}]});
+  var ep=pts('eta'),dp=xs.map(function(b){return [b,bypass({bpr:b,V0:V0,Vx:Vx}).D/ 4];});
+  chart($('c-b2'),{title:'Propulsive efficiency and capture diameter versus bypass ratio',desc:'Efficiency rises and diameter grows with bypass ratio. Currently efficiency '+f(s.eta*100,0)+' percent and diameter '+f(s.D,2)+' metres.',xmin:0,xmax:12,ymin:0,ymax:1,xticks:[0,2,4,6,8,10,12],yticks:[0,.25,.5,.75,1],yfmt:function(v){return Math.round(v*100)+'%';},xlabel:'bypass ratio BPR',ylabel:'ηp (solid) · D/4 m (dashed)',series:[{pts:ep,color:OUT,label:'ηp',lf:.8,ldy:-10},{pts:dp,color:INK,dash:'7 4',label:'D ÷ 4 m',lf:.8,ldy:16}],marks:[{x:bpr,y:s.eta,label:f(s.eta*100,0)+' %'},{x:bpr,y:s.D/4,color:INK,sq:true,label:f(s.D,2)+' m'}]});
+  table('d-b',['BPR','ṁ (kg/s)','Vj (m/s)','ηp','D (m)'],[0,1,2,4,6,8,12].map(function(b){var q=bypass({bpr:b,V0:V0,Vx:Vx});return [b,f(q.m,0),f(q.Vj,0),f(q.eta*100,1)+' %',f(q.D,2)];}));
+}
+/* ------------------------------- 3 area-mach ------------------------------- */
+function updMach(){
+  var M=+$('m-M').value,npr=+$('m-npr').value;
+  put('o-m-M',f(M,2));put('o-m-npr',f(npr,2));
+  var a=areaMach(M),n=nozzle(npr);
+  put('r-m-a',f(a.A,3));put('r-m-p',f(a.p,3));put('r-m-t',f(a.T,3));
+  put('r-m-s',n.choked?'CHOKED':'not choked');put('r-m-me',f(n.Me,3));put('r-m-mr',f(n.ratio,3));
+  var sub=lin(0.2,1,40).map(function(m){return [m,areaMach(m).A];}),sup=lin(1,3,60).map(function(m){return [m,areaMach(m).A];});
+  chart($('c-m1'),{title:'Isentropic area ratio versus Mach number',desc:'Area ratio is 1 at Mach 1 and rises on both sides, so each area ratio above 1 has a subsonic and a supersonic solution. Currently Mach '+f(M,2)+' with area ratio '+f(a.A,2)+'.',xmin:0,xmax:3,ymin:0,ymax:5,xticks:[0,.5,1,1.5,2,2.5,3],yticks:[0,1,2,3,4,5],xlabel:'Mach number M',ylabel:'A / A*',series:[{pts:sub,color:COOL,label:'subsonic',lf:.2,ldy:-10},{pts:sup,color:OUT,dash:'7 4',label:'supersonic',lf:.7,ldy:-10}],vlines:[{x:1,label:'M = 1'}],marks:[{x:M,y:a.A,label:'A/A* '+f(a.A,2)}]});
+  var np=lin(1,4,90).map(function(v){return [v,nozzle(v).ratio];});
+  chart($('c-m2'),{title:'Converging nozzle mass flow versus pressure ratio',desc:'Mass flow rises with pressure ratio until the critical ratio 1.893, then stays constant: the nozzle is choked. Currently '+(n.choked?'choked':'not choked')+' at ratio '+f(npr,2)+'.',xmin:1,xmax:4,ymin:0,ymax:1.1,xticks:[1,1.5,2,2.5,3,3.5,4],yticks:[0,.25,.5,.75,1],xlabel:'nozzle pressure ratio p₀ / p_b',ylabel:'ṁ / ṁ_choked',series:[{pts:np,color:COOL,label:'converging nozzle',lf:.5,ldy:18}],vlines:[{x:NCRIT,label:'critical 1.893'}],marks:[{x:npr,y:n.ratio,label:n.choked?'choked':f(n.ratio,2)}]});
+  table('d-m',['M','A/A*','p/p₀','T/T₀'],[.3,.5,.8,1,1.5,2,2.5,3].map(function(m){var q=areaMach(m);return [m,f(q.A,3),f(q.p,3),f(q.T,3)];}));
+}
+/* ------------------------------- 4 brayton ------------------------------- */
+function updBray(){
+  var PR=+$('y-PR').value,T3=+$('y-T3').value,ec=+$('y-ec').value,et=+$('y-et').value;
+  put('o-y-PR',f(PR,1));put('o-y-T3',T3+' K');put('o-y-ec',f(ec,2));put('o-y-et',f(et,2));
+  var s=brayton({PR:PR,T3:T3,ec:ec,et:et});
+  warn('w-y',s.valid?'':'T₃ does not exceed the compressor-exit temperature T₂ = '+f(s.T2,0)+' K, so there is no positive heat input. Efficiency is not defined here and the curve is left blank.');
+  put('r-y-eta',s.valid?f(s.eta*100,1)+' %':'n/a');put('r-y-w',f(s.wnet/1000,1)+' kJ/kg');put('r-y-bw',f(s.bwr*100,0)+' %');
+  var ri=argmaxWork(T3,1,1),rr=argmaxWork(T3,ec,et);
+  put('r-y-pi',f(ri.PR,1));put('r-y-pr',rr.r.wnet>0?f(rr.PR,1):'n/a');
+  var sr=sweep(T3,ec,et),si=sweep(T3,1,1);
+  var ymax=Math.ceil(Math.max.apply(null,si.map(function(p){return p.r.wnet;}))/100000)*100;
+  chart($('c-y1'),{title:'Thermal efficiency versus pressure ratio',desc:'Ideal efficiency rises with pressure ratio; real efficiency with component losses is lower and flattens. Currently '+(s.valid?f(s.eta*100,0)+' percent at ratio '+f(PR,1)+'.':'undefined at this state.'),xmin:0,xmax:60,ymin:0,ymax:.8,xticks:[0,10,20,30,40,50,60],yticks:[0,.2,.4,.6,.8],yfmt:function(v){return Math.round(v*100)+'%';},xlabel:'overall pressure ratio PR',ylabel:'thermal efficiency',series:[{pts:si.map(function(p){return [p.PR,p.r.eta];}),color:COOL,dash:'7 4',label:'ideal',lf:.75,ldy:-10},{pts:sr.map(function(p){return [p.PR,p.r.valid?p.r.eta:null];}),color:OUT,label:'real',lf:.85,ldy:18}],marks:s.valid?[{x:PR,y:s.eta,label:f(s.eta*100,0)+' %'}]:[]});
+  chart($('c-y2'),{title:'Net specific work versus pressure ratio',desc:'Specific work peaks at an intermediate pressure ratio; the real-component peak is lower and at a lower ratio than the ideal one. Ideal maximum near ratio '+f(ri.PR,0)+', real near '+f(rr.PR,0)+'.',xmin:0,xmax:60,ymin:0,ymax:ymax*1000,xticks:[0,10,20,30,40,50,60],yticks:lin(0,ymax*1000,4),yfmt:function(v){return Math.round(v/1000);},xlabel:'overall pressure ratio PR',ylabel:'net work (kJ/kg)',series:[{pts:si.map(function(p){return [p.PR,p.r.wnet];}),color:COOL,dash:'7 4',label:'ideal',lf:.6,ldy:-10},{pts:sr.map(function(p){return [p.PR,p.r.wnet>0?p.r.wnet:null];}),color:OUT,label:'real',lf:.6,ldy:18}],marks:[{x:PR,y:s.wnet,label:f(s.wnet/1000,0)+' kJ/kg'},{x:ri.PR,y:ri.r.wnet,color:COOL,sq:true},{x:rr.PR,y:rr.r.wnet,color:OUT,sq:true}]});
+  table('d-y',['PR','ideal ηth','real ηth','real w (kJ/kg)'],[5,10,12,20,30,40,60].map(function(p){var a=brayton({PR:p,T3:T3,ec:1,et:1}),b=brayton({PR:p,T3:T3,ec:ec,et:et});return [p,f(a.eta*100,1)+' %',b.valid?f(b.eta*100,1)+' %':'n/a',f(b.wnet/1000,1)];}));
+}
+function init(){
+  bind(['t-F','t-V0','t-Vj'],updThrust);bind(['b-bpr','b-V0','b-vx'],updBypass);bind(['m-M','m-npr'],updMach);bind(['y-PR','y-T3','y-ec','y-et'],updBray);
+  updThrust();updBypass();updMach();updBray();
+}
+window.PropLab={thrust:thrust,bypass:bypass,areaMach:areaMach,nozzle:nozzle,brayton:brayton,argmaxWork:argmaxWork,NCRIT:NCRIT};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+})();
+</script>
+</body>
+</html>

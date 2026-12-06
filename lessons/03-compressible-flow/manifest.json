@@ -17,9 +17,9 @@
     "Transonic fan: 1,500 ft/s tip speed gives M_rel ~ 1.44 at 288 K"
   ],
   "citations": [
-    { "id": "rr3-22-tip-speed", "pages": [25], "anchors": ["ch3/para22"] },
-    { "id": "rr2-13-convergent", "pages": [12], "anchors": ["ch2/para13"] },
-    { "id": "rr2-13-cd", "pages": [12], "anchors": ["ch2/para13"] },
+    { "id": "rr3-22-tip-speed", "pages": [26], "anchors": ["ch3/para22"] },
+    { "id": "rr2-13-convergent", "pages": [14], "anchors": ["ch2/para13"] },
+    { "id": "rr2-13-cd", "pages": [14], "anchors": ["ch2/para13"] },
     { "id": "rr1-14-2000fps", "pages": [4], "anchors": ["ch1/para14"] }
   ],
   "worked_problems": [

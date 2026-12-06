@@ -7,10 +7,12 @@
 import { JSDOM, VirtualConsole } from 'jsdom';
 import fs from 'node:fs';
 import path from 'node:path';
+import http from 'node:http';
 
 const ROOT = process.cwd();
 const pages = [
   { file: 'app/index.html', name: 'library' },
+  { file: 'app/lab.html', name: 'lab' },
   { file: 'lessons/00-thrust-equation/index.html', name: 'lesson 00' },
   { file: 'lessons/01-energy-laws/index.html', name: 'lesson 01' },
   { file: 'lessons/02-ideal-gas/index.html', name: 'lesson 02' },
@@ -20,6 +22,15 @@ const pages = [
   { file: 'lessons/09-ramjet/index.html', name: 'lesson 09' }
 ];
 
+// Self-hosted static server: the test no longer depends on a hand-started `npm run serve`.
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.svg': 'image/svg+xml', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.md': 'text/markdown' };
+const server = http.createServer((req, res) => {
+  const f = path.join(ROOT, decodeURIComponent(new URL(req.url, 'http://x').pathname));
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { res.writeHead(404); return res.end('nf'); }
+  res.writeHead(200, { 'content-type': MIME[path.extname(f)] || 'application/octet-stream' }); fs.createReadStream(f).pipe(res);
+});
+await new Promise(r => server.listen(0, '127.0.0.1', r));
+const BASE = `http://127.0.0.1:${server.address().port}/`;
 let failures = 0;
 const fail = (m) => { failures++; console.log('   ✗ ' + m); };
 const pass = (m) => console.log('   ✓ ' + m);
@@ -41,7 +52,7 @@ for (const p of pages) {
   const dom = new JSDOM(html, {
     runScripts: 'dangerously',
     resources: 'usable',
-    url: 'http://127.0.0.1:8080/' + p.file,
+    url: BASE + p.file,
     virtualConsole: vc,
     pretendToBeVisual: true
   });
@@ -77,7 +88,17 @@ for (const p of pages) {
       // current form: ../../app/reader.html?c=<citeId>#<book>/<printedPage>
       const bad = links.filter(h => !/app\/reader\.html\?c=[a-z0-9-]+#(rollsroyce|anderson)\/\d+$/.test(decodeURIComponent(h)));
       if (bad.length) fail('bad reader links: ' + bad[0]);
-      else pass(links.length + ' reader deep-links well-formed (?c= form, e.g. '
+      else {
+        const idx = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources/index.json'), 'utf8')).citations;
+        const OFF = { rollsroyce: 10, anderson: 19 };
+        const wrong = citeHosts.map(h => [h.getAttribute('data-cite'), h.querySelector('.cite-open')?.getAttribute('href')]).filter(([id, href]) => {
+          const m = decodeURIComponent(href || '').match(/#(\w+)\/(\d+)$/); const c = idx[id];
+          return !m || !c || +m[2] !== c.page + OFF[c.book];
+        });
+        if (wrong.length) fail('deep-link PDF page != printed page + offset for ' + wrong[0][0]);
+        else pass('every deep-link hash = printed page + measured offset (RR +10, Anderson +19)');
+      }
+      if (!bad.length) pass(links.length + ' reader deep-links well-formed (?c= form, e.g. '
         + decodeURIComponent(links[0]).replace(/^.*app\/reader\.html/, 'app/reader.html') + ')');
     }
   }
@@ -234,6 +255,80 @@ for (const p of pages) {
     else fail('ramjet invalid-state guard failed');
   }
 
+  // every range slider must have an accessible name
+  const unnamed = [...doc.querySelectorAll('input[type=range]')].filter(r => !(r.getAttribute('aria-label') || r.getAttribute('aria-labelledby') || (r.labels && r.labels.length)));
+  if (doc.querySelector('input[type=range]')) { if (unnamed.length) fail(unnamed.length + ' range slider(s) have no accessible name (' + unnamed[0].id + ')'); else pass('all range sliders have accessible names'); }
+
+  // Library: tabs (ARIA pattern), Review & rationale content, stat totals
+  if (p.name === 'library') {
+    const tabs = [...doc.querySelectorAll('[role=tab]')], rev = doc.getElementById('tab-review');
+    if (tabs.length === 2 && rev && /Review\s*&\s*rationale/.test(rev.textContent) && tabs.every(t => doc.getElementById(t.getAttribute('aria-controls')))) pass('Library has a “Review & rationale” tab wired to a tabpanel');
+    else fail('Review & rationale tab missing or not wired (aria-controls)');
+    const panel = doc.getElementById('panel-review');
+    if (panel.hidden) pass('review panel hidden until selected'); else fail('review panel visible on load');
+    rev.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    if (!panel.hidden && rev.getAttribute('aria-selected') === 'true' && doc.getElementById('panel-course').hidden) pass('clicking the tab shows the review panel and hides the course');
+    else fail('tab click did not switch panels');
+    rev.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    if (doc.getElementById('tab-course').getAttribute('aria-selected') === 'true') pass('Home key moves to the first tab');
+    else fail('keyboard tab navigation failed');
+    const links = [...panel.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
+    if (links.includes('../docs/CLAUDE_REVIEW_REPORT.md') && fs.existsSync(path.join(ROOT, 'docs/CLAUDE_REVIEW_REPORT.md'))) pass('review tab links to an existing docs/CLAUDE_REVIEW_REPORT.md');
+    else fail('review tab does not link to an existing report file');
+    if (panel.textContent.length > 2500) pass('review panel is substantive (' + panel.textContent.length + ' chars), not a placeholder'); else fail('review panel is too thin');
+    const total = Number(doc.getElementById('sTotal').textContent), published = fs.readdirSync(path.join(ROOT, 'lessons')).filter(d => !d.startsWith('_') && fs.existsSync(path.join(ROOT, 'lessons', d, 'index.html'))).length;
+    if (total === published) pass('library lesson total (' + total + ') equals published lesson folders'); else fail('library total ' + total + ' != ' + published + ' published lessons');
+    const hrefs = [...doc.querySelectorAll('a.lesson[href]')].map(a => a.getAttribute('href'));
+    const missing = hrefs.filter(h => !fs.existsSync(path.join(ROOT, 'app', h)));
+    if (!missing.length && hrefs.length === published) pass('all ' + hrefs.length + ' lesson links resolve; planned 06–08 are not linked'); else fail('lesson link problem: ' + (missing[0] || hrefs.length + ' vs ' + published));
+    const planned = [...doc.querySelectorAll('.lesson--planned')].map(e => e.querySelector('.lesson__num').textContent);
+    if (planned.join() === '06,07,08') pass('planned lessons 06, 07, 08 remain unpublished placeholders'); else fail('planned-lesson placeholders changed: ' + planned);
+  }
+
+  // Propulsion Lab: solvers match closed-form values, invalid states are guarded, charts + tables render
+  if (p.name === 'lab' && window.PropLab) {
+    const L = window.PropLab, near = (a, b, t) => Math.abs(a - b) <= t;
+    const b = L.brayton({ PR: 12, T3: 1500, ec: .9, et: .9 });
+    const ok1 = near(b.wnet / 1000, 357.18, .02) && near(b.eta * 100, 40.33, .02) && near(L.areaMach(2).A, 1.6875, 1e-4) && near(L.areaMach(.5).A, 1.3398, 1e-4)
+      && near(L.NCRIT, 1.8929, 1e-4) && L.nozzle(1.818).choked === false && L.nozzle(3.95).choked === true && near(L.nozzle(3.95).ratio, 1, 1e-12)
+      && near(L.bypass({ bpr: 5, V0: 250, Vx: 180 }).Vj, 650, 1e-9) && near(L.thrust({ F: 120000, V0: 250, Vj: 650 }).eta, 2 * 250 / 900, 1e-12);
+    if (ok1) pass('lab solvers reproduce the Lesson 00/02/03/04 worked values'); else fail('lab solver values off');
+    const bad = L.thrust({ F: 120000, V0: 250, Vj: 200 }), cold = L.brayton({ PR: 45, T3: 900, ec: .7, et: .9 });
+    if (!bad.valid && cold.eta === null) pass('lab rejects Vj <= V0 and non-positive heat input instead of reporting a number'); else fail('lab invalid-state guards failed');
+    const ideal = L.argmaxWork(1500, 1, 1), real = L.argmaxWork(1500, .9, .9);
+    if (near(ideal.PR, 18, .3) && near(real.PR, 12.5, .3) && real.PR < ideal.PR) pass('lab work maxima: ideal PR≈18, real PR≈12.4 (Lesson 04 Fig 4.2)'); else fail('lab maxima mismatch ' + ideal.PR + ' / ' + real.PR);
+    const svgs = [...doc.querySelectorAll('svg[role=img]')];
+    if (svgs.length === 8 && svgs.every(s => s.querySelector('title')?.textContent && s.querySelector('desc')?.textContent)) pass('8 charts, each with <title> and a live <desc>'); else fail('lab charts missing accessible title/desc (' + svgs.length + ')');
+    if (doc.querySelectorAll('details table').length === 4) pass('each lab has a data-table alternative'); else fail('lab data tables missing');
+    const slider = doc.getElementById('b-bpr'); slider.value = '0'; slider.dispatchEvent(new window.Event('input', { bubbles: true }));
+    if (!doc.getElementById('w-b').hidden && /610/.test(doc.getElementById('w-b').textContent)) pass('BPR = 0 shows the “above quoted turbojet jet speed” warning'); else fail('bypass boundary warning missing');
+    const t = doc.getElementById('t-Vj'); t.value = '60'; doc.getElementById('t-V0').value = '250';
+    t.dispatchEvent(new window.Event('input', { bubbles: true }));
+    if (!doc.getElementById('w-t').hidden && doc.getElementById('r-t-m').textContent === '—') pass('Vj below V0 shows a warning and blank results'); else fail('thrust invalid state not shown');
+    const y = doc.getElementById('y-T3'); y.value = '900'; doc.getElementById('y-PR').value = '60'; y.dispatchEvent(new window.Event('input', { bubbles: true }));
+    if (!doc.getElementById('w-y').hidden && doc.getElementById('r-y-eta').textContent === 'n/a') pass('Brayton lab blanks efficiency when T3 <= T2'); else fail('brayton invalid state not shown');
+    const mixed = [...doc.querySelectorAll('input[type=range]')].length; if (mixed === 12) pass('12 labelled sliders'); else fail('expected 12 sliders, found ' + mixed);
+  }
+
+  // Static assets: reader / service worker / offsets consistency
+  if (p.name === 'library') {
+    const reader = fs.readFileSync(path.join(ROOT, 'app/reader.html'), 'utf8'), sw = fs.readFileSync(path.join(ROOT, 'app/sw.js'), 'utf8');
+    const off = JSON.parse(fs.readFileSync(path.join(ROOT, 'app/books/offsets.json'), 'utf8')).offsets;
+    const cite = fs.readFileSync(path.join(ROOT, 'tools/cite.js'), 'utf8');
+    if (off.rollsroyce.offset === 10 && off.anderson.offset === 19 && /rollsroyce:[^}]*offset: 10/.test(cite) && /anderson:[^}]*offset: 19/.test(cite) && /rollsroyce:[^}]*offset: 10/.test(reader) && /anderson:[^}]*offset: 19/.test(reader)) pass('offsets agree across offsets.json, cite.js and reader.html (+10 / +19)'); else fail('page offsets disagree between offsets.json, cite.js and reader.html');
+    if (!/https?:\/\/(cdnjs|unpkg|cdn)/.test(reader) && fs.existsSync(path.join(ROOT, 'app/vendor/pdfjs/pdf.min.js'))) pass('reader has no CDN dependency (pdf.js is vendored)'); else fail('reader still references a CDN or vendored pdf.js is missing');
+    const shell = [...sw.matchAll(/'((?:\.\.?\/)[^']*)'/g)].map(m => m[1]).filter(u => /\.(html|js|css|json|svg|webmanifest|md)$/.test(u));
+    const gone = shell.filter(u => !fs.existsSync(path.join(ROOT, 'app', u)));
+    if (!gone.length) pass('service-worker precache lists ' + shell.length + ' files and every one exists'); else fail('precache lists missing files: ' + gone.join(', '));
+    const lessonDirs = fs.readdirSync(path.join(ROOT, 'lessons')).filter(d => !d.startsWith('_'));
+    const unlisted = lessonDirs.filter(d => !sw.includes('lessons/' + d + '/index.html'));
+    if (!unlisted.length && sw.includes('./lab.html') && sw.includes('CLAUDE_REVIEW_REPORT.md')) pass('precache covers every lesson, the Lab and the review report'); else fail('precache is missing: ' + unlisted.concat(['lab/report?']).join(', '));
+    const quotes = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources/anderson.json'), 'utf8'));
+    if (quotes.status === 'chapter-level only' && !('quotes' in quotes)) pass('Anderson index remains chapter-level only (no invented quotes)'); else fail('Anderson index contains quotes — must be verified first');
+    const man = lessonDirs.map(d => JSON.parse(fs.readFileSync(path.join(ROOT, 'lessons', d, 'manifest.json'), 'utf8'))).sort((a, b) => a.order - b.order).map(m => m.order);
+    if (man.join() === '0,1,2,3,4,5,9') pass('lesson order is 00,01,02,03,04,05,09 (06–08 not created)'); else fail('lesson order changed: ' + man.join());
+  }
+
   // sliders
   const range = doc.querySelector('input[type=range]');
   if (range) {
@@ -244,6 +339,7 @@ for (const p of pages) {
 
   window.close();
 }
+server.close();
 
 console.log('\n' + (failures ? `✗ ${failures} failure(s)` : '✓ all pages pass smoke test'));
 process.exit(failures ? 1 : 0);
