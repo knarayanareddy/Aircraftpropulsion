@@ -379,8 +379,8 @@ for (const p of pages) {
     labTab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
     if (!panel.hidden && labTab.getAttribute('aria-selected') === 'true' && doc.getElementById('panel-course').hidden) pass('clicking the Lab tab reveals its panel and hides the course');
     else fail('Lab tab click did not switch panels');
-    if (panel.textContent.includes('Thrust & efficiency') && panel.textContent.includes('Brayton sweep') && panel.querySelector('a[href="lab.html"]')) pass('Lab tab describes four simulations and links to the interactive lab');
-    else fail('Lab tab missing simulation overview or launch link');
+    if (panel.textContent.includes('Thrust & efficiency') && panel.textContent.includes('Brayton sweep') && panel.textContent.includes('09 · Ramjet') && panel.querySelector('a[href="lab.html"]')) pass('Lab tab describes all nine simulations and links to the interactive lab');
+    else fail('Lab tab missing full-course simulation overview or launch link');
     if (!doc.getElementById('tab-review') && !doc.getElementById('panel-review') && !doc.body.textContent.includes('Review & rationale')) pass('Review & rationale section is removed from the app');
     else fail('Review & rationale is still exposed in the app');
     labTab.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
@@ -408,8 +408,15 @@ for (const p of pages) {
     const ideal = L.argmaxWork(1500, 1, 1), real = L.argmaxWork(1500, .9, .9);
     if (near(ideal.PR, 18, .3) && near(real.PR, 12.5, .3) && real.PR < ideal.PR) pass('lab work maxima: ideal PR≈18, real PR≈12.4 (Lesson 04 Fig 4.2)'); else fail('lab maxima mismatch ' + ideal.PR + ' / ' + real.PR);
     const svgs = [...doc.querySelectorAll('svg[role=img]')];
-    if (svgs.length === 8 && svgs.every(s => s.querySelector('title')?.textContent && s.querySelector('desc')?.textContent)) pass('8 charts, each with <title> and a live <desc>'); else fail('lab charts missing accessible title/desc (' + svgs.length + ')');
-    if (doc.querySelectorAll('details table').length === 4) pass('each lab has a data-table alternative'); else fail('lab data tables missing');
+    if (svgs.length === 14 && svgs.every(s => s.querySelector('title')?.textContent && s.querySelector('desc')?.textContent)) pass('14 SVG charts across Lessons 00–09, each with <title> and <desc>'); else fail('lab charts missing accessible title/desc (' + svgs.length + ')');
+    if (doc.querySelectorAll('details table').length === 9) pass('all nine simulations have data-table alternatives'); else fail('lab data tables missing');
+    const addedModels = window.PropTurbojet?.solve({ PRc: 8, T04: 1400 }).valid
+      && window.PropCore?.solve({ PRc: 8, T04: 1400, etaC: .86 }).valid
+      && window.PropTurbofan?.solve({ BPR: 5, V0: 250, Vcore: 500, Vbypass: 300 }).valid
+      && window.PropTurboprop?.solve({ PshaftKW: 1200, gearRatio: 15 }).valid
+      && Number.isFinite(window.PropRamjet?.solve({ mach: 2.5, recovery: .9, Tt3: 1600 }).specificThrust);
+    if (addedModels && doc.getElementById('c-tj').querySelector('svg') && doc.getElementById('c-cm').querySelector('svg') && doc.getElementById('c-tf1').querySelector('svg') && doc.getElementById('c-sh').querySelector('svg') && doc.getElementById('c-rj').querySelector('svg')) pass('Lessons 05–09 load their verified cycle/core/stream/shaft/ramjet models into live SVGs'); else fail('one or more Lesson 05–09 lab models or SVG charts failed to load');
+    if (doc.querySelectorAll('.lab input[type=range]').length === 27) pass('27 labelled controls span the nine lab simulations'); else fail('expected 27 lab sliders, found ' + doc.querySelectorAll('.lab input[type=range]').length);
     const slider = doc.getElementById('b-bpr'); slider.value = '0'; slider.dispatchEvent(new window.Event('input', { bubbles: true }));
     if (!doc.getElementById('w-b').hidden && /610/.test(doc.getElementById('w-b').textContent)) pass('BPR = 0 shows the “above quoted turbojet jet speed” warning'); else fail('bypass boundary warning missing');
     const t = doc.getElementById('t-Vj'); t.value = '60'; doc.getElementById('t-V0').value = '250';
@@ -417,7 +424,7 @@ for (const p of pages) {
     if (!doc.getElementById('w-t').hidden && doc.getElementById('r-t-m').textContent === '—') pass('Vj below V0 shows a warning and blank results'); else fail('thrust invalid state not shown');
     const y = doc.getElementById('y-T3'); y.value = '900'; doc.getElementById('y-PR').value = '60'; y.dispatchEvent(new window.Event('input', { bubbles: true }));
     if (!doc.getElementById('w-y').hidden && doc.getElementById('r-y-eta').textContent === 'n/a') pass('Brayton lab blanks efficiency when T3 <= T2'); else fail('brayton invalid state not shown');
-    const mixed = [...doc.querySelectorAll('input[type=range]')].length; if (mixed === 12) pass('12 labelled sliders'); else fail('expected 12 sliders, found ' + mixed);
+    const mixed = [...doc.querySelectorAll('input[type=range]')].length; if (mixed === 27) pass('27 accessible sliders across the full Lab'); else fail('expected 27 sliders, found ' + mixed);
   }
 
   // Static assets: reader / service worker / offsets consistency
