@@ -21,7 +21,6 @@ Python verifier proves the quote and the numbers match before anything ships.
 | Page ingest | `tools/ingest_ebooks.py` | PyMuPDF: true page-anchored text, quote→page verification, `--find` search |
 | PWA shell | `app/sw.js`, `app/manifest.webmanifest`, `app/icon.svg` | Offline caching, home-screen install |
 | Smoke test | `tools/smoke_test.mjs` | Executes the real page JS in jsdom and asserts citations/quiz/steps work |
-| Reference kit | `reference/besluitlens/` | Vendored external archive (BesluitLens prototype kit). Unrelated to the app; not built or deployed — see its `README.md` |
 
 ## Quick start
 
