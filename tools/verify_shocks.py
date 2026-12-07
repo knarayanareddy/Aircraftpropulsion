@@ -8,6 +8,7 @@ global.window = global;
 require('./tools/shocks.js');
 const result = {
   normal: PropShocks.normalShock(2),
+  normal25: PropShocks.normalShock(2.5),
   oblique: PropShocks.obliqueShock(2, 10),
   max: PropShocks.maxDeflection(2),
   detached: PropShocks.obliqueShock(2, 23.1),
@@ -24,6 +25,8 @@ n = data['normal']
 expected_normal = {'M2': 1 / math.sqrt(3), 'p2p1': 4.5, 'rho2rho1': 8 / 3, 'T2T1': 27 / 16, 'pt2pt1': 0.7208738614847455}
 for key, value in expected_normal.items():
     assert close(n[key], value), (key, n[key], value)
+# Independent normal-shock inlet benchmark used in Lesson 09 at M1=2.5.
+assert close(data['normal25']['pt2pt1'], 0.4990148120291512, 1e-10)
 # Independently check the theta-beta-M relation and perfect-gas jump relations.
 o = data['oblique']; g = 1.4; M1 = 2.0
 beta = math.radians(o['betaDeg']); theta = math.radians(10)
@@ -39,4 +42,4 @@ assert o['pt2pt1'] < 1 and o['pt2pt1'] > n['pt2pt1']
 assert data['max']['thetaDeg'] > 22.9 and data['max']['thetaDeg'] < 23.1
 assert not data['detached']['valid'] and 'No attached' in data['detached']['warning']
 assert data['zero']['valid'] and data['zero']['noShock'] and data['zero']['pt2pt1'] == 1
-print('PASS  normal shock, theta-beta-M relation, weak-shock recovery, detachment guard, zero-turn limit')
+print('PASS  normal shocks (M=2, 2.5), theta-beta-M relation, weak-shock recovery, detachment guard, zero-turn limit')

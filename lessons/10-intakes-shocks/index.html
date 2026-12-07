@@ -5,10 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>Intakes &amp; Shocks — Aircraft Propulsion</title>
-<link rel="stylesheet" href="../../tools/tech.css?v=9">
+<link rel="stylesheet" href="../../tools/tech.css?v=12">
 <link rel="stylesheet" href="../../tools/cite.css">
 <style>
 .intake-fig{font:12px var(--mono)}
+.ramp-sim{border:1px solid var(--rule);background:var(--paper-2);padding:1rem;margin:1.2rem 0}
+.ramp-sim__controls{display:grid;grid-template-columns:minmax(12rem,1fr) auto;align-items:end;gap:1rem}
+.ramp-sim__controls label{display:grid;gap:.35rem;font:600 .78rem var(--mono)}
+.ramp-sim__controls input{width:100%;accent-color:var(--accent);min-height:2.6rem}
+.ramp-sim button{min-height:2.6rem;padding:.5rem 1rem}
+.ramp-sim__status{min-height:1.5em;font:.75rem var(--mono)}
+.ramp-field-svg{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+@media(max-width:520px){.ramp-sim__controls{grid-template-columns:1fr}}
 .intake-fig .duct{fill:#efeade;stroke:#1f5f6b;stroke-width:2}
 .intake-fig .shock{fill:none;stroke:#a63d1f;stroke-width:3;stroke-dasharray:8 5}
 .intake-fig .flow{stroke:#1f5f6b;stroke-width:2;fill:none}
@@ -44,6 +52,12 @@
   <div class="note"><span class="note__lab">Prerequisites</span>
     From Lessons 02–03: Mach number, stagnation properties and compressible-flow relations. From Lesson 09: diffuser recovery and the difference between static-pressure rise and total-pressure loss.
   </div>
+
+    <details class="outcomes"><summary>Learning outcomes</summary><ul>
+    <li>Derive normal- and oblique-shock state changes from conservation laws and identify the role of the normal Mach component.</li>
+    <li>Solve for a weak attached-shock state, calculate static-pressure rise and stagnation-pressure recovery, and identify the attached-shock limit.</li>
+    <li>Compare analytical shock relations with a coarse inviscid ramp-flow simulation while stating grid, geometry, and viscous-flow limitations.</li>
+  </ul></details>
 
   <h2><span class="sec">01</span>The intake is part of the propulsion system</h2>
   <p>The inlet is not just a hole ahead of the compressor. It captures the required stream tube, changes its velocity and direction, and supplies a flow field the engine can use. For subsonic diffusion, slowing the flow converts some kinetic energy into static pressure; the geometry and boundary layers determine how much total pressure survives. For a supersonic aircraft, compression waves or shocks are also needed before the flow reaches the compressor face.</p>
@@ -117,7 +131,19 @@
   </div>
   <details><summary>Interactive data table</summary><div id="intakeData"></div></details>
 
-  <h2><span class="sec">05</span>Worked example — M₁ = 2, turn θ = 10°</h2>
+  <h2><span class="sec">05</span>Numerical ramp-flow simulation</h2>
+  <p>The calculator above applies the exact attached-shock relations. This optional companion instead advances the two-dimensional compressible Euler equations on a coarse grid, so the pressure field and shock emerge from a numerical flow solution. Its first-ramp shock-angle estimate is compared with weak-shock theory.</p>
+  <div class="ramp-sim">
+    <div class="ramp-sim__controls">
+      <label for="rampSecond">Additional turn at a second ramp <output id="rampSecondOut">0.0°</output><input id="rampSecond" type="range" min="0" max="12" step="1" value="0"></label>
+      <button type="button" id="rampRun">Run 2-D flow simulation</button>
+    </div>
+    <p id="rampStatus" class="ramp-sim__status" role="status" aria-live="polite">Ready · Uses the Mach and first-ramp turn selected above; grid 48 × 24.</p>
+    <div id="rampField" aria-live="off"><p>The flow-field SVG appears here after the simulation runs.</p></div>
+    <p><b>Model limits:</b> inviscid ideal-gas Euler flow, slip wall, coarse grid and simplified ramp geometry. Boundary layers, heat transfer, shock–boundary-layer interaction and real inlet performance are not modeled. Above the attached-shock limit, the computed flow is not a validated detached-shock prediction.</p>
+  </div>
+
+  <h2><span class="sec">06</span>Worked example — M₁ = 2, turn θ = 10°</h2>
   <p>Use γ = 1.4 and choose the weak attached branch. First solve the θ–β–M relation for β, then apply the normal-shock relations to M₁n = M₁ sin β.</p>
   <button class="reveal" type="button" data-reveal="shockWork">Reveal next step</button>
   <div id="shockWork" class="steps">
@@ -127,11 +153,11 @@
     <div class="step"><b>4 · Intake comparison.</b> Weak-shock total-pressure recovery is p₀₂/p₀₁ = <span class="check" data-expr="0.984644022503">0.98464</span> (98.46%). A normal shock at the same M₁ recovers 72.09%. This is a comparison of ideal shock losses; real inlet performance also depends on geometry, skin friction, separation and operating condition.</div>
   </div>
 
-  <h2><span class="sec">06</span>What the ideal shock model leaves out</h2>
+  <h2><span class="sec">07</span>What the ideal shock model leaves out</h2>
   <p>A shock relation gives a local jump, not an intake design. An installed inlet also has to capture the required mass flow, start and remain started, manage the shock system as Mach and throttle change, limit spillage and drag, and deliver acceptably uniform flow. Viscous boundary layers can thicken or separate under adverse pressure gradients; shock–boundary-layer interaction can change losses and stability. The controls here do not model those effects, shock trains, variable geometry, bleed, or buzz.</p>
   <p>For a simple comparison at M₁ = 2, the normal-shock result is p₂/p₁ = <span class="check" data-expr="4.5">4.5</span> and p₀₂/p₀₁ ≈ <span class="check" data-expr="0.720873861485">0.72087</span>. The 10° weak oblique turn instead gives p₂/p₁ ≈ 1.71 and p₀₂/p₀₁ ≈ 0.985. Do not interpret the smaller loss as free compression: multiple shocks, inlet geometry and viscous losses must be considered together.</p>
 
-  <h2><span class="sec">07</span>Check yourself</h2>
+  <h2><span class="sec">08</span>Check yourself</h2>
   <div class="quiz" data-quiz="is1" data-prompt="Across an adiabatic shock, which pair of statements is correct?">
     <div class="quiz__opts">
       <div class="quiz__opt" data-correct="true" data-why-short="Correct — static pressure rises, stagnation pressure falls." data-why="The shock is irreversible. Static pressure rises through the compression, but entropy generation lowers stagnation pressure." >Static pressure rises; stagnation pressure falls</div>
@@ -148,14 +174,14 @@
   </div>
   <p style="text-align:right"><span data-quiz-score hidden></span></p>
 
-  <h2><span class="sec">08</span>Takeaways</h2>
+  <h2><span class="sec">09</span>Takeaways</h2>
   <details class="fc"><summary>What does an intake deliver?</summary><div class="a">A captured, suitably slowed/turned flow at a useful compressor-face condition, with as much stagnation pressure retained as practical.</div></details>
   <details class="fc"><summary>What does a shock do?</summary><div class="a">Raises static pressure and entropy, while lowering stagnation pressure. The normal Mach component governs the ideal oblique-shock jump.</div></details>
   <details class="fc"><summary>When does an attached oblique-shock solution end?</summary><div class="a">At the maximum deflection θmax for the upstream Mach and γ. A larger turn requires a detached-shock treatment.</div></details>
   <details class="fc"><summary>Why use a weak shock?</summary><div class="a">For a specified modest turn, its smaller normal Mach component usually means less total-pressure loss than a normal shock at the same M₁. Real inlet design still requires geometry and viscous-flow analysis.</div></details>
   <p><a href="../../app/lab.html#intakes">Open the full Propulsion Lab →</a></p>
 
-  <h2><span class="sec">09</span>Sources and scope</h2>
+  <h2><span class="sec">10</span>Sources and scope</h2>
   <p>The exact Rolls-Royce quotation below supports the diffuser principle. The shock equations and interactive are independently derived ideal-gas relations; the Vos &amp; Farokhi reading pointers above are section-level navigation, not quoted claims that were checked word-for-word or page-by-page.</p>
   <div class="citation" data-cite="rr2-13-divergent"></div>
 
@@ -172,7 +198,9 @@
 </script>
 <script src="../../tools/cite.js"></script>
 <script src="../../tools/shocks.js"></script>
+<script src="../../tools/ramp2d.js"></script>
 <script src="../../tools/intakes.js"></script>
+<script src="../../tools/ramp2d-view.js"></script>
 <script src="../../tools/quiz.js?v=9"></script>
 <script>
 document.querySelectorAll('[data-reveal]').forEach(btn=>{

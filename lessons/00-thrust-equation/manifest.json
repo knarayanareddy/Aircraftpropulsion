@@ -1,7 +1,7 @@
 {
   "id": "00-thrust-equation",
   "title": "Thrust from Momentum",
-  "module": "A \u2014 Foundations",
+  "module": "A — Foundations",
   "order": 0,
   "minutes": 10,
   "prereqs": [],
@@ -63,5 +63,10 @@
       ]
     }
   ],
-  "source_scope": "Rolls-Royce Ch.1 \u00b66\u201316 (Newton's third law, mass flow \u00d7 velocity change, propulsive efficiency vs flight speed)"
+  "source_scope": "Rolls-Royce Ch.1 ¶6–16 (Newton's third law, mass flow × velocity change, propulsive efficiency vs flight speed)",
+  "objectives": [
+    "Derive the steady one-dimensional engine thrust balance, retaining fuel mass and pressure thrust before stating simplifications.",
+    "Calculate thrust, mass flow, and propulsive efficiency for a pressure-matched or non-matched jet, with consistent signs and units.",
+    "Evaluate how changing mass flow and jet velocity changes thrust and residual jet kinetic energy under stated assumptions."
+  ]
 }

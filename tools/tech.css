@@ -537,3 +537,12 @@ table.tbl th{
 table.tbl td{ padding:.42rem .5rem .42rem 0; border-bottom:1px solid var(--rule-soft); vertical-align:baseline; }
 table.tbl td:last-child{ font-family:var(--mono); font-size:.8rem; }
 table.tbl tr:last-child td{ border-bottom:none; }
+
+/* Course-wide measurable outcomes: available on every lesson, collapsible on phones. */
+.outcomes{margin:1rem 0 1.5rem;border:1px solid var(--rule);border-left:3px solid var(--cool);padding:.65rem .9rem;background:var(--paper-2)}
+.outcomes summary{cursor:pointer;min-height:2.5rem;display:flex;align-items:center;font:600 .76rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--cool)}
+.outcomes ul{margin:.4rem 0 .2rem;padding-left:1.25rem}
+.outcomes li{margin:.45rem 0;font-size:.9rem}
+.derivation,.analysis-check{margin:1rem 0 1.35rem;border:1px solid var(--rule);padding:.7rem .9rem;background:var(--paper-2)}
+.derivation summary,.analysis-check summary{cursor:pointer;min-height:2.5rem;display:flex;align-items:center;font-weight:650;color:var(--accent-ink)}
+.derivation p,.analysis-check p{margin:.65rem 0}

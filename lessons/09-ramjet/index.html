@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>Ramjet: Flight-Powered Compression — Aircraft Propulsion</title>
-<link rel="stylesheet" href="../../tools/tech.css?v=9">
+<link rel="stylesheet" href="../../tools/tech.css?v=12">
 <link rel="stylesheet" href="../../tools/cite.css">
 <style>
 .ramjet__canvas{display:block;width:100%;height:auto;aspect-ratio:1.75;background:var(--paper)}
@@ -35,6 +35,12 @@
     <span class="note__lab">Prerequisites</span>
     From Lesson 00: <b>F = ṁΔV + pressure thrust</b>. From Lesson 03: Mach number, stagnation properties, shocks, and nozzle expansion. From Lesson 04: component pressure losses and the distinction between an ideal reference and a real engine.
   </div>
+
+    <details class="outcomes"><summary>Learning outcomes</summary><ul>
+    <li>Derive ideal freestream ram-recovery relations and apply an explicit total-pressure recovery to a simplified ramjet station model.</li>
+    <li>Calculate burner fuel ratio, adapted-nozzle exit speed, and specific thrust for a stated calorically perfect-gas case.</li>
+    <li>Evaluate the sensitivity of ramjet output to inlet recovery and distinguish a fixed-recovery what-if from a solved inlet/operability prediction.</li>
+  </ul></details>
 
   <h2><span class="sec">01</span>What replaces the compressor?</h2>
   <p>In a turbojet, a rotating compressor raises the core pressure before the burner; the turbine later extracts shaft work to drive it. A ramjet removes both rotating machines. The vehicle's forward motion brings air into an inlet, where deceleration converts part of its directed kinetic energy into pressure. Fuel then raises the core's total temperature, and the exhaust nozzle supplies the final acceleration.</p>
@@ -72,6 +78,12 @@
   <div class="eq">σ<sub>d</sub> = p<sub>t2</sub>/p<sub>t0</sub> &nbsp;≤&nbsp; 1</div>
   <p>For an adiabatic diffuser with negligible shaft work, total temperature is approximately conserved across the inlet even when total pressure is lost. Do not confuse the two: shocks dissipate useful pressure potential, not total enthalpy. The conventional ramjet slows the combustor stream to subsonic speed; the inlet geometry and shock system must do that while retaining as much total pressure as possible.</p>
   <div class="note"><span class="note__lab">Read this carefully</span>Static pressure may rise as flow slows, while <b>total pressure falls</b> across shocks. A static-pressure increase is not proof of an efficient inlet. Lesson 03's shock and nozzle relations explain the local flow; σ<sub>d</sub> summarizes their integrated loss in this compact model.</div>
+  <details class="analysis-check">
+    <summary>Coupling check · why the inlet recovery slider is not an inlet model</summary>
+    <p>At M₁ = 2.5, an ideal <i>single normal shock</i> is a useful severe-loss benchmark. For γ = 1.4, first calculate M₂² = [1 + 0.2M₁²]/[1.4M₁² − 0.2], then p₂/p₁ = 1 + [2γ/(γ+1)](M₁²−1). The stagnation-pressure ratio is</p>
+    <div class="eq">p₀₂/p₀₁ = (p₂/p₁)[(1+0.2M₂²)/(1+0.2M₁²)]<sup>3.5</sup> = <span class="check" data-expr="(1+2*1.4/(1.4+1)*(2.5**2-1))*((1+0.2*((1+0.2*2.5**2)/(1.4*2.5**2-0.2)))/(1+0.2*2.5**2))**3.5">0.49901</span></div>
+    <p>This is substantially below the example's chosen σ<sub>d</sub> = 0.90, but it is <b>not</b> a direct inlet-design comparison: a real supersonic inlet can use multiple oblique shocks and geometry to manage losses. It shows why σ<sub>d</sub> must be treated as a scenario input here, not inferred from Mach. See Lesson 10 for the local shock relations.</p>
+  </details>
 
   <h2><span class="sec">03</span>Combustor and nozzle: no work split</h2>
   <p>Let station 3 be the combustor exit / nozzle inlet. The burner raises total temperature while incurring its own total-pressure loss, represented by σ<sub>b</sub> = p<sub>t3</sub>/p<sub>t2</sub>. With fuel-air ratio f = ṁ<sub>f</sub>/ṁ<sub>a</sub>, constant c<sub>p</sub>, fuel heating value Q<sub>R</sub>, and an effective burner efficiency η<sub>b</sub>, a simplified steady-flow energy balance gives</p>
@@ -204,6 +216,7 @@
 }
 </script>
 <script src="../../tools/cite.js"></script>
+<script src="../../tools/shocks.js"></script>
 <script src="../../tools/ramjet.js?v=10"></script>
 <script src="../../tools/quiz.js?v=9"></script>
 <script src="../../tools/quizfigs.js"></script>

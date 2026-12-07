@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>Moving the Air — Aircraft Propulsion</title>
-<link rel="stylesheet" href="../../tools/tech.css?v=9">
+<link rel="stylesheet" href="../../tools/tech.css?v=12">
 <link rel="stylesheet" href="../../tools/cite.css">
 </head>
 <body data-lesson="02-ideal-gas">
@@ -23,6 +23,12 @@
     <span class="note__lab">Prerequisites</span>
     From Lesson 00: <b>F ≈ ṁ(V<sub>j</sub> − V<sub>0</sub>)</b> for a pressure-matched jet with fuel mass neglected. Continuity links this first-order thrust model to the area and density the engine can ingest.
   </div>
+
+    <details class="outcomes"><summary>Learning outcomes</summary><ul>
+    <li>Derive density and mass-flow relations from the ideal-gas equation and continuity for a specified engine-face state.</li>
+    <li>Calculate flow area, diameter, or mass flow when pressure, temperature, and velocity change.</li>
+    <li>Explain how bypass flow and capture area affect a momentum-based propulsion estimate without treating geometry as an engine map.</li>
+  </ul></details>
 
   <h2><span class="sec">01</span>Continuity: the one equation that sizes everything</h2>
 
@@ -44,6 +50,22 @@
   </ul>
 
   <p>That third bullet is the one that catches people out in performance work, and it is worth having the numbers in your head.</p>
+
+  <figure class="fig--bleed">
+    <div class="fig__frame">
+      <svg viewBox="0 0 720 230" role="img" aria-labelledby="continuityTitle continuityDesc">
+        <title id="continuityTitle">Continuity links density, area, velocity, and mass flow</title>
+        <desc id="continuityDesc">A streamtube contracts from a larger inlet area to a smaller section. For steady one-dimensional flow with no mass added between stations, density times area times axial velocity is constant: mass flow equals rho A V.</desc>
+        <defs><marker id="continuityArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1f5f6b"/></marker></defs>
+        <path d="M28 46H692M28 184H692" fill="none" stroke="#d6cfc0" stroke-width="1" stroke-dasharray="5 5"/>
+        <path d="M28 60H230L470 92H692V138H470L230 170H28Z" fill="#1f5f6b" fill-opacity=".10" stroke="#1f5f6b" stroke-width="2.5"/>
+        <g fill="none" stroke="#1f5f6b" stroke-width="2" marker-end="url(#continuityArrow)"><path d="M55 115H185"/><path d="M270 115H365"/><path d="M500 115H630"/></g>
+        <g font-family="ui-monospace,monospace" fill="#16171a" text-anchor="middle"><text x="135" y="88" font-size="14">station 1 · A₁</text><text x="135" y="149" font-size="13">ṁ = ρ₁A₁V₁</text><text x="470" y="72" font-size="14">station 2 · A₂ &lt; A₁</text><text x="470" y="165" font-size="13">ṁ = ρ₂A₂V₂</text><text x="360" y="215" font-size="14">STEADY, ONE-DIMENSIONAL, NO SIDE MASS ADDITION: ρAV = constant</text></g>
+        <text x="360" y="27" text-anchor="middle" font-family="ui-monospace,monospace" font-size="12" fill="#4a4b50">STREAMTUBE · illustrative geometry, not to scale</text>
+      </svg>
+    </div>
+    <figcaption><span class="fignum">Fig. 2.1</span><span>A smaller area does not by itself mean lower mass flow: density and velocity change too. Continuity applies between matched cross-sections under the stated steady-flow assumptions.</span></figcaption>
+  </figure>
 
   <h2><span class="sec">02</span>Density, and where it comes from</h2>
 

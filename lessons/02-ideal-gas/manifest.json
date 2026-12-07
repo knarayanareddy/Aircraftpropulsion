@@ -4,8 +4,13 @@
   "module": "A",
   "order": 2,
   "minutes": 9,
-  "prereqs": ["00-thrust-equation", "01-energy-laws"],
-  "sources": ["rollsroyce"],
+  "prereqs": [
+    "00-thrust-equation",
+    "01-energy-laws"
+  ],
+  "sources": [
+    "rollsroyce"
+  ],
   "source_scope": "Rolls-Royce Ch.2 ¶12–13, ¶18 (momentum at the nozzle, duct shapes, bypass ratio); Ch.3 ¶22 (fan mass flow, flow per unit frontal area)",
   "concepts": [
     "Continuity: m_dot = rho A V",
@@ -16,23 +21,80 @@
     "Fan sizing from required mass flow and axial velocity"
   ],
   "citations": [
-    { "id": "rr2-12-nozzle-thrust", "pages": [14], "anchors": ["ch2/para12"] },
-    { "id": "rr3-22-bypass-mass", "pages": [26], "anchors": ["ch3/para22"] },
-    { "id": "rr2-18-bypass-ratio", "pages": [17], "anchors": ["ch2/para18"] },
-    { "id": "rr3-22-flow-per-area", "pages": [26], "anchors": ["ch3/para22"] },
-    { "id": "rr2-13-divergent", "pages": [14], "anchors": ["ch2/para13"] }
+    {
+      "id": "rr2-12-nozzle-thrust",
+      "pages": [
+        14
+      ],
+      "anchors": [
+        "ch2/para12"
+      ]
+    },
+    {
+      "id": "rr3-22-bypass-mass",
+      "pages": [
+        26
+      ],
+      "anchors": [
+        "ch3/para22"
+      ]
+    },
+    {
+      "id": "rr2-18-bypass-ratio",
+      "pages": [
+        17
+      ],
+      "anchors": [
+        "ch2/para18"
+      ]
+    },
+    {
+      "id": "rr3-22-flow-per-area",
+      "pages": [
+        26
+      ],
+      "anchors": [
+        "ch3/para22"
+      ]
+    },
+    {
+      "id": "rr2-13-divergent",
+      "pages": [
+        14
+      ],
+      "anchors": [
+        "ch2/para13"
+      ]
+    }
   ],
   "worked_problems": [
     {
       "id": "fan-diameter",
-      "given": { "mdot_kg_s": 300, "p_Pa": 100000, "T_K": 288, "V_axial_m_s": 180, "R": 287 },
-      "answer": { "rho": 1.2098, "A_m2": 1.3776, "D_m": 1.3244 },
+      "given": {
+        "mdot_kg_s": 300,
+        "p_Pa": 100000,
+        "T_K": 288,
+        "V_axial_m_s": 180,
+        "R": 287
+      },
+      "answer": {
+        "rho": 1.2098,
+        "A_m2": 1.3776,
+        "D_m": 1.3244
+      },
       "verified_by": "tools/verify_lessons.py (numeric checks in HTML)"
     },
     {
       "id": "cruise-mass-flow",
-      "given": { "p_Pa": 22600, "T_K": 216, "A_m2": 1.3776, "V_m_s": 180 },
-      "answer": { "mdot_kg_s": 90.3 },
+      "given": {
+        "p_Pa": 22600,
+        "T_K": 216,
+        "A_m2": 1.3776,
+        "V_m_s": 180
+      },
+      "answer": {
+        "mdot_kg_s": 90.3
+      },
       "verified_by": "js tolerance check (2%)"
     }
   ],
@@ -43,5 +105,10 @@
     "Bypass ratio B = m_dot_bypass / m_dot_core",
     "Thrust lapse with altitude comes from density lapse"
   ],
-  "status": "published"
+  "status": "published",
+  "objectives": [
+    "Derive density and mass-flow relations from the ideal-gas equation and continuity for a specified engine-face state.",
+    "Calculate flow area, diameter, or mass flow when pressure, temperature, and velocity change.",
+    "Explain how bypass flow and capture area affect a momentum-based propulsion estimate without treating geometry as an engine map."
+  ]
 }

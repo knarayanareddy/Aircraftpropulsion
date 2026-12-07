@@ -4,8 +4,12 @@
   "module": "A",
   "order": 1,
   "minutes": 9,
-  "prereqs": ["00-thrust-equation"],
-  "sources": ["rollsroyce"],
+  "prereqs": [
+    "00-thrust-equation"
+  ],
+  "sources": [
+    "rollsroyce"
+  ],
   "source_scope": "Rolls-Royce Ch.2 ¶7–11 (working cycle: heat/work, constant-pressure combustion, adiabatic efficiency)",
   "concepts": [
     "W = m_dot * cp * dT as the engine's energy ledger",
@@ -15,23 +19,82 @@
     "Compressor and turbine efficiency as a 'tax' on ideal work"
   ],
   "citations": [
-    { "id": "rr2-7-heat-work", "pages": [14], "anchors": ["ch2/para7"] },
-    { "id": "rr2-8-combustion-const-p", "pages": [14], "anchors": ["ch2/para8"] },
-    { "id": "rr2-8-expansion", "pages": [14], "anchors": ["ch2/para8"] },
-    { "id": "rr2-11-adiabatic", "pages": [14], "anchors": ["ch2/para11"] },
-    { "id": "rr2-11-90pc", "pages": [14], "anchors": ["ch2/para11"] }
+    {
+      "id": "rr2-7-heat-work",
+      "pages": [
+        14
+      ],
+      "anchors": [
+        "ch2/para7"
+      ]
+    },
+    {
+      "id": "rr2-8-combustion-const-p",
+      "pages": [
+        14
+      ],
+      "anchors": [
+        "ch2/para8"
+      ]
+    },
+    {
+      "id": "rr2-8-expansion",
+      "pages": [
+        14
+      ],
+      "anchors": [
+        "ch2/para8"
+      ]
+    },
+    {
+      "id": "rr2-11-adiabatic",
+      "pages": [
+        14
+      ],
+      "anchors": [
+        "ch2/para11"
+      ]
+    },
+    {
+      "id": "rr2-11-90pc",
+      "pages": [
+        14
+      ],
+      "anchors": [
+        "ch2/para11"
+      ]
+    }
   ],
   "worked_problems": [
     {
       "id": "compressor-work",
-      "given": { "mdot_kg_s": 10, "T1_K": 288, "PR": 12, "eta_c": 0.90, "gamma": 1.4, "cp_J_kgK": 1005 },
-      "answer": { "W_MW": 3.325, "T2_K": 618.86 },
+      "given": {
+        "mdot_kg_s": 10,
+        "T1_K": 288,
+        "PR": 12,
+        "eta_c": 0.9,
+        "gamma": 1.4,
+        "cp_J_kgK": 1005
+      },
+      "answer": {
+        "W_MW": 3.325,
+        "T2_K": 618.86
+      },
       "verified_by": "tools/verify_lessons.py (numeric checks in HTML)"
     },
     {
       "id": "turbine-exit",
-      "given": { "mdot_kg_s": 10, "T3_K": 1500, "PR": 12, "eta_t": 0.90, "gamma": 1.33, "cp_J_kgK": 1150 },
-      "answer": { "T4_K": 878.7 },
+      "given": {
+        "mdot_kg_s": 10,
+        "T3_K": 1500,
+        "PR": 12,
+        "eta_t": 0.9,
+        "gamma": 1.33,
+        "cp_J_kgK": 1150
+      },
+      "answer": {
+        "T4_K": 878.7
+      },
       "verified_by": "js tolerance check (2%)"
     }
   ],
@@ -42,5 +105,10 @@
     "Turbine efficiency eta_t = dT_real / dT_ideal",
     "Combustion is constant-pressure (Brayton)"
   ],
-  "status": "published"
+  "status": "published",
+  "objectives": [
+    "Apply the steady-flow first law to compressor, combustor, and turbine control volumes, stating work and heat sign conventions.",
+    "Calculate ideal and real component temperature changes and shaft power from pressure ratio, mass flow, and efficiency.",
+    "Close a component energy ledger and identify which energy terms or losses the simplified model omits."
+  ]
 }

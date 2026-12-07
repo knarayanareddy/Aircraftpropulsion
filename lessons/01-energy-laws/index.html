@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>Where the Energy Goes — Aircraft Propulsion</title>
-<link rel="stylesheet" href="../../tools/tech.css?v=9">
+<link rel="stylesheet" href="../../tools/tech.css?v=12">
 <link rel="stylesheet" href="../../tools/cite.css">
 </head>
 <body data-lesson="01-energy-laws">
@@ -23,6 +23,12 @@
     <span class="note__lab">Prerequisites</span>
     From Lesson 00: <b>F = ṁ(V<sub>j</sub> − V<sub>0</sub>)</b>, and the idea that a large slow jet is more efficient than a small fast one at the same thrust. Everything below explains <i>why</i> that second statement is true.
   </div>
+
+    <details class="outcomes"><summary>Learning outcomes</summary><ul>
+    <li>Apply the steady-flow first law to compressor, combustor, and turbine control volumes, stating work and heat sign conventions.</li>
+    <li>Calculate ideal and real component temperature changes and shaft power from pressure ratio, mass flow, and efficiency.</li>
+    <li>Close a component energy ledger and identify which energy terms or losses the simplified model omits.</li>
+  </ul></details>
 
   <h2><span class="sec">01</span>Every joule is accounted for</h2>
 
@@ -47,6 +53,22 @@
   <div class="eq">|Ẇ<sub>shaft</sub>| = ṁ c<sub>p</sub>|ΔT|<span class="gloss">constant cₚ ideal-gas model; temperature is a proxy for enthalpy</span></div>
 
   <p>This one formula does most of the arithmetic in the entire course. Compressor work, turbine work, combustor heat: all of them are ṁc<sub>p</sub>ΔT with different signs and different ΔT. If you take one thing from this lesson, take this.</p>
+
+  <figure class="fig--bleed">
+    <div class="fig__frame">
+      <svg viewBox="0 0 720 235" role="img" aria-labelledby="energyLedgerTitle energyLedgerDesc">
+        <title id="energyLedgerTitle">Steady-flow energy ledger through a gas-turbine core</title>
+        <desc id="energyLedgerDesc">Compressor shaft work raises flow enthalpy, fuel adds heat in the combustor, turbine work drives the compressor and other loads, and the nozzle converts remaining enthalpy and pressure into exhaust kinetic energy. Real components also incur pressure and heat losses.</desc>
+        <defs><marker id="energyArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1f5f6b"/></marker></defs>
+        <g fill="#efeade" stroke="#1f5f6b" stroke-width="2"><rect x="18" y="72" width="142" height="76"/><rect x="196" y="72" width="142" height="76"/><rect x="374" y="72" width="142" height="76"/><rect x="552" y="72" width="150" height="76"/></g>
+        <g font-family="ui-monospace,monospace" font-size="15" fill="#16171a" text-anchor="middle"><text x="89" y="102">COMPRESSOR</text><text x="89" y="126">work in</text><text x="267" y="102">COMBUSTOR</text><text x="267" y="126">heat in</text><text x="445" y="102">TURBINE</text><text x="445" y="126">work out</text><text x="627" y="102">NOZZLE</text><text x="627" y="126">jet energy</text></g>
+        <g fill="none" stroke="#1f5f6b" stroke-width="2.5" marker-end="url(#energyArrow)"><path d="M162 110H190"/><path d="M340 110H368"/><path d="M518 110H546"/><path d="M445 154V191H89V154"/></g>
+        <g font-family="ui-monospace,monospace" font-size="12" fill="#4a4b50" text-anchor="middle"><text x="267" y="55">fuel chemical energy</text><text x="267" y="216">shaft feedback · turbine work must first meet compressor demand</text><text x="360" y="30">STEADY-FLOW ENERGY LEDGER · schematic, not to scale</text></g>
+        <path d="M267 59v10" stroke="#a63d1f" stroke-width="2" marker-end="url(#energyArrow)"/>
+      </svg>
+    </div>
+    <figcaption><span class="fignum">Fig. 1.1</span><span>Energy crosses component boundaries as shaft work, heat, and flow enthalpy. Pressure losses and mechanical losses affect the real balance; the sketch is not an engine cycle calculation.</span></figcaption>
+  </figure>
 
   <h2><span class="sec">02</span>The three moves</h2>
 
