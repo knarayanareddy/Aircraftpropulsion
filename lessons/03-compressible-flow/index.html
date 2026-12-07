@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>When Air Fights Back — Aircraft Propulsion</title>
-<link rel="stylesheet" href="../../tools/tech.css?v=9">
+<link rel="stylesheet" href="../../tools/tech.css?v=12">
 <link rel="stylesheet" href="../../tools/cite.css">
 </head>
 <body data-lesson="03-compressible-flow">
@@ -23,6 +23,12 @@
     <span class="note__lab">Prerequisites</span>
     From Lesson 02: continuity <b>ṁ = ρAV</b>. In incompressible flow, a shrinking area raises velocity in exact proportion. Hold that as the "normal" behaviour, because it stops being true above Mach 1, and that reversal is the surprise of this lesson.
   </div>
+
+    <details class="outcomes"><summary>Learning outcomes</summary><ul>
+    <li>Use isentropic perfect-gas relations to connect Mach number, static state, and stagnation state.</li>
+    <li>Derive the area–velocity sign change at Mach one and determine when a convergent or divergent passage accelerates flow.</li>
+    <li>Calculate the critical pressure ratio and choked mass flow, then distinguish choked from unchoked nozzle behavior.</li>
+  </ul></details>
 
   <h2><span class="sec">01</span>The speed of sound is a temperature, not a pressure</h2>
 
@@ -43,6 +49,21 @@
   </div>
 
   <p>There is a consequence here that catches people out in performance work: at a fixed <i>true</i> airspeed, Mach number <b>rises</b> if local temperature falls, because a falls. At a fixed 250 m/s, those two example temperatures give M = 0.735 and M = 0.847 respectively.</p>
+
+  <figure class="fig--bleed">
+    <div class="fig__frame">
+      <svg viewBox="0 0 720 255" role="img" aria-labelledby="nozzleSketchTitle nozzleSketchDesc">
+        <title id="nozzleSketchTitle">Choked convergent-divergent nozzle and its Mach-number progression</title>
+        <desc id="nozzleSketchDesc">For an ideal choked nozzle with a supersonic design expansion, subsonic flow accelerates in the converging section, reaches Mach one at the throat, and accelerates supersonically in the diverging section. Actual back pressure can move shocks or leave the nozzle underexpanded or overexpanded.</desc>
+        <defs><marker id="nozzleArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1f5f6b"/></marker></defs>
+        <path d="M28 48H210L355 105L510 45H692V210H510L355 150L210 207H28Z" fill="#efeade" stroke="#1f5f6b" stroke-width="2.5"/>
+        <path d="M55 127H668" fill="none" stroke="#1f5f6b" stroke-width="2" marker-end="url(#nozzleArrow)"/>
+        <path d="M355 103V152" stroke="#a63d1f" stroke-width="3"/><path d="M355 102V68" stroke="#a63d1f" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <g font-family="ui-monospace,monospace" fill="#16171a" text-anchor="middle"><text x="115" y="91" font-size="14">converging</text><text x="355" y="180" font-size="14">throat · M = 1</text><text x="560" y="91" font-size="14">diverging</text><text x="115" y="151" font-size="13">M &lt; 1</text><text x="565" y="151" font-size="13">M &gt; 1</text><text x="355" y="31" font-size="12" fill="#4a4b50">CHOKED, ISENTROPIC DESIGN-EXPANSION SKETCH</text><text x="355" y="239" font-size="12" fill="#4a4b50">Back pressure may introduce shocks or prevent the design exit state.</text></g>
+      </svg>
+    </div>
+    <figcaption><span class="fignum">Fig. 3.1</span><span>Area–velocity behavior changes sign at Mach one. The sketch shows an ideal design state; it is not a prediction for arbitrary back pressure.</span></figcaption>
+  </figure>
 
   <h2><span class="sec">02</span>Total temperature: where the energy hides</h2>
 

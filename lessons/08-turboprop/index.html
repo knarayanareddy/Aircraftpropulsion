@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>Turboprop &amp; Turboshaft — Aircraft Propulsion</title>
-<link rel="stylesheet" href="../../tools/tech.css?v=11">
+<link rel="stylesheet" href="../../tools/tech.css?v=12">
 <link rel="stylesheet" href="../../tools/cite.css">
 <style>
   .drive-svg{font:10px var(--mono)}.drive-svg text{fill:var(--ink)}.drive-svg .muted{fill:var(--ink-3);font-size:8px}.drive-svg .gas{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:5 3}.drive-svg .shaft{fill:none;stroke:var(--cool);stroke-width:3}.drive-svg .case{fill:var(--paper-2);stroke:var(--ink-3);stroke-width:1.3}.drive-svg .hot{fill:var(--accent);fill-opacity:.14;stroke:var(--accent);stroke-width:1.3}.drive-svg .load{fill:var(--cool);fill-opacity:.13;stroke:var(--cool);stroke-width:1.5}.tb-widget{border:1px solid var(--rule);background:var(--paper-2);padding:1rem;border-radius:10px}.tb-controls{display:grid;gap:.75rem}.tb-control label{display:flex;justify-content:space-between;gap:.8rem;font-weight:650}.tb-control output{font:600 .84rem var(--mono);color:var(--cool);white-space:nowrap}.tb-control input{width:100%;min-height:2.5rem;accent-color:var(--accent)}.tb-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:1rem}.tb-result{border:1px solid var(--rule);padding:.65rem;border-radius:7px;background:var(--paper)}.tb-result small{display:block;color:var(--ink-3);font:.64rem var(--mono);text-transform:uppercase}.tb-result b{font:600 .88rem var(--mono);font-variant-numeric:tabular-nums}.tb-warning{padding:.7rem;border-left:3px solid var(--accent);background:var(--paper);margin-top:.8rem}.tb-warning[hidden]{display:none}.tb-equation{overflow-wrap:anywhere}.tb-viz{display:grid;gap:1rem;margin-top:1.3rem}.tb-flow,.tb-torque{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--rule);border-radius:8px}.tb-flow text,.tb-torque text{font:10px var(--mono);fill:var(--ink)}.tb-flow .muted,.tb-torque .muted{fill:var(--ink-3);font-size:8px}.tb-flow .track{fill:var(--rule);opacity:.6}.tb-flow .shaft-bar{fill:var(--accent)}.tb-flow .gear-loss{fill:#b45b27}.tb-flow .prop-useful{fill:var(--cool)}.tb-flow .prop-loss{fill:#a9a39a}.tb-flow .rotor-bar{fill:#7051a8}.tb-torque .grid{stroke:var(--rule);stroke-width:1}.tb-torque .axis{stroke:var(--ink-3);stroke-width:1}.tb-torque .curve{fill:none;stroke:#7051a8;stroke-width:2.6;stroke-linecap:round}.tb-torque .marker-prop{fill:var(--cool);stroke:var(--paper);stroke-width:2}.tb-torque .marker-rotor{fill:var(--accent);stroke:var(--paper);stroke-width:2}.tb-viz-legend{display:flex;gap:1rem;flex-wrap:wrap;font:.72rem var(--mono)}.tb-viz-legend span{display:inline-flex;align-items:center;gap:.4rem}.tb-viz-legend i{width:.8rem;height:.8rem;border-radius:50%;background:var(--cool)}.tb-viz-legend .rot i{background:var(--accent)}@media(max-width:560px){.tb-results{grid-template-columns:1fr}.drive-svg{font-size:9px}}
@@ -17,6 +17,12 @@
   <h1>Turboprop &amp;<br>turboshaft</h1>
   <p class="deck">A gas turbine can make useful output as shaft power instead of asking a fast exhaust jet to do all the propelling. A turboprop turns that shaft power into propeller thrust; a turboshaft delivers power to a rotor or another mechanical load. The turbine, shaft, reduction gearing and propeller or rotor form one coupled propulsion system.</p>
   <div class="note"><span class="note__lab">Prerequisites</span>Lesson 01: power and energy. Lesson 05: turbine work. Lesson 06: gas-generator components. Lesson 07: fan flow and propulsive efficiency. Here we track power and torque outside the engine core; we do not design propeller blades, a helicopter rotor, or an engine cycle.</div>
+
+    <details class="outcomes"><summary>Learning outcomes</summary><ul>
+    <li>Derive shaft torque and output speed from power conservation across an idealized reduction gearbox with specified loss.</li>
+    <li>Calculate engine/output torque, propulsive power, approximate propeller thrust, and residual jet contribution at nonzero flight speed.</li>
+    <li>Compare shaft-power bookkeeping with ideal actuator-disk momentum theory and explain why neither alone predicts installed aircraft performance.</li>
+  </ul></details>
 
   <h2><span class="sec">01</span>Where the gas energy goes</h2>
   <p>Every gas-turbine engine uses a turbine to drive the compressor and accessories. A turboprop extracts additional energy in turbine stages and routes most of the useful output through internal shafts to a propeller; only a smaller share remains as exhaust jet thrust. A turboshaft uses turbine output to drive a rotor or another shaft load. Neither name means “no exhaust thrust”: the exhaust may still contribute, but shaft power is the principal output being discussed.</p>
@@ -44,6 +50,24 @@
   <p>For a propeller, a useful idealized relationship is <i>η<sub>prop</sub> = F<sub>prop</sub>V<sub>0</sub>/P<sub>prop</sub></i>, or <i>F<sub>prop</sub> ≈ η<sub>prop</sub>P<sub>prop</sub>/V<sub>0</sub></i> at nonzero flight speed. Add any residual exhaust thrust separately to estimate total installed thrust. This relation is a power-accounting approximation; it is not valid as a static-thrust equation at <i>V<sub>0</sub> = 0</i> and it does not replace actuator-disk or blade-element analysis.</p>
   <div class="eq">F<sub>total</sub> ≈ η<sub>prop</sub>P<sub>prop</sub>/V<sub>0</sub> + F<sub>jet</sub></div>
   <div class="citation" data-cite="rr1-9-prop-eff"></div>
+  <details class="derivation">
+    <summary>Derivation extension · ideal actuator disk and induced velocity</summary>
+    <p>To connect the shaft ledger to propeller momentum theory, model a propeller as a steady, uniformly loaded disk in an unbounded stream. Let aircraft speed be V<sub>0</sub>, disk induced speed be v<sub>i</sub>, and neglect swirl, viscous loss, and nonuniform inflow. Ideal actuator-disk theory gives disk speed V<sub>0</sub>+v<sub>i</sub> and far-wake speed V<sub>0</sub>+2v<sub>i</sub>. Momentum and power then give:</p>
+    <div class="eq">T = ṁ[(V<sub>0</sub>+2v<sub>i</sub>)−V<sub>0</sub>] = 2ṁv<sub>i</sub><br>P<sub>ideal→air</sub> = T(V<sub>0</sub>+v<sub>i</sub>)<br>η<sub>ideal,prop</sub> = TV<sub>0</sub>/P = V<sub>0</sub>/(V<sub>0</sub>+v<sub>i</sub>)</div>
+    <p>At fixed thrust, v<sub>i</sub> = T/(2ṁ): accelerating more air through a smaller velocity change reduces ideal induced power. For T = 10 kN, ṁ = 250 kg/s, and V<sub>0</sub> = 100 m/s, the model gives v<sub>i</sub> = <span class="check" data-expr="10000/(2*250)">20.0</span> m/s, ideal power to the air = <span class="check" data-expr="10000*(100+10000/(2*250))/1000">1200</span> kW, and η<sub>ideal,prop</sub> = <span class="check" data-expr="100/(100+10000/(2*250))">0.8333</span>. At V<sub>0</sub> = 0, the efficiency ratio is zero even though static thrust can be nonzero. That is why the calculator's V<sub>0</sub>-based thrust approximation must not be used for static-thrust prediction.</p>
+    <p><b>Scope:</b> this is an ideal momentum limit; it does not determine blade torque, profile losses, compressibility, finite-blade effects, or a real propeller map.</p>
+  </details>
+  <figure>
+    <div class="fig__frame"><svg viewBox="0 0 700 210" role="img" aria-labelledby="diskTitle diskDesc">
+      <title id="diskTitle">Ideal actuator-disk velocity rise through a propeller</title>
+      <desc id="diskDesc">A streamtube passes through an ideal propeller disk. Far upstream velocity is V0, velocity at the disk is V0 plus induced velocity, and far-wake velocity is V0 plus twice induced velocity. The streamtube contracts as the flow accelerates.</desc>
+      <defs><marker id="diskArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1f5f6b"/></marker></defs>
+      <path d="M24 28H260L340 56L675 74V136L340 154L260 182H24Z" fill="#1f5f6b" fill-opacity=".08" stroke="#1f5f6b" stroke-width="2"/>
+      <path d="M50 105H650" stroke="#1f5f6b" stroke-width="2" marker-end="url(#diskArrow)"/><path d="M340 50V160" stroke="#a63d1f" stroke-width="5"/>
+      <g font-family="ui-monospace,monospace" fill="#16171a" text-anchor="middle"><text x="135" y="85" font-size="14">far upstream · V₀</text><text x="340" y="195" font-size="14">disk · V₀ + vᵢ</text><text x="550" y="85" font-size="14">far wake · V₀ + 2vᵢ</text><text x="350" y="22" font-size="12" fill="#4a4b50">IDEAL, ONE-DIMENSIONAL ACTUATOR-DISK MODEL · not to scale</text></g>
+    </svg></div>
+    <figcaption><span class="fignum">Fig. 8.2</span><span>Momentum theory connects shaft power to velocity rise across the disk. Real propellers add swirl, profile loss, nonuniform inflow, and compressibility effects.</span></figcaption>
+  </figure>
 
   <h2><span class="sec">03</span>Why use reduction gearing?</h2>
   <p>The turbine and the propeller have different preferred rotational speeds. A reduction gearbox lets a fast engine shaft drive a slower propeller with greater output torque. The propeller speed cannot be raised without limit: blade-tip speed combines rotation and aircraft forward speed, and compressibility losses grow as local flow approaches sonic conditions. This is a design trade, not a single rpm rule that applies to every propeller.</p>

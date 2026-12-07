@@ -144,5 +144,10 @@
     "Turbo/ramjet combines turbojet and ramjet regimes; this is not the same model as a pure ramjet",
     "Scramjet: combustion remains supersonic; this lesson does not quantify it"
   ],
-  "status": "published"
+  "status": "published",
+  "objectives": [
+    "Derive ideal freestream ram-recovery relations and apply an explicit total-pressure recovery to a simplified ramjet station model.",
+    "Calculate burner fuel ratio, adapted-nozzle exit speed, and specific thrust for a stated calorically perfect-gas case.",
+    "Evaluate the sensitivity of ramjet output to inlet recovery and distinguish a fixed-recovery what-if from a solved inlet/operability prediction."
+  ]
 }

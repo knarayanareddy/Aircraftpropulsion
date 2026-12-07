@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>Inside the Core — Aircraft Propulsion</title>
-<link rel="stylesheet" href="../../tools/tech.css?v=11">
+<link rel="stylesheet" href="../../tools/tech.css?v=12">
 <link rel="stylesheet" href="../../tools/cite.css">
 <style>
   .core-svg{font:10px var(--mono)}.core-svg text{fill:var(--ink)}.core-svg .muted{fill:var(--ink-3);font-size:8px}.core-svg .flow{fill:none;stroke:var(--cool);stroke-width:2.2;stroke-dasharray:6 3}.core-svg .body{fill:var(--paper-2);stroke:var(--ink-3);stroke-width:1.5}.core-svg .rotor{fill:var(--cool);fill-opacity:.14;stroke:var(--cool);stroke-width:1.6}.core-svg .hot{fill:var(--accent);fill-opacity:.14;stroke:var(--accent);stroke-width:1.6}.core-svg .shaft{stroke:var(--ink-3);stroke-width:3}.core-svg .blade{stroke:var(--ink-2);stroke-width:2}.core-widget{border:1px solid var(--rule);background:var(--paper-2);padding:1rem;border-radius:10px}.core-controls{display:grid;gap:.9rem}.core-control label{display:flex;justify-content:space-between;gap:1rem;font-weight:650}.core-control output{font:600 .85rem var(--mono);white-space:nowrap;color:var(--cool)}.core-control input{width:100%;min-height:2.5rem;accent-color:var(--accent)}.core-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:1rem}.core-result{border:1px solid var(--rule);padding:.65rem;border-radius:7px;background:var(--paper)}.core-result small{display:block;color:var(--ink-3);font: .65rem var(--mono);text-transform:uppercase}.core-result b{font:600 .88rem var(--mono);font-variant-numeric:tabular-nums}.balance{margin:.9rem 0}.balance__track{height:1.1rem;background:var(--rule);border-radius:99px;overflow:hidden}.balance__fill{height:100%;width:100%;background:var(--cool);transition:width .15s}.core-status{padding:.7rem;border-left:3px solid var(--cool);background:var(--paper);margin-top:.8rem}.core-status[hidden]{display:none}.component-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}.component-grid article{padding:.9rem;border:1px solid var(--rule);border-radius:8px;background:var(--paper)}.component-grid h3{margin:.1rem 0 .35rem}.worked-steps .step{margin:.65rem 0}.worked-steps .step:not(.on){display:none}.quiz{margin:.9rem 0}@media(max-width:560px){.component-grid,.core-results{grid-template-columns:1fr}.core-svg{font-size:9px}}
@@ -17,6 +17,12 @@
   <h1>Inside the core:<br>compressor to exhaust</h1>
   <p class="deck">A gas turbine is not a row of independent boxes. The compressor, combustor, turbine and exhaust are coupled by mass flow, work, pressure loss and temperature limits. We will look inside each component, then close the loop with a compressor–turbine matching calculation.</p>
   <div class="note"><span class="note__lab">Prerequisites</span>Lesson 04: Brayton-cycle energy bookkeeping. Lesson 05: turbojet flow path and station convention. This lesson uses Rolls-Royce, <i>The Jet Engine</i>, Chapters 3–6; its printed chapter starts are p. 19, 35, 45 and 59 respectively.</div>
+
+    <details class="outcomes"><summary>Learning outcomes</summary><ul>
+    <li>Derive compressor and turbine work relations from steady-flow energy and angular-momentum balances.</li>
+    <li>Calculate a simplified burner fuel ratio and single-spool work match while accounting for stated pressure losses and efficiencies.</li>
+    <li>Analyze how bleed, cooling, stage loading, or component limits alter the matched core, and distinguish this model from an operability map.</li>
+  </ul></details>
 
   <h2><span class="sec">01</span>The core is a coupled machine</h2>
   <p>In the gas generator, compressor work raises total pressure and total temperature; combustion raises total enthalpy while costing total pressure; the turbine extracts work to drive the compressor; and the exhaust system converts the remaining flow energy into useful jet momentum. “Core” is a convenient system boundary, not a claim that the outer case is thermodynamically closed.</p>
@@ -50,6 +56,26 @@
   <p>For a perfect-gas compressor, pressure ratio alone does not set the exit temperature unless efficiency is specified. With total-to-total isentropic efficiency η<sub>c</sub>, constant γ and c<sub>p</sub>,</p>
   <div class="eq">T<sub>t,out</sub> = T<sub>t,in</sub>[1 + (π<sub>c</sub><sup>(γ−1)/γ</sup> − 1)/η<sub>c</sub>] &nbsp; ; &nbsp; w<sub>c</sub> ≈ c<sub>p</sub>(T<sub>t,out</sub> − T<sub>t,in</sub>)</div>
   <p>Axial machines distribute the overall ratio across stages because each row can tolerate only finite turning and diffusion before separation and stall. Variable stators change the incidence presented to downstream rotors at off-design speed; bleed valves and multispool arrangements are other ways to manage operating range. A compressor map is needed to analyze surge margin—this lesson does not model one.</p>
+  <details class="derivation">
+    <summary>Derivation extension · rotor work from angular momentum</summary>
+    <p>For steady flow through a rotor, the torque on the fluid equals the change in angular-momentum flux: τ = ṁ(r₂C<sub>θ2</sub> − r₁C<sub>θ1</sub>). Multiplying by rotor angular speed ω and using blade speed U = ωr gives the ideal Euler turbomachinery relation:</p>
+    <div class="eq">Δh<sub>0</sub> = w<sub>shaft→fluid</sub> = U₂C<sub>θ2</sub> − U₁C<sub>θ1</sub></div>
+    <p>For an axial stage at approximately constant mean radius, U₂ ≈ U₁ = U, so Δh<sub>0</sub> ≈ U(C<sub>θ2</sub>−C<sub>θ1</sub>). This is rotor work input per unit mass; it is not the static enthalpy rise by itself if kinetic energy also changes.</p>
+    <p><b>Scale check:</b> if U = 250 m/s and the rotor increases absolute tangential velocity by 80 m/s, Δh<sub>0</sub> ≈ <span class="check" data-expr="250*80/1000">20.0</span> kJ/kg. Real stage design must also account for the stator, losses, radial variation, compressibility, and allowable blade loading.</p>
+  </details>
+  <figure>
+    <div class="fig__frame"><svg viewBox="0 0 680 220" role="img" aria-labelledby="eulerTriangleTitle eulerTriangleDesc">
+      <title id="eulerTriangleTitle">Absolute-flow swirl change across an axial compressor rotor</title>
+      <desc id="eulerTriangleDesc">Two idealized absolute-velocity vectors share an axial component. The exit vector has greater tangential component. At approximately constant mean blade speed, Euler work per unit mass is blade speed times the change in tangential velocity.</desc>
+      <defs><marker id="eulerArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1f5f6b"/></marker><marker id="eulerHotArrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#a63d1f"/></marker></defs>
+      <path d="M52 170H630M100 190V28" stroke="#7c7d83" stroke-width="1.3"/>
+      <path d="M130 155L310 155M130 155L310 112M365 155L545 155M365 155L545 66" fill="none" stroke="#1f5f6b" stroke-width="2.5" marker-end="url(#eulerArrow)"/>
+      <path d="M130 155V112M365 155V66" stroke="#d6cfc0" stroke-width="1.5" stroke-dasharray="4 3"/>
+      <g font-family="ui-monospace,monospace" fill="#16171a" text-anchor="middle"><text x="220" y="195" font-size="14">rotor inlet · Cθ1</text><text x="455" y="195" font-size="14">rotor exit · Cθ2 &gt; Cθ1</text><text x="70" y="40" font-size="12">tangential</text><text x="625" y="188" font-size="12">axial</text><text x="360" y="18" font-size="12" fill="#4a4b50">IDEALIZED ABSOLUTE-VELOCITY TRIANGLES · not to scale</text></g>
+      <text x="130" y="102" font-family="ui-monospace,monospace" font-size="12" fill="#1f5f6b">C₁</text><text x="548" y="60" font-family="ui-monospace,monospace" font-size="12" fill="#1f5f6b">C₂</text>
+    </svg></div>
+    <figcaption><span class="fignum">Fig. 6.6</span><span>The rotor adds angular momentum to the flow. At fixed mean radius, a larger swirl change requires more specific shaft work. This schematic shows absolute velocity only; relative velocity and blade geometry are not drawn.</span></figcaption>
+  </figure>
   <div class="citation" data-cite="rr3-20-stage-ratio"></div><div class="citation" data-cite="rr3-21-variable-stators"></div>
   <div class="note"><span class="note__lab">Design trade</span>More stages and higher pressure ratio can improve ideal-cycle thermal efficiency, but add length, mass, wetted area, mechanical complexity and operating constraints. A larger π<sub>c</sub> is not a free improvement.</div>
 

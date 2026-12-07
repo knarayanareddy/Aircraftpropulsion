@@ -4,8 +4,15 @@
   "module": "B",
   "order": 8,
   "minutes": 25,
-  "prereqs": ["05-turbojet", "06-components", "07-turbofan", "01-energy-laws"],
-  "sources": ["rollsroyce"],
+  "prereqs": [
+    "05-turbojet",
+    "06-components",
+    "07-turbofan",
+    "01-energy-laws"
+  ],
+  "sources": [
+    "rollsroyce"
+  ],
   "source_scope": "Rolls-Royce, The Jet Engine, 5th ed., Ch.2 ¶16 (turboprop energy path), Ch.5 ¶1 and ¶3 (turbine shaft power and free power turbine), Ch.8 ¶2 (reduction gear and propeller pitch-control lubrication), Ch.12 ¶6 and ¶18 (helicopter collective-power coordination and turboprop torque indication), Ch.21 ¶42 (source-era propeller tip-speed discussion). The lesson derives P=Qω and uses a declared lumped gearbox/propeller power ledger; it does not claim blade-element or engine-cycle prediction.",
   "concepts": [
     "Turboprop versus turboshaft: propeller thrust versus shaft power for a rotor or other load",
@@ -17,32 +24,129 @@
     "Limits of a lumped power-accounting model versus propeller, rotor and gas-turbine design"
   ],
   "figures": [
-    { "id": "8.1", "type": "inline-svg", "subject": "gas-generator and power-turbine shaft paths to a propeller or rotor" }
+    {
+      "id": "8.1",
+      "type": "inline-svg",
+      "subject": "gas-generator and power-turbine shaft paths to a propeller or rotor"
+    }
   ],
   "interactive": [
     {
       "id": "shaft-power-ledger",
       "file": "tools/turboprop.js + tools/turboprop-viz.js",
-      "controls": ["shaft power 500–2400 kW", "engine shaft speed 8000–30000 rpm", "reduction ratio 5:1–25:1", "gearbox efficiency 95–100%", "propeller efficiency 65–90%", "flight speed 50–200 m/s", "residual jet thrust 0–2000 N", "rotor speed 200–700 rpm"],
-      "visualizations": ["live proportional power-flow diagram with gearbox and propeller losses", "constant-power torque-versus-speed curve with propeller and rotor points and data-table alternative"],
+      "controls": [
+        "shaft power 500–2400 kW",
+        "engine shaft speed 8000–30000 rpm",
+        "reduction ratio 5:1–25:1",
+        "gearbox efficiency 95–100%",
+        "propeller efficiency 65–90%",
+        "flight speed 50–200 m/s",
+        "residual jet thrust 0–2000 N",
+        "rotor speed 200–700 rpm"
+      ],
+      "visualizations": [
+        "live proportional power-flow diagram with gearbox and propeller losses",
+        "constant-power torque-versus-speed curve with propeller and rotor points and data-table alternative"
+      ],
       "note": "steady shaft-power bookkeeping; estimates propeller thrust as eta_prop*P_prop/V0 only for nonzero flight speed; also computes rotor-side torque at the selected speed; not an engine map, blade-element model, governor, helicopter transmission, or aircraft performance prediction"
     }
   ],
   "citations": [
-    { "id": "rr2-16-turboprop-power", "pages": [17], "anchors": ["ch2/para16"] },
-    { "id": "rr5-1-propeller-rotor-shaft", "pages": [45], "anchors": ["ch5/para1"] },
-    { "id": "rr5-3-free-power-turbine", "pages": [46], "anchors": ["ch5/para3"] },
-    { "id": "rr8-2-prop-reduction-gear", "pages": [73], "anchors": ["ch8/para2"] },
-    { "id": "rr12-6-collective-control", "pages": [135], "anchors": ["ch12/para6"] },
-    { "id": "rr12-18-torquemeter", "pages": [138], "anchors": ["ch12/para18"] },
-    { "id": "rr21-42-propeller-speed-limit", "pages": [225], "anchors": ["ch21/para42"] },
-    { "id": "rr1-9-prop-eff", "pages": [3], "anchors": ["ch1/para9"] }
+    {
+      "id": "rr2-16-turboprop-power",
+      "pages": [
+        17
+      ],
+      "anchors": [
+        "ch2/para16"
+      ]
+    },
+    {
+      "id": "rr5-1-propeller-rotor-shaft",
+      "pages": [
+        45
+      ],
+      "anchors": [
+        "ch5/para1"
+      ]
+    },
+    {
+      "id": "rr5-3-free-power-turbine",
+      "pages": [
+        46
+      ],
+      "anchors": [
+        "ch5/para3"
+      ]
+    },
+    {
+      "id": "rr8-2-prop-reduction-gear",
+      "pages": [
+        73
+      ],
+      "anchors": [
+        "ch8/para2"
+      ]
+    },
+    {
+      "id": "rr12-6-collective-control",
+      "pages": [
+        135
+      ],
+      "anchors": [
+        "ch12/para6"
+      ]
+    },
+    {
+      "id": "rr12-18-torquemeter",
+      "pages": [
+        138
+      ],
+      "anchors": [
+        "ch12/para18"
+      ]
+    },
+    {
+      "id": "rr21-42-propeller-speed-limit",
+      "pages": [
+        225
+      ],
+      "anchors": [
+        "ch21/para42"
+      ]
+    },
+    {
+      "id": "rr1-9-prop-eff",
+      "pages": [
+        3
+      ],
+      "anchors": [
+        "ch1/para9"
+      ]
+    }
   ],
   "worked_problems": [
     {
       "id": "shaft-power-to-aircraft-output",
-      "given": { "turbine_shaft_power_kW": 1200, "engine_speed_rpm": 18000, "reduction_ratio": 15, "gearbox_efficiency": 0.98, "propeller_efficiency": 0.82, "flight_speed_m_s": 130, "residual_jet_thrust_N": 400, "rotor_speed_rpm": 400 },
-      "answer": { "engine_torque_Nm": 636.6, "gearbox_output_power_kW": 1176, "propeller_speed_rpm": 1200, "propeller_torque_Nm": 9358.3, "propeller_thrust_N": 7417.8, "total_turboprop_thrust_N": 7817.8, "turboshaft_rotor_torque_Nm": 28074.9 },
+      "given": {
+        "turbine_shaft_power_kW": 1200,
+        "engine_speed_rpm": 18000,
+        "reduction_ratio": 15,
+        "gearbox_efficiency": 0.98,
+        "propeller_efficiency": 0.82,
+        "flight_speed_m_s": 130,
+        "residual_jet_thrust_N": 400,
+        "rotor_speed_rpm": 400
+      },
+      "answer": {
+        "engine_torque_Nm": 636.6,
+        "gearbox_output_power_kW": 1176,
+        "propeller_speed_rpm": 1200,
+        "propeller_torque_Nm": 9358.3,
+        "propeller_thrust_N": 7417.8,
+        "total_turboprop_thrust_N": 7817.8,
+        "turboshaft_rotor_torque_Nm": 28074.9
+      },
       "verified_by": "lesson numeric-check spans plus independent Python/JavaScript comparisons in tools/verify_models.py"
     }
   ],
@@ -54,5 +158,10 @@
     "A free power turbine can be mechanically independent of the compressor/gas-generator shafts",
     "F ≈ η_prop P_prop/V0 is a nonzero-flight-speed power estimate, not a static-thrust or blade-design model"
   ],
-  "status": "published"
+  "status": "published",
+  "objectives": [
+    "Derive shaft torque and output speed from power conservation across an idealized reduction gearbox with specified loss.",
+    "Calculate engine/output torque, propulsive power, approximate propeller thrust, and residual jet contribution at nonzero flight speed.",
+    "Compare shaft-power bookkeeping with ideal actuator-disk momentum theory and explain why neither alone predicts installed aircraft performance."
+  ]
 }

@@ -88,6 +88,19 @@ for (const p of pages) {
     else fail('citation data island must precede cite.js for browser execution');
   }
 
+  // Every lesson exposes the same measurable outcomes recorded in its manifest.
+  if (p.name.startsWith('lesson ')) {
+    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, path.dirname(p.file), 'manifest.json'), 'utf8'));
+    const listed = [...doc.querySelectorAll('details.outcomes li')].map(li => li.textContent.trim());
+    if (manifest.objectives?.length >= 3 && listed.length === manifest.objectives.length && listed.every((v, i) => v === manifest.objectives[i])) pass(manifest.objectives.length + ' learning outcomes match the lesson manifest');
+    else fail('lesson learning outcomes missing or out of sync with manifest');
+  }
+  if (['lesson 01', 'lesson 02', 'lesson 03'].includes(p.name)) {
+    const svg = doc.querySelector('figure svg[role="img"]');
+    if (svg?.querySelector('title')?.textContent && svg?.querySelector('desc')?.textContent) pass('new foundation diagram has an accessible title and description');
+    else fail('foundation diagram missing or inaccessible');
+  }
+
   // citations mounted?
   const citeHosts = [...doc.querySelectorAll('[data-cite]')];
   const empty = citeHosts.filter(h => !h.querySelector('.cite'));
@@ -292,6 +305,8 @@ for (const p of pages) {
       && nearly(st.wc, st.wt, 1e-6) && st.choked;
     if (valid) pass('core model matches worked states and exactly balances single-spool compressor/turbine work');
     else fail('core model worked-state / shaft-balance mismatch');
+    if (doc.querySelector('.derivation summary')?.textContent.includes('angular momentum') && doc.querySelector('#eulerTriangleTitle') && Math.abs(250 * 80 / 1000 - 20) < 1e-12) pass('Lesson 06 derives Euler rotor work and illustrates the swirl change');
+    else fail('Lesson 06 turbomachinery-work derivation or triangle is missing');
     const invalid = window.PropCore.solve({ PRc: 14, etaC: 0.75, T04: 600 });
     if (!invalid.valid && /not above compressor/.test(invalid.warning)) pass('core model rejects burner states with no positive heat input');
     else fail('core model invalid-state guard failed');
@@ -309,6 +324,10 @@ for (const p of pages) {
       && nearly(s.specificThrust, 85) && nearly(s.etaP, 0.7756654, 1e-6) && nearly(s.bypassFraction, 5/6))
       pass('two-stream model reproduces the worked turbofan case and adds both stream thrusts');
     else fail('turbofan worked-state model mismatch');
+    const changedBypass = window.PropTurbofan.solve({ BPR: 5, V0: 250, Vcore: 500, Vbypass: 320 });
+    if (changedBypass.valid && nearly(changedBypass.thrust, 610) && nearly(changedBypass.specificThrust, 610/6)
+      && doc.querySelector('.analysis-check summary')?.textContent.includes('Transfer check')) pass('Lesson 07 transfer case matches the two-stream model and states the omitted fan-work constraint');
+    else fail('Lesson 07 changed-state transfer calculation mismatch');
     const bad = window.PropTurbofan.solve({ BPR: 5, V0: 300, Vcore: 500, Vbypass: 280 });
     if (!bad.valid && bad.warning) pass('turbofan model guards invalid bypass velocity states');
     else fail('turbofan invalid-state guard failed');
@@ -333,6 +352,8 @@ for (const p of pages) {
       && near(s.propThrustN, 7417.84615) && near(s.netThrustN, 7817.84615)
       && near(s.rotorTorqueNm, 28074.93196)) pass('shaft model reproduces the worked power, torque and thrust values');
     else fail('turboprop/turboshaft worked-state model mismatch');
+    if (doc.querySelector('.derivation summary')?.textContent.includes('actuator disk') && doc.querySelector('#diskTitle')) pass('Lesson 08 adds an ideal actuator-disk derivation and scoped streamtube visual');
+    else fail('Lesson 08 momentum-theory extension is missing');
     const bad = window.PropTurboprop.solve({ V0: 0 });
     if (!bad.valid && bad.warning) pass('shaft model guards static-speed division and invalid input');
     else fail('shaft model invalid-state guard failed');
@@ -364,6 +385,9 @@ for (const p of pages) {
     const noPressure = window.PropRamjet.solve({ mach: 0.5, recovery: 0.6, Tt3: 1600 });
     if (noHeat.f === null && noHeat.warning.includes('no positive burner heat') && noPressure.V4 === null && noPressure.warning.includes('pressure ratio')) pass('ramjet model guards no-heat and no-nozzle-pressure states');
     else fail('ramjet invalid-state guard failed');
+    const normal25 = window.PropShocks?.normalShock(2.5);
+    if (normal25 && Math.abs(normal25.pt2pt1 - 0.4990148120291512) < 1e-10 && doc.querySelector('.analysis-check summary')?.textContent.includes('inlet recovery')) pass('Lesson 09 shock-loss benchmark matches the independently checked normal-shock recovery');
+    else fail('Lesson 09 inlet-loss benchmark or cross-model coupling is missing');
   }
 
   // every range slider must have an accessible name
@@ -404,6 +428,12 @@ for (const p of pages) {
     const turn = doc.getElementById('intakeTurn'); turn.value = '23.5'; turn.dispatchEvent(new window.Event('input', { bubbles: true }));
     if (!doc.getElementById('intakeWarning').hidden && doc.getElementById('intakeBeta').textContent === '—' && doc.querySelector('#intakeDiagram svg title')?.textContent === 'Attached-shock model limit reached') pass('Lesson 10 flags turns beyond the maximum attached-shock angle without leaving a stale shock diagram'); else fail('Lesson 10 attached-shock domain guard failed');
     turn.value = '10'; turn.dispatchEvent(new window.Event('input', { bubbles: true }));
+    if (window.PropRamp2D && doc.getElementById('rampRun') && doc.getElementById('rampSecond')) pass('Lesson 10 loads the offline 2-D Euler solver and second-ramp controls'); else fail('Lesson 10 numerical ramp simulation is missing');
+    doc.getElementById('rampRun').click();
+    await new Promise(r => setTimeout(r, 1800));
+    const flowSvg = doc.querySelector('#rampField svg[role="img"]');
+    if (flowSvg?.querySelector('title')?.textContent.includes('pressure field') && doc.getElementById('rampStatus').textContent.includes('Complete') && /computed 4\d\.\d°/.test(doc.getElementById('rampStatus').textContent)) pass('Lesson 10 computes and renders a pressure-field SVG with a theory-consistent shock angle');
+    else fail('Lesson 10 Euler simulation did not complete or match the expected shock-angle range: ' + doc.getElementById('rampStatus').textContent);
   }
 
   // Propulsion Lab: solvers match closed-form values, invalid states are guarded, charts + tables render
@@ -428,7 +458,7 @@ for (const p of pages) {
       && Number.isFinite(window.PropRamjet?.solve({ mach: 2.5, recovery: .9, Tt3: 1600 }).specificThrust)
       && window.PropShocks?.obliqueShock(2, 10).valid;
     if (addedModels && doc.getElementById('c-tj').querySelector('svg') && doc.getElementById('c-cm').querySelector('svg') && doc.getElementById('c-tf1').querySelector('svg') && doc.getElementById('c-sh').querySelector('svg') && doc.getElementById('c-rj').querySelector('svg') && doc.getElementById('c-is1').querySelector('svg')) pass('Lessons 05–10 load their cycle/core/stream/shaft/ramjet/shock models into live SVGs'); else fail('one or more Lesson 05–10 lab models or SVG charts failed to load');
-    if (doc.querySelectorAll('.lab input[type=range]').length === 29) pass('29 labelled controls span the ten lab simulations'); else fail('expected 29 lab sliders, found ' + doc.querySelectorAll('.lab input[type=range]').length);
+    if (doc.querySelectorAll('.lab input[type=range]').length === 30) pass('30 labelled controls span the ten lab simulations and numerical-ramp extension'); else fail('expected 30 lab sliders, found ' + doc.querySelectorAll('.lab input[type=range]').length);
     const slider = doc.getElementById('b-bpr'); slider.value = '0'; slider.dispatchEvent(new window.Event('input', { bubbles: true }));
     if (!doc.getElementById('w-b').hidden && /610/.test(doc.getElementById('w-b').textContent)) pass('BPR = 0 shows the “above quoted turbojet jet speed” warning'); else fail('bypass boundary warning missing');
     const t = doc.getElementById('t-Vj'); t.value = '60'; doc.getElementById('t-V0').value = '250';
@@ -436,7 +466,11 @@ for (const p of pages) {
     if (!doc.getElementById('w-t').hidden && doc.getElementById('r-t-m').textContent === '—') pass('Vj below V0 shows a warning and blank results'); else fail('thrust invalid state not shown');
     const y = doc.getElementById('y-T3'); y.value = '900'; doc.getElementById('y-PR').value = '60'; y.dispatchEvent(new window.Event('input', { bubbles: true }));
     if (!doc.getElementById('w-y').hidden && doc.getElementById('r-y-eta').textContent === 'n/a') pass('Brayton lab blanks efficiency when T3 <= T2'); else fail('brayton invalid state not shown');
-    const mixed = [...doc.querySelectorAll('input[type=range]')].length; if (mixed === 29) pass('29 accessible sliders across the full Lab'); else fail('expected 29 sliders, found ' + mixed);
+    const mixed = [...doc.querySelectorAll('input[type=range]')].length; if (mixed === 30) pass('30 accessible sliders across the full Lab'); else fail('expected 30 sliders, found ' + mixed);
+    if (window.PropRamp2D && doc.getElementById('labRampRun')) pass('Propulsion Lab loads the same offline 2-D Euler solver'); else fail('Propulsion Lab numerical ramp simulation is missing');
+    doc.getElementById('labRampRun').click();
+    await new Promise(r => setTimeout(r, 1800));
+    if (doc.querySelector('#labRampField svg[role="img"]') && doc.getElementById('labRampStatus').textContent.includes('Complete')) pass('Propulsion Lab runs and renders the numerical pressure-field simulation'); else fail('Propulsion Lab Euler simulation did not finish: ' + doc.getElementById('labRampStatus').textContent);
   }
 
   // Static assets: reader / service worker / offsets consistency

@@ -45,6 +45,12 @@
   .warn{border-left:4px solid var(--warn);background:#fbf1d9;padding:.5rem .8rem;margin:.8rem 0;font-size:.9rem}
   .warn[hidden]{display:none}
   .model{font-size:.88rem;color:var(--ink-2);border-left:3px solid var(--cool);padding:.2rem .8rem;margin:.9rem 0}
+  .ramp-sim{border:1px solid var(--rule);background:var(--paper-2);padding:1rem;margin:1rem 0}
+  .ramp-sim__controls{display:grid;grid-template-columns:minmax(12rem,1fr) auto;align-items:end;gap:1rem}
+  .ramp-sim__controls button{min-height:2.75rem;padding:.5rem 1rem}
+  .ramp-sim__status{min-height:1.5em;font:.75rem var(--mono)}
+  .ramp-field-svg{border:1px solid var(--rule)}
+  @media(max-width:520px){.ramp-sim__controls{grid-template-columns:1fr}}
   details{margin-top:.6rem;font-size:.85rem}
   summary{cursor:pointer;font-weight:600;min-height:2.25rem}
   table{border-collapse:collapse;width:100%;font:.78rem var(--mono)}
@@ -272,6 +278,14 @@
     <div class="read" aria-live="polite"><div><span>Shock angle β</span><b id="r-is-beta">—</b></div><div><span>Downstream Mach M₂</span><b id="r-is-M2">—</b></div><div><span>Static pressure ratio</span><b id="r-is-p">—</b></div><div><span>Oblique recovery</span><b id="r-is-pt">—</b></div><div><span>Normal-shock recovery</span><b id="r-is-ptn">—</b></div><div><span>Maximum attached turn</span><b id="r-is-max">—</b></div></div>
     <p class="model"><strong>Model boundary.</strong> Steady inviscid perfect-gas shock relations, γ = 1.4. This is not an inlet map: no cowl, capture, bleed, boundary layer, shock/boundary-layer interaction, or installed drag is modeled.</p>
     <details><summary>Data table</summary><div id="d-is"></div></details>
+    <h3>Numerical flow-field simulation</h3>
+    <p>Run a coarse two-dimensional Euler flow solution alongside the analytical shock curves. It uses the Mach and first-ramp turn above; the optional second ramp lets you inspect staged compression.</p>
+    <div class="ramp-sim">
+      <div class="ramp-sim__controls"><div class="ctl"><label for="labRampSecond">Additional turn at second ramp <output id="labRampSecondOut">0.0°</output></label><input id="labRampSecond" type="range" min="0" max="12" step="1" value="0"></div><button type="button" id="labRampRun">Run 2-D flow simulation</button></div>
+      <p id="labRampStatus" class="ramp-sim__status" role="status" aria-live="polite">Ready · Grid 48 × 24; uses current Mach and turn.</p>
+      <div id="labRampField"><p>Computed pressure field appears here after the simulation runs.</p></div>
+      <p class="model"><strong>Model limits.</strong> Inviscid ideal-gas Euler flow on a coarse grid. Boundary layers, shock–boundary-layer interaction and real inlet performance are not modeled.</p>
+    </div>
   </section>
 
   <footer>Models are independently recomputed in <code>tools/verify_models.py</code> and exercised by <code>tools/smoke_test.mjs</code>. <a href="index.html">Back to the course library</a></footer>
@@ -282,6 +296,8 @@
 <script src="../tools/turboprop.js"></script>
 <script src="../tools/ramjet.js"></script>
 <script src="../tools/shocks.js"></script>
+<script src="../tools/ramp2d.js"></script>
+<script src="../tools/ramp2d-view.js"></script>
 <script>
 (function(){
 'use strict';

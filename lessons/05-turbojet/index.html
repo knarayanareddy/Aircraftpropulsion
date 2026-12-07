@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>Turbojet: From Whittle to the Engine Stations — Aircraft Propulsion</title>
-<link rel="stylesheet" href="../../tools/tech.css?v=10">
+<link rel="stylesheet" href="../../tools/tech.css?v=12">
 <link rel="stylesheet" href="../../tools/cite.css">
 <style>
 .tj-svg{font:10px var(--mono)}.tj-svg .case{fill:none;stroke:var(--ink-3);stroke-width:2}.tj-svg .comp{fill:color-mix(in srgb,var(--cool) 13%,var(--paper));stroke:var(--cool);stroke-width:1.5}.tj-svg .burn{fill:color-mix(in srgb,var(--accent) 15%,var(--paper));stroke:var(--accent);stroke-width:1.5}.tj-svg .turb{fill:color-mix(in srgb,var(--accent) 9%,var(--paper));stroke:var(--accent);stroke-width:1.5}.tj-svg .flow{fill:none;stroke:var(--cool);stroke-width:2.4;stroke-dasharray:7 4}.tj-svg .shaft{stroke:var(--ink-3);stroke-width:3}.tj-svg .label{fill:var(--ink);font-weight:700}.tj-svg .minor{fill:var(--ink-3);font-size:8px}.tj-controls{display:grid;gap:12px}.tj-controls .slider{margin:0}.tj-states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}.tj-state{border:1px solid var(--rule);border-radius:8px;padding:9px;background:var(--paper)}.tj-state b{display:block;font:600 .68rem var(--mono);color:var(--cool)}.tj-state span{font: .78rem var(--mono)}.historyline{border-left:2px solid var(--rule);padding-left:1rem;margin:1.1rem 0}.historyline p{margin:.5rem 0}.ref-list{font-size:.88rem}.ref-list li{margin:.5rem 0}.warnbox{color:var(--accent)}
@@ -18,6 +18,12 @@
   <h1>Turbojet:<br>from Whittle to the engine stations</h1>
   <p class="deck">The turbojet is the simplest gas-turbine architecture that can make thrust while stationary: a turbine drives a compressor, a combustor adds energy, and a nozzle turns the remaining gas energy into jet momentum. This lesson connects its early lineage to the Brayton cycle and to real engine stations.</p>
   <div class="note"><span class="note__lab">Prerequisites</span>Lesson 00: momentum thrust. Lesson 03: compressible flow and nozzles. Lesson 04: Brayton-cycle energy and work balance. We now assemble that cycle into an engine.</div>
+
+    <details class="outcomes"><summary>Learning outcomes</summary><ul>
+    <li>Trace total-pressure, total-temperature, and mass-flow changes through a turbojet using a consistent station convention.</li>
+    <li>Calculate a simplified turbojet station state and net thrust, retaining fuel addition and nozzle pressure thrust when required.</li>
+    <li>Evaluate whether a selected burner/nozzle state is physically admissible within the model assumptions.</li>
+  </ul></details>
 
   <h2><span class="sec">01</span>Origins: a jet idea becomes a practical engine</h2>
   <p>Jet propulsion predates the gas turbine. Rolls-Royce traces an early ducted-jet concept to René Lorin's 1913 patent: the athodyd (the precursor idea behind the ramjet). It was not a practical aircraft engine in its era: suitable heat-resistant materials were unavailable, and the low aircraft speeds made pure jet propulsion inefficient. Frank Whittle's distinct step was a 1930 patent for using a gas turbine to produce a propulsive jet. Rolls-Royce describes Whittle's engine as the basis of the modern gas turbine and traces the lineage through the Welland, Derwent and Nene turbojets and the Dart turboprop.</p>

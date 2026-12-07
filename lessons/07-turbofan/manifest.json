@@ -4,8 +4,15 @@
   "module": "B",
   "order": 7,
   "minutes": 25,
-  "prereqs": ["05-turbojet", "06-components", "00-thrust-equation", "02-ideal-gas"],
-  "sources": ["rollsroyce"],
+  "prereqs": [
+    "05-turbojet",
+    "06-components",
+    "00-thrust-equation",
+    "02-ideal-gas"
+  ],
+  "sources": [
+    "rollsroyce"
+  ],
   "source_scope": "Rolls-Royce, The Jet Engine, 5th ed., Ch.1 ¶9 (mass-flow/velocity-increment and propulsive-efficiency statements), Ch.2 ¶17–18 (flow split and bypass-ratio definition), Ch.3 ¶16 and ¶22 (multispool, fan pressure rise and mass flow), Ch.6 ¶10–12 (mixed or separate exhausts). Worked example and interactive model are explicitly idealized momentum-control-volume calculations, not engine data.",
   "concepts": [
     "Turbofan flow split: core air, bypass air and the fan acting upstream of the split",
@@ -17,38 +24,170 @@
     "A worked two-stream momentum example and explicit limits of a momentum-only model"
   ],
   "figures": [
-    { "id": "7.1", "type": "inline-svg", "subject": "fan split into core and bypass streams with shaft work paths" },
-    { "id": "7.2", "type": "inline-svg", "subject": "separate core and bypass momentum thrust contributions" },
-    { "id": "7.3", "type": "inline-svg", "subject": "worked equal-thrust turbofan and turbojet comparison" }
+    {
+      "id": "7.1",
+      "type": "inline-svg",
+      "subject": "fan split into core and bypass streams with shaft work paths"
+    },
+    {
+      "id": "7.2",
+      "type": "inline-svg",
+      "subject": "separate core and bypass momentum thrust contributions"
+    },
+    {
+      "id": "7.3",
+      "type": "inline-svg",
+      "subject": "worked equal-thrust turbofan and turbojet comparison"
+    }
   ],
   "interactive": [
     {
       "id": "two-stream-momentum",
       "file": "tools/turbofan.js + tools/turbofan-viz.js",
-      "controls": ["bypass ratio 0–12", "flight speed 100–300 m/s", "core exit speed 350–850 m/s", "bypass exit speed 300–500 m/s"],
-      "visualizations": ["live core/bypass/total thrust sweep versus bypass ratio", "live idealized propulsive-efficiency sweep with a data-table alternative"],
+      "controls": [
+        "bypass ratio 0–12",
+        "flight speed 100–300 m/s",
+        "core exit speed 350–850 m/s",
+        "bypass exit speed 300–500 m/s"
+      ],
+      "visualizations": [
+        "live core/bypass/total thrust sweep versus bypass ratio",
+        "live idealized propulsive-efficiency sweep with a data-table alternative"
+      ],
       "note": "1 kg/s reference core-air flow, fixed f=0.02, steady 1-D momentum, perfectly expanded separate nozzles; excludes cycle/fan work matching, pressure thrust, maps, weight, installation and noise"
     }
   ],
   "citations": [
-    { "id": "rr1-9-proportional", "pages": [3], "anchors": ["ch1/para9"] },
-    { "id": "rr1-9-prop-eff", "pages": [3], "anchors": ["ch1/para9"] },
-    { "id": "rr2-17-bypass-principle", "pages": [17], "anchors": ["ch2/para17"] },
-    { "id": "rr2-18-bypass-ratio", "pages": [17], "anchors": ["ch2/para18"] },
-    { "id": "rr3-16-multispool", "pages": [24], "anchors": ["ch3/para16"] },
-    { "id": "rr3-22-fan-pr", "pages": [26], "anchors": ["ch3/para22"] },
-    { "id": "rr3-22-bypass-mass", "pages": [26], "anchors": ["ch3/para22"] },
-    { "id": "rr3-22-flow-per-area", "pages": [26], "anchors": ["ch3/para22"] },
-    { "id": "rr3-22-tip-speed", "pages": [26], "anchors": ["ch3/para22"] },
-    { "id": "rr6-10-two-streams", "pages": [63], "anchors": ["ch6/para10"] },
-    { "id": "rr6-11-mixed-exhaust", "pages": [63], "anchors": ["ch6/para11"] },
-    { "id": "rr6-12-separate-exhaust", "pages": [63], "anchors": ["ch6/para12"] }
+    {
+      "id": "rr1-9-proportional",
+      "pages": [
+        3
+      ],
+      "anchors": [
+        "ch1/para9"
+      ]
+    },
+    {
+      "id": "rr1-9-prop-eff",
+      "pages": [
+        3
+      ],
+      "anchors": [
+        "ch1/para9"
+      ]
+    },
+    {
+      "id": "rr2-17-bypass-principle",
+      "pages": [
+        17
+      ],
+      "anchors": [
+        "ch2/para17"
+      ]
+    },
+    {
+      "id": "rr2-18-bypass-ratio",
+      "pages": [
+        17
+      ],
+      "anchors": [
+        "ch2/para18"
+      ]
+    },
+    {
+      "id": "rr3-16-multispool",
+      "pages": [
+        24
+      ],
+      "anchors": [
+        "ch3/para16"
+      ]
+    },
+    {
+      "id": "rr3-22-fan-pr",
+      "pages": [
+        26
+      ],
+      "anchors": [
+        "ch3/para22"
+      ]
+    },
+    {
+      "id": "rr3-22-bypass-mass",
+      "pages": [
+        26
+      ],
+      "anchors": [
+        "ch3/para22"
+      ]
+    },
+    {
+      "id": "rr3-22-flow-per-area",
+      "pages": [
+        26
+      ],
+      "anchors": [
+        "ch3/para22"
+      ]
+    },
+    {
+      "id": "rr3-22-tip-speed",
+      "pages": [
+        26
+      ],
+      "anchors": [
+        "ch3/para22"
+      ]
+    },
+    {
+      "id": "rr6-10-two-streams",
+      "pages": [
+        63
+      ],
+      "anchors": [
+        "ch6/para10"
+      ]
+    },
+    {
+      "id": "rr6-11-mixed-exhaust",
+      "pages": [
+        63
+      ],
+      "anchors": [
+        "ch6/para11"
+      ]
+    },
+    {
+      "id": "rr6-12-separate-exhaust",
+      "pages": [
+        63
+      ],
+      "anchors": [
+        "ch6/para12"
+      ]
+    }
   ],
   "worked_problems": [
     {
       "id": "two-stream-thrust-efficiency",
-      "given": { "core_air_kg_s": 1, "BPR": 5, "flight_speed_m_s": 250, "core_exit_speed_m_s": 500, "bypass_exit_speed_m_s": 300, "fuel_air_ratio": 0.02 },
-      "answer": { "bypass_fraction_percent": 83.3, "core_thrust_N": 260, "bypass_thrust_N": 250, "net_thrust_N": 510, "specific_thrust_N_per_kg_s_total": 85.0, "idealized_turbofan_eta_p_percent": 77.6, "same_core_flow_turbojet_exit_speed_m_s": 745.1, "idealized_turbojet_eta_p_percent": 50.7 },
+      "given": {
+        "core_air_kg_s": 1,
+        "BPR": 5,
+        "flight_speed_m_s": 250,
+        "core_exit_speed_m_s": 500,
+        "bypass_exit_speed_m_s": 300,
+        "fuel_air_ratio": 0.02
+      },
+      "answer": {
+        "bypass_fraction_percent": 83.3,
+        "core_thrust_N": 260,
+        "bypass_thrust_N": 250,
+        "net_thrust_N": 510,
+        "specific_thrust_N_per_kg_s_total": 85.0,
+        "idealized_turbofan_eta_p_percent": 77.6,
+        "same_core_flow_turbojet_exit_speed_m_s": 745.1,
+        "idealized_turbojet_eta_p_percent": 50.7
+      },
       "verified_by": "lesson numeric-check spans and independent Python/JavaScript comparison in tools/verify_models.py"
     }
   ],
@@ -60,5 +199,10 @@
     "High-bypass engines commonly have distinct cold and hot exhaust streams; low-bypass engines may mix them",
     "A momentum-only turbofan model does not determine cycle efficiency, SFC, operability or installed thrust"
   ],
-  "status": "published"
+  "status": "published",
+  "objectives": [
+    "Derive net thrust for separate core and bypass streams from momentum conservation with a stated control-volume boundary.",
+    "Calculate bypass ratio, bypass fraction, stream thrust contributions, and idealized propulsive efficiency for a specified operating point.",
+    "Evaluate a two-stream trade while identifying the omitted fan-work, pressure-thrust, installation, and weight constraints."
+  ]
 }

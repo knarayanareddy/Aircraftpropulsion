@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f7f4ed">
 <title>Turbofan and Bypass Ratio — Aircraft Propulsion</title>
-<link rel="stylesheet" href="../../tools/tech.css?v=11">
+<link rel="stylesheet" href="../../tools/tech.css?v=12">
 <link rel="stylesheet" href="../../tools/cite.css">
 <style>
   .tf-svg{font:10px var(--mono)}.tf-svg text{fill:var(--ink)}.tf-svg .muted{fill:var(--ink-3);font-size:8px}.tf-svg .core{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-dasharray:5 3}.tf-svg .bypass{fill:none;stroke:var(--cool);stroke-width:2.2;stroke-dasharray:7 3}.tf-svg .case{fill:var(--paper-2);stroke:var(--ink-3);stroke-width:1.4}.tf-svg .fan{fill:var(--cool);fill-opacity:.14;stroke:var(--cool);stroke-width:1.5}.tf-svg .hot{fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:1.5}.tf-widget{border:1px solid var(--rule);background:var(--paper-2);padding:1rem;border-radius:10px}.tf-controls{display:grid;gap:.8rem}.tf-control label{display:flex;justify-content:space-between;gap:1rem;font-weight:650}.tf-control output{font:600 .85rem var(--mono);color:var(--cool);white-space:nowrap}.tf-control input{width:100%;min-height:2.5rem;accent-color:var(--accent)}.tf-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:1rem}.tf-result{border:1px solid var(--rule);padding:.65rem;border-radius:7px;background:var(--paper)}.tf-result small{display:block;color:var(--ink-3);font:.65rem var(--mono);text-transform:uppercase}.tf-result b{font:600 .88rem var(--mono);font-variant-numeric:tabular-nums}.thrust-bars{display:grid;gap:.4rem;margin:1rem 0}.thrust-row{display:grid;grid-template-columns:5.4rem 1fr;gap:.5rem;align-items:center;font:.72rem var(--mono)}.thrust-track{height:1rem;background:var(--rule);border-radius:99px;overflow:hidden}.thrust-fill{height:100%;width:0;transition:width .15s}.thrust-fill.core{background:var(--accent)}.thrust-fill.bypass{background:var(--cool)}.tf-warning{padding:.7rem;border-left:3px solid var(--accent);background:var(--paper);margin-top:.8rem}.tf-warning[hidden]{display:none}.tf-plots{display:grid;gap:1rem;margin-top:1.2rem}.tf-plot{width:100%;height:auto;background:var(--paper);border:1px solid var(--rule);border-radius:8px}.tf-plot text{font:10px var(--mono);fill:var(--ink)}.tf-plot .muted{fill:var(--ink-3);font-size:8px}.tf-plot .grid{stroke:var(--rule);stroke-width:1}.tf-plot .axis{stroke:var(--ink-3);stroke-width:1}.tf-plot .series{fill:none;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}.tf-plot .core-series{stroke:var(--accent)}.tf-plot .bypass-series{stroke:var(--cool);stroke-dasharray:6 3}.tf-plot .total-series{stroke:#7051a8}.tf-plot .eta-series{stroke:#b45b27}.tf-plot circle{stroke:var(--paper);stroke-width:2}.tf-sweep-legend{display:flex;flex-wrap:wrap;gap:.6rem 1rem;font:.7rem var(--mono)}.tf-sweep-legend span{display:inline-flex;align-items:center;gap:.35rem}.tf-sweep-legend i{display:inline-block;width:1rem;height:3px;background:var(--accent)}.tf-sweep-legend .byp i{background:var(--cool)}.tf-sweep-legend .tot i{background:#7051a8}.tf-sweep-legend .eff i{background:#b45b27}.tf-warning[hidden]{display:none}.quiz{margin:.9rem 0}.tf-table td:first-child{font-weight:650}@media(max-width:560px){.tf-results{grid-template-columns:1fr}.tf-svg{font-size:9px}}
@@ -17,6 +17,12 @@
   <h1>Turbofan:<br>two streams, one engine</h1>
   <p class="deck">A turbofan keeps the gas-generator core from Lesson 06 and adds a fan that accelerates a much larger flow. Its advantage is not “more thrust from the same jet”; it is a different momentum and energy distribution, trading frontal area and fan work for lower average exhaust velocity and better propulsive efficiency in suitable flight regimes.</p>
   <div class="note"><span class="note__lab">Prerequisites</span>Lessons 00–03: momentum, mass flow and compressible flow. Lesson 05: turbojet stations. Lesson 06: coupled core components. This lesson separates core and bypass momentum explicitly; its interactive model is not an engine map.</div>
+
+    <details class="outcomes"><summary>Learning outcomes</summary><ul>
+    <li>Derive net thrust for separate core and bypass streams from momentum conservation with a stated control-volume boundary.</li>
+    <li>Calculate bypass ratio, bypass fraction, stream thrust contributions, and idealized propulsive efficiency for a specified operating point.</li>
+    <li>Evaluate a two-stream trade while identifying the omitted fan-work, pressure-thrust, installation, and weight constraints.</li>
+  </ul></details>
 
   <h2><span class="sec">01</span>What the fan changes</h2>
   <p>A turbojet sends essentially all captured air through the core. A turbofan divides the inlet flow: the fan pressurizes the incoming stream, some proceeds through the compressor–combustor–turbine core, and the rest bypasses the hot core. The fan is a low-pressure compressor that acts on both streams before the split; the core turbine must supply the fan's shaft work as well as the core compressor's, through one or more spools.</p>
@@ -97,6 +103,13 @@
   </div>
   <button class="btn btn--ghost" type="button" data-reveal="worked07">Reveal next step</button>
   <p class="small">Boundary and caution: fixed flight speed, ideal separate pressure-matched nozzles, constant core fuel ratio, no pressure thrust, installation loss, fan work balance, gearbox, weight, noise or map constraints. The example isolates the momentum/propulsive-efficiency mechanism; it does not predict specific fuel consumption or compare engines at equal frontal area or equal fuel input.</p>
+
+  <details class="analysis-check">
+    <summary>Transfer check · change one stream while holding the model inputs fixed</summary>
+    <p>Keep V<sub>0</sub> = 250 m/s, V<sub>c</sub> = 500 m/s, β = 5, ṁ<sub>c</sub> = 1 kg/s, and f = 0.02 from the worked case. Increase only V<sub>b</sub> from 300 to 320 m/s. Recompute, rather than assuming that the original thrust split remains fixed:</p>
+    <div class="eq">F<sub>c</sub> = (1+f)ṁ<sub>c</sub>V<sub>c</sub> − ṁ<sub>c</sub>V<sub>0</sub> = <span class="check" data-expr="(1+.02)*1*500-1*250">260</span> N<br>F<sub>b</sub> = βṁ<sub>c</sub>(V<sub>b</sub>−V<sub>0</sub>) = <span class="check" data-expr="5*1*(320-250)">350</span> N<br>F = <span class="check" data-expr="(1+.02)*500-250+5*(320-250)">610</span> N; F/ṁ<sub>air</sub> = 610/6 = <span class="check" data-expr="((1+.02)*500-250+5*(320-250))/(1+5)">101.7</span> N/(kg/s)</div>
+    <p><b>Interpretation:</b> thrust rises here because the bypass velocity increment rises. This is not a free fan-design improvement: the model does not solve the extra fan work, pressure ratio, mass-flow capacity, diameter, noise, or weight needed to produce that state.</p>
+  </details>
 
   <h2><span class="sec">07</span>Interactive — split the flow</h2>
   <p>Adjust bypass ratio and the two idealized exit speeds. The tool reports each stream's net thrust, total specific thrust and jet-based propulsive efficiency. It intentionally does not solve fan work or engine matching.</p>

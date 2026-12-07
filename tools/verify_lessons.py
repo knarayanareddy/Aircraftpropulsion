@@ -126,7 +126,20 @@ def check_lesson(d: Path, quotes, verbose=False):
     else:
         problems.append(f"{d.name}: missing manifest.json")
 
-    # 1. citations referenced in HTML
+    # 1. measurable learning outcomes are present in both manifest and lesson UI
+    objectives = manifest.get("objectives", []) if manifest else []
+    if not isinstance(objectives, list) or len(objectives) < 3 or not all(isinstance(o, str) and o.strip() for o in objectives):
+        problems.append(f"{d.name}: manifest must define at least three non-empty learning objectives")
+    elif 'class="outcomes"' not in text:
+        problems.append(f"{d.name}: learning objectives are not exposed in the lesson page")
+    else:
+        visible = html.unescape(re.sub(r"<[^>]+>", " ", text))
+        missing_objectives = [o for o in objectives if o not in visible]
+        if missing_objectives:
+            problems.append(f"{d.name}: manifest objectives missing from lesson UI: {missing_objectives[0]}")
+        notes.append(f"{len(objectives)} learning outcomes mapped to lesson UI")
+
+    # 2. citations referenced in HTML
     cite_keys = re.findall(r'data-cite="([^"]+)"', text)
     for k in cite_keys:
         if k.startswith("$"):

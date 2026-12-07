@@ -157,5 +157,10 @@
     "Static gross thrust for a pressure-matched turbojet is approximately (1+f)ṁaVe; flight thrust also subtracts captured-air momentum",
     "A pure turbojet's high exhaust velocity is useful at high flight speed but costly in propulsive efficiency at lower speed"
   ],
-  "status": "published"
+  "status": "published",
+  "objectives": [
+    "Trace total-pressure, total-temperature, and mass-flow changes through a turbojet using a consistent station convention.",
+    "Calculate a simplified turbojet station state and net thrust, retaining fuel addition and nozzle pressure thrust when required.",
+    "Evaluate whether a selected burner/nozzle state is physically admissible within the model assumptions."
+  ]
 }
