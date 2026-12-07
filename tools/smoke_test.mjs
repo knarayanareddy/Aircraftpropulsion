@@ -22,7 +22,8 @@ const pages = [
   { file: 'lessons/06-components/index.html', name: 'lesson 06' },
   { file: 'lessons/07-turbofan/index.html', name: 'lesson 07' },
   { file: 'lessons/08-turboprop/index.html', name: 'lesson 08' },
-  { file: 'lessons/09-ramjet/index.html', name: 'lesson 09' }
+  { file: 'lessons/09-ramjet/index.html', name: 'lesson 09' },
+  { file: 'lessons/10-intakes-shocks/index.html', name: 'lesson 10' }
 ];
 
 // Self-hosted static server: the test no longer depends on a hand-started `npm run serve`.
@@ -369,30 +370,40 @@ for (const p of pages) {
   const unnamed = [...doc.querySelectorAll('input[type=range]')].filter(r => !(r.getAttribute('aria-label') || r.getAttribute('aria-labelledby') || (r.labels && r.labels.length)));
   if (doc.querySelector('input[type=range]')) { if (unnamed.length) fail(unnamed.length + ' range slider(s) have no accessible name (' + unnamed[0].id + ')'); else pass('all range sliders have accessible names'); }
 
-  // Library: tabs (ARIA pattern), Review & rationale content, stat totals
+  // Library: course / Lab tabs, hidden review report, stat totals
   if (p.name === 'library') {
-    const tabs = [...doc.querySelectorAll('[role=tab]')], rev = doc.getElementById('tab-review');
-    if (tabs.length === 2 && rev && /Review\s*&\s*rationale/.test(rev.textContent) && tabs.every(t => doc.getElementById(t.getAttribute('aria-controls')))) pass('Library has a “Review & rationale” tab wired to a tabpanel');
-    else fail('Review & rationale tab missing or not wired (aria-controls)');
-    const panel = doc.getElementById('panel-review');
-    if (panel.hidden) pass('review panel hidden until selected'); else fail('review panel visible on load');
-    rev.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-    if (!panel.hidden && rev.getAttribute('aria-selected') === 'true' && doc.getElementById('panel-course').hidden) pass('clicking the tab shows the review panel and hides the course');
-    else fail('tab click did not switch panels');
-    rev.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
+    const tabs = [...doc.querySelectorAll('[role=tab]')], labTab = doc.getElementById('tab-lab');
+    if (tabs.length === 2 && labTab && /Propulsion Lab/.test(labTab.textContent) && tabs.every(t => doc.getElementById(t.getAttribute('aria-controls')))) pass('Library has Course and Propulsion Lab tabs wired to tabpanels');
+    else fail('Course/Lab tabs missing or not wired (aria-controls)');
+    const panel = doc.getElementById('panel-lab');
+    if (panel.hidden) pass('Lab tab panel is hidden until selected'); else fail('Lab tab panel visible on load');
+    labTab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    if (!panel.hidden && labTab.getAttribute('aria-selected') === 'true' && doc.getElementById('panel-course').hidden) pass('clicking the Lab tab reveals its panel and hides the course');
+    else fail('Lab tab click did not switch panels');
+    if (panel.textContent.includes('Thrust & efficiency') && panel.textContent.includes('Brayton sweep') && panel.textContent.includes('10 · Intakes & shocks') && panel.querySelector('a[href="lab.html"]')) pass('Lab tab describes all ten simulations and links to the interactive lab');
+    else fail('Lab tab missing full-course simulation overview or launch link');
+    if (!doc.getElementById('tab-review') && !doc.getElementById('panel-review') && !doc.body.textContent.includes('Review & rationale')) pass('Review & rationale section is removed from the app');
+    else fail('Review & rationale is still exposed in the app');
+    labTab.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Home', bubbles: true }));
     if (doc.getElementById('tab-course').getAttribute('aria-selected') === 'true') pass('Home key moves to the first tab');
     else fail('keyboard tab navigation failed');
-    const links = [...panel.querySelectorAll('a[href]')].map(a => a.getAttribute('href'));
-    if (links.includes('../docs/CLAUDE_REVIEW_REPORT.md') && fs.existsSync(path.join(ROOT, 'docs/CLAUDE_REVIEW_REPORT.md'))) pass('review tab links to an existing docs/CLAUDE_REVIEW_REPORT.md');
-    else fail('review tab does not link to an existing report file');
-    if (panel.textContent.length > 2500) pass('review panel is substantive (' + panel.textContent.length + ' chars), not a placeholder'); else fail('review panel is too thin');
     const total = Number(doc.getElementById('sTotal').textContent), published = fs.readdirSync(path.join(ROOT, 'lessons')).filter(d => !d.startsWith('_') && fs.existsSync(path.join(ROOT, 'lessons', d, 'index.html'))).length;
     if (total === published) pass('library lesson total (' + total + ') equals published lesson folders'); else fail('library total ' + total + ' != ' + published + ' published lessons');
     const hrefs = [...doc.querySelectorAll('a.lesson[href]')].map(a => a.getAttribute('href'));
     const missing = hrefs.filter(h => !fs.existsSync(path.join(ROOT, 'app', h)));
     if (!missing.length && hrefs.length === published) pass('all ' + hrefs.length + ' published lesson links resolve'); else fail('lesson link problem: ' + (missing[0] || hrefs.length + ' vs ' + published));
     const planned = [...doc.querySelectorAll('.lesson--planned')].map(e => e.querySelector('.lesson__num').textContent);
-    if (planned.length === 0) pass('all listed lesson slots 00–09 are published'); else fail('published sequence still has planned placeholders: ' + planned);
+    if (planned.length === 0) pass('all listed lesson slots 00–10 are published'); else fail('published sequence still has planned placeholders: ' + planned);
+  }
+
+  if (p.name === 'lesson 10') {
+    const q = window.PropShocks?.obliqueShock(2, 10), n = window.PropShocks?.normalShock(2);
+    if (q?.valid && Math.abs(q.betaDeg - 39.31393) < 1e-4 && Math.abs(q.M2 - 1.64052) < 1e-4 && Math.abs(q.pt2pt1 - .984644) < 1e-5 && Math.abs(n.pt2pt1 - .720874) < 1e-5) pass('Lesson 10 solver matches worked weak-shock and normal-shock reference states'); else fail('Lesson 10 shock states differ from verified values');
+    const visuals = [...doc.querySelectorAll('#intakeDiagram svg, #intakeRecoveryChart svg, #intakeMachChart svg')];
+    if (visuals.length === 3 && visuals.every(v => v.querySelector('title')?.textContent && v.querySelector('desc')?.textContent) && doc.querySelector('#intakeData table')) pass('Lesson 10 builds an accessible live intake diagram, two SVG plots and a data table'); else fail('Lesson 10 interactive visuals or table missing');
+    const turn = doc.getElementById('intakeTurn'); turn.value = '23.5'; turn.dispatchEvent(new window.Event('input', { bubbles: true }));
+    if (!doc.getElementById('intakeWarning').hidden && doc.getElementById('intakeBeta').textContent === '—' && doc.querySelector('#intakeDiagram svg title')?.textContent === 'Attached-shock model limit reached') pass('Lesson 10 flags turns beyond the maximum attached-shock angle without leaving a stale shock diagram'); else fail('Lesson 10 attached-shock domain guard failed');
+    turn.value = '10'; turn.dispatchEvent(new window.Event('input', { bubbles: true }));
   }
 
   // Propulsion Lab: solvers match closed-form values, invalid states are guarded, charts + tables render
@@ -408,8 +419,16 @@ for (const p of pages) {
     const ideal = L.argmaxWork(1500, 1, 1), real = L.argmaxWork(1500, .9, .9);
     if (near(ideal.PR, 18, .3) && near(real.PR, 12.5, .3) && real.PR < ideal.PR) pass('lab work maxima: ideal PR≈18, real PR≈12.4 (Lesson 04 Fig 4.2)'); else fail('lab maxima mismatch ' + ideal.PR + ' / ' + real.PR);
     const svgs = [...doc.querySelectorAll('svg[role=img]')];
-    if (svgs.length === 8 && svgs.every(s => s.querySelector('title')?.textContent && s.querySelector('desc')?.textContent)) pass('8 charts, each with <title> and a live <desc>'); else fail('lab charts missing accessible title/desc (' + svgs.length + ')');
-    if (doc.querySelectorAll('details table').length === 4) pass('each lab has a data-table alternative'); else fail('lab data tables missing');
+    if (svgs.length === 16 && svgs.every(s => s.querySelector('title')?.textContent && s.querySelector('desc')?.textContent)) pass('16 SVG charts across Lessons 00–10, each with <title> and <desc>'); else fail('lab charts missing accessible title/desc (' + svgs.length + ')');
+    if (doc.querySelectorAll('details table').length === 10) pass('all ten simulations have data-table alternatives'); else fail('lab data tables missing');
+    const addedModels = window.PropTurbojet?.solve({ PRc: 8, T04: 1400 }).valid
+      && window.PropCore?.solve({ PRc: 8, T04: 1400, etaC: .86 }).valid
+      && window.PropTurbofan?.solve({ BPR: 5, V0: 250, Vcore: 500, Vbypass: 300 }).valid
+      && window.PropTurboprop?.solve({ PshaftKW: 1200, gearRatio: 15 }).valid
+      && Number.isFinite(window.PropRamjet?.solve({ mach: 2.5, recovery: .9, Tt3: 1600 }).specificThrust)
+      && window.PropShocks?.obliqueShock(2, 10).valid;
+    if (addedModels && doc.getElementById('c-tj').querySelector('svg') && doc.getElementById('c-cm').querySelector('svg') && doc.getElementById('c-tf1').querySelector('svg') && doc.getElementById('c-sh').querySelector('svg') && doc.getElementById('c-rj').querySelector('svg') && doc.getElementById('c-is1').querySelector('svg')) pass('Lessons 05–10 load their cycle/core/stream/shaft/ramjet/shock models into live SVGs'); else fail('one or more Lesson 05–10 lab models or SVG charts failed to load');
+    if (doc.querySelectorAll('.lab input[type=range]').length === 29) pass('29 labelled controls span the ten lab simulations'); else fail('expected 29 lab sliders, found ' + doc.querySelectorAll('.lab input[type=range]').length);
     const slider = doc.getElementById('b-bpr'); slider.value = '0'; slider.dispatchEvent(new window.Event('input', { bubbles: true }));
     if (!doc.getElementById('w-b').hidden && /610/.test(doc.getElementById('w-b').textContent)) pass('BPR = 0 shows the “above quoted turbojet jet speed” warning'); else fail('bypass boundary warning missing');
     const t = doc.getElementById('t-Vj'); t.value = '60'; doc.getElementById('t-V0').value = '250';
@@ -417,7 +436,7 @@ for (const p of pages) {
     if (!doc.getElementById('w-t').hidden && doc.getElementById('r-t-m').textContent === '—') pass('Vj below V0 shows a warning and blank results'); else fail('thrust invalid state not shown');
     const y = doc.getElementById('y-T3'); y.value = '900'; doc.getElementById('y-PR').value = '60'; y.dispatchEvent(new window.Event('input', { bubbles: true }));
     if (!doc.getElementById('w-y').hidden && doc.getElementById('r-y-eta').textContent === 'n/a') pass('Brayton lab blanks efficiency when T3 <= T2'); else fail('brayton invalid state not shown');
-    const mixed = [...doc.querySelectorAll('input[type=range]')].length; if (mixed === 12) pass('12 labelled sliders'); else fail('expected 12 sliders, found ' + mixed);
+    const mixed = [...doc.querySelectorAll('input[type=range]')].length; if (mixed === 29) pass('29 accessible sliders across the full Lab'); else fail('expected 29 sliders, found ' + mixed);
   }
 
   // Static assets: reader / service worker / offsets consistency
@@ -427,16 +446,17 @@ for (const p of pages) {
     const cite = fs.readFileSync(path.join(ROOT, 'tools/cite.js'), 'utf8');
     if (off.rollsroyce.offset === 10 && off.anderson.offset === 19 && /rollsroyce:[^}]*offset: 10/.test(cite) && /anderson:[^}]*offset: 19/.test(cite) && /rollsroyce:[^}]*offset: 10/.test(reader) && /anderson:[^}]*offset: 19/.test(reader)) pass('offsets agree across offsets.json, cite.js and reader.html (+10 / +19)'); else fail('page offsets disagree between offsets.json, cite.js and reader.html');
     if (!/https?:\/\/(cdnjs|unpkg|cdn)/.test(reader) && fs.existsSync(path.join(ROOT, 'app/vendor/pdfjs/pdf.min.js'))) pass('reader has no CDN dependency (pdf.js is vendored)'); else fail('reader still references a CDN or vendored pdf.js is missing');
+    if (['id="zoomIn"','id="zoomOut"','id="fitPage"','pointerdown','pointerup','fitScale(page)','MAX_SCALE'].every(s => reader.includes(s))) pass('ebook reader exposes zoom, fit-page and horizontal swipe navigation'); else fail('ebook reader is missing zoom, fit-page or swipe navigation');
     const shell = [...sw.matchAll(/'((?:\.\.?\/)[^']*)'/g)].map(m => m[1]).filter(u => /\.(html|js|css|json|svg|webmanifest|md)$/.test(u));
     const gone = shell.filter(u => !fs.existsSync(path.join(ROOT, 'app', u)));
     if (!gone.length) pass('service-worker precache lists ' + shell.length + ' files and every one exists'); else fail('precache lists missing files: ' + gone.join(', '));
     const lessonDirs = fs.readdirSync(path.join(ROOT, 'lessons')).filter(d => !d.startsWith('_'));
     const unlisted = lessonDirs.filter(d => !sw.includes('lessons/' + d + '/index.html'));
-    if (!unlisted.length && sw.includes('./lab.html') && sw.includes('CLAUDE_REVIEW_REPORT.md')) pass('precache covers every lesson, the Lab and the review report'); else fail('precache is missing: ' + unlisted.concat(['lab/report?']).join(', '));
+    if (!unlisted.length && sw.includes('./lab.html') && sw.includes('./reader.html') && !sw.includes('CLAUDE_REVIEW_REPORT.md')) pass('precache covers every lesson, the Lab and the reader without bundling the removed review report'); else fail('precache is missing a course tool or still includes the review report: ' + unlisted.join(', '));
     const quotes = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources/anderson.json'), 'utf8'));
     if (quotes.status === 'chapter-level only' && !('quotes' in quotes)) pass('Anderson index remains chapter-level only (no invented quotes)'); else fail('Anderson index contains quotes — must be verified first');
     const man = lessonDirs.map(d => JSON.parse(fs.readFileSync(path.join(ROOT, 'lessons', d, 'manifest.json'), 'utf8'))).sort((a, b) => a.order - b.order).map(m => m.order);
-    if (man.join() === '0,1,2,3,4,5,6,7,8,9') pass('lesson order is 00 through 09'); else fail('lesson order changed: ' + man.join());
+    if (man.join() === '0,1,2,3,4,5,6,7,8,9,10') pass('lesson order is 00 through 10'); else fail('lesson order changed: ' + man.join());
   }
 
   // sliders

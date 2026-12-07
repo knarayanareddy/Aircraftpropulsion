@@ -63,15 +63,21 @@
   .tab[aria-selected="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .tab:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .tabpanel[hidden]{display:none}
-  .sev{border-left:4px solid var(--rule);padding:.1rem 0 .1rem .9rem;margin:1.2rem 0}
-  .sev--crit{border-color:var(--accent)}.sev--imp{border-color:var(--warn)}.sev--pol{border-color:var(--cool)}
-  .sev h3{font:700 .8rem var(--mono);letter-spacing:.08em;text-transform:uppercase;margin:0 0 .4rem}
-  .sev ul{margin:.3rem 0 0;padding-left:1.1rem;font-size:.88rem;color:var(--ink-2)}.sev li{margin:.35rem 0}
-  .sev b{color:var(--ink)}
-  .lab-card{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink)}
-  .lab-card:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .tab--lab{border-color:var(--accent);color:var(--accent)}
+  .tab--lab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+  .lab-feature{margin-top:1.4rem;padding:clamp(1.1rem,4vw,2rem);background:var(--paper-2);border:1px solid var(--rule);border-top:4px solid var(--accent)}
+  .lab-feature__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;margin:1.4rem 0}
+  .lab-feature__grid article{padding:1rem;background:var(--paper);border:1px solid var(--rule)}
+  .lab-feature__grid b,.lab-feature__grid span{display:block}
+  .lab-feature__grid b{font:600 .78rem var(--mono);color:var(--accent);margin-bottom:.4rem}
+  .lab-feature__grid span{font-size:.88rem;color:var(--ink-2)}
+  @media(min-width:800px){.lab-feature__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .lab-feature__action{max-width:38rem;margin:1.5rem 0}
+  .lab-card{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 1.2rem;border:2px solid var(--accent);background:var(--paper);text-decoration:none;color:var(--ink);font-size:1.05rem}
+  .lab-card:hover{background:#fff;border-color:var(--ink)}
+  .lab-card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   #bookStatus{font-size:.82rem;color:var(--ink-2);margin-top:.5rem}
-  @media(max-width:520px){.library__mast{align-items:flex-start;flex-direction:column;margin-bottom:2rem}.library__stats{gap:0}.library__stat{padding:.7rem .45rem .65rem 0;margin-right:.45rem}.library__stat b{font-size:1.35rem}.lesson{grid-template-columns:2rem minmax(0,1fr) auto;gap:.55rem}.lesson__meta{font-size:.61rem}.library__section{margin:2.1rem 0}}
+  @media(max-width:520px){.library__mast{align-items:flex-start;flex-direction:column;margin-bottom:2rem}.library__stats{gap:0}.library__stat{padding:.7rem .45rem .65rem 0;margin-right:.45rem}.library__stat b{font-size:1.35rem}.lesson{grid-template-columns:2rem minmax(0,1fr) auto;gap:.55rem}.lesson__meta{font-size:.61rem}.library__section{margin:2.1rem 0}.lab-feature__grid{grid-template-columns:1fr}.tab{flex:1;padding:.7rem .55rem}.tab--lab{font-size:.72rem}}
 </style>
 </head>
 <body>
@@ -91,9 +97,9 @@
     </div>
   </section>
 
-  <div class="tabs" role="tablist" aria-label="Library sections">
+  <div class="tabs" role="tablist" aria-label="Course sections">
     <button class="tab" role="tab" id="tab-course" aria-controls="panel-course" aria-selected="true" tabindex="0">Course</button>
-    <button class="tab" role="tab" id="tab-review" aria-controls="panel-review" aria-selected="false" tabindex="-1">Review &amp; rationale</button>
+    <button class="tab tab--lab" role="tab" id="tab-lab" aria-controls="panel-lab" aria-selected="false" tabindex="-1">Propulsion Lab</button>
   </div>
   <div class="tabpanel" role="tabpanel" id="panel-course" aria-labelledby="tab-course">
   <section class="library__section" aria-labelledby="module-a-title">
@@ -129,16 +135,20 @@
       <a class="lesson" href="../lessons/07-turbofan/index.html" data-id="07-turbofan"><span class="lesson__num">07</span><span><span class="lesson__title">Turbofan: Two Streams, One Engine</span><span class="lesson__meta">25 min · bypass ratio · separate-stream thrust · propulsive efficiency</span></span><span class="lesson__arrow" aria-hidden="true">→</span></a>
       <a class="lesson" href="../lessons/08-turboprop/index.html" data-id="08-turboprop"><span class="lesson__num">08</span><span><span class="lesson__title">Turboprop &amp; Turboshaft</span><span class="lesson__meta">25 min · shaft power · torque · reduction gearing · propeller and rotor output</span></span><span class="lesson__arrow" aria-hidden="true">→</span></a>
       <a class="lesson" href="../lessons/09-ramjet/index.html" data-id="09-ramjet">
-        <span class="lesson__num">09</span><span><span class="lesson__title">Ramjet: Flight-Powered Compression</span><span class="lesson__meta">Later topic · ram pressure · diffuser losses · nozzle thrust</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
+        <span class="lesson__num">09</span><span><span class="lesson__title">Ramjet: Flight-Powered Compression</span><span class="lesson__meta">25 min · ram pressure · diffuser losses · nozzle thrust</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
       </a>
     </nav>
     <p class="library__callout"><b>How to use the diagrams:</b> interact with the models to build intuition, then check the assumptions and equations. Schematics are explanatory—not component maps or engine performance predictions.</p>
   </section>
 
-  <section class="library__section" aria-labelledby="lab-title">
-    <h2 id="lab-title">Propulsion Lab</h2>
-    <p class="library__section-note">Four interactive plots that extend Lessons 00–04: thrust vs. jet speed, the bypass trade, area–Mach and choking, and Brayton efficiency/work sweeps. Assumptions and invalid states are shown beside every result.</p>
-    <a class="lab-card" href="lab.html"><span><span class="library__reader-title">Open the Propulsion Lab</span><span class="library__reader-sub">4 simulations · keyboard operable · works offline</span></span><span class="lesson__arrow" aria-hidden="true">→</span></a>
+  <section class="library__section" aria-labelledby="module-c-title">
+    <h2 id="module-c-title">C · Aerodynamics for propulsion</h2>
+    <p class="library__section-note">Connect compressible-flow physics to intake compression, shocks and propulsion-system pressure recovery.</p>
+    <nav class="lesson-list" aria-label="Module C lessons">
+      <a class="lesson" href="../lessons/10-intakes-shocks/index.html" data-id="10-intakes-shocks">
+        <span class="lesson__num">10</span><span><span class="lesson__title">Intakes &amp; Shocks: Compress, Turn, Preserve Pressure</span><span class="lesson__meta">25 min · normal and oblique shocks · total-pressure recovery · intake limits</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
   </section>
 
   <section class="library__section" aria-labelledby="reader-title">
@@ -180,52 +190,34 @@
   </section>
   </div>
 
-  <div class="tabpanel" role="tabpanel" id="panel-review" aria-labelledby="tab-review" hidden>
-    <section class="library__section" aria-labelledby="rv-title">
-      <h2 id="rv-title">Review &amp; rationale</h2>
-      <p class="library__section-note">An evidence-led audit of the course against the two bundled books and the repository's own source index. Every item below was checked by running code or reading the PDF pages; nothing is claimed that was not. The full report (with before → change → rationale → evidence → validation for each change) is in <a href="../docs/CLAUDE_REVIEW_REPORT.md"><code>docs/CLAUDE_REVIEW_REPORT.md</code></a>.</p>
-      <div class="library__stats" aria-label="Review summary">
-        <div class="library__stat"><b>15</b><span>Citation pages corrected</span></div>
-        <div class="library__stat"><b>30/30</b><span>RR quotes matched to the PDF</span></div>
-        <div class="library__stat"><b>503</b><span>Independent model checks</span></div>
+  <div class="tabpanel" role="tabpanel" id="panel-lab" aria-labelledby="tab-lab" hidden>
+    <section class="library__section lab-feature" aria-labelledby="lab-title">
+      <p class="library__kicker"><b>Interactive engineering tools</b></p>
+      <h2 id="lab-title">Propulsion Lab</h2>
+      <p class="library__section-note">Explore ten interactive simulations spanning Lessons 00–10, from thrust and cycle performance to intake shocks and total-pressure recovery.</p>
+      <div class="lab-feature__grid" aria-label="Lab simulations">
+        <article><b>01 · Thrust &amp; efficiency</b><span>Compare jet speed, required mass flow and propulsive efficiency.</span></article>
+        <article><b>02 · Bypass trade</b><span>Explore bypass ratio, capture area, thrust split and efficiency trends.</span></article>
+        <article><b>03 · Area–Mach &amp; choking</b><span>See how area ratio, Mach number and choking relate.</span></article>
+        <article><b>04 · Brayton sweep</b><span>Compare cycle efficiency and work over pressure ratio.</span></article>
+        <article><b>05 · Turbojet</b><span>Trace compressor, burner, turbine and nozzle states.</span></article>
+        <article><b>06 · Core matching</b><span>See compressor–turbine work balance across core stations.</span></article>
+        <article><b>07 · Turbofan</b><span>Explore core/bypass thrust split and idealized efficiency.</span></article>
+        <article><b>08 · Shaft power</b><span>Compare gearbox speed, torque and delivered power.</span></article>
+        <article><b>09 · Ramjet</b><span>Explore ram compression, burner limits and specific thrust.</span></article>
+        <article><b>10 · Intakes &amp; shocks</b><span>Compare attached-shock compression, turning and total-pressure recovery.</span></article>
       </div>
-      <div class="sev sev--crit"><h3>Critical correctness (fixed)</h3><ul>
-        <li><b>Wrong printed pages on 15 Rolls-Royce citations.</b> Ch.2 ¶7–13 were indexed at p. 12 but print on p. 14; Ch.3 ¶22 at p. 25 but prints on p. 26; Ch.1 ¶18–19 at p. 7 but print on p. 8. Quotes and ¶ numbers were right; pages were not. Corrected in <code>sources/rollsroyce.json</code>, all lesson cards and manifests.</li>
-        <li><b>Wrong PDF offsets and a broken reader.</b> The code assumed +8 (Rolls-Royce) and +15 (Anderson). Measured values are +10 (253/253 folio pages agree) and +19 (by eye). The reader also ignored offsets, so “Open page” links landed ~10 pages early, and an <code>offsets.json</code> would have turned the offset into an object. Fixed; links now carry the PDF page.</li>
-        <li><b>Lesson 00, worked problem 2:</b> “dropping fuel mass underpredicts by 0.75 kN” → <b>1.5 kN</b> (3 kg/s × 500 m/s). It was prose outside any checked span.</li>
-        <li><b>Lesson 03:</b> a <em>pitot</em> probe was said to read T₀; a pitot tube measures total pressure. Reworded (stagnation-temperature probe).</li>
-        <li><b>Anderson chapter map was wrong.</b> “Ch.5 Static performance p. 265” is really <em>Steady Flight</em>, p. 199 (p. 265 is §5.10 Rate of Climb). Re-read from the printed contents pages xiii–xiv.</li>
-        <li><b>Lesson 04:</b> “(762.6 − 288)/0.9” should read 761.1 (the checked value was right, the visible text was not). <b>Lesson 01:</b> the Otto cycle's efficiency was called “more complicated”; it is η = 1 − r<sup>1−γ</sup>, equally simple.</li>
-      </ul></div>
-      <div class="sev sev--imp"><h3>Important learning issues (fixed)</h3><ul>
-        <li><b>The verifier never opened the PDFs</b> and never checked pages. New <code>tools/verify_sources_pdf.py</code> checks quote, printed page and ¶ against the PDF; <code>verify_lessons.py</code> now fails when a lesson's page disagrees with the index.</li>
-        <li><b>Lessons 01–03 had no diagram at all.</b> New <a href="lab.html">Propulsion Lab</a>: four SVG simulations with data tables, model boundaries and invalid-state guards.</li>
-        <li><b>Overclaims softened:</b> fan-tip Mach 1.44 is this lesson's arithmetic from assumed inputs, not a “modern fan” fact and not an independent confirmation of Rolls-Royce's “up to Mach 1.5”.</li>
-        <li><b>Model boundaries added</b> beside L00 sliders (ṁ, Ve, V₀ are not independent in a real engine), L02 (hub blockage; jet speed above the quoted ≈610 m/s), L05 (pₜ₅/p₀ = 3.31 exceeds the 1.893 critical ratio, so the adapted nozzle implies a C-D nozzle), L09 (σd is an input, not a function of Mach).</li>
-        <li><b>The reader needed a CDN</b> for pdf.js, so it failed offline. pdf.js 3.11.174 (Apache-2.0) is now vendored and precached.</li>
-        <li><b>The smoke test needed a hand-started server on port 8080</b> and failed 62 checks without one. It now serves the repo itself.</li>
-      </ul></div>
-      <div class="sev sev--pol"><h3>Polish (fixed)</h3><ul>
-        <li>Library said “5 of 4” possible: stat total hard-coded to Module A. Stale “put the PDFs in app/books” text removed.</li>
-        <li>Unlabelled range sliders now get accessible names; Lesson 00's canvas gets <code>role="img"</code> and a description.</li>
-        <li>Uncited outside facts are now labelled as such: Lesson 05 “NASA station convention”, Lesson 04 Joule/Brayton naming and starter practice, Lesson 00's “120 kN” turbofan figure.</li>
-      </ul></div>
-      <div class="sev"><h3>Deliberately left unchanged, and why</h3><ul>
-        <li><b>Review-time deferral:</b> lessons 06–08 were outside the original audit scope. Lessons 06–08 have since been published at the owner's request using Rolls-Royce material; lesson 08 adds a bounded turboprop/turboshaft power-accounting treatment, not a blade-design model. The sequence and separately sourced scramjet-extension rule are unchanged.</li>
-        <li><b>Anderson stays chapter-level.</b> The scan's text layer is unreliable, so no Anderson quote or page-level claim was added or verified.</li>
-        <li><b>Constant-cp turbine model kept</b> (cp = 1005 for hot gas). It is a stated simplification; Lesson 01 now flags that the hot-gas exercise gives 878.7 K versus 813.7 K.</li>
-        <li><b>“N problems” header counts and lesson minute estimates disagree</b> with the content (e.g. Lesson 00 says 1 problem; it has 5). Needs an owner decision on the intended counts.</li>
-        <li><b>Ramjet ambient (220 K, 26.5 kPa)</b> is not an ISA pair; it is declared “fixed, not an atmosphere model” in the lesson, so left as is.</li>
-      </ul></div>
-      <p class="library__callout"><b>Limits of this review.</b> I did not run a real-browser visual test (checks run in jsdom, plus code review); contrast and phone layout were reasoned from CSS, not measured on a device. Anderson's OCR text was used only for discovery.</p>
-      <div class="library__actions"><a class="library__button" style="text-decoration:none;display:inline-flex;align-items:center" href="../docs/CLAUDE_REVIEW_REPORT.md">Read the full report</a><a class="library__button" style="text-decoration:none;display:inline-flex;align-items:center" href="lab.html">Open the Lab</a></div>
+      <div class="lab-feature__action">
+        <a class="lab-card" href="lab.html"><span><span class="library__reader-title">Open the Propulsion Lab</span><span class="library__reader-sub">Ten simulations · accessible data tables · works offline</span></span><span class="lesson__arrow" aria-hidden="true">→</span></a>
+      </div>
+      <p class="library__callout"><b>Teaching models, not engine maps.</b> Each simulation states its assumptions and guards against invalid input states. Models run on this device and are available offline.</p>
     </section>
   </div>
   <footer class="library__footer">Progress stays on this device · no accounts, streaks, or notifications</footer>
 </main>
 
 <script>
-const LESSONS = ['00-thrust-equation','01-energy-laws','02-ideal-gas','03-compressible-flow','04-brayton-cycle','05-turbojet','06-components','07-turbofan','08-turboprop','09-ramjet'];
+const LESSONS = ['00-thrust-equation','01-energy-laws','02-ideal-gas','03-compressible-flow','04-brayton-cycle','05-turbojet','06-components','07-turbofan','08-turboprop','09-ramjet','10-intakes-shocks'];
 const TITLES = {
   '00-thrust-equation':'00 · Thrust from Momentum',
   '01-energy-laws':'01 · Where the Energy Goes',
@@ -236,7 +228,8 @@ const TITLES = {
   '06-components':'06 · Inside the Core: Compressor to Exhaust',
   '07-turbofan':'07 · Turbofan: Two Streams, One Engine',
   '08-turboprop':'08 · Turboprop & Turboshaft',
-  '09-ramjet':'09 · Ramjet: Flight-Powered Compression'
+  '09-ramjet':'09 · Ramjet: Flight-Powered Compression',
+  '10-intakes-shocks':'10 · Intakes & Shocks: Compress, Turn, Preserve Pressure'
 };
 function readAll(){
   const out = {};
@@ -277,13 +270,13 @@ function refresh(){
     ).join('');
   }
 }
-/* ---- tabs (WAI-ARIA tabs pattern: arrows, Home/End, #review deep link) ---- */
+/* ---- tabs (WAI-ARIA tabs pattern: arrows, Home/End, #lab deep link) ---- */
 (function(){
   const tabs=[...document.querySelectorAll('[role=tab]')];
   function show(t,focus){
     tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});
     if(focus)t.focus();
-    history.replaceState(null,'',t.id==='tab-review'?'#review':location.pathname+location.search);
+    history.replaceState(null,'',t.id==='tab-lab'?location.pathname+location.search+'#lab':location.pathname+location.search);
   }
   tabs.forEach((t,i)=>{
     t.addEventListener('click',()=>show(t));
@@ -294,8 +287,11 @@ function refresh(){
       else if(e.key==='End'){e.preventDefault();show(tabs[tabs.length-1],true);}
     });
   });
-  if(location.hash==='#review')show(document.getElementById('tab-review'));
-  window.addEventListener('hashchange',()=>{if(location.hash==='#review')show(document.getElementById('tab-review'));});
+  if(location.hash==='#lab')show(document.getElementById('tab-lab'));
+  window.addEventListener('hashchange',()=>{
+    if(location.hash==='#lab')show(document.getElementById('tab-lab'));
+    else if(!location.hash)show(document.getElementById('tab-course'));
+  });
 })();
 /* ---- offline books ---- */
 (function(){

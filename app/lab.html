@@ -60,12 +60,18 @@
 <main id="main">
   <p class="kicker"><a href="index.html">← Course library</a> · Propulsion Lab</p>
   <h1>Propulsion Lab</h1>
-  <p>Four small simulations that plot what the lessons only state at one operating point. Each one uses the equations already derived in Lessons 00–04, shows its assumptions beside the result, and refuses to report numbers outside its model. They are teaching models: not engine maps, not performance predictions. Everything runs offline once the app has loaded.</p>
+  <p>Ten interactive simulations now span Lessons 00–10, from momentum and Brayton-cycle trends through turbojets, turbofans, turboprops, ramjets and intake shocks. Each simulation states its assumptions, shows live SVG visuals and a data table, and guards invalid model states. They are teaching models—not engine maps or performance predictions—and work offline once loaded.</p>
   <ul class="lablinks" aria-label="Lab sections">
     <li><a href="#thrust">1 · Thrust &amp; efficiency</a></li>
     <li><a href="#bypass">2 · Bypass trade</a></li>
     <li><a href="#area-mach">3 · Area–Mach &amp; choking</a></li>
     <li><a href="#brayton">4 · Brayton sweep</a></li>
+    <li><a href="#turbojet">5 · Turbojet</a></li>
+    <li><a href="#core-match">6 · Core matching</a></li>
+    <li><a href="#two-stream">7 · Turbofan</a></li>
+    <li><a href="#shaft">8 · Shaft power</a></li>
+    <li><a href="#ramjet">9 · Ramjet</a></li>
+    <li><a href="#intakes">10 · Intakes &amp; shocks</a></li>
   </ul>
 
   <!-- ===================== 1 THRUST ===================== -->
@@ -155,8 +161,127 @@
     <details><summary>Data table</summary><div id="d-y"></div></details>
   </section>
 
+  <!-- ===================== 5 TURBOJET ===================== -->
+  <section class="lab" id="turbojet" aria-labelledby="h-turbojet">
+    <h2 id="h-turbojet">5 · Turbojet: match the core to the nozzle</h2>
+    <p class="meta">Lesson 05 · compressor → burner → turbine → nozzle · fixed component efficiencies</p>
+    <p>Change compressor pressure ratio or turbine-entry temperature. The curve shows how the same cycle model's idealized specific thrust shifts across compressor ratios.</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctl"><label for="tj-PR">Compressor pressure ratio <output id="o-tj-PR"></output></label><input id="tj-PR" type="range" min="3" max="16" step="0.5" value="8"></div>
+        <div class="ctl"><label for="tj-T4">Turbine-entry temperature T₄ <output id="o-tj-T4"></output></label><input id="tj-T4" type="range" min="1000" max="1800" step="25" value="1400"></div>
+      </div>
+      <div class="charts"><figure><div id="c-tj"></div><figcaption>Fig. L5 · Specific thrust for the static, adapted-nozzle model versus compressor pressure ratio. Invalid cycle states are omitted.</figcaption></figure></div>
+    </div>
+    <div class="warn" id="w-tj" role="status" hidden></div>
+    <div class="read" aria-live="polite"><div><span>Compressor delivery T₃</span><b id="r-tj-T3">—</b></div><div><span>Fuel-air ratio</span><b id="r-tj-f">—</b></div><div><span>Turbine exit T₅</span><b id="r-tj-T5">—</b></div><div><span>Nozzle speed V₈</span><b id="r-tj-V8">—</b></div><div><span>Specific thrust</span><b id="r-tj-F">—</b></div></div>
+    <p class="model"><strong>Model boundary.</strong> Static ambient, constant properties, fixed component efficiencies and losses, perfectly adapted nozzle, no maps, installation effects or pressure thrust. This is a station-cycle teaching model, not an engine performance prediction.</p>
+    <details><summary>Data table</summary><div id="d-tj"></div></details>
+  </section>
+
+  <!-- ===================== 6 CORE MATCHING ===================== -->
+  <section class="lab" id="core-match" aria-labelledby="h-core-match">
+    <h2 id="h-core-match">6 · Inside the core: compressor–turbine work match</h2>
+    <p class="meta">Lesson 06 · compressor work = turbine work supplied to the compressor · single spool</p>
+    <p>Follow total temperature through the core stations as compressor ratio and burner temperature change. The readout compares compressor demand with turbine work extracted for that spool.</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctl"><label for="cm-PR">Compressor pressure ratio <output id="o-cm-PR"></output></label><input id="cm-PR" type="range" min="2" max="16" step="0.5" value="8"></div>
+        <div class="ctl"><label for="cm-T4">Turbine-entry temperature T₄ <output id="o-cm-T4"></output></label><input id="cm-T4" type="range" min="1000" max="1800" step="25" value="1400"></div>
+        <div class="ctl"><label for="cm-etaC">Compressor efficiency ηc <output id="o-cm-etaC"></output></label><input id="cm-etaC" type="range" min="0.70" max="0.98" step="0.01" value="0.86"></div>
+      </div>
+      <div class="charts"><figure><div id="c-cm"></div><figcaption>Fig. L6 · Core total-temperature path by station. 2: inlet, 3: compressor delivery, 4: burner exit, 5: turbine exit.</figcaption></figure></div>
+    </div>
+    <div class="warn" id="w-cm" role="status" hidden></div>
+    <div class="read" aria-live="polite"><div><span>T₃ compressor delivery</span><b id="r-cm-T3">—</b></div><div><span>Compressor work wc</span><b id="r-cm-wc">—</b></div><div><span>Turbine work wt</span><b id="r-cm-wt">—</b></div><div><span>Work mismatch wt − wc</span><b id="r-cm-balance">—</b></div><div><span>T₅ turbine exit</span><b id="r-cm-T5">—</b></div></div>
+    <p class="model"><strong>Model boundary.</strong> One spool, constant gas properties, fixed losses and efficiencies, no bleed or accessory loads. The code balances the turbine's delivered shaft work to compressor demand; it is not a compressor/turbine map or operability model.</p>
+    <details><summary>Station data table</summary><div id="d-cm"></div></details>
+  </section>
+
+  <!-- ===================== 7 TURBOFAN ===================== -->
+  <section class="lab" id="two-stream" aria-labelledby="h-two-stream">
+    <h2 id="h-two-stream">7 · Turbofan: split the thrust between two streams</h2>
+    <p class="meta">Lesson 07 · separate-stream momentum model · idealized propulsive efficiency</p>
+    <p>Hold the two exit speeds fixed and sweep bypass ratio. Compare the core and bypass contributions, then see how the split relates to idealized propulsive efficiency.</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctl"><label for="tf-BPR">Bypass ratio <output id="o-tf-BPR"></output></label><input id="tf-BPR" type="range" min="0" max="12" step="0.5" value="5"></div>
+        <div class="ctl"><label for="tf-V0">Flight speed V₀ <output id="o-tf-V0"></output></label><input id="tf-V0" type="range" min="100" max="300" step="10" value="250"></div>
+        <div class="ctl"><label for="tf-Vc">Core exit speed Vcore <output id="o-tf-Vc"></output></label><input id="tf-Vc" type="range" min="320" max="800" step="10" value="500"></div>
+        <div class="ctl"><label for="tf-Vb">Bypass exit speed Vbypass <output id="o-tf-Vb"></output></label><input id="tf-Vb" type="range" min="270" max="600" step="10" value="300"></div>
+      </div>
+      <div class="charts"><figure><div id="c-tf1"></div><figcaption>Fig. L7a · Core and bypass thrust contributions per kg/s of core-air flow versus bypass ratio.</figcaption></figure><figure><div id="c-tf2"></div><figcaption>Fig. L7b · Idealized propulsive efficiency versus bypass ratio for the selected stream speeds.</figcaption></figure></div>
+    </div>
+    <div class="warn" id="w-tf" role="status" hidden></div>
+    <div class="read" aria-live="polite"><div><span>Core thrust share</span><b id="r-tf-core">—</b></div><div><span>Bypass thrust share</span><b id="r-tf-bypass">—</b></div><div><span>Total thrust / core flow</span><b id="r-tf-total">—</b></div><div><span>Idealized ηp</span><b id="r-tf-eta">—</b></div><div><span>Bypass air fraction</span><b id="r-tf-fraction">—</b></div></div>
+    <p class="model"><strong>Model boundary.</strong> Perfectly expanded separate nozzles, momentum thrust only, no fan-work balance, pressure thrust, weight, noise, installation or component maps. This is a fixed-speed sensitivity sweep—not a turbofan design map or an efficiency optimum.</p>
+    <details><summary>Data table</summary><div id="d-tf"></div></details>
+  </section>
+
+  <!-- ===================== 8 SHAFT POWER ===================== -->
+  <section class="lab" id="shaft" aria-labelledby="h-shaft">
+    <h2 id="h-shaft">8 · Turboprop &amp; turboshaft: power, gearing and torque</h2>
+    <p class="meta">Lesson 08 · Q = P/ω · propeller branch shown; rotor is an alternative output</p>
+    <p>Change shaft power, reduction ratio and flight speed. See why a reduction gearbox trades output speed for much higher output torque while carrying a small power loss.</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctl"><label for="sh-power">Engine shaft power <output id="o-sh-power"></output></label><input id="sh-power" type="range" min="400" max="2400" step="50" value="1200"></div>
+        <div class="ctl"><label for="sh-ratio">Reduction ratio <output id="o-sh-ratio"></output></label><input id="sh-ratio" type="range" min="5" max="25" step="0.5" value="15"></div>
+        <div class="ctl"><label for="sh-V0">Flight speed V₀ <output id="o-sh-V0"></output></label><input id="sh-V0" type="range" min="50" max="240" step="5" value="130"></div>
+      </div>
+      <div class="charts"><figure><div id="c-sh"></div><figcaption>Fig. L8 · Propeller-shaft torque versus output speed at constant gearbox-delivered power. Circle: current reduction ratio.</figcaption></figure></div>
+    </div>
+    <div class="warn" id="w-sh" role="status" hidden></div>
+    <div class="read" aria-live="polite"><div><span>Engine torque</span><b id="r-sh-Qe">—</b></div><div><span>Power after gearbox</span><b id="r-sh-Pg">—</b></div><div><span>Propeller output speed</span><b id="r-sh-rpm">—</b></div><div><span>Propeller torque</span><b id="r-sh-Qp">—</b></div><div><span>Idealized prop thrust</span><b id="r-sh-F">—</b></div></div>
+    <p class="model"><strong>Model boundary.</strong> Shaft-power bookkeeping only, with fixed gearbox and propeller efficiencies. No engine cycle, propeller blade map, governor, rotor aerodynamics or installation model. Propeller and rotor loads are alternatives, not simultaneous branches.</p>
+    <details><summary>Gear-ratio data table</summary><div id="d-sh"></div></details>
+  </section>
+
+  <!-- ===================== 9 RAMJET ===================== -->
+  <section class="lab" id="ramjet" aria-labelledby="h-ramjet">
+    <h2 id="h-ramjet">9 · Ramjet: flight-powered compression</h2>
+    <p class="meta">Lesson 09 · ram diffuser → burner → adapted nozzle · no rotating compressor or turbine</p>
+    <p>Vary flight Mach, diffuser pressure recovery and burner-exit temperature. The curve shows how the simplified specific-thrust result depends on flight speed, including states where the burner has no positive heat input.</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctl"><label for="rj-M">Flight Mach M₀ <output id="o-rj-M"></output></label><input id="rj-M" type="range" min="0.5" max="5" step="0.1" value="2.5"></div>
+        <div class="ctl"><label for="rj-rec">Diffuser pressure recovery σd <output id="o-rj-rec"></output></label><input id="rj-rec" type="range" min="0.60" max="1" step="0.01" value="0.90"></div>
+        <div class="ctl"><label for="rj-T3">Burner exit temperature Tₜ₃ <output id="o-rj-T3"></output></label><input id="rj-T3" type="range" min="700" max="2200" step="25" value="1600"></div>
+      </div>
+      <div class="charts"><figure><div id="c-rj"></div><figcaption>Fig. L9 · Specific thrust versus flight Mach for the selected inlet recovery and burner temperature. Invalid or negative-thrust states are not hidden.</figcaption></figure></div>
+    </div>
+    <div class="warn" id="w-rj" role="status" hidden></div>
+    <div class="read" aria-live="polite"><div><span>Flight speed V₀</span><b id="r-rj-V0">—</b></div><div><span>Diffuser exit Tₜ₂</span><b id="r-rj-T2">—</b></div><div><span>Burner exit total pressure</span><b id="r-rj-Pt3">—</b></div><div><span>Nozzle exit speed V₄</span><b id="r-rj-V4">—</b></div><div><span>Specific thrust</span><b id="r-rj-F">—</b></div></div>
+    <p class="model"><strong>Model boundary.</strong> Fixed ambient state, ideal ram-temperature rise, input diffuser recovery, fixed burner pressure loss, constant cp/γ and adapted nozzle. Not an atmosphere model or operability/performance map; invalid burner/nozzle states are reported.</p>
+    <details><summary>Data table</summary><div id="d-rj"></div></details>
+  </section>
+
+  <!-- ===================== 10 INTAKES & SHOCKS ===================== -->
+  <section class="lab" id="intakes" aria-labelledby="h-intakes">
+    <h2 id="h-intakes">10 · Intakes &amp; shocks: turn flow, retain total pressure</h2>
+    <p class="meta">Lesson 10 · perfect-gas shock jumps · weak attached oblique-shock branch</p>
+    <p>Set upstream Mach and ramp turn. Compare total-pressure recovery and downstream Mach against a normal shock at the same upstream Mach. Requests beyond the maximum attached turn are flagged rather than clipped.</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctl"><label for="is-M">Upstream Mach M₁ <output id="o-is-M"></output></label><input id="is-M" type="range" min="1.2" max="4" step="0.05" value="2"></div>
+        <div class="ctl"><label for="is-turn">Ramp turn θ <output id="o-is-turn"></output></label><input id="is-turn" type="range" min="0" max="25" step="0.5" value="10"></div>
+      </div>
+      <div class="charts"><figure><div id="c-is1"></div><figcaption>Fig. L10a · Weak-shock total-pressure recovery versus turn. Dashed: normal-shock comparison.</figcaption></figure><figure><div id="c-is2"></div><figcaption>Fig. L10b · Downstream Mach on the weak attached-shock branch.</figcaption></figure></div>
+    </div>
+    <div class="warn" id="w-is" role="status" hidden></div>
+    <div class="read" aria-live="polite"><div><span>Shock angle β</span><b id="r-is-beta">—</b></div><div><span>Downstream Mach M₂</span><b id="r-is-M2">—</b></div><div><span>Static pressure ratio</span><b id="r-is-p">—</b></div><div><span>Oblique recovery</span><b id="r-is-pt">—</b></div><div><span>Normal-shock recovery</span><b id="r-is-ptn">—</b></div><div><span>Maximum attached turn</span><b id="r-is-max">—</b></div></div>
+    <p class="model"><strong>Model boundary.</strong> Steady inviscid perfect-gas shock relations, γ = 1.4. This is not an inlet map: no cowl, capture, bleed, boundary layer, shock/boundary-layer interaction, or installed drag is modeled.</p>
+    <details><summary>Data table</summary><div id="d-is"></div></details>
+  </section>
+
   <footer>Models are independently recomputed in <code>tools/verify_models.py</code> and exercised by <code>tools/smoke_test.mjs</code>. <a href="index.html">Back to the course library</a></footer>
 </main>
+<script src="../tools/turbojet.js"></script>
+<script src="../tools/core.js"></script>
+<script src="../tools/turbofan.js"></script>
+<script src="../tools/turboprop.js"></script>
+<script src="../tools/ramjet.js"></script>
+<script src="../tools/shocks.js"></script>
 <script>
 (function(){
 'use strict';
@@ -289,10 +414,11 @@ function init(){
   bind(['t-F','t-V0','t-Vj'],updThrust);bind(['b-bpr','b-V0','b-vx'],updBypass);bind(['m-M','m-npr'],updMach);bind(['y-PR','y-T3','y-ec','y-et'],updBray);
   updThrust();updBypass();updMach();updBray();
 }
-window.PropLab={thrust:thrust,bypass:bypass,areaMach:areaMach,nozzle:nozzle,brayton:brayton,argmaxWork:argmaxWork,NCRIT:NCRIT};
+window.PropLab={thrust:thrust,bypass:bypass,areaMach:areaMach,nozzle:nozzle,brayton:brayton,argmaxWork:argmaxWork,NCRIT:NCRIT,chart:chart,lin:lin,f:f,table:table};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
 })();
 </script>
+<script src="../tools/lab-extensions.js"></script>
 </body>
 </html>

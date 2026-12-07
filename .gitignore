@@ -13,6 +13,10 @@ package-lock.json
 # Build output / deploy metadata
 dist/
 .vercel/
+android/.gradle/
+android/app/build/
+android/app/src/main/assets/public/
+artifacts/*.apk
 
 # OS / editor
 .DS_Store

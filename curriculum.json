@@ -258,24 +258,24 @@
     }
   ],
   "reader": {
-    "implementation": "pdf.js in app/books/reader.html (hash-routed: #book/pdfpage)",
+    "implementation": "pdf.js in app/reader.html (hash-routed: #book/pdfpage)",
     "books": [
       {
         "id": "rollsroyce",
         "file": "app/books/rollsroyce.pdf",
-        "pdf_offset": 8,
+        "pdf_offset": 10,
         "pages": null,
         "toc": "sources/rollsroyce.json"
       },
       {
         "id": "anderson",
         "file": "app/books/anderson.pdf",
-        "pdf_offset": 15,
+        "pdf_offset": 19,
         "pages": null,
         "toc": "sources/anderson.json"
       }
     ],
-    "citation_link_format": "app/books/reader.html?q=<verbatim quote>#<book>/<pdf_page>",
+    "citation_link_format": "app/reader.html?c=<citation id>#<book>/<pdf_page>",
     "page_rule": "lessons cite printed (book) page; reader adds pdf_offset",
     "pdf_policy": "Rolls-Royce The Jet Engine and Anderson Aircraft Performance and Design PDFs are bundled under written redistribution permission confirmed by the project owner."
   },

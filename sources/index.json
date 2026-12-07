@@ -433,6 +433,10 @@
   "rollsroyce": {
    "title": "The Jet Engine (5th ed.)",
    "author": "Rolls-Royce Ltd"
+  },
+  "vosfarokhi": {
+   "title": "Introduction to Transonic Aerodynamics",
+   "author": "Roelof Vos and Saeed Farokhi"
   }
  }
 }

@@ -1,0 +1,56 @@
+{
+  "id": "10-intakes-shocks",
+  "title": "Intakes & Shocks: Compress, Turn, Preserve Pressure",
+  "module": "C",
+  "order": 10,
+  "minutes": 25,
+  "prereqs": ["02-ideal-gas", "03-compressible-flow", "09-ramjet"],
+  "sources": ["rollsroyce", "vosfarokhi"],
+  "source_scope": "Rolls-Royce Ch.2 ¶13 (diffusion: conversion of kinetic energy to pressure). Vos & Farokhi, Introduction to Transonic Aerodynamics: Ch.1 §1.2 (transonic domain, printed p.4) and Ch.4 Shock-Expansion Theory (starts p.145; §4.5 examples start p.188). The Vos/Farokhi references are section-level reading pointers, not verbatim quote/page verification; the book is not bundled.",
+  "concepts": [
+    "An intake captures and decelerates the stream to a compressor-face condition while limiting stagnation-pressure loss",
+    "Across an adiabatic shock, static pressure, density and temperature rise while stagnation pressure falls",
+    "Normal-shock mass, momentum and energy relations for a calorically perfect gas",
+    "Oblique shocks apply normal-shock relations to the upstream normal Mach component",
+    "Theta-beta-M relation and weak/strong attached-shock branches",
+    "Maximum attached flow deflection and the detached-shock boundary",
+    "Total-pressure recovery as an intake-compression metric, not a complete engine metric",
+    "Trade between compression, turning, shock loss, cowl capture, drag and viscous interactions",
+    "Perfect-gas inviscid model boundary; no boundary layer, bleed, distortion, or inlet performance map"
+  ],
+  "figures": [
+    { "id": "10.0", "type": "inline-svg", "subject": "intake compression path and shock locations, schematic not to scale" },
+    { "id": "10.1", "type": "interactive-svg", "generator": "tools/intakes.js", "subject": "weak oblique shock angle and intake flow turn, controlled by Mach and ramp angle" },
+    { "id": "10.2", "type": "interactive-svg-chart", "generator": "tools/intakes.js", "subject": "total-pressure recovery and downstream Mach versus ramp turn, with normal-shock comparison" }
+  ],
+  "interactive": [
+    {
+      "id": "intake-shock-calculator",
+      "file": "tools/shocks.js",
+      "controls": ["upstream Mach 1.2–4.0", "ramp flow turn 0–25 degrees"],
+      "note": "perfect-gas, inviscid, attached weak oblique-shock solution; warns when the requested turn exceeds the maximum attached-shock angle"
+    }
+  ],
+  "citations": [
+    { "id": "rr2-13-divergent", "pages": [14], "anchors": ["ch2/para13"] }
+  ],
+  "worked_problems": [
+    {
+      "id": "weak-oblique-shock-m2-turn10",
+      "given": { "M1": 2.0, "theta_deg": 10.0, "gamma": 1.4 },
+      "answer": { "beta_deg": 39.31393, "M2": 1.64052, "p2_p1": 1.70658, "pt2_pt1": 0.98464 },
+      "normal_shock_comparison": { "M2": 0.57735, "p2_p1": 4.5, "pt2_pt1": 0.72087 },
+      "verified_by": "tools/verify_shocks.py"
+    }
+  ],
+  "srs_cards": [
+    "Normal shock static-pressure ratio p2/p1 = 1 + 2γ/(γ+1)(M1²−1)",
+    "Normal shock downstream Mach squared = [1+(γ−1)M1²/2]/[γM1²−(γ−1)/2]",
+    "Oblique-shock theta-beta-M relation determines shock angle for a given supersonic Mach and turn",
+    "Oblique shock jump relations use Mn1 = M1 sin β",
+    "Stagnation pressure decreases across a shock; p0,2/p0,1 is below one",
+    "If the turn exceeds θmax, the attached oblique-shock solution no longer exists",
+    "Weak attached shock usually retains more total pressure than a normal shock at the same upstream Mach for the same small turn"
+  ],
+  "status": "published"
+}
