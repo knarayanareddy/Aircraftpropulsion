@@ -60,7 +60,7 @@
 <main id="main">
   <p class="kicker"><a href="index.html">← Course library</a> · Propulsion Lab</p>
   <h1>Propulsion Lab</h1>
-  <p>Nine interactive simulations now span Lessons 00–09, from momentum and Brayton-cycle trends through turbojets, turbofans, turboprops and ramjets. Each simulation states its assumptions, shows a live SVG plot and data table, and guards invalid model states. They are teaching models—not engine maps or performance predictions—and work offline once loaded.</p>
+  <p>Ten interactive simulations now span Lessons 00–10, from momentum and Brayton-cycle trends through turbojets, turbofans, turboprops, ramjets and intake shocks. Each simulation states its assumptions, shows live SVG visuals and a data table, and guards invalid model states. They are teaching models—not engine maps or performance predictions—and work offline once loaded.</p>
   <ul class="lablinks" aria-label="Lab sections">
     <li><a href="#thrust">1 · Thrust &amp; efficiency</a></li>
     <li><a href="#bypass">2 · Bypass trade</a></li>
@@ -71,6 +71,7 @@
     <li><a href="#two-stream">7 · Turbofan</a></li>
     <li><a href="#shaft">8 · Shaft power</a></li>
     <li><a href="#ramjet">9 · Ramjet</a></li>
+    <li><a href="#intakes">10 · Intakes &amp; shocks</a></li>
   </ul>
 
   <!-- ===================== 1 THRUST ===================== -->
@@ -255,6 +256,24 @@
     <details><summary>Data table</summary><div id="d-rj"></div></details>
   </section>
 
+  <!-- ===================== 10 INTAKES & SHOCKS ===================== -->
+  <section class="lab" id="intakes" aria-labelledby="h-intakes">
+    <h2 id="h-intakes">10 · Intakes &amp; shocks: turn flow, retain total pressure</h2>
+    <p class="meta">Lesson 10 · perfect-gas shock jumps · weak attached oblique-shock branch</p>
+    <p>Set upstream Mach and ramp turn. Compare total-pressure recovery and downstream Mach against a normal shock at the same upstream Mach. Requests beyond the maximum attached turn are flagged rather than clipped.</p>
+    <div class="grid">
+      <div class="controls">
+        <div class="ctl"><label for="is-M">Upstream Mach M₁ <output id="o-is-M"></output></label><input id="is-M" type="range" min="1.2" max="4" step="0.05" value="2"></div>
+        <div class="ctl"><label for="is-turn">Ramp turn θ <output id="o-is-turn"></output></label><input id="is-turn" type="range" min="0" max="25" step="0.5" value="10"></div>
+      </div>
+      <div class="charts"><figure><div id="c-is1"></div><figcaption>Fig. L10a · Weak-shock total-pressure recovery versus turn. Dashed: normal-shock comparison.</figcaption></figure><figure><div id="c-is2"></div><figcaption>Fig. L10b · Downstream Mach on the weak attached-shock branch.</figcaption></figure></div>
+    </div>
+    <div class="warn" id="w-is" role="status" hidden></div>
+    <div class="read" aria-live="polite"><div><span>Shock angle β</span><b id="r-is-beta">—</b></div><div><span>Downstream Mach M₂</span><b id="r-is-M2">—</b></div><div><span>Static pressure ratio</span><b id="r-is-p">—</b></div><div><span>Oblique recovery</span><b id="r-is-pt">—</b></div><div><span>Normal-shock recovery</span><b id="r-is-ptn">—</b></div><div><span>Maximum attached turn</span><b id="r-is-max">—</b></div></div>
+    <p class="model"><strong>Model boundary.</strong> Steady inviscid perfect-gas shock relations, γ = 1.4. This is not an inlet map: no cowl, capture, bleed, boundary layer, shock/boundary-layer interaction, or installed drag is modeled.</p>
+    <details><summary>Data table</summary><div id="d-is"></div></details>
+  </section>
+
   <footer>Models are independently recomputed in <code>tools/verify_models.py</code> and exercised by <code>tools/smoke_test.mjs</code>. <a href="index.html">Back to the course library</a></footer>
 </main>
 <script src="../tools/turbojet.js"></script>
@@ -262,6 +281,7 @@
 <script src="../tools/turbofan.js"></script>
 <script src="../tools/turboprop.js"></script>
 <script src="../tools/ramjet.js"></script>
+<script src="../tools/shocks.js"></script>
 <script>
 (function(){
 'use strict';

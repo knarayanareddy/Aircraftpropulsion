@@ -36,7 +36,7 @@ python3 -m http.server 8080
 # 3. Verify everything still holds
 npm install                        # jsdom for the smoke test
 pip install pymupdf                # optional: enables the PDF page/quote check
-npm run check                      # verify + verify:pdf + verify:models + smoke (self-hosting)
+npm run check                      # lessons + PDF quotes + models + shock relations + smoke tests
 ```
 
 On Android: open the site in Chrome → ⋮ → **Add to Home screen**.
@@ -72,7 +72,7 @@ lesson is wrong. See `docs/VERIFICATION.md`.
 
 - **Module A — Foundations: complete** (00 thrust, 01 energy, 02 mass flow, 03 compressible flow)
 - Module B — air-breathing engines (04 Brayton → 05 turbojet → 06 core components → 07 turbofan → 08 turboprop/turboshaft → 09 ramjet; scramjet remains a separately sourced extension)
-- Module C — intakes & shocks, nozzles, propellers
+- Module C — **Lesson 10: intakes & shocks** (published); nozzles and propellers follow
 - Module D — performance & sizing (Anderson Ch.5–7)
 - Module E — electric / hybrid / distributed propulsion
 - Module F — capstone: size a turbofan, compare architectures

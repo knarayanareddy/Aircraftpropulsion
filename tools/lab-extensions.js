@@ -167,13 +167,51 @@
     }));
   }
 
+  function updateIntakes() {
+    const M1 = +$('is-M').value, theta = +$('is-turn').value;
+    put('o-is-M', f(M1, 2)); put('o-is-turn', f(theta, 1) + '°');
+    const state = window.PropShocks.obliqueShock(M1, theta, 1.4, 'weak');
+    const normal = window.PropShocks.normalShock(M1, 1.4);
+    warn('w-is', state.valid ? '' : state.warning);
+    put('r-is-beta', state.valid ? fmt(state.betaDeg, 2) + '°' : '—');
+    put('r-is-M2', state.valid ? fmt(state.M2, 3) : '—');
+    put('r-is-p', state.valid ? fmt(state.p2p1, 3) : '—');
+    put('r-is-pt', state.valid ? fmt(state.pt2pt1 * 100, 2) + '%' : '—');
+    put('r-is-ptn', fmt(normal.pt2pt1 * 100, 2) + '%');
+    const maxTurn = Math.max(1, window.PropShocks.maxDeflection(M1).thetaDeg);
+    const angles = lin(0, maxTurn, 60);
+    const oblique = angles.map(t => { const q = window.PropShocks.obliqueShock(M1, t, 1.4); return [t, q.valid ? q.pt2pt1 : null]; });
+    const downstream = angles.map(t => { const q = window.PropShocks.obliqueShock(M1, t, 1.4); return [t, q.valid ? q.M2 : null]; });
+    const common = { xmin: 0, xmax: maxTurn, xticks: lin(0, maxTurn, 4), xfmt: x => f(x, 1), xlabel: 'ramp turn angle θ (degrees)' };
+    const yMin = Math.max(0, Math.floor((normal.pt2pt1 - .05) * 10) / 10);
+    chart($('c-is1'), { ...common,
+      title: 'Oblique-shock total-pressure recovery versus ramp turn',
+      desc: 'At upstream Mach ' + f(M1, 2) + ', weak-oblique-shock recovery declines with turn. The normal-shock benchmark recovery is ' + f(normal.pt2pt1 * 100, 1) + ' percent.',
+      ymin: yMin, ymax: 1, yticks: lin(yMin, 1, 5), yfmt: x => Math.round(x * 100) + '%', ylabel: 'p₀₂ / p₀₁',
+      series: [{ pts: oblique, color: COOL, label: 'weak oblique', lf: .45 }, { pts: angles.map(t => [t, normal.pt2pt1]), color: OUT, dash: '7 4', label: 'normal shock', lf: .7, ldy: 16 }],
+      marks: state.valid ? [{ x: theta, y: state.pt2pt1, label: f(state.pt2pt1 * 100, 1) + '%' }] : []
+    });
+    chart($('c-is2'), { ...common,
+      title: 'Downstream Mach versus intake ramp turn',
+      desc: 'Downstream Mach along the weak attached branch for upstream Mach ' + f(M1, 2) + '. The attached solution ends at the maximum turn of ' + f(maxTurn, 2) + ' degrees.',
+      ymin: 0, ymax: Math.ceil(M1 * 2) / 2, yticks: lin(0, Math.ceil(M1 * 2) / 2, 4), ylabel: 'downstream Mach M₂',
+      series: [{ pts: downstream, color: OUT, label: 'M₂', lf: .6 }],
+      marks: state.valid ? [{ x: theta, y: state.M2, label: f(state.M2, 2) }] : []
+    });
+    table('d-is', ['Turn θ', 'Shock β', 'M₂', 'p₂/p₁', 'p₀₂/p₀₁'], [0, .2, .4, .6, .8, 1].map(fraction => {
+      const turn = maxTurn * fraction, q = window.PropShocks.obliqueShock(M1, turn, 1.4);
+      return [f(turn, 1) + '°', q.valid ? f(q.betaDeg, 2) + '°' : 'n/a', q.valid ? f(q.M2, 3) : 'n/a', q.valid ? f(q.p2p1, 3) : 'n/a', q.valid ? f(q.pt2pt1 * 100, 2) + '%' : 'n/a'];
+    }));
+  }
+
   function init() {
     bind(['tj-PR', 'tj-T4'], updateTurbojet);
     bind(['cm-PR', 'cm-T4', 'cm-etaC'], updateCore);
     bind(['tf-BPR', 'tf-V0', 'tf-Vc', 'tf-Vb'], updateTurbofan);
     bind(['sh-power', 'sh-ratio', 'sh-V0'], updateShaft);
     bind(['rj-M', 'rj-rec', 'rj-T3'], updateRamjet);
-    updateTurbojet(); updateCore(); updateTurbofan(); updateShaft(); updateRamjet();
+    bind(['is-M', 'is-turn'], updateIntakes);
+    updateTurbojet(); updateCore(); updateTurbofan(); updateShaft(); updateRamjet(); updateIntakes();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
 })();

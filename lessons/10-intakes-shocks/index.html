@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#f7f4ed">
+<title>Intakes &amp; Shocks — Aircraft Propulsion</title>
+<link rel="stylesheet" href="../../tools/tech.css?v=9">
+<link rel="stylesheet" href="../../tools/cite.css">
+<style>
+.intake-fig{font:12px var(--mono)}
+.intake-fig .duct{fill:#efeade;stroke:#1f5f6b;stroke-width:2}
+.intake-fig .shock{fill:none;stroke:#a63d1f;stroke-width:3;stroke-dasharray:8 5}
+.intake-fig .flow{stroke:#1f5f6b;stroke-width:2;fill:none}
+.intake-fig .label{fill:#16171a;font-weight:700}
+.intake-fig .minor{fill:#4a4b50;font-size:10px}
+.source-map{border:1px solid var(--rule);background:var(--paper-2);padding:1rem 1.2rem;margin:1.2rem 0}
+.source-map a{color:var(--accent)}
+.shock-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin:1rem 0}
+.shock-controls label{display:grid;gap:.35rem;font:600 .78rem var(--mono);letter-spacing:.03em}
+.shock-controls input{width:100%;accent-color:var(--accent);min-height:2.6rem}
+.shock-read{display:grid;grid-template-columns:repeat(auto-fit,minmax(9rem,1fr));gap:.5rem;margin:1rem 0}
+.shock-read div{border:1px solid var(--rule);padding:.55rem .7rem;background:var(--paper-2)}
+.shock-read span{display:block;font:.65rem var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.shock-read b{font:700 1rem var(--mono);font-variant-numeric:tabular-nums}
+.shock-live{margin:1rem 0}
+.shock-live figure{margin:.8rem 0}
+.shock-live svg{display:block;width:100%;height:auto}
+.shock-alert{border-left:4px solid #a63d1f;background:#f4e5dc;padding:.7rem 1rem;margin:.8rem 0}
+.shock-alert[hidden]{display:none}
+@media(max-width:520px){.intake-fig{font-size:10px}}
+</style>
+</head>
+<body data-lesson="10-intakes-shocks">
+<div class="page">
+  <header class="masthead">
+    <span class="masthead__kicker"><b>Module C</b> · Aerodynamics for propulsion</span>
+    <span class="masthead__n">Lesson 10 · ~25 min · 1 worked problem</span>
+  </header>
+
+  <h1>Intakes &amp; shocks:<br>compress, turn, preserve pressure</h1>
+  <p class="deck">An intake must capture air, slow or turn it to suit the engine, and deliver useful pressure to the compressor. Shocks can make that compression compact—but every shock spends stagnation pressure.</p>
+
+  <div class="note"><span class="note__lab">Prerequisites</span>
+    From Lessons 02–03: Mach number, stagnation properties and compressible-flow relations. From Lesson 09: diffuser recovery and the difference between static-pressure rise and total-pressure loss.
+  </div>
+
+  <h2><span class="sec">01</span>The intake is part of the propulsion system</h2>
+  <p>The inlet is not just a hole ahead of the compressor. It captures the required stream tube, changes its velocity and direction, and supplies a flow field the engine can use. For subsonic diffusion, slowing the flow converts some kinetic energy into static pressure; the geometry and boundary layers determine how much total pressure survives. For a supersonic aircraft, compression waves or shocks are also needed before the flow reaches the compressor face.</p>
+  <div class="citation" data-cite="rr2-13-divergent"></div>
+  <figure class="fig--bleed">
+    <div class="fig__frame">
+      <svg class="intake-fig" viewBox="0 0 720 270" role="img" aria-labelledby="i10Title i10Desc">
+        <title id="i10Title">Supersonic intake: capture, shock compression and subsonic delivery</title>
+        <desc id="i10Desc">Freestream air enters an intake. A ramp creates an oblique shock, followed by a terminal normal shock in this simplified schematic; downstream diffusion delivers a slower subsonic stream to the compressor face. Each shock loses stagnation pressure.</desc>
+        <defs><marker id="i10arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#1f5f6b"/></marker></defs>
+        <path class="duct" d="M240 48H690V218H240L90 176V91Z"/>
+        <path d="M145 176L315 129" fill="none" stroke="#16171a" stroke-width="5"/>
+        <path class="shock" d="M145 176L350 48"/><path class="shock" d="M520 48V218"/>
+        <path class="flow" d="M20 130H118" marker-end="url(#i10arrow)"/><path class="flow" d="M370 120H470" marker-end="url(#i10arrow)"/><path class="flow" d="M535 132H660" marker-end="url(#i10arrow)"/>
+        <text class="label" x="30" y="112">M₁ &gt; 1</text><text class="minor" x="26" y="151">freestream</text>
+        <text class="label" x="225" y="101">ramp shock</text><text class="minor" x="225" y="116">turn + compression</text>
+        <text class="label" x="532" y="82">terminal normal shock</text><text class="minor" x="532" y="98">large p₀ loss</text>
+        <text class="label" x="610" y="153" text-anchor="end">compressor face</text><text class="minor" x="610" y="169" text-anchor="end">target flow condition</text>
+        <text class="minor" x="360" y="251" text-anchor="middle">Illustrative mixed-compression layout · not a design drawing or universal shock arrangement</text>
+      </svg>
+    </div>
+    <figcaption><span class="fignum">Fig. 10.0</span><span><b>Compression has a cost.</b> Ramp shocks can turn and compress a supersonic stream; a terminal shock may complete the deceleration. Real intake layouts vary, and viscous effects, spillage and distortion matter.</span></figcaption>
+    <div class="fig__src">Schematic prepared for this lesson; arrangement is illustrative only.</div>
+  </figure>
+
+  <div class="note"><span class="note__lab">A useful metric</span>
+    Stagnation-pressure recovery is <b>p₀,downstream / p₀,upstream</b>. It is at most one for an adiabatic shock. A static pressure rise can be useful, while a total-pressure loss reduces what the downstream engine can make of the captured stream.
+  </div>
+
+  <h2><span class="sec">02</span>Normal shock: pressure rises, total pressure falls</h2>
+  <p>Across a steady, one-dimensional normal shock in a calorically perfect gas, mass, momentum and energy conservation relate the upstream Mach number M₁ to the downstream state. For γ = 1.4:</p>
+  <div class="eq">p₂/p₁ = 1 + [2γ/(γ+1)](M₁² − 1)<br>
+    ρ₂/ρ₁ = [(γ+1)M₁²] / [(γ−1)M₁² + 2]<br>
+    M₂² = [1 + (γ−1)M₁²/2] / [γM₁² − (γ−1)/2]</div>
+  <p>Temperature follows from the perfect-gas relation, T₂/T₁ = (p₂/p₁)/(ρ₂/ρ₁). For a supersonic upstream state, the ideal normal shock leaves subsonic flow. Entropy increases, so stagnation pressure drops even though static pressure increases.</p>
+  <div class="check" data-expr="1 + 2*1.4/(1.4+1)*(2**2 - 1)">4.5</div>
+  <p class="eq-note">At M₁ = 2, the normal-shock static-pressure ratio is p₂/p₁ = <span class="check" data-expr="1 + 2*1.4/(1.4+1)*(2**2 - 1)">4.5</span>, while M₂ = <span class="check" data-expr="sqrt((1+0.2*2**2)/(1.4*2**2-0.2))">0.57735</span>. The associated total-pressure recovery is only about 72.09%.</p>
+
+  <h2><span class="sec">03</span>Oblique shock: compress while turning</h2>
+  <p>A ramp can turn a supersonic stream through an attached oblique shock. Let β be the angle between the shock and the incoming velocity, and θ the flow turn. The normal velocity component sees a normal shock:</p>
+  <div class="eq">M₁n = M₁ sin β<br>
+    tan θ = 2 cot β · (M₁² sin²β − 1) / [M₁²(γ + cos 2β) + 2]</div>
+  <p>After calculating the downstream normal Mach M₂n from the normal-shock relation, recover the full downstream Mach using M₂ = M₂n / sin(β − θ). This gives two attached roots for many turn angles: a weak branch with a smaller pressure rise and a strong branch with a larger rise. At the maximum attached turn θ<sub>max</sub>, those roots meet; above it, this attached-shock model has no solution.</p>
+  <div class="source-map">
+    <b>Reading guide — Vos &amp; Farokhi</b>
+    <p><i>Introduction to Transonic Aerodynamics</i> (2015): Chapter 1, §1.2, “Definition of the Transonic Flow Domain,” printed p. 4; Chapter 4, “Shock-Expansion Theory,” beginning p. 145, with worked examples in §4.5 beginning p. 188. These are section/page pointers, not verbatim quotations. The book is not bundled in this app.</p>
+    <p><a href="https://drive.google.com/file/d/1Si2dzZMX1ONnZLnoDhLC_02NfPjUnBKf/view" target="_blank" rel="noopener">Open the source book in Google Drive ↗</a> (sign-in may be required).</p>
+  </div>
+
+  <h2><span class="sec">04</span>Interactive shock and intake calculator</h2>
+  <p>Set upstream Mach and a ramp turning angle. The diagram and plots use the <b>weak attached-shock solution</b> when one exists. The normal-shock line is a comparison at the same upstream Mach—not a second stage in the intake.</p>
+  <div class="shock-controls">
+    <label for="intakeMach">Upstream Mach M₁ <output id="intakeMachOut">2.00</output><input id="intakeMach" type="range" min="1.2" max="4" step="0.05" value="2"></label>
+    <label for="intakeTurn">Ramp flow turn θ <output id="intakeTurnOut">10.0°</output><input id="intakeTurn" type="range" min="0" max="25" step="0.5" value="10"></label>
+  </div>
+  <div class="shock-alert" id="intakeWarning" role="status" aria-live="polite" hidden></div>
+  <div class="shock-read" aria-live="polite">
+    <div><span>Oblique shock angle β</span><b id="intakeBeta">—</b></div>
+    <div><span>Downstream Mach M₂</span><b id="intakeMach2">—</b></div>
+    <div><span>Static pressure p₂/p₁</span><b id="intakePressure">—</b></div>
+    <div><span>Oblique total-pressure recovery</span><b id="intakeRecovery">—</b></div>
+    <div><span>Normal-shock recovery</span><b id="intakeNormalRecovery">—</b></div>
+    <div><span>Maximum attached turn</span><b id="intakeMaxTurn">—</b></div>
+  </div>
+  <div class="shock-live">
+    <figure class="fig--bleed"><div class="fig__frame" id="intakeDiagram"></div><figcaption><span class="fignum">Fig. 10.1</span><span><b>Weak attached-shock schematic.</b> The shock angle and downstream state respond to the two controls. No intake contour or viscous flow is being solved.</span></figcaption></figure>
+    <div class="grid">
+      <figure><div id="intakeRecoveryChart"></div><figcaption>Fig. 10.2a · Total-pressure recovery versus turn. Dashed line: normal shock at the selected M₁.</figcaption></figure>
+      <figure><div id="intakeMachChart"></div><figcaption>Fig. 10.2b · Downstream Mach versus turn on the weak attached branch.</figcaption></figure>
+    </div>
+  </div>
+  <details><summary>Interactive data table</summary><div id="intakeData"></div></details>
+
+  <h2><span class="sec">05</span>Worked example — M₁ = 2, turn θ = 10°</h2>
+  <p>Use γ = 1.4 and choose the weak attached branch. First solve the θ–β–M relation for β, then apply the normal-shock relations to M₁n = M₁ sin β.</p>
+  <button class="reveal" type="button" data-reveal="shockWork">Reveal next step</button>
+  <div id="shockWork" class="steps">
+    <div class="step"><b>1 · Shock geometry.</b> The weak attached root is β = <span class="check" data-expr="39.3139318448">39.31393</span>°. Thus M₁n = 2 sin(β) = 1.26714.</div>
+    <div class="step"><b>2 · Static jump.</b> The normal component gives p₂/p₁ = <span class="check" data-expr="1 + 2*1.4/(1.4+1)*((2*sin(39.3139318448*pi/180))**2 - 1)">1.70658</span>; density ratio is 1.45843 and T₂/T₁ is 1.17015.</div>
+    <div class="step"><b>3 · Downstream state.</b> M₂n = 0.80319 and M₂ = M₂n/sin(β−θ) = <span class="check" data-expr="0.80319063854/sin((39.3139318448-10)*pi/180)">1.64052</span>.</div>
+    <div class="step"><b>4 · Intake comparison.</b> Weak-shock total-pressure recovery is p₀₂/p₀₁ = <span class="check" data-expr="0.984644022503">0.98464</span> (98.46%). A normal shock at the same M₁ recovers 72.09%. This is a comparison of ideal shock losses; real inlet performance also depends on geometry, skin friction, separation and operating condition.</div>
+  </div>
+
+  <h2><span class="sec">06</span>What the ideal shock model leaves out</h2>
+  <p>A shock relation gives a local jump, not an intake design. An installed inlet also has to capture the required mass flow, start and remain started, manage the shock system as Mach and throttle change, limit spillage and drag, and deliver acceptably uniform flow. Viscous boundary layers can thicken or separate under adverse pressure gradients; shock–boundary-layer interaction can change losses and stability. The controls here do not model those effects, shock trains, variable geometry, bleed, or buzz.</p>
+  <p>For a simple comparison at M₁ = 2, the normal-shock result is p₂/p₁ = <span class="check" data-expr="4.5">4.5</span> and p₀₂/p₀₁ ≈ <span class="check" data-expr="0.720873861485">0.72087</span>. The 10° weak oblique turn instead gives p₂/p₁ ≈ 1.71 and p₀₂/p₀₁ ≈ 0.985. Do not interpret the smaller loss as free compression: multiple shocks, inlet geometry and viscous losses must be considered together.</p>
+
+  <h2><span class="sec">07</span>Check yourself</h2>
+  <div class="quiz" data-quiz="is1" data-prompt="Across an adiabatic shock, which pair of statements is correct?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true" data-why-short="Correct — static pressure rises, stagnation pressure falls." data-why="The shock is irreversible. Static pressure rises through the compression, but entropy generation lowers stagnation pressure." >Static pressure rises; stagnation pressure falls</div>
+      <div class="quiz__opt" data-why-short="No — a shock is not isentropic." data-why="A shock increases entropy and therefore reduces stagnation pressure. Static pressure and stagnation pressure are not interchangeable." >Both static and stagnation pressure rise</div>
+      <div class="quiz__opt" data-why-short="No — the shock is adiabatic but irreversible." data-why="Total temperature is conserved for an adiabatic shock with no shaft work (perfect-gas model), but total pressure falls because entropy increases." >Total pressure is constant because there is no heat transfer</div>
+    </div><div class="quiz__why" hidden></div><div class="quiz__fig" hidden></div>
+  </div>
+  <div class="quiz" data-quiz="is2" data-prompt="What does the intake calculator report when the ramp turn exceeds θmax for an attached shock?">
+    <div class="quiz__opts">
+      <div class="quiz__opt" data-correct="true" data-why-short="Correct — the attached-shock branch no longer has a solution." data-why="The theta-beta-M relation has a maximum attached deflection. Beyond it, the shock detaches; this calculator intentionally warns rather than returning a fabricated attached solution." >A warning that the attached solution is unavailable</div>
+      <div class="quiz__opt" data-why-short="No — that would hide the model boundary." data-why="Clipping the turn angle to theta max would silently change the user's input and conceal that the requested attached-shock state is outside the model domain." >The maximum attached angle, silently substituted</div>
+      <div class="quiz__opt" data-why-short="No — shock relations do not predict an intake map." data-why="A detached shock changes the flow topology; a local attached oblique-shock formula cannot be extrapolated into a full intake performance prediction." >A valid inlet recovery from the attached-shock equations</div>
+    </div><div class="quiz__why" hidden></div><div class="quiz__fig" hidden></div>
+  </div>
+  <p style="text-align:right"><span data-quiz-score hidden></span></p>
+
+  <h2><span class="sec">08</span>Takeaways</h2>
+  <details class="fc"><summary>What does an intake deliver?</summary><div class="a">A captured, suitably slowed/turned flow at a useful compressor-face condition, with as much stagnation pressure retained as practical.</div></details>
+  <details class="fc"><summary>What does a shock do?</summary><div class="a">Raises static pressure and entropy, while lowering stagnation pressure. The normal Mach component governs the ideal oblique-shock jump.</div></details>
+  <details class="fc"><summary>When does an attached oblique-shock solution end?</summary><div class="a">At the maximum deflection θmax for the upstream Mach and γ. A larger turn requires a detached-shock treatment.</div></details>
+  <details class="fc"><summary>Why use a weak shock?</summary><div class="a">For a specified modest turn, its smaller normal Mach component usually means less total-pressure loss than a normal shock at the same M₁. Real inlet design still requires geometry and viscous-flow analysis.</div></details>
+  <p><a href="../../app/lab.html#intakes">Open the full Propulsion Lab →</a></p>
+
+  <h2><span class="sec">09</span>Sources and scope</h2>
+  <p>The exact Rolls-Royce quotation below supports the diffuser principle. The shock equations and interactive are independently derived ideal-gas relations; the Vos &amp; Farokhi reading pointers above are section-level navigation, not quoted claims that were checked word-for-word or page-by-page.</p>
+  <div class="citation" data-cite="rr2-13-divergent"></div>
+
+  <footer class="footnav">
+    <div class="footnav__prog"><i id="progBar"></i></div>
+    <a href="../../app/index.html">Library</a>
+    <a href="../09-ramjet/index.html">← 09 · Ramjet</a>
+  </footer>
+</div>
+<script type="application/json" id="citeData">
+{
+  "rr2-13-divergent": {"book":"rollsroyce","ch":2,"para":13,"page":14,"quote":"Where a conversion from velocity (kinetic) energy to pressure is required, the passages are divergent in shape.","why":"This passage supports the diffuser's subsonic deceleration / pressure-conversion role; it is not a detailed supersonic inlet design rule."}
+}
+</script>
+<script src="../../tools/cite.js"></script>
+<script src="../../tools/shocks.js"></script>
+<script src="../../tools/intakes.js"></script>
+<script src="../../tools/quiz.js?v=9"></script>
+<script>
+document.querySelectorAll('[data-reveal]').forEach(btn=>{
+  const target=document.getElementById(btn.dataset.reveal);
+  btn.addEventListener('click',()=>{const steps=[...target.querySelectorAll('.step')];const next=steps.find(s=>!s.classList.contains('on'));if(next)next.classList.add('on');const done=steps.every(s=>s.classList.contains('on'));btn.textContent=done?'All steps shown':'Reveal next step';btn.disabled=done;if(done&&window.PropCite)window.PropCite.record('sections','worked');});
+});
+function prog(){const h=document.documentElement,pct=Math.min(100,(h.scrollTop/(h.scrollHeight-h.clientHeight))*100),el=document.getElementById('progBar');if(el)el.style.width=pct+'%'}
+document.addEventListener('scroll',prog,{passive:true});prog();
+</script>
+</body>
+</html>

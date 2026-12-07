@@ -71,6 +71,7 @@
   .lab-feature__grid b,.lab-feature__grid span{display:block}
   .lab-feature__grid b{font:600 .78rem var(--mono);color:var(--accent);margin-bottom:.4rem}
   .lab-feature__grid span{font-size:.88rem;color:var(--ink-2)}
+  @media(min-width:800px){.lab-feature__grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
   .lab-feature__action{max-width:38rem;margin:1.5rem 0}
   .lab-card{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 1.2rem;border:2px solid var(--accent);background:var(--paper);text-decoration:none;color:var(--ink);font-size:1.05rem}
   .lab-card:hover{background:#fff;border-color:var(--ink)}
@@ -134,10 +135,20 @@
       <a class="lesson" href="../lessons/07-turbofan/index.html" data-id="07-turbofan"><span class="lesson__num">07</span><span><span class="lesson__title">Turbofan: Two Streams, One Engine</span><span class="lesson__meta">25 min · bypass ratio · separate-stream thrust · propulsive efficiency</span></span><span class="lesson__arrow" aria-hidden="true">→</span></a>
       <a class="lesson" href="../lessons/08-turboprop/index.html" data-id="08-turboprop"><span class="lesson__num">08</span><span><span class="lesson__title">Turboprop &amp; Turboshaft</span><span class="lesson__meta">25 min · shaft power · torque · reduction gearing · propeller and rotor output</span></span><span class="lesson__arrow" aria-hidden="true">→</span></a>
       <a class="lesson" href="../lessons/09-ramjet/index.html" data-id="09-ramjet">
-        <span class="lesson__num">09</span><span><span class="lesson__title">Ramjet: Flight-Powered Compression</span><span class="lesson__meta">Later topic · ram pressure · diffuser losses · nozzle thrust</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
+        <span class="lesson__num">09</span><span><span class="lesson__title">Ramjet: Flight-Powered Compression</span><span class="lesson__meta">25 min · ram pressure · diffuser losses · nozzle thrust</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
       </a>
     </nav>
     <p class="library__callout"><b>How to use the diagrams:</b> interact with the models to build intuition, then check the assumptions and equations. Schematics are explanatory—not component maps or engine performance predictions.</p>
+  </section>
+
+  <section class="library__section" aria-labelledby="module-c-title">
+    <h2 id="module-c-title">C · Aerodynamics for propulsion</h2>
+    <p class="library__section-note">Connect compressible-flow physics to intake compression, shocks and propulsion-system pressure recovery.</p>
+    <nav class="lesson-list" aria-label="Module C lessons">
+      <a class="lesson" href="../lessons/10-intakes-shocks/index.html" data-id="10-intakes-shocks">
+        <span class="lesson__num">10</span><span><span class="lesson__title">Intakes &amp; Shocks: Compress, Turn, Preserve Pressure</span><span class="lesson__meta">25 min · normal and oblique shocks · total-pressure recovery · intake limits</span></span><span class="lesson__arrow" aria-hidden="true">→</span>
+      </a>
+    </nav>
   </section>
 
   <section class="library__section" aria-labelledby="reader-title">
@@ -183,7 +194,7 @@
     <section class="library__section lab-feature" aria-labelledby="lab-title">
       <p class="library__kicker"><b>Interactive engineering tools</b></p>
       <h2 id="lab-title">Propulsion Lab</h2>
-      <p class="library__section-note">Explore nine interactive simulations spanning Lessons 00–09, from thrust and cycle performance to component matching, two-stream engines, shaft power and ramjets.</p>
+      <p class="library__section-note">Explore ten interactive simulations spanning Lessons 00–10, from thrust and cycle performance to intake shocks and total-pressure recovery.</p>
       <div class="lab-feature__grid" aria-label="Lab simulations">
         <article><b>01 · Thrust &amp; efficiency</b><span>Compare jet speed, required mass flow and propulsive efficiency.</span></article>
         <article><b>02 · Bypass trade</b><span>Explore bypass ratio, capture area, thrust split and efficiency trends.</span></article>
@@ -194,9 +205,10 @@
         <article><b>07 · Turbofan</b><span>Explore core/bypass thrust split and idealized efficiency.</span></article>
         <article><b>08 · Shaft power</b><span>Compare gearbox speed, torque and delivered power.</span></article>
         <article><b>09 · Ramjet</b><span>Explore ram compression, burner limits and specific thrust.</span></article>
+        <article><b>10 · Intakes &amp; shocks</b><span>Compare attached-shock compression, turning and total-pressure recovery.</span></article>
       </div>
       <div class="lab-feature__action">
-        <a class="lab-card" href="lab.html"><span><span class="library__reader-title">Open the Propulsion Lab</span><span class="library__reader-sub">Four simulations · accessible data tables · works offline</span></span><span class="lesson__arrow" aria-hidden="true">→</span></a>
+        <a class="lab-card" href="lab.html"><span><span class="library__reader-title">Open the Propulsion Lab</span><span class="library__reader-sub">Ten simulations · accessible data tables · works offline</span></span><span class="lesson__arrow" aria-hidden="true">→</span></a>
       </div>
       <p class="library__callout"><b>Teaching models, not engine maps.</b> Each simulation states its assumptions and guards against invalid input states. Models run on this device and are available offline.</p>
     </section>
@@ -205,7 +217,7 @@
 </main>
 
 <script>
-const LESSONS = ['00-thrust-equation','01-energy-laws','02-ideal-gas','03-compressible-flow','04-brayton-cycle','05-turbojet','06-components','07-turbofan','08-turboprop','09-ramjet'];
+const LESSONS = ['00-thrust-equation','01-energy-laws','02-ideal-gas','03-compressible-flow','04-brayton-cycle','05-turbojet','06-components','07-turbofan','08-turboprop','09-ramjet','10-intakes-shocks'];
 const TITLES = {
   '00-thrust-equation':'00 · Thrust from Momentum',
   '01-energy-laws':'01 · Where the Energy Goes',
@@ -216,7 +228,8 @@ const TITLES = {
   '06-components':'06 · Inside the Core: Compressor to Exhaust',
   '07-turbofan':'07 · Turbofan: Two Streams, One Engine',
   '08-turboprop':'08 · Turboprop & Turboshaft',
-  '09-ramjet':'09 · Ramjet: Flight-Powered Compression'
+  '09-ramjet':'09 · Ramjet: Flight-Powered Compression',
+  '10-intakes-shocks':'10 · Intakes & Shocks: Compress, Turn, Preserve Pressure'
 };
 function readAll(){
   const out = {};

@@ -22,7 +22,8 @@ const pages = [
   { file: 'lessons/06-components/index.html', name: 'lesson 06' },
   { file: 'lessons/07-turbofan/index.html', name: 'lesson 07' },
   { file: 'lessons/08-turboprop/index.html', name: 'lesson 08' },
-  { file: 'lessons/09-ramjet/index.html', name: 'lesson 09' }
+  { file: 'lessons/09-ramjet/index.html', name: 'lesson 09' },
+  { file: 'lessons/10-intakes-shocks/index.html', name: 'lesson 10' }
 ];
 
 // Self-hosted static server: the test no longer depends on a hand-started `npm run serve`.
@@ -379,7 +380,7 @@ for (const p of pages) {
     labTab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
     if (!panel.hidden && labTab.getAttribute('aria-selected') === 'true' && doc.getElementById('panel-course').hidden) pass('clicking the Lab tab reveals its panel and hides the course');
     else fail('Lab tab click did not switch panels');
-    if (panel.textContent.includes('Thrust & efficiency') && panel.textContent.includes('Brayton sweep') && panel.textContent.includes('09 · Ramjet') && panel.querySelector('a[href="lab.html"]')) pass('Lab tab describes all nine simulations and links to the interactive lab');
+    if (panel.textContent.includes('Thrust & efficiency') && panel.textContent.includes('Brayton sweep') && panel.textContent.includes('10 · Intakes & shocks') && panel.querySelector('a[href="lab.html"]')) pass('Lab tab describes all ten simulations and links to the interactive lab');
     else fail('Lab tab missing full-course simulation overview or launch link');
     if (!doc.getElementById('tab-review') && !doc.getElementById('panel-review') && !doc.body.textContent.includes('Review & rationale')) pass('Review & rationale section is removed from the app');
     else fail('Review & rationale is still exposed in the app');
@@ -392,7 +393,17 @@ for (const p of pages) {
     const missing = hrefs.filter(h => !fs.existsSync(path.join(ROOT, 'app', h)));
     if (!missing.length && hrefs.length === published) pass('all ' + hrefs.length + ' published lesson links resolve'); else fail('lesson link problem: ' + (missing[0] || hrefs.length + ' vs ' + published));
     const planned = [...doc.querySelectorAll('.lesson--planned')].map(e => e.querySelector('.lesson__num').textContent);
-    if (planned.length === 0) pass('all listed lesson slots 00–09 are published'); else fail('published sequence still has planned placeholders: ' + planned);
+    if (planned.length === 0) pass('all listed lesson slots 00–10 are published'); else fail('published sequence still has planned placeholders: ' + planned);
+  }
+
+  if (p.name === 'lesson 10') {
+    const q = window.PropShocks?.obliqueShock(2, 10), n = window.PropShocks?.normalShock(2);
+    if (q?.valid && Math.abs(q.betaDeg - 39.31393) < 1e-4 && Math.abs(q.M2 - 1.64052) < 1e-4 && Math.abs(q.pt2pt1 - .984644) < 1e-5 && Math.abs(n.pt2pt1 - .720874) < 1e-5) pass('Lesson 10 solver matches worked weak-shock and normal-shock reference states'); else fail('Lesson 10 shock states differ from verified values');
+    const visuals = [...doc.querySelectorAll('#intakeDiagram svg, #intakeRecoveryChart svg, #intakeMachChart svg')];
+    if (visuals.length === 3 && visuals.every(v => v.querySelector('title')?.textContent && v.querySelector('desc')?.textContent) && doc.querySelector('#intakeData table')) pass('Lesson 10 builds an accessible live intake diagram, two SVG plots and a data table'); else fail('Lesson 10 interactive visuals or table missing');
+    const turn = doc.getElementById('intakeTurn'); turn.value = '23.5'; turn.dispatchEvent(new window.Event('input', { bubbles: true }));
+    if (!doc.getElementById('intakeWarning').hidden && doc.getElementById('intakeBeta').textContent === '—' && doc.querySelector('#intakeDiagram svg title')?.textContent === 'Attached-shock model limit reached') pass('Lesson 10 flags turns beyond the maximum attached-shock angle without leaving a stale shock diagram'); else fail('Lesson 10 attached-shock domain guard failed');
+    turn.value = '10'; turn.dispatchEvent(new window.Event('input', { bubbles: true }));
   }
 
   // Propulsion Lab: solvers match closed-form values, invalid states are guarded, charts + tables render
@@ -408,15 +419,16 @@ for (const p of pages) {
     const ideal = L.argmaxWork(1500, 1, 1), real = L.argmaxWork(1500, .9, .9);
     if (near(ideal.PR, 18, .3) && near(real.PR, 12.5, .3) && real.PR < ideal.PR) pass('lab work maxima: ideal PR≈18, real PR≈12.4 (Lesson 04 Fig 4.2)'); else fail('lab maxima mismatch ' + ideal.PR + ' / ' + real.PR);
     const svgs = [...doc.querySelectorAll('svg[role=img]')];
-    if (svgs.length === 14 && svgs.every(s => s.querySelector('title')?.textContent && s.querySelector('desc')?.textContent)) pass('14 SVG charts across Lessons 00–09, each with <title> and <desc>'); else fail('lab charts missing accessible title/desc (' + svgs.length + ')');
-    if (doc.querySelectorAll('details table').length === 9) pass('all nine simulations have data-table alternatives'); else fail('lab data tables missing');
+    if (svgs.length === 16 && svgs.every(s => s.querySelector('title')?.textContent && s.querySelector('desc')?.textContent)) pass('16 SVG charts across Lessons 00–10, each with <title> and <desc>'); else fail('lab charts missing accessible title/desc (' + svgs.length + ')');
+    if (doc.querySelectorAll('details table').length === 10) pass('all ten simulations have data-table alternatives'); else fail('lab data tables missing');
     const addedModels = window.PropTurbojet?.solve({ PRc: 8, T04: 1400 }).valid
       && window.PropCore?.solve({ PRc: 8, T04: 1400, etaC: .86 }).valid
       && window.PropTurbofan?.solve({ BPR: 5, V0: 250, Vcore: 500, Vbypass: 300 }).valid
       && window.PropTurboprop?.solve({ PshaftKW: 1200, gearRatio: 15 }).valid
-      && Number.isFinite(window.PropRamjet?.solve({ mach: 2.5, recovery: .9, Tt3: 1600 }).specificThrust);
-    if (addedModels && doc.getElementById('c-tj').querySelector('svg') && doc.getElementById('c-cm').querySelector('svg') && doc.getElementById('c-tf1').querySelector('svg') && doc.getElementById('c-sh').querySelector('svg') && doc.getElementById('c-rj').querySelector('svg')) pass('Lessons 05–09 load their verified cycle/core/stream/shaft/ramjet models into live SVGs'); else fail('one or more Lesson 05–09 lab models or SVG charts failed to load');
-    if (doc.querySelectorAll('.lab input[type=range]').length === 27) pass('27 labelled controls span the nine lab simulations'); else fail('expected 27 lab sliders, found ' + doc.querySelectorAll('.lab input[type=range]').length);
+      && Number.isFinite(window.PropRamjet?.solve({ mach: 2.5, recovery: .9, Tt3: 1600 }).specificThrust)
+      && window.PropShocks?.obliqueShock(2, 10).valid;
+    if (addedModels && doc.getElementById('c-tj').querySelector('svg') && doc.getElementById('c-cm').querySelector('svg') && doc.getElementById('c-tf1').querySelector('svg') && doc.getElementById('c-sh').querySelector('svg') && doc.getElementById('c-rj').querySelector('svg') && doc.getElementById('c-is1').querySelector('svg')) pass('Lessons 05–10 load their cycle/core/stream/shaft/ramjet/shock models into live SVGs'); else fail('one or more Lesson 05–10 lab models or SVG charts failed to load');
+    if (doc.querySelectorAll('.lab input[type=range]').length === 29) pass('29 labelled controls span the ten lab simulations'); else fail('expected 29 lab sliders, found ' + doc.querySelectorAll('.lab input[type=range]').length);
     const slider = doc.getElementById('b-bpr'); slider.value = '0'; slider.dispatchEvent(new window.Event('input', { bubbles: true }));
     if (!doc.getElementById('w-b').hidden && /610/.test(doc.getElementById('w-b').textContent)) pass('BPR = 0 shows the “above quoted turbojet jet speed” warning'); else fail('bypass boundary warning missing');
     const t = doc.getElementById('t-Vj'); t.value = '60'; doc.getElementById('t-V0').value = '250';
@@ -424,7 +436,7 @@ for (const p of pages) {
     if (!doc.getElementById('w-t').hidden && doc.getElementById('r-t-m').textContent === '—') pass('Vj below V0 shows a warning and blank results'); else fail('thrust invalid state not shown');
     const y = doc.getElementById('y-T3'); y.value = '900'; doc.getElementById('y-PR').value = '60'; y.dispatchEvent(new window.Event('input', { bubbles: true }));
     if (!doc.getElementById('w-y').hidden && doc.getElementById('r-y-eta').textContent === 'n/a') pass('Brayton lab blanks efficiency when T3 <= T2'); else fail('brayton invalid state not shown');
-    const mixed = [...doc.querySelectorAll('input[type=range]')].length; if (mixed === 27) pass('27 accessible sliders across the full Lab'); else fail('expected 27 sliders, found ' + mixed);
+    const mixed = [...doc.querySelectorAll('input[type=range]')].length; if (mixed === 29) pass('29 accessible sliders across the full Lab'); else fail('expected 29 sliders, found ' + mixed);
   }
 
   // Static assets: reader / service worker / offsets consistency
@@ -444,7 +456,7 @@ for (const p of pages) {
     const quotes = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources/anderson.json'), 'utf8'));
     if (quotes.status === 'chapter-level only' && !('quotes' in quotes)) pass('Anderson index remains chapter-level only (no invented quotes)'); else fail('Anderson index contains quotes — must be verified first');
     const man = lessonDirs.map(d => JSON.parse(fs.readFileSync(path.join(ROOT, 'lessons', d, 'manifest.json'), 'utf8'))).sort((a, b) => a.order - b.order).map(m => m.order);
-    if (man.join() === '0,1,2,3,4,5,6,7,8,9') pass('lesson order is 00 through 09'); else fail('lesson order changed: ' + man.join());
+    if (man.join() === '0,1,2,3,4,5,6,7,8,9,10') pass('lesson order is 00 through 10'); else fail('lesson order changed: ' + man.join());
   }
 
   // sliders
